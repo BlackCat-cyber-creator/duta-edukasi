@@ -120,6 +120,8 @@ import mat8PythagorasSpldvP1 from './matematika/smp/mat8-pythagoras-spldv-paket-
 import mat9BangunRuangKesebangunanP1 from './matematika/smp/mat9-bangun-ruang-kesebangunan-paket-1.js';
 import ipa6SainsTerpaduP1 from './ipa/sd/ipa6-sains-terpadu-paket-1.js';
 import ipa7KalorGerakGayaP1 from './ipa/smp/ipa7-kalor-gerak-gaya-paket-1.js';
+import ipa7NasaKutubUtaraMagnetik from './ipa/smp/nasa-kutub-utara-magnetik.js';
+import ipa7NasaSiklusBintikMatahari from './ipa/smp/nasa-siklus-bintik-matahari.js';
 import fis11FluidaStatisDinamisP1 from './fisika/sma/fis11-fluida-statis-dinamis-paket-1.js';
 import fis12ListrikMagnetP1 from './fisika/sma/fis12-listrik-magnet-paket-1.js';
 import mat10Igcse0580ExtendedP1 from './matematika/sma/mat10-igcse-0580-extended-paket-1.js';
@@ -325,6 +327,8 @@ export const ALL_PAPERS = [
   mat9BangunRuangKesebangunanP1,
   ipa6SainsTerpaduP1,
   ipa7KalorGerakGayaP1,
+  ipa7NasaKutubUtaraMagnetik,
+  ipa7NasaSiklusBintikMatahari,
   fis11FluidaStatisDinamisP1,
   fis12ListrikMagnetP1,
   mat10Igcse0580ExtendedP1,

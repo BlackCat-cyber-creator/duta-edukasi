@@ -137,6 +137,45 @@ describe('SEO Data & Metadata Integrity', () => {
 const hasDist = fs.existsSync(path.join(DIST, 'sitemap.xml'));
 
 describe.skipIf(!hasDist)('Post-build dist/ SEO Audit', { timeout: 20000 }, () => {
+  it('keeps grade, column and missing-value labels in the Pascal quiz tables', () => {
+    const html = fs.readFileSync(path.join(DIST, 'paket-soal/olimpiade-mat/cemc-pascal-2025.html'), 'utf8');
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const questions = graph.find(node => node['@type'] === 'Quiz').hasPart;
+    const survey = questions.find(q => q.position === 7).text;
+    expect(survey).toContain('Grade 8 (Like = blank, Don’t Like = 92).');
+    expect(survey).toContain('Grade 9 (Like = 68, Don’t Like = blank).');
+    expect(survey).toContain('TOTAL (Like = 125, Don’t Like = 140).');
+    const scores = questions.find(q => q.position === 15).text;
+    expect(scores).toContain('Student A (Question 1 = 15, Question 2 = 36, Question 3 = 24).');
+    expect(scores).toContain('Student B (Question 1 = 20, Question 2 = 38, Question 3 = 24).');
+    expect(scores).toContain('Student C (Question 1 = 15, Question 2 = 54, Question 3 = 24).');
+  });
+
+  it('preserves NASA table values & full prompts and avoids raw LaTeX array/aligned leaks in Quiz JSON-LD', () => {
+    const html = fs.readFileSync(path.join(DIST, 'paket-soal/ipa/nasa-kutub-utara-magnetik.html'), 'utf8');
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const questions = graph.find(node => node['@type'] === 'Quiz').hasPart;
+    const q1 = questions.find(q => q.position === 1).text;
+    const q2 = questions.find(q => q.position === 2).text;
+    for (const qText of [q1, q2]) {
+      expect(qText).toContain('Tahun | Bujur (°BB) | Lintang (°LU) | Jarak (km): 1831 | 96,5 | 70,1 | awal');
+      expect(qText).not.toMatch(/\barray[lcr|]{2,}\b/);
+    }
+    expect(q1).toContain('Berapa koordinat kutub pada 1948? Apa arti 420 km pada baris tahun itu?');
+    expect(q2).toContain('Dari 1948 ke 1962, ke arah mana posisi kutub berubah menurut lintang dan menurut bujur? Jelaskan dengan angka.');
+
+    const paperFiles = walkHtml(path.join(DIST, 'paket-soal'));
+    for (const pf of paperFiles) {
+      const pHtml = fs.readFileSync(pf, 'utf8');
+      const pGraph = JSON.parse(pHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+      const quiz = pGraph.find(node => node['@type'] === 'Quiz');
+      for (const item of quiz?.hasPart || []) {
+        expect(item.text, `${pf} Q${item.position}`).not.toMatch(/\b(?:array[lcr|]{2,}|aligned|pmatrix|bmatrix|vmatrix)\b/);
+        expect(item.text, `${pf} Q${item.position}`).not.toContain('\\\\');
+      }
+    }
+  });
+
   it('HTML prerender ringan (<1MB), unik title/desc, tanpa broken internal link, dan gambar punya width/height/lazy', () => {
     const files = walkHtml(DIST).filter((f) => !f.endsWith('googlebd291c9eb4b652d2.html') && !f.endsWith('app.html'));
     const distRoutes = new Set(['/']);

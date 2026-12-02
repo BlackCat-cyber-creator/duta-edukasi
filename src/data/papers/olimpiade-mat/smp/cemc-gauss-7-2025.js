@@ -82,7 +82,7 @@ export default {
           figures: [
             {
               src: '/papers/cemc-gauss7-2025/fig-3.webp',
-              alt: 'Bar graph titled Apples Eaten showing apple counts for five students.',
+              alt: 'Apples eaten during the week. Dae ate 6, Joe ate 3, Etta ate 5, Susie ate 4, and Vinh ate 1.',
               caption: 'Bar graph of apples eaten by five students.'
             }
           ],
@@ -103,7 +103,7 @@ export default {
           figures: [
             {
               src: '/papers/cemc-gauss7-2025/fig-4.webp',
-              alt: 'A balanced equal-arm scale with gray squares on the left pan and gray circles on the right pan.',
+              alt: 'Two squares on the left balance four circles on the right of an equal-arm scale.',
               caption: 'Balanced equal-arm scale.'
             }
           ],
@@ -138,7 +138,7 @@ export default {
           figures: [
             {
               src: '/papers/cemc-gauss7-2025/fig-6.webp',
-              alt: 'Straight angle PQR split by a ray at Q into an obtuse angle and an acute angle labeled x degrees.',
+              alt: 'P, Q, and R lie on a straight line in that order. An upward ray from Q makes an angle of 130 degrees with QP and x degrees with QR.',
               caption: 'Straight angle PQR divided into two adjacent angles.'
             }
           ],

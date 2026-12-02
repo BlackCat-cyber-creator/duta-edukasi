@@ -2923,6 +2923,49 @@ export const PAPER_MANIFEST = [
     "status": "published"
   },
   {
+    "id": "ipa7-nasa-kutub-utara-magnetik",
+    "slug": "nasa-kutub-utara-magnetik",
+    "subject": "ipa",
+    "grade": 7,
+    "track": "kurikulum-merdeka",
+    "accessTier": "free",
+    "topic": "Kebumian, koordinat geografis, dan kelajuan rata-rata",
+    "relatedChapterIds": [
+      "ipa7-bab4-gerak-dan-gaya",
+      "ipa7-bab7-bumi-dan-tata-surya"
+    ],
+    "lang": "id",
+    "langDisplay": "ID",
+    "competition": "Latihan Kurikulum",
+    "year": null,
+    "title": "Melacak Pergeseran Kutub Utara Magnetik Bumi",
+    "totalMarks": 19,
+    "itemCount": 6,
+    "questionCount": 3,
+    "status": "published"
+  },
+  {
+    "id": "ipa7-nasa-siklus-bintik-matahari",
+    "slug": "nasa-siklus-bintik-matahari",
+    "subject": "ipa",
+    "grade": 7,
+    "track": "kurikulum-merdeka",
+    "accessTier": "free",
+    "topic": "Astronomi dan pengolahan data aktivitas Matahari",
+    "relatedChapterIds": [
+      "ipa7-bab7-bumi-dan-tata-surya"
+    ],
+    "lang": "id",
+    "langDisplay": "ID",
+    "competition": "Latihan Kurikulum",
+    "year": null,
+    "title": "Membaca Siklus Bintik Matahari dari Data NASA",
+    "totalMarks": 12,
+    "itemCount": 4,
+    "questionCount": 1,
+    "status": "published"
+  },
+  {
     "id": "fis11-fluida-statis-dinamis-p1",
     "slug": "fis11-fluida-statis-dinamis-paket-1",
     "subject": "fisika",
@@ -4203,6 +4246,8 @@ export const PAPER_LOADERS = {
   'matematika/mat9-bangun-ruang-kesebangunan-paket-1': () => import('./matematika/smp/mat9-bangun-ruang-kesebangunan-paket-1.js'),
   'ipa/ipa6-sains-terpadu-paket-1': () => import('./ipa/sd/ipa6-sains-terpadu-paket-1.js'),
   'ipa/ipa7-kalor-gerak-gaya-paket-1': () => import('./ipa/smp/ipa7-kalor-gerak-gaya-paket-1.js'),
+  'ipa/nasa-kutub-utara-magnetik': () => import('./ipa/smp/nasa-kutub-utara-magnetik.js'),
+  'ipa/nasa-siklus-bintik-matahari': () => import('./ipa/smp/nasa-siklus-bintik-matahari.js'),
   'fisika/fis11-fluida-statis-dinamis-paket-1': () => import('./fisika/sma/fis11-fluida-statis-dinamis-paket-1.js'),
   'fisika/fis12-listrik-magnet-paket-1': () => import('./fisika/sma/fis12-listrik-magnet-paket-1.js'),
   'matematika/mat10-igcse-0580-extended-paket-1': () => import('./matematika/sma/mat10-igcse-0580-extended-paket-1.js'),

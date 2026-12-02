@@ -692,6 +692,105 @@ const learningResourceLd = ({ meta, educationalLevel, subject = 'Matematika', in
   author: { '@id': AUTHOR_ID }
 });
 
+function quizQuestionText(question, inLanguage) {
+  const label = /^\\text\{([^{}]+)\}$/;
+  const cleanCell = (cell) => cell
+    .replace(/\\text\{([^{}]+)\}/g, '$1')
+    .replace(/\\#/g, '#')
+    .replace(/\{,\}/g, ',')
+    .replace(/\\[,;:! ]/g, ' ')
+    .replace(/\\phantom\{[^{}]*\}/g, ' ')
+    .replace(/\\hline\b/g, '')
+    .trim();
+
+  let text = String(question || '').replace(
+    /\\begin\{array\}\{[lcr|]+\}([\s\S]*?)\\end\{array\}/g,
+    (_, body) => {
+      const parsedRows = body
+        .replace(/\\hline\b/g, '')
+        .trim()
+        .split('\\\\')
+        .map((row) => row.split('&').map((cell) => cell.trim()))
+        .filter((row) => row.some((cell) => cell !== ''));
+      if (!parsedRows.length) return '';
+
+      const [header, ...rows] = parsedRows;
+      const blank = inLanguage === 'en' ? 'blank' : 'kosong';
+
+      // Case 1: Blank top-left corner with labelled axes and numeric cells (e.g., Pascal Q7 & Q15)
+      const tailColumns = header.slice(1).map((cell) => cell.match(label)?.[1]);
+      if (
+        header[0] === '' &&
+        tailColumns.length > 0 &&
+        tailColumns.every(Boolean) &&
+        rows.length > 0 &&
+        rows.every(
+          (row) =>
+            row.length === header.length &&
+            label.test(row[0]) &&
+            row.slice(1).every((cell) => cell === '' || /^-?\d+(?:\.\d+)?$/.test(cell))
+        )
+      ) {
+        return rows
+          .map(([name, ...cells]) => {
+            const values = cells.map((cell, i) => `${tailColumns[i].replace(/\\#/g, '')} = ${cell || blank}`);
+            return `${name.match(label)[1]} (${values.join(', ')}).`;
+          })
+          .join(' ');
+      }
+
+      // Case 2: Full-header labelled data table (e.g., NASA magnetic pole observations)
+      const allHeaders = header.map((cell) => cell.match(label)?.[1]);
+      if (
+        allHeaders.length >= 2 &&
+        allHeaders.every(Boolean) &&
+        rows.length > 0 &&
+        rows.every((row) => row.length === header.length)
+      ) {
+        const headerLine = allHeaders.map((h) => h.replace(/\\#/g, '')).join(' | ');
+        const rowLines = rows.map((row) => row.map((c) => cleanCell(c) || blank).join(' | '));
+        return `${headerLine}: ${rowLines.join('; ')}.`;
+      }
+
+      // Case 3: General array fallback (cryptarithms, number triangles, grids)
+      return parsedRows
+        .map((row) => row.map(cleanCell).filter(Boolean).join(' '))
+        .filter(Boolean)
+        .join('; ');
+    }
+  );
+
+  const matrixDelims = { pmatrix: ['(', ')'], bmatrix: ['[', ']'], vmatrix: ['|', '|'], matrix: ['[', ']'] };
+  text = text.replace(
+    /\\begin\{(pmatrix|bmatrix|vmatrix|matrix)\}([\s\S]*?)\\end\{\1\}/g,
+    (_, env, body) => {
+      const [open, close] = matrixDelims[env];
+      const rows = body
+        .trim()
+        .split('\\\\')
+        .map((row) => row.split('&').map(cleanCell).filter(Boolean).join(' '))
+        .filter(Boolean);
+      return `${open}${rows.join('; ')}${close}`;
+    }
+  );
+
+  text = text.replace(/\\begin\{(aligned|cases)\}([\s\S]*?)\\end\{\1\}/g, (_, _env, body) =>
+    body
+      .trim()
+      .split('\\\\')
+      .map((line) => line.replace(/&/g, ' ').replace(/\s+/g, ' ').trim().replace(/,\s*$/, ''))
+      .filter(Boolean)
+      .join('; ')
+  );
+
+  text = text
+    .replace(/(?:\\_)+/g, '...')
+    .replace(/\\\{\s*\\\}/g, '∅')
+    .replace(/\\[{}]/g, '');
+
+  return truncate(text, 800);
+}
+
 function quizLd({ meta, questions = [], educationalLevel, subject = 'Matematika', inLanguage = 'id', dateModified = TODAY }) {
   if (!questions.length) return null;
   const ageRange = /\bSD\b|Kelas\s+[4-6]\b/i.test(educationalLevel)
@@ -746,7 +845,7 @@ function quizLd({ meta, questions = [], educationalLevel, subject = 'Matematika'
         '@type': 'Question',
         position: idx + 1,
         name: `Soal ${idx + 1}`,
-        text: truncate(q.question || q.problem || '', 600),
+        text: quizQuestionText(q.question || q.problem || '', inLanguage),
         encodingFormat: 'text/plain',
         eduQuestionType: hasOptions ? 'Multiple choice' : 'Short answer',
         learningResourceType: 'Practice problem',

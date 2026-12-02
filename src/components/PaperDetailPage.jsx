@@ -484,9 +484,9 @@ function PaperDetailInner({ subject, slug }) {
             <span className="badge badge-cat-pas">[{q.marks} {markWord}]</span>
           </div>
 
-          <p style={{ fontSize: '0.96rem', lineHeight: 1.65 }}>
+          <div style={{ fontSize: '0.96rem', lineHeight: 1.65, margin: '0.85em 0' }}>
             <MathText text={q.stem} />
-          </p>
+          </div>
 
           {(q.figures || []).map((fig) => (
             <figure key={fig.src} className="paper-figure">

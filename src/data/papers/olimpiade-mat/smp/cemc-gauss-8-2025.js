@@ -164,7 +164,7 @@ export default {
           figures: [
             {
               src: '/papers/cemc-gauss8-2025/fig-8.webp',
-              alt: 'Bar graph titled Favourite Season showing student votes on the vertical axis for Spring, Summer, Fall, and Winter.',
+              alt: 'Favourite season votes. Spring received 5 votes, Summer 15, Fall 5, and Winter 10.',
               caption: 'Bar graph of Mrs. Myer’s students’ favourite seasons.'
             }
           ],

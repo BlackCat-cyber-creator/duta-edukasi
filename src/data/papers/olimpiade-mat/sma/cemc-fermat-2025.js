@@ -108,7 +108,7 @@ export default {
           figures: [
             {
               src: '/papers/cemc-fermat-2025/fig-5.webp',
-              alt: 'Shaded tilted rectangle PQRS whose four vertices lie on grid intersections inside a 5 by 5 grid of unit squares.',
+              alt: 'Rectangle PQRS on a 5 by 5 unit grid. Counting squares right and down from the top left, its vertices are P (2, 1), Q (4, 3), R (3, 4), and S (1, 2).',
               caption: 'Rectangle PQRS positioned on a 5 × 5 grid.'
             }
           ],
