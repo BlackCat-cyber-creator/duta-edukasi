@@ -5,6 +5,82 @@
 
 export const DEFAULT_TEACHER_EMAILS = ['jevon.naldo@gmail.com'];
 
+export const DEFAULT_QUALITY_MODE = 'saver';
+
+export const LIVE_QUALITY_PRESETS = {
+  audio: {
+    id: 'audio',
+    label: 'Audio Saja',
+    shortLabel: 'Audio',
+    estLabel: '~18 MB/jam',
+    videoEnabled: false,
+    audioBitrate: 24000,
+    capture: null,
+    thumb: null,
+    stage: null,
+    screen: { maxBitrate: 380000, maxFramerate: 6 }
+  },
+  saver: {
+    id: 'saver',
+    label: 'Hemat Kuota',
+    shortLabel: 'Hemat',
+    estLabel: '~150 MB/jam',
+    videoEnabled: true,
+    audioBitrate: 24000,
+    capture: { width: 640, height: 360, frameRate: 15 },
+    thumb: { maxBitrate: 150000, maxFramerate: 12, scaleResolutionDownBy: 2 },
+    stage: { maxBitrate: 280000, maxFramerate: 15, scaleResolutionDownBy: 1.5 },
+    screen: { maxBitrate: 450000, maxFramerate: 8 }
+  },
+  standard: {
+    id: 'standard',
+    label: 'Standar',
+    shortLabel: 'Standar',
+    estLabel: '~260 MB/jam',
+    videoEnabled: true,
+    audioBitrate: 28000,
+    capture: { width: 640, height: 360, frameRate: 24 },
+    thumb: { maxBitrate: 220000, maxFramerate: 15, scaleResolutionDownBy: 1.5 },
+    stage: { maxBitrate: 550000, maxFramerate: 20, scaleResolutionDownBy: 1 },
+    screen: { maxBitrate: 600000, maxFramerate: 10 }
+  },
+  hd: {
+    id: 'hd',
+    label: 'HD',
+    shortLabel: 'HD',
+    estLabel: '~550 MB/jam',
+    videoEnabled: true,
+    audioBitrate: 36000,
+    capture: { width: 1280, height: 720, frameRate: 24 },
+    thumb: { maxBitrate: 350000, maxFramerate: 20, scaleResolutionDownBy: 1.5 },
+    stage: { maxBitrate: 1200000, maxFramerate: 24, scaleResolutionDownBy: 1 },
+    screen: { maxBitrate: 900000, maxFramerate: 12 }
+  }
+};
+
+export function getQualityPreset(mode) {
+  return LIVE_QUALITY_PRESETS[mode] || LIVE_QUALITY_PRESETS[DEFAULT_QUALITY_MODE];
+}
+
+export function formatDataBytes(bytes) {
+  const n = Math.max(0, Number(bytes) || 0);
+  if (n < 1024 * 1024) {
+    return `${Math.round(n / 1024)} KB`;
+  }
+  if (n < 1024 * 1024 * 1024) {
+    return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+  }
+  return `${(n / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+}
+
+export function formatKbps(kbps) {
+  const n = Math.max(0, Number(kbps) || 0);
+  if (n >= 1000) {
+    return `${(n / 1000).toFixed(1)} Mbps`;
+  }
+  return `${Math.round(n)} kbps`;
+}
+
 export const DEFAULT_ICE_SERVERS = [
   {
     urls: [

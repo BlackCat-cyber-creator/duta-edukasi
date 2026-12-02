@@ -25,6 +25,10 @@ import {
   createInitialBoardState,
   addStrokeToBoard,
   appendPointToStroke,
+  appendPointsToStroke,
+  upsertStrokeToBoard,
+  replaceBoardPageStrokes,
+  simplifyPoints,
   updateShapeEndPoint,
   removeStrokeById,
   findHitStrokeId,
@@ -55,12 +59,16 @@ const BG_LABELS = {
   plain: 'Polos'
 };
 
+const SHAPE_TOOLS = ['line', 'arrow', 'rect', 'circle'];
+
 export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
   {
     role,
     allowStudentDraw,
     onToggleStudentDraw,
-    onSendData
+    onSendData,
+    onPersistSyncOp,
+    syncStatusLabel
   },
   ref
 ) {
@@ -81,10 +89,20 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
   const [localLaser, setLocalLaser] = useState(null);
 
   const activeStrokeRef = useRef(null);
+  const pendingPointsRef = useRef([]);
   const lastEmitTimeRef = useRef(0);
   const laserClearTimerRef = useRef(null);
+  const rafDrawRef = useRef(null);
 
   const canDraw = role === 'teacher' || allowStudentDraw;
+
+  const emitBoth = useCallback(
+    (op) => {
+      onSendData?.(op);
+      onPersistSyncOp?.(op);
+    },
+    [onSendData, onPersistSyncOp]
+  );
 
   const redraw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -98,9 +116,31 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
     });
   }, [bgMode, localLaser, remoteLaser]);
 
+  const scheduleRedraw = useCallback(() => {
+    if (rafDrawRef.current !== null || typeof requestAnimationFrame !== 'function') {
+      if (typeof requestAnimationFrame !== 'function') redraw();
+      return;
+    }
+    rafDrawRef.current = requestAnimationFrame(() => {
+      rafDrawRef.current = null;
+      redraw();
+    });
+  }, [redraw]);
+
   useEffect(() => {
     redraw();
   }, [board, bgMode, localLaser, remoteLaser, redraw]);
+
+  useEffect(() => {
+    return () => {
+      if (rafDrawRef.current !== null && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(rafDrawRef.current);
+      }
+      if (laserClearTimerRef.current) {
+        clearTimeout(laserClearTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -143,16 +183,25 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
         if (!msg || typeof msg !== 'object') return;
         switch (msg.type) {
           case 'wb-stroke-start':
-            setBoard((prev) => addStrokeToBoard(prev, msg.pageIdx, msg.stroke));
+            setBoard((prev) => addStrokeToBoard(prev, msg.pageIdx, msg.stroke, { recordUndo: false }));
             break;
           case 'wb-stroke-point':
             setBoard((prev) => appendPointToStroke(prev, msg.pageIdx, msg.strokeId, msg.point));
+            break;
+          case 'wb-stroke-points':
+            setBoard((prev) => appendPointsToStroke(prev, msg.pageIdx, msg.strokeId, msg.points));
+            break;
+          case 'wb-stroke-commit':
+            setBoard((prev) => upsertStrokeToBoard(prev, msg.pageIdx, msg.stroke, { recordUndo: false }));
             break;
           case 'wb-shape-update':
             setBoard((prev) => updateShapeEndPoint(prev, msg.pageIdx, msg.strokeId, msg.endPoint));
             break;
           case 'wb-stroke-erase':
-            setBoard((prev) => removeStrokeById(prev, msg.pageIdx, msg.strokeId));
+            setBoard((prev) => removeStrokeById(prev, msg.pageIdx, msg.strokeId, { recordUndo: false }));
+            break;
+          case 'wb-page-replace':
+            setBoard((prev) => replaceBoardPageStrokes(prev, msg.pageIdx, msg.strokes, { recordUndo: false }));
             break;
           case 'wb-undo':
             setBoard((prev) => undoBoardPage(prev, msg.pageIdx));
@@ -161,7 +210,7 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
             setBoard((prev) => redoBoardPage(prev, msg.pageIdx));
             break;
           case 'wb-clear':
-            setBoard((prev) => clearBoardPage(prev, msg.pageIdx));
+            setBoard((prev) => clearBoardPage(prev, msg.pageIdx, { recordUndo: false }));
             break;
           case 'wb-page-add':
             setBoard((prev) => addBoardPage(prev));
@@ -225,8 +274,10 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
     if (tool === 'eraser') {
       const hitId = findHitStrokeId(boardRef.current.pages[pageIdx] || [], pt);
       if (hitId) {
-        setBoard((prev) => removeStrokeById(prev, pageIdx, hitId));
-        onSendData?.({ type: 'wb-stroke-erase', pageIdx, strokeId: hitId });
+        const next = removeStrokeById(boardRef.current, pageIdx, hitId);
+        boardRef.current = next;
+        setBoard(next);
+        emitBoth({ type: 'wb-stroke-erase', pageIdx, strokeId: hitId });
       }
       activeStrokeRef.current = { tool: 'eraser', points: [pt] };
       return;
@@ -240,7 +291,9 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
       points: [pt]
     };
     activeStrokeRef.current = stroke;
-    setBoard((prev) => addStrokeToBoard(prev, pageIdx, stroke));
+    pendingPointsRef.current = [];
+    lastEmitTimeRef.current = performance.now();
+    scheduleRedraw();
     onSendData?.({ type: 'wb-stroke-start', pageIdx, stroke });
   };
 
@@ -265,27 +318,37 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
     if (active.tool === 'eraser') {
       const hitId = findHitStrokeId(boardRef.current.pages[pageIdx] || [], pt);
       if (hitId) {
-        setBoard((prev) => removeStrokeById(prev, pageIdx, hitId));
-        onSendData?.({ type: 'wb-stroke-erase', pageIdx, strokeId: hitId });
+        const next = removeStrokeById(boardRef.current, pageIdx, hitId);
+        boardRef.current = next;
+        setBoard(next);
+        emitBoth({ type: 'wb-stroke-erase', pageIdx, strokeId: hitId });
       }
       return;
     }
 
-    if (['line', 'arrow', 'rect', 'circle'].includes(active.tool)) {
+    if (SHAPE_TOOLS.includes(active.tool)) {
       active.points = [active.points[0], pt];
-      setBoard((prev) => updateShapeEndPoint(prev, pageIdx, active.id, pt));
-      if (now - lastEmitTimeRef.current > 28) {
+      scheduleRedraw();
+      if (now - lastEmitTimeRef.current > 32) {
         lastEmitTimeRef.current = now;
         onSendData?.({ type: 'wb-shape-update', pageIdx, strokeId: active.id, endPoint: pt });
       }
       return;
     }
 
+    const lastPt = active.points[active.points.length - 1];
+    if (lastPt && Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y) < 0.0014) {
+      return;
+    }
+
     active.points.push(pt);
-    setBoard((prev) => appendPointToStroke(prev, pageIdx, active.id, pt));
-    if (now - lastEmitTimeRef.current > 20) {
+    pendingPointsRef.current.push(pt);
+    scheduleRedraw();
+
+    if (now - lastEmitTimeRef.current >= 40 && pendingPointsRef.current.length > 0) {
       lastEmitTimeRef.current = now;
-      onSendData?.({ type: 'wb-stroke-point', pageIdx, strokeId: active.id, point: pt });
+      const batch = pendingPointsRef.current.splice(0, pendingPointsRef.current.length);
+      onSendData?.({ type: 'wb-stroke-points', pageIdx, strokeId: active.id, points: batch });
     }
   };
 
@@ -293,15 +356,30 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
     if (tool === 'laser') {
       setLocalLaser(null);
       onSendData?.({ type: 'wb-laser', point: null });
-      return;
+    } else {
+      const active = activeStrokeRef.current;
+      activeStrokeRef.current = null;
+      pendingPointsRef.current = [];
+
+      if (active && active.tool !== 'eraser' && canDraw) {
+        const pageIdx = boardRef.current.currentPage;
+        const finalPoints = SHAPE_TOOLS.includes(active.tool)
+          ? active.points.length >= 2
+            ? [active.points[0], active.points[active.points.length - 1]]
+            : [active.points[0], active.points[0]]
+          : simplifyPoints(active.points);
+
+        const finalStroke = {
+          ...active,
+          points: finalPoints
+        };
+        const next = upsertStrokeToBoard(boardRef.current, pageIdx, finalStroke, { recordUndo: true });
+        boardRef.current = next;
+        setBoard(next);
+        emitBoth({ type: 'wb-stroke-commit', pageIdx, stroke: finalStroke });
+      }
     }
-    const active = activeStrokeRef.current;
-    if (active && ['line', 'arrow', 'rect', 'circle'].includes(active.tool) && active.points.length >= 2) {
-      const pageIdx = boardRef.current.currentPage;
-      const endPoint = active.points[1];
-      onSendData?.({ type: 'wb-shape-update', pageIdx, strokeId: active.id, endPoint });
-    }
-    activeStrokeRef.current = null;
+
     try {
       if (e.currentTarget.hasPointerCapture(e.pointerId)) {
         e.currentTarget.releasePointerCapture(e.pointerId);
@@ -317,38 +395,48 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
 
   const handleUndo = () => {
     if (!canDraw || !canUndo) return;
-    setBoard((prev) => undoBoardPage(prev, pageIdx));
-    onSendData?.({ type: 'wb-undo', pageIdx });
+    const next = undoBoardPage(boardRef.current, pageIdx);
+    boardRef.current = next;
+    setBoard(next);
+    emitBoth({ type: 'wb-page-replace', pageIdx, strokes: next.pages[pageIdx] || [] });
   };
 
   const handleRedo = () => {
     if (!canDraw || !canRedo) return;
-    setBoard((prev) => redoBoardPage(prev, pageIdx));
-    onSendData?.({ type: 'wb-redo', pageIdx });
+    const next = redoBoardPage(boardRef.current, pageIdx);
+    boardRef.current = next;
+    setBoard(next);
+    emitBoth({ type: 'wb-page-replace', pageIdx, strokes: next.pages[pageIdx] || [] });
   };
 
   const handleClearPage = () => {
     if (!canDraw) return;
-    setBoard((prev) => clearBoardPage(prev, pageIdx));
-    onSendData?.({ type: 'wb-clear', pageIdx });
+    const next = clearBoardPage(boardRef.current, pageIdx);
+    boardRef.current = next;
+    setBoard(next);
+    emitBoth({ type: 'wb-clear', pageIdx });
   };
 
   const handleCycleBg = () => {
     const nextIdx = (WB_BG_MODES.indexOf(bgMode) + 1) % WB_BG_MODES.length;
     const nextBg = WB_BG_MODES[nextIdx];
     setBgMode(nextBg);
-    onSendData?.({ type: 'wb-bg', bgMode: nextBg });
+    emitBoth({ type: 'wb-bg', bgMode: nextBg });
   };
 
   const handleAddPage = () => {
-    setBoard((prev) => addBoardPage(prev));
-    onSendData?.({ type: 'wb-page-add' });
+    const next = addBoardPage(boardRef.current);
+    boardRef.current = next;
+    setBoard(next);
+    emitBoth({ type: 'wb-page-add' });
   };
 
   const handleGoPage = (targetIdx) => {
-    const clamped = Math.max(0, Math.min(board.pages.length - 1, targetIdx));
-    setBoard((prev) => setBoardPage(prev, clamped));
-    onSendData?.({ type: 'wb-page-set', pageIdx: clamped });
+    const clamped = Math.max(0, Math.min(boardRef.current.pages.length - 1, targetIdx));
+    const next = setBoardPage(boardRef.current, clamped);
+    boardRef.current = next;
+    setBoard(next);
+    emitBoth({ type: 'wb-page-set', pageIdx: clamped });
   };
 
   const handleExportPng = () => {
@@ -451,6 +539,12 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
               {allowStudentDraw ? <Unlock size={13} /> : <Lock size={13} />}
               <span>{allowStudentDraw ? 'Murid Bisa Coret' : 'Papan Terkunci'}</span>
             </button>
+          )}
+
+          {syncStatusLabel && (
+            <span className="live-wb-sync-pill" title="Coretan tersimpan & tersinkron otomatis lewat Cloud + P2P">
+              {syncStatusLabel}
+            </span>
           )}
 
           <button type="button" className="live-tool-btn" onClick={handleExportPng} title="Unduh papan tulis PNG">

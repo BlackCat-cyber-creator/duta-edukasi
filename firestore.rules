@@ -87,7 +87,7 @@ service cloud.firestore {
 
       allow update: if (isLiveTeacher() && resource.data.teacherUid == request.auth.uid)
         || (isInvitedStudent(resource.data)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer', 'status', 'studentUid', 'studentJoinedAt', 'sharedPath', 'updatedAt'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer', 'status', 'studentUid', 'studentJoinedAt', 'studentReconnectAt', 'sharedPath', 'workspaceMode', 'workspaceModeBy', 'updatedAt'])
           && request.resource.data.studentEmail == resource.data.studentEmail
           && request.resource.data.teacherUid == resource.data.teacherUid);
 
@@ -102,6 +102,14 @@ service cloud.firestore {
         allow read, create, delete: if (isLiveTeacher()
             && get(/databases/$(database)/documents/liveRooms/$(roomId)).data.teacherUid == request.auth.uid)
           || isInvitedStudent(get(/databases/$(database)/documents/liveRooms/$(roomId)).data);
+      }
+
+      match /syncEvents/{eventId} {
+        allow read, create: if (isLiveTeacher()
+            && get(/databases/$(database)/documents/liveRooms/$(roomId)).data.teacherUid == request.auth.uid)
+          || isInvitedStudent(get(/databases/$(database)/documents/liveRooms/$(roomId)).data);
+        allow delete: if isLiveTeacher()
+          && get(/databases/$(database)/documents/liveRooms/$(roomId)).data.teacherUid == request.auth.uid;
       }
     }
   }

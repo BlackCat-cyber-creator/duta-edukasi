@@ -23,22 +23,30 @@ import {
   Loader2,
   ShieldAlert,
   LogOut,
-  Volume2
+  Volume2,
+  Activity
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import {
+  DEFAULT_QUALITY_MODE,
+  LIVE_QUALITY_PRESETS,
   buildRoomUrl,
   buildWhatsappInviteUrl,
   formatCallDuration,
+  formatDataBytes,
+  formatKbps,
+  getQualityPreset,
   isLiveTeacherEmail,
   normalizeEmail,
   sanitizeLivePath
 } from '../../utils/liveConfig';
 import {
+  addLiveSyncEvent,
   endLiveRoom,
   ringLiveRoom,
   subscribeLiveRoom,
+  subscribeLiveSyncEvents,
   updateLiveRoom
 } from '../../firebase/liveRooms';
 import {
@@ -278,6 +286,18 @@ export function LiveClassroomRoom() {
   const [iceProvider, setIceProvider] = useState('stun-only');
   const [connState, setConnState] = useState('new');
   const [dcOpen, setDcOpen] = useState(false);
+  const [cloudSyncReady, setCloudSyncReady] = useState(false);
+  const [qualityMode, setQualityMode] = useState(DEFAULT_QUALITY_MODE);
+  const [netStats, setNetStats] = useState({
+    totalBytes: 0,
+    totalKbps: 0,
+    rttMs: null,
+    packetLossPct: 0,
+    transportType: '...',
+    videoWidth: 0,
+    videoHeight: 0,
+    videoFps: 0
+  });
   const [remoteMedia, setRemoteMedia] = useState({ micOn: true, camOn: true, screenSharing: false, hasAudioTrack: true });
   const [audioPlayBlocked, setAudioPlayBlocked] = useState(false);
   const [localStreamState, setLocalStreamState] = useState(null);
@@ -304,6 +324,18 @@ export function LiveClassroomRoom() {
   const roomRef = useRef(null);
   const joinedRef = useRef(false);
   const mediaInitPromiseRef = useRef(null);
+  const qualityModeRef = useRef(qualityMode);
+  const localVideoDemandRef = useRef('thumb');
+  const soalPathRef = useRef(soalPath);
+  const lastAppliedDocModeRef = useRef('');
+
+  const [clientId] = useState(() => `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`);
+  const clientIdRef = useRef(clientId);
+  const seenSyncEventIdsRef = useRef(new Set());
+  const seenChatIdsRef = useRef(new Set());
+  const pendingSyncOpsRef = useRef([]);
+  const syncFlushTimerRef = useRef(null);
+  const statsTickRef = useRef(0);
 
   const prejoinVideoRef = useRef(null);
   const remoteAudioRef = useRef(null);
@@ -323,6 +355,14 @@ export function LiveClassroomRoom() {
   useEffect(() => {
     joinedRef.current = joined;
   }, [joined]);
+
+  useEffect(() => {
+    qualityModeRef.current = qualityMode;
+  }, [qualityMode]);
+
+  useEffect(() => {
+    soalPathRef.current = soalPath;
+  }, [soalPath]);
 
   const roomLoading = Boolean(auth.isAuthenticated && roomId && loadedRoomKey !== roomId);
 
@@ -347,8 +387,21 @@ export function LiveClassroomRoom() {
         setLoadedRoomKey(roomId);
         setRoomError('');
         setRoom(docData);
-        if (docData?.sharedPath && !joinedRef.current) {
-          setSoalPath(sanitizeLivePath(docData.sharedPath, '/paket-soal'));
+        if (docData?.sharedPath) {
+          const safePath = sanitizeLivePath(docData.sharedPath, '/paket-soal');
+          if (!joinedRef.current || (safePath !== soalPathRef.current && docData.sharedPathBy !== clientIdRef.current)) {
+            setSoalPath(safePath);
+          }
+        }
+        if (
+          docData?.workspaceMode &&
+          ['soal', 'whiteboard', 'video'].includes(docData.workspaceMode) &&
+          docData.workspaceMode !== lastAppliedDocModeRef.current
+        ) {
+          lastAppliedDocModeRef.current = docData.workspaceMode;
+          if (docData.workspaceModeBy !== clientIdRef.current) {
+            setWorkspaceMode(docData.workspaceMode);
+          }
         }
         if (typeof docData?.allowStudentDraw === 'boolean') {
           setAllowStudentDraw(docData.allowStudentDraw);
@@ -370,6 +423,68 @@ export function LiveClassroomRoom() {
   }, [auth.isAuthenticated, roomId]);
 
   const isRoomEnded = room?.status === 'ended';
+
+  const flushSyncOps = useCallback(() => {
+    if (syncFlushTimerRef.current) {
+      clearTimeout(syncFlushTimerRef.current);
+      syncFlushTimerRef.current = null;
+    }
+    if (!roomId || pendingSyncOpsRef.current.length === 0) return;
+    const ops = pendingSyncOpsRef.current.splice(0, pendingSyncOpsRef.current.length);
+    addLiveSyncEvent(roomId, {
+      clientId: clientIdRef.current,
+      ops
+    }).catch(() => {});
+  }, [roomId]);
+
+  const queuePersistSyncOp = useCallback(
+    (op, { immediate = false } = {}) => {
+      if (!op || !roomId) return;
+      pendingSyncOpsRef.current.push(op);
+      if (immediate || pendingSyncOpsRef.current.length >= 8) {
+        flushSyncOps();
+        return;
+      }
+      if (!syncFlushTimerRef.current) {
+        syncFlushTimerRef.current = setTimeout(flushSyncOps, 320);
+      }
+    },
+    [roomId, flushSyncOps]
+  );
+
+  // Subscribe syncEvents Firestore agar whiteboard, coretan soal, dan chat selalu tersinkron meski P2P putus
+  useEffect(() => {
+    if (!isAuthorized || isRoomEnded || !roomId) {
+      return undefined;
+    }
+    const unsub = subscribeLiveSyncEvents(
+      roomId,
+      (events) => {
+        setCloudSyncReady(true);
+        for (const ev of events) {
+          if (!ev?.id || seenSyncEventIdsRef.current.has(ev.id)) continue;
+          seenSyncEventIdsRef.current.add(ev.id);
+          if (ev.clientId === clientIdRef.current) continue;
+
+          const ops = Array.isArray(ev.ops) ? ev.ops : ev.op ? [ev.op] : [];
+          for (const op of ops) {
+            if (!op || typeof op !== 'object') continue;
+            if (op.type?.startsWith('wb-')) {
+              whiteboardRef.current?.handleRemoteMessage(op);
+            } else if (op.type?.startsWith('soal-draw-')) {
+              soalRef.current?.handleRemoteMessage(op);
+            } else if (op.type === 'chat' && op.text && op.id && !seenChatIdsRef.current.has(op.id)) {
+              seenChatIdsRef.current.add(op.id);
+              setChatMessages((prev) => [...prev.slice(-80), op]);
+            }
+          }
+        }
+      },
+      () => {}
+    );
+    return () => unsub();
+  }, [isAuthorized, isRoomEnded, roomId]);
+
   const analyserLocalAudio = useAudioLevel(localStreamState, !isRoomEnded, micOn, localMediaRev);
   const analyserRemoteAudio = useAudioLevel(remoteStreamState, joined, remoteMedia.micOn, remoteMediaRev);
   const localAudioLevel = micOn ? Math.max(analyserLocalAudio, joined ? statsLevels.local : 0) : 0;
@@ -380,11 +495,23 @@ export function LiveClassroomRoom() {
   useEffect(() => {
     if (!joined) return undefined;
     const timer = setInterval(async () => {
-      const s = await sessionRef.current?.getAudioStats();
-      if (s) {
-        setStatsLevels({ local: s.localLevel, remote: s.remoteLevel });
+      const s = await sessionRef.current?.getSessionStats();
+      if (!s) return;
+      setStatsLevels({ local: s.localLevel, remote: s.remoteLevel });
+      statsTickRef.current += 1;
+      if (statsTickRef.current % 4 === 0) {
+        setNetStats({
+          totalBytes: s.totalBytes,
+          totalKbps: s.totalKbps,
+          rttMs: s.rttMs,
+          packetLossPct: s.packetLossPct,
+          transportType: s.transportType,
+          videoWidth: s.videoWidth,
+          videoHeight: s.videoHeight,
+          videoFps: s.videoFps
+        });
       }
-    }, 180);
+    }, 250);
     return () => clearInterval(timer);
   }, [joined]);
 
@@ -400,7 +527,11 @@ export function LiveClassroomRoom() {
     }
 
     let cancelled = false;
-    const promise = acquireLocalMedia({ video: true, audio: true });
+    const promise = acquireLocalMedia({
+      video: getQualityPreset(qualityModeRef.current).videoEnabled,
+      audio: true,
+      qualityMode: qualityModeRef.current
+    });
     mediaInitPromiseRef.current = promise;
 
     promise.then(async ({ stream, hasAudio, hasVideo, warning }) => {
@@ -517,12 +648,13 @@ export function LiveClassroomRoom() {
   // Bersihkan seluruh media & sesi saat keluar halaman
   useEffect(() => {
     return () => {
+      flushSyncOps();
       sessionRef.current?.destroy();
       sessionRef.current = null;
       screenStreamRef.current?.getTracks().forEach((t) => t.stop());
       localStreamRef.current?.getTracks().forEach((t) => t.stop());
     };
-  }, []);
+  }, [flushSyncOps]);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -531,6 +663,14 @@ export function LiveClassroomRoom() {
   const sendData = useCallback((payload) => {
     return sessionRef.current?.sendData(payload) || false;
   }, []);
+
+  const localVideoDemand = workspaceMode === 'video' ? 'stage' : dockCollapsed ? 'none' : 'thumb';
+  useEffect(() => {
+    localVideoDemandRef.current = localVideoDemand;
+    if (joined && dcOpen) {
+      sendData({ type: 'video-demand', level: localVideoDemand });
+    }
+  }, [joined, dcOpen, localVideoDemand, sendData]);
 
   const handleJoinCall = async () => {
     if (!room || joining) return;
@@ -547,8 +687,13 @@ export function LiveClassroomRoom() {
       }
 
       let localStream = localStreamRef.current;
+      const preset = getQualityPreset(qualityModeRef.current);
       if (!localStream || localStream.getTracks().length === 0) {
-        const res = await acquireLocalMedia({ video: true, audio: true });
+        const res = await acquireLocalMedia({
+          video: preset.videoEnabled && camOn,
+          audio: true,
+          qualityMode: qualityModeRef.current
+        });
         localStream = res.stream;
         localStreamRef.current = localStream;
         setLocalStreamState(localStream);
@@ -557,7 +702,7 @@ export function LiveClassroomRoom() {
         setCamOn(res.hasVideo);
         if (res.warning) setMediaWarning(res.warning);
       } else if (!localStream.getAudioTracks().some((t) => t.readyState === 'live')) {
-        const { track } = await requestSingleTrack('audio', selectedMicId);
+        const { track } = await requestSingleTrack('audio', selectedMicId, qualityModeRef.current);
         if (track) {
           localStream.addTrack(track);
           setMicOn(true);
@@ -568,14 +713,21 @@ export function LiveClassroomRoom() {
       const finalHasAudio = localStream?.getAudioTracks().some((t) => t.readyState === 'live');
       const finalHasVideo = localStream?.getVideoTracks().some((t) => t.readyState === 'live');
       const effectiveMicOn = Boolean(finalHasAudio && micOn);
-      const effectiveCamOn = Boolean(finalHasVideo && camOn);
+      const effectiveCamOn = Boolean(finalHasVideo && camOn && preset.videoEnabled);
 
       localStream?.getAudioTracks().forEach((t) => {
         t.enabled = effectiveMicOn;
       });
-      localStream?.getVideoTracks().forEach((t) => {
-        t.enabled = effectiveCamOn;
-      });
+      if (!effectiveCamOn) {
+        localStream?.getVideoTracks().forEach((t) => {
+          localStream.removeTrack(t);
+          t.stop();
+        });
+      } else {
+        localStream?.getVideoTracks().forEach((t) => {
+          t.enabled = true;
+        });
+      }
       setMicOn(effectiveMicOn);
       setCamOn(effectiveCamOn);
 
@@ -589,6 +741,8 @@ export function LiveClassroomRoom() {
         localStream,
         studentUid: auth.uid,
         initialStudentJoinedAt: roomRef.current?.studentJoinedAt || null,
+        initialStudentReconnectAt: roomRef.current?.studentReconnectAt || null,
+        qualityMode: qualityModeRef.current,
         onRemoteStream: (stream, rev) => {
           remoteStreamRef.current = stream;
           setRemoteStreamState(stream);
@@ -597,6 +751,26 @@ export function LiveClassroomRoom() {
         },
         onConnectionState: (state) => {
           setConnState(state);
+        },
+        onIceRefreshNeeded: async () => {
+          const fresh = await fetchIceConfiguration(auth.getIdToken);
+          setIceProvider(fresh.provider);
+          return fresh.iceServers;
+        },
+        onReconnected: () => {
+          const hasAudioNow = Boolean(localStreamRef.current?.getAudioTracks().some((t) => t.readyState === 'live'));
+          const hasCamNow = Boolean(localStreamRef.current?.getVideoTracks().some((t) => t.readyState === 'live'));
+          session.sendData({
+            type: 'media-state',
+            micOn: hasAudioNow && Boolean(localStreamRef.current?.getAudioTracks()[0]?.enabled),
+            camOn: hasCamNow,
+            screenSharing: Boolean(screenStreamRef.current),
+            hasAudioTrack: hasAudioNow
+          });
+          session.sendData({ type: 'video-demand', level: localVideoDemandRef.current });
+          if (isTeacher) {
+            soalRef.current?.sendCurrentSync();
+          }
         },
         onDataChannelState: (state) => {
           const open = state === 'open';
@@ -609,6 +783,7 @@ export function LiveClassroomRoom() {
               screenSharing,
               hasAudioTrack: Boolean(finalHasAudio)
             });
+            session.sendData({ type: 'video-demand', level: localVideoDemandRef.current });
             if (isTeacher) {
               session.sendData({ type: 'wb-permission', allowStudentDraw });
               whiteboardRef.current?.sendFullSync();
@@ -620,7 +795,12 @@ export function LiveClassroomRoom() {
         },
         onDataMessage: (msg) => {
           if (!msg || typeof msg !== 'object') return;
+          if (msg.type === 'video-demand' && msg.level) {
+            sessionRef.current?.setRemoteVideoDemand(msg.level).catch(() => {});
+            return;
+          }
           if (msg.type === 'mode-change' && ['soal', 'whiteboard', 'video'].includes(msg.mode)) {
+            lastAppliedDocModeRef.current = msg.mode;
             setWorkspaceMode(msg.mode);
             if (msg.mode === 'soal' && typeof requestAnimationFrame === 'function') {
               requestAnimationFrame(() => soalRef.current?.restoreScroll());
@@ -646,6 +826,8 @@ export function LiveClassroomRoom() {
             return;
           }
           if (msg.type === 'chat' && msg.text) {
+            if (msg.id && seenChatIdsRef.current.has(msg.id)) return;
+            if (msg.id) seenChatIdsRef.current.add(msg.id);
             setChatMessages((prev) => [...prev.slice(-80), msg]);
             return;
           }
@@ -689,7 +871,12 @@ export function LiveClassroomRoom() {
 
   const retryAcquireMedia = useCallback(async () => {
     localStreamRef.current?.getTracks().forEach((t) => t.stop());
-    const res = await acquireLocalMedia({ video: true, audio: true });
+    const preset = getQualityPreset(qualityModeRef.current);
+    const res = await acquireLocalMedia({
+      video: preset.videoEnabled,
+      audio: true,
+      qualityMode: qualityModeRef.current
+    });
     localStreamRef.current = res.stream;
     setLocalStreamState(res.stream);
     setLocalMediaRev((v) => v + 1);
@@ -717,7 +904,8 @@ export function LiveClassroomRoom() {
 
       const { track, error } = await requestSingleTrack(
         kind,
-        kind === 'video' ? selectedCamId : selectedMicId
+        kind === 'video' ? selectedCamId : selectedMicId,
+        qualityModeRef.current
       );
       if (!track) {
         setMediaWarning(error);
@@ -768,22 +956,75 @@ export function LiveClassroomRoom() {
   const toggleCam = useCallback(async () => {
     const next = !camOn;
     if (next) {
+      if (qualityModeRef.current === 'audio') {
+        qualityModeRef.current = DEFAULT_QUALITY_MODE;
+        setQualityMode(DEFAULT_QUALITY_MODE);
+        await sessionRef.current?.setQualityMode(DEFAULT_QUALITY_MODE);
+      }
       const track = await ensureTrack('video');
       if (!track) {
         setCamOn(false);
         return;
       }
       track.enabled = true;
+      setCamOn(true);
+      if (sessionRef.current) {
+        await sessionRef.current.setCamEnabled(true);
+      }
+      return;
     }
-    setCamOn(next);
+
+    setCamOn(false);
     if (sessionRef.current) {
-      sessionRef.current.setCamEnabled(next);
+      await sessionRef.current.setCamEnabled(false);
+      setLocalMediaRev((v) => v + 1);
     } else {
       localStreamRef.current?.getVideoTracks().forEach((t) => {
-        t.enabled = next;
+        localStreamRef.current.removeTrack(t);
+        t.stop();
       });
+      setLocalMediaRev((v) => v + 1);
     }
   }, [camOn, ensureTrack]);
+
+  const handleQualityChange = useCallback(
+    async (nextMode) => {
+      const preset = getQualityPreset(nextMode);
+      qualityModeRef.current = preset.id;
+      setQualityMode(preset.id);
+
+      if (!preset.videoEnabled) {
+        setCamOn(false);
+        if (sessionRef.current) {
+          await sessionRef.current.setQualityMode(preset.id);
+          await sessionRef.current.setCamEnabled(false);
+        } else {
+          localStreamRef.current?.getVideoTracks().forEach((t) => {
+            localStreamRef.current.removeTrack(t);
+            t.stop();
+          });
+        }
+        setLocalMediaRev((v) => v + 1);
+        return;
+      }
+
+      if (sessionRef.current) {
+        await sessionRef.current.setQualityMode(preset.id);
+      } else if (localStreamRef.current) {
+        const vTrack = localStreamRef.current.getVideoTracks()[0];
+        if (vTrack?.applyConstraints && preset.capture) {
+          vTrack
+            .applyConstraints({
+              width: { ideal: preset.capture.width },
+              height: { ideal: preset.capture.height },
+              frameRate: { ideal: preset.capture.frameRate, max: Math.max(24, preset.capture.frameRate) }
+            })
+            .catch(() => {});
+        }
+      }
+    },
+    []
+  );
 
   const toggleScreenShare = async () => {
     const session = sessionRef.current;
@@ -825,8 +1066,15 @@ export function LiveClassroomRoom() {
   }, [joined, toggleMic, toggleCam]);
 
   const handleModeSwitch = (mode) => {
+    lastAppliedDocModeRef.current = mode;
     setWorkspaceMode(mode);
     sendData({ type: 'mode-change', mode });
+    if (room?.id) {
+      updateLiveRoom(room.id, {
+        workspaceMode: mode,
+        workspaceModeBy: clientIdRef.current
+      }).catch(() => {});
+    }
     if (mode === 'soal' && typeof requestAnimationFrame === 'function') {
       requestAnimationFrame(() => soalRef.current?.restoreScroll());
     }
@@ -844,7 +1092,10 @@ export function LiveClassroomRoom() {
   const handleSoalPathChange = (nextPath, { persist = true } = {}) => {
     setSoalPath(nextPath);
     if (persist && room?.id) {
-      updateLiveRoom(room.id, { sharedPath: nextPath }).catch(() => {});
+      updateLiveRoom(room.id, {
+        sharedPath: nextPath,
+        sharedPathBy: clientIdRef.current
+      }).catch(() => {});
     }
   };
 
@@ -892,14 +1143,16 @@ export function LiveClassroomRoom() {
     if (!text) return;
     const msg = {
       type: 'chat',
-      id: `${Date.now()}`,
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       senderEmail: auth.email,
       senderName: auth.displayName || (isTeacher ? 'Pengajar' : 'Murid'),
       text,
       time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
     };
+    seenChatIdsRef.current.add(msg.id);
     setChatMessages((prev) => [...prev.slice(-80), msg]);
     sendData(msg);
+    queuePersistSyncOp(msg, { immediate: true });
     setChatInput('');
   };
 
@@ -1103,6 +1356,25 @@ export function LiveClassroomRoom() {
               <span>{joining ? 'Menghubungkan...' : 'Gabung ke Kelas Sekarang'}</span>
             </button>
 
+            <div className="live-quality-picker" role="group" aria-label="Pilih mode hemat kuota">
+              <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.32rem' }}>
+                Mode Data &amp; Kualitas Video
+              </div>
+              <div className="live-quality-grid">
+                {Object.values(LIVE_QUALITY_PRESETS).map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    className={`live-quality-chip ${qualityMode === preset.id ? 'active' : ''}`}
+                    onClick={() => handleQualityChange(preset.id)}
+                  >
+                    <strong>{preset.label}</strong>
+                    <span>{preset.estLabel}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {isTeacher && (
               <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
                 <button type="button" className="btn btn-outline" onClick={handleCopyRoomLink} style={{ flex: 1, justifyContent: 'center', fontSize: '0.8rem' }}>
@@ -1132,13 +1404,20 @@ export function LiveClassroomRoom() {
     );
   }
 
+  const activeTransport =
+    netStats.transportType && netStats.transportType !== '...'
+      ? netStats.transportType
+      : iceProvider === 'stun-only'
+        ? 'P2P'
+        : 'TURN';
+
   const connLabel =
     connState === 'connected'
-      ? `Terhubung · ${iceProvider === 'stun-only' ? 'P2P' : 'TURN'}`
+      ? `Terhubung · ${activeTransport}`
       : connState === 'connecting'
         ? 'Menghubungkan...'
         : connState === 'failed' || connState === 'disconnected'
-          ? 'Koneksi terganggu'
+          ? 'Menyambung ulang...'
           : isTeacher
             ? 'Menunggu murid...'
             : 'Menyambung...';
@@ -1178,6 +1457,28 @@ export function LiveClassroomRoom() {
             <span className="live-conn-dot" />
             {connLabel}
           </span>
+          <span
+            className="live-data-badge"
+            title={`Total kuota P2P sesi: ${formatDataBytes(netStats.totalBytes)} · Kecepatan: ${formatKbps(netStats.totalKbps)}${netStats.rttMs !== null ? ` · Ping: ${netStats.rttMs} ms` : ''} · Loss: ${netStats.packetLossPct}%`}
+          >
+            <Activity size={12} />
+            <span>{formatDataBytes(netStats.totalBytes)}</span>
+            <span style={{ opacity: 0.7 }}>·</span>
+            <span>{formatKbps(netStats.totalKbps)}</span>
+          </span>
+          <select
+            aria-label="Mode hemat kuota"
+            className="live-quality-select"
+            value={qualityMode}
+            onChange={(e) => handleQualityChange(e.target.value)}
+            title="Atur penggunaan kuota & kualitas video"
+          >
+            {Object.values(LIVE_QUALITY_PRESETS).map((preset) => (
+              <option key={preset.id} value={preset.id}>
+                {preset.shortLabel} ({preset.estLabel})
+              </option>
+            ))}
+          </select>
           <span className={`live-timer-badge ${elapsedSec >= 5400 ? 'is-long' : ''}`} title="Durasi sesi berjalan">
             {formatCallDuration(elapsedSec)}
           </span>
@@ -1255,6 +1556,16 @@ export function LiveClassroomRoom() {
         </div>
       </header>
 
+      {(connState === 'failed' || connState === 'disconnected') && (
+        <div className="live-reconnect-banner" role="status">
+          <span>
+            {iceProvider === 'stun-only'
+              ? 'Koneksi audio/video terganggu (NAT/Wi-Fi). Whiteboard & Soal tetap tersinkron lewat Cloud — coba klik "Hubungkan Ulang" atau aktifkan Mode Audio Saja.'
+              : 'Koneksi audio/video sedang menyambung ulang otomatis. Whiteboard & Soal tetap tersinkron lewat Cloud.'}
+          </span>
+        </div>
+      )}
+
       {/* Main Body */}
       <div className="live-body">
         <section className={`live-stage ${workspaceMode === 'video' ? 'is-video-mode' : ''}`}>
@@ -1265,6 +1576,7 @@ export function LiveClassroomRoom() {
               currentPath={soalPath}
               onPathChange={handleSoalPathChange}
               onSendData={sendData}
+              onPersistSyncOp={queuePersistSyncOp}
             />
           </div>
 
@@ -1276,6 +1588,8 @@ export function LiveClassroomRoom() {
               allowStudentDraw={allowStudentDraw}
               onToggleStudentDraw={handleToggleStudentDraw}
               onSendData={sendData}
+              onPersistSyncOp={queuePersistSyncOp}
+              syncStatusLabel={dcOpen ? 'P2P + Cloud' : cloudSyncReady ? 'Cloud Aktif' : ''}
             />
           </div>
 
@@ -1350,8 +1664,8 @@ export function LiveClassroomRoom() {
           <div className="live-chat-box">
             <div className="live-chat-header">
               <span>Catatan &amp; Chat Sesi</span>
-              <span style={{ fontSize: '0.68rem', color: dcOpen ? '#4ADE80' : '#94A3B8' }}>
-                {dcOpen ? 'Sinkron Aktif' : 'Menunggu'}
+              <span style={{ fontSize: '0.68rem', color: dcOpen ? '#4ADE80' : cloudSyncReady ? '#60A5FA' : '#94A3B8' }}>
+                {dcOpen ? 'P2P + Cloud' : cloudSyncReady ? 'Sinkron Cloud' : 'Menunggu'}
               </span>
             </div>
             <div className="live-chat-messages">
@@ -1430,6 +1744,19 @@ export function LiveClassroomRoom() {
               ))}
             </select>
           </label>
+          <label>
+            <span>Mode Kuota &amp; Kualitas Video</span>
+            <select
+              value={qualityMode}
+              onChange={(e) => handleQualityChange(e.target.value)}
+            >
+              {Object.values(LIVE_QUALITY_PRESETS).map((preset) => (
+                <option key={preset.id} value={preset.id}>
+                  {preset.label} ({preset.estLabel})
+                </option>
+              ))}
+            </select>
+          </label>
           <button
             type="button"
             className="live-top-btn"
@@ -1489,7 +1816,7 @@ export function LiveClassroomRoom() {
         <button
           type="button"
           className="live-ctrl-btn"
-          onClick={() => sessionRef.current?.restartIce().catch(() => {})}
+          onClick={() => sessionRef.current?.restartIce({ forceFreshTurn: true }).catch(() => {})}
           title="Segarkan koneksi audio/video bila jaringan sempat putus"
         >
           <RefreshCw size={15} />

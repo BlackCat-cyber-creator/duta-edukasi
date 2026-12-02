@@ -3,10 +3,15 @@ import fs from 'fs';
 import path from 'path';
 import {
   DEFAULT_ICE_SERVERS,
+  DEFAULT_QUALITY_MODE,
   DEFAULT_TEACHER_EMAILS,
+  LIVE_QUALITY_PRESETS,
   buildRoomUrl,
   buildWhatsappInviteUrl,
   formatCallDuration,
+  formatDataBytes,
+  formatKbps,
+  getQualityPreset,
   isLiveTeacherEmail,
   isValidEmail,
   normalizeEmail,
@@ -16,6 +21,10 @@ import {
   createInitialBoardState,
   addStrokeToBoard,
   appendPointToStroke,
+  appendPointsToStroke,
+  upsertStrokeToBoard,
+  replaceBoardPageStrokes,
+  simplifyPoints,
   updateShapeEndPoint,
   removeStrokeById,
   findHitStrokeId,
@@ -28,7 +37,7 @@ import {
   hydrateBoardState
 } from '../src/utils/liveWhiteboard.js';
 import handler, { resolveIceServers } from '../api/turn-credentials.js';
-import { LiveRtcSession, formatMediaError } from '../src/utils/liveRtc.js';
+import { LiveRtcSession, formatMediaError, optimizeSdpForLowBandwidth } from '../src/utils/liveRtc.js';
 
 describe('Pesan galat kamera/mikrofon', () => {
   it('memberi panduan jelas untuk izin ditolak, perangkat tidak ada, dan perangkat sibuk', () => {
@@ -370,6 +379,8 @@ describe('Isolasi Publik, Keamanan & SEO /kelas', () => {
 
     const rules = fs.readFileSync(path.join(ROOT, 'firestore.rules'), 'utf8');
     expect(rules).toContain('match /liveRooms/{roomId}');
+    expect(rules).toContain('match /syncEvents/{eventId}');
+    expect(rules).toContain('studentReconnectAt');
     expect(rules).toContain('jevon.naldo@gmail.com');
   });
 
@@ -378,6 +389,215 @@ describe('Isolasi Publik, Keamanan & SEO /kelas', () => {
     if (fs.existsSync(sitemapPath)) {
       const sitemap = fs.readFileSync(sitemapPath, 'utf8');
       expect(sitemap).not.toMatch(/\/kelas(?:<\/loc>|\/)/);
+    }
+  });
+});
+
+describe('Duta Live v2: Hemat Kuota, SDP Opus DTX, ICE Epoch Recovery & Whiteboard Sync', () => {
+  it('menyediakan preset kualitas hemat kuota dan formatter byte/kbps', () => {
+    expect(DEFAULT_QUALITY_MODE).toBe('saver');
+    expect(Object.keys(LIVE_QUALITY_PRESETS)).toEqual(['audio', 'saver', 'standard', 'hd']);
+    expect(getQualityPreset('audio').videoEnabled).toBe(false);
+    expect(getQualityPreset('unknown').id).toBe('saver');
+
+    expect(formatDataBytes(512 * 1024)).toBe('512 KB');
+    expect(formatDataBytes(12.5 * 1024 * 1024)).toBe('12.5 MB');
+    expect(formatDataBytes(1.25 * 1024 * 1024 * 1024)).toBe('1.25 GB');
+    expect(formatKbps(148)).toBe('148 kbps');
+    expect(formatKbps(1250)).toBe('1.3 Mbps');
+  });
+
+  it('menyederhanakan titik stroke dan menerapkan upsert/replace board secara idempoten', () => {
+    const collinear = [
+      { x: 0, y: 0 },
+      { x: 0.25, y: 0 },
+      { x: 0.5, y: 0 },
+      { x: 0.75, y: 0 },
+      { x: 1, y: 0 }
+    ];
+    const simplified = simplifyPoints(collinear, 0.002);
+    expect(simplified).toEqual([{ x: 0, y: 0 }, { x: 1, y: 0 }]);
+
+    let state = createInitialBoardState();
+    state = upsertStrokeToBoard(
+      state,
+      0,
+      { id: 's1', tool: 'pen', color: '#12337A', width: 3, points: [{ x: 0.1, y: 0.1 }] },
+      { recordUndo: true }
+    );
+    state = appendPointsToStroke(state, 0, 's1', [{ x: 0.2, y: 0.2 }, { x: 0.3, y: 0.3 }]);
+    expect(state.pages[0][0].points.length).toBe(3);
+
+    // Upsert idempoten dengan id sama harus memperbarui stroke tanpa menduplikasi
+    state = upsertStrokeToBoard(
+      state,
+      0,
+      { id: 's1', tool: 'pen', color: '#DC2626', width: 3, points: [{ x: 0.1, y: 0.1 }, { x: 0.3, y: 0.3 }] },
+      { recordUndo: false }
+    );
+    expect(state.pages[0].length).toBe(1);
+    expect(state.pages[0][0].color).toBe('#DC2626');
+
+    state = replaceBoardPageStrokes(state, 0, [{ id: 's2', tool: 'line', color: '#111827', width: 2, points: [{ x: 0, y: 0 }, { x: 1, y: 1 }] }]);
+    expect(state.pages[0].map((s) => s.id)).toEqual(['s2']);
+  });
+
+  it('optimizeSdpForLowBandwidth mengaktifkan Opus DTX, FEC, mono, dan maxaveragebitrate', () => {
+    const rawSdp = [
+      'v=0',
+      'm=audio 9 UDP/TLS/RTP/SAVPF 111',
+      'a=rtpmap:111 opus/48000/2',
+      'a=fmtp:111 minptime=10;useinbandfec=1',
+      'm=video 9 UDP/TLS/RTP/SAVPF 96'
+    ].join('\r\n');
+
+    const opt = optimizeSdpForLowBandwidth(rawSdp, { audioMaxBitrate: 24000 });
+    expect(opt).toContain('a=fmtp:111 ');
+    expect(opt).toContain('usedtx=1');
+    expect(opt).toContain('useinbandfec=1');
+    expect(opt).toContain('stereo=0');
+    expect(opt).toContain('maxaveragebitrate=24000');
+  });
+
+  it('LiveRtcSession mendukung candidate epoch buffering, true camera-off, demand scaling, dan stats', async () => {
+    const origPC = globalThis.RTCPeerConnection;
+    const origDesc = globalThis.RTCSessionDescription;
+    const origStream = globalThis.MediaStream;
+
+    const addedCandidates = [];
+    const setParamsHistory = [];
+    const replacedVideoTracks = [];
+    let senderParams = { encodings: [{}] };
+
+    const fakeVideoSender = {
+      getParameters: () => JSON.parse(JSON.stringify(senderParams)),
+      setParameters: async (p) => {
+        senderParams = p;
+        setParamsHistory.push(p);
+      },
+      replaceTrack: async (t) => {
+        replacedVideoTracks.push(t);
+      }
+    };
+    const fakeAudioSender = {
+      getParameters: () => ({ encodings: [{}] }),
+      setParameters: async () => {},
+      replaceTrack: async () => {}
+    };
+
+    globalThis.MediaStream = class {
+      constructor(tracks = []) {
+        this.tracks = [...tracks];
+      }
+      getTracks() {
+        return this.tracks;
+      }
+      getVideoTracks() {
+        return this.tracks.filter((t) => t.kind === 'video');
+      }
+      getAudioTracks() {
+        return this.tracks.filter((t) => t.kind === 'audio');
+      }
+      addTrack(t) {
+        this.tracks.push(t);
+      }
+      removeTrack(t) {
+        this.tracks = this.tracks.filter((x) => x !== t);
+      }
+    };
+    globalThis.RTCSessionDescription = class {
+      constructor(init) {
+        Object.assign(this, init);
+      }
+    };
+    globalThis.RTCPeerConnection = class {
+      constructor() {
+        this.signalingState = 'stable';
+        this.remoteDescription = null;
+      }
+      async setRemoteDescription(desc) {
+        this.remoteDescription = desc;
+      }
+      getTransceivers() {
+        return [
+          { direction: 'recvonly', receiver: { track: { kind: 'audio' } }, sender: fakeAudioSender },
+          { direction: 'recvonly', receiver: { track: { kind: 'video' } }, sender: fakeVideoSender }
+        ];
+      }
+      async addIceCandidate(c) {
+        addedCandidates.push(c);
+      }
+      async createAnswer() {
+        return { type: 'answer', sdp: 'v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\na=rtpmap:111 opus/48000/2' };
+      }
+      async setLocalDescription() {}
+      async getStats() {
+        return new Map([
+          ['ms1', { type: 'media-source', kind: 'audio', audioLevel: 0.2 }],
+          ['ir1', { type: 'inbound-rtp', kind: 'audio', audioLevel: 0.3, bytesReceived: 120000, packetsReceived: 100, packetsLost: 1 }],
+          ['or1', { type: 'outbound-rtp', kind: 'video', bytesSent: 380000, frameWidth: 320, frameHeight: 180, framesPerSecond: 12 }],
+          ['lc1', { type: 'local-candidate', id: 'lc1', candidateType: 'relay' }],
+          ['rc1', { type: 'remote-candidate', id: 'rc1', candidateType: 'srflx' }],
+          ['cp1', { type: 'candidate-pair', id: 'cp1', nominated: true, state: 'succeeded', localCandidateId: 'lc1', remoteCandidateId: 'rc1', currentRoundTripTime: 0.042 }]
+        ]);
+      }
+      close() {}
+    };
+
+    try {
+      let stoppedCam = false;
+      const camTrack = {
+        kind: 'video',
+        id: 'vid-1',
+        enabled: true,
+        readyState: 'live',
+        stop() {
+          stoppedCam = true;
+        }
+      };
+      const micTrack = { kind: 'audio', id: 'aud-1', enabled: true, readyState: 'live', stop() {} };
+      const localStream = new globalThis.MediaStream([camTrack, micTrack]);
+
+      const session = new LiveRtcSession({
+        roomId: 'live-v2-test',
+        role: 'student',
+        localStream,
+        qualityMode: 'saver'
+      });
+
+      // Kandidat untuk epoch 2 datang lebih dulu sebelum offer epoch 2 diproses
+      session.candidatesByEpoch.set(2, [{ candidate: 'cand-epoch-2', sdpMid: '0', sdpMLineIndex: 0 }]);
+      session.currentEpoch = 2;
+      session.adoptBufferedCandidatesForEpoch(2);
+      await session.pc.setRemoteDescription({ type: 'offer', sdp: 'v=0' });
+      await session.flushPendingCandidates();
+      expect(addedCandidates.some((c) => c.candidate === 'cand-epoch-2')).toBe(true);
+
+      // Demand scaling & true camera-off
+      session.videoSender = fakeVideoSender;
+      session.audioSender = fakeAudioSender;
+      await session.setRemoteVideoDemand('stage');
+      expect(setParamsHistory.at(-1).encodings[0].active).toBe(true);
+      expect(setParamsHistory.at(-1).encodings[0].maxBitrate).toBe(LIVE_QUALITY_PRESETS.saver.stage.maxBitrate);
+
+      await session.setRemoteVideoDemand('none');
+      expect(setParamsHistory.at(-1).encodings[0].active).toBe(false);
+
+      const telemetry = await session.getSessionStats();
+      expect(telemetry.totalBytes).toBe(500000);
+      expect(telemetry.transportType).toBe('TURN');
+      expect(telemetry.rttMs).toBe(42);
+      expect(telemetry.videoWidth).toBe(320);
+
+      await session.setCamEnabled(false);
+      expect(stoppedCam).toBe(true);
+      expect(replacedVideoTracks).toContain(null);
+
+      session.destroy();
+    } finally {
+      globalThis.RTCPeerConnection = origPC;
+      globalThis.RTCSessionDescription = origDesc;
+      globalThis.MediaStream = origStream;
     }
   });
 });

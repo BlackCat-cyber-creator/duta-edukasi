@@ -68,6 +68,11 @@ export function addStrokeToBoard(state, pageIdx, stroke, { recordUndo = true } =
 }
 
 export function appendPointToStroke(state, pageIdx, strokeId, point) {
+  return appendPointsToStroke(state, pageIdx, strokeId, point ? [point] : []);
+}
+
+export function appendPointsToStroke(state, pageIdx, strokeId, points = []) {
+  if (!Array.isArray(points) || points.length === 0) return state;
   const idx = Math.max(0, Number(pageIdx) || 0);
   const page = state.pages[idx];
   if (!page) return state;
@@ -75,9 +80,14 @@ export function appendPointToStroke(state, pageIdx, strokeId, point) {
   if (targetIdx === -1) return state;
 
   const target = page[targetIdx];
+  const validPts = points
+    .filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y))
+    .map((p) => ({ x: p.x, y: p.y }));
+  if (validPts.length === 0) return state;
+
   const updatedStroke = {
     ...target,
-    points: [...(target.points || []), { x: point.x, y: point.y }]
+    points: [...(target.points || []), ...validPts]
   };
   const nextPage = [...page];
   nextPage[targetIdx] = updatedStroke;
@@ -85,6 +95,106 @@ export function appendPointToStroke(state, pageIdx, strokeId, point) {
   const pages = [...state.pages];
   pages[idx] = nextPage;
   return { ...state, pages };
+}
+
+export function upsertStrokeToBoard(state, pageIdx, stroke, { recordUndo = false } = {}) {
+  if (!stroke || !stroke.id) return state;
+  const idx = Math.max(0, Number(pageIdx) || 0);
+  const { pages, undoStacks, redoStacks } = ensurePageArrays(state, idx);
+  const current = pages[idx] || [];
+  const cloned = {
+    ...stroke,
+    points: Array.isArray(stroke.points)
+      ? stroke.points
+          .filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y))
+          .map((p) => ({ x: p.x, y: p.y }))
+      : []
+  };
+  const existingIdx = current.findIndex((s) => s.id === cloned.id);
+
+  if (existingIdx !== -1) {
+    const nextPage = [...current];
+    nextPage[existingIdx] = cloned;
+    pages[idx] = nextPage;
+    return { ...state, pages, undoStacks, redoStacks };
+  }
+
+  if (recordUndo) {
+    undoStacks[idx] = pushUndoSnapshot(undoStacks[idx], current);
+    redoStacks[idx] = [];
+  }
+  pages[idx] = [...current, cloned];
+  return { ...state, pages, undoStacks, redoStacks };
+}
+
+export function replaceBoardPageStrokes(state, pageIdx, strokes = [], { recordUndo = false } = {}) {
+  const idx = Math.max(0, Number(pageIdx) || 0);
+  const { pages, undoStacks, redoStacks } = ensurePageArrays(state, idx);
+  const current = pages[idx] || [];
+  const sanitized = Array.isArray(strokes)
+    ? strokes
+        .filter((s) => s && typeof s.id === 'string' && Array.isArray(s.points))
+        .map((s) => ({
+          id: s.id,
+          tool: String(s.tool || 'pen'),
+          color: String(s.color || '#12337A'),
+          width: Number(s.width || 3),
+          points: s.points
+            .filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y))
+            .map((p) => ({ x: p.x, y: p.y }))
+        }))
+    : [];
+
+  if (recordUndo) {
+    undoStacks[idx] = pushUndoSnapshot(undoStacks[idx], current);
+    redoStacks[idx] = [];
+  }
+  pages[idx] = sanitized;
+  return { ...state, pages, undoStacks, redoStacks };
+}
+
+export function simplifyPoints(points = [], epsilon = 0.0018) {
+  if (!Array.isArray(points) || points.length === 0) return [];
+  const clean = points
+    .filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y))
+    .map((p) => ({
+      x: Number(p.x.toFixed(4)),
+      y: Number(p.y.toFixed(4))
+    }));
+  if (clean.length <= 2) return clean;
+
+  const keep = new Uint8Array(clean.length);
+  keep[0] = 1;
+  keep[clean.length - 1] = 1;
+  const stack = [[0, clean.length - 1]];
+
+  while (stack.length > 0) {
+    const [start, end] = stack.pop();
+    if (end - start <= 1) continue;
+    const a = clean[start];
+    const b = clean[end];
+    let maxDist = -1;
+    let maxIdx = -1;
+
+    for (let i = start + 1; i < end; i++) {
+      const d = distToSegment(clean[i], a, b);
+      if (d > maxDist) {
+        maxDist = d;
+        maxIdx = i;
+      }
+    }
+
+    if (maxDist > epsilon && maxIdx !== -1) {
+      keep[maxIdx] = 1;
+      stack.push([start, maxIdx], [maxIdx, end]);
+    }
+  }
+
+  const out = [];
+  for (let i = 0; i < clean.length; i++) {
+    if (keep[i]) out.push(clean[i]);
+  }
+  return out;
 }
 
 export function updateShapeEndPoint(state, pageIdx, strokeId, endPoint) {

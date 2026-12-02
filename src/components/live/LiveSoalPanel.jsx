@@ -13,6 +13,9 @@ import {
   createInitialBoardState,
   addStrokeToBoard,
   appendPointToStroke,
+  appendPointsToStroke,
+  upsertStrokeToBoard,
+  simplifyPoints,
   clearBoardPage,
   renderBoardToCanvas
 } from '../../utils/liveWhiteboard';
@@ -21,7 +24,8 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
   {
     currentPath,
     onPathChange,
-    onSendData
+    onSendData,
+    onPersistSyncOp
   },
   ref
 ) {
@@ -37,6 +41,8 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
   const overlayWrapRef = useRef(null);
   const overlayCanvasRef = useRef(null);
   const activeStrokeRef = useRef(null);
+  const pendingPointsRef = useRef([]);
+  const rafDrawRef = useRef(null);
   const lastEmitRef = useRef(0);
   const skipNextBridgePathRef = useRef('');
   const laserTimerRef = useRef(null);
@@ -74,7 +80,13 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
     [applyScrollToIframe, clearRestoreTimers]
   );
 
-  useEffect(() => () => clearRestoreTimers(), [clearRestoreTimers]);
+  useEffect(() => () => {
+    clearRestoreTimers();
+    if (rafDrawRef.current !== null && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(rafDrawRef.current);
+    }
+    if (laserTimerRef.current) clearTimeout(laserTimerRef.current);
+  }, [clearRestoreTimers]);
 
   const redrawOverlay = useCallback(() => {
     const canvas = overlayCanvasRef.current;
@@ -86,6 +98,17 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
       laserPoint: localLaser || remoteLaser
     });
   }, [overlayBoard, localLaser, remoteLaser]);
+
+  const scheduleRedrawOverlay = useCallback(() => {
+    if (rafDrawRef.current !== null || typeof requestAnimationFrame !== 'function') {
+      if (typeof requestAnimationFrame !== 'function') redrawOverlay();
+      return;
+    }
+    rafDrawRef.current = requestAnimationFrame(() => {
+      rafDrawRef.current = null;
+      redrawOverlay();
+    });
+  }, [redrawOverlay]);
 
   useEffect(() => {
     redrawOverlay();
@@ -226,13 +249,19 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
             break;
           }
           case 'soal-draw-start':
-            setOverlayBoard((prev) => addStrokeToBoard(prev, 0, msg.stroke));
+            setOverlayBoard((prev) => addStrokeToBoard(prev, 0, msg.stroke, { recordUndo: false }));
             break;
           case 'soal-draw-point':
             setOverlayBoard((prev) => appendPointToStroke(prev, 0, msg.strokeId, msg.point));
             break;
+          case 'soal-draw-points':
+            setOverlayBoard((prev) => appendPointsToStroke(prev, 0, msg.strokeId, msg.points));
+            break;
+          case 'soal-draw-commit':
+            setOverlayBoard((prev) => upsertStrokeToBoard(prev, 0, msg.stroke, { recordUndo: false }));
+            break;
           case 'soal-draw-clear':
-            setOverlayBoard((prev) => clearBoardPage(prev, 0));
+            setOverlayBoard((prev) => clearBoardPage(prev, 0, { recordUndo: false }));
             break;
           case 'soal-laser':
             setRemoteLaser(msg.point || null);
@@ -278,7 +307,9 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
       points: [pt]
     };
     activeStrokeRef.current = stroke;
-    setOverlayBoard((prev) => addStrokeToBoard(prev, 0, stroke));
+    pendingPointsRef.current = [];
+    lastEmitRef.current = performance.now();
+    scheduleRedrawOverlay();
     onSendData?.({ type: 'soal-draw-start', stroke });
   };
 
@@ -299,11 +330,17 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
 
     const active = activeStrokeRef.current;
     if (!active) return;
+    const lastPt = active.points[active.points.length - 1];
+    if (lastPt && Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y) < 0.0014) {
+      return;
+    }
     active.points.push(pt);
-    setOverlayBoard((prev) => appendPointToStroke(prev, 0, active.id, pt));
-    if (now - lastEmitRef.current > 20) {
+    pendingPointsRef.current.push(pt);
+    scheduleRedrawOverlay();
+    if (now - lastEmitRef.current >= 40 && pendingPointsRef.current.length > 0) {
       lastEmitRef.current = now;
-      onSendData?.({ type: 'soal-draw-point', strokeId: active.id, point: pt });
+      const batch = pendingPointsRef.current.splice(0, pendingPointsRef.current.length);
+      onSendData?.({ type: 'soal-draw-points', strokeId: active.id, points: batch });
     }
   };
 
@@ -311,8 +348,18 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
     if (overlayMode === 'laser') {
       setLocalLaser(null);
       onSendData?.({ type: 'soal-laser', point: null });
+    } else {
+      const active = activeStrokeRef.current;
+      activeStrokeRef.current = null;
+      pendingPointsRef.current = [];
+      if (active) {
+        const finalStroke = { ...active, points: simplifyPoints(active.points) };
+        setOverlayBoard((prev) => upsertStrokeToBoard(prev, 0, finalStroke, { recordUndo: false }));
+        const op = { type: 'soal-draw-commit', stroke: finalStroke };
+        onSendData?.(op);
+        onPersistSyncOp?.(op);
+      }
     }
-    activeStrokeRef.current = null;
     try {
       if (e.currentTarget.hasPointerCapture(e.pointerId)) {
         e.currentTarget.releasePointerCapture(e.pointerId);
@@ -328,8 +375,10 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
   };
 
   const handleClearOverlay = () => {
-    setOverlayBoard((prev) => clearBoardPage(prev, 0));
-    onSendData?.({ type: 'soal-draw-clear' });
+    setOverlayBoard((prev) => clearBoardPage(prev, 0, { recordUndo: false }));
+    const op = { type: 'soal-draw-clear' };
+    onSendData?.(op);
+    onPersistSyncOp?.(op);
   };
 
   return (

@@ -165,7 +165,8 @@ export async function endLiveRoom(roomId) {
   });
   await Promise.all([
     clearCandidates(roomId, 'offerCandidates'),
-    clearCandidates(roomId, 'answerCandidates')
+    clearCandidates(roomId, 'answerCandidates'),
+    clearCandidates(roomId, 'syncEvents')
   ]);
 }
 
@@ -173,9 +174,49 @@ export async function deleteLiveRoom(roomId) {
   if (!roomId) return;
   await Promise.all([
     clearCandidates(roomId, 'offerCandidates'),
-    clearCandidates(roomId, 'answerCandidates')
+    clearCandidates(roomId, 'answerCandidates'),
+    clearCandidates(roomId, 'syncEvents')
   ]);
   await deleteDoc(doc(requireDb(), 'liveRooms', roomId));
+}
+
+export async function addLiveSyncEvent(roomId, event) {
+  if (!roomId || !event) return;
+  await addDoc(
+    collection(requireDb(), 'liveRooms', roomId, 'syncEvents'),
+    sanitizeForFirestore({
+      ...event,
+      createdAtMs: Date.now(),
+      createdAt: new Date().toISOString()
+    })
+  );
+}
+
+export function subscribeLiveSyncEvents(roomId, onEventsBatch, onError) {
+  if (!roomId || !db) return () => {};
+  const colRef = collection(db, 'liveRooms', roomId, 'syncEvents');
+  return onSnapshot(
+    colRef,
+    (snapshot) => {
+      const added = [];
+      snapshot.docChanges().forEach((change) => {
+        if (change.type === 'added') {
+          added.push({ id: change.doc.id, ...change.doc.data() });
+        }
+      });
+      if (added.length > 0) {
+        added.sort((a, b) => {
+          const dt = Number(a.createdAtMs || 0) - Number(b.createdAtMs || 0);
+          if (dt !== 0) return dt;
+          return String(a.id).localeCompare(String(b.id));
+        });
+        onEventsBatch(added);
+      }
+    },
+    (err) => {
+      if (onError) onError(err);
+    }
+  );
 }
 
 export async function addIceCandidate(roomId, subcollectionName, candidateObj, epoch) {

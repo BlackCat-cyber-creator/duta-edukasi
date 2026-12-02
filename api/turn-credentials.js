@@ -36,11 +36,16 @@ async function verifyFirebaseIdToken(idToken, fetchImpl = fetch) {
   }
 }
 
-export async function resolveIceServers(env = process.env, fetchImpl = fetch) {
+export async function resolveIceServers(env = process.env, fetchImpl = fetch, customIdentifier = '') {
   const cfTokenId = String(env.CLOUDFLARE_TURN_TOKEN_ID || '').trim();
   const cfApiToken = String(env.CLOUDFLARE_TURN_API_TOKEN || '').trim();
   if (cfTokenId && cfApiToken) {
     try {
+      const cleanCustomId = String(customIdentifier || '').trim().slice(0, 64);
+      const cfBody = {
+        ttl: 21600,
+        ...(cleanCustomId ? { customIdentifier: cleanCustomId } : {})
+      };
       const cfRes = await fetchImpl(
         `https://rtc.live.cloudflare.com/v1/turn/keys/${encodeURIComponent(cfTokenId)}/credentials/generate-ice-servers`,
         {
@@ -49,7 +54,7 @@ export async function resolveIceServers(env = process.env, fetchImpl = fetch) {
             Authorization: `Bearer ${cfApiToken}`,
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify({ ttl: 14400 })
+          body: JSON.stringify(cfBody)
         }
       );
       if (cfRes.ok) {
@@ -62,7 +67,8 @@ export async function resolveIceServers(env = process.env, fetchImpl = fetch) {
         if (cfList.length > 0) {
           return {
             iceServers: [...cfList, ...DEFAULT_ICE_SERVERS],
-            provider: 'cloudflare-turn'
+            provider: 'cloudflare-turn',
+            hasTurn: true
           };
         }
       }
@@ -84,7 +90,8 @@ export async function resolveIceServers(env = process.env, fetchImpl = fetch) {
         if (Array.isArray(mList) && mList.length > 0) {
           return {
             iceServers: [...mList, ...DEFAULT_ICE_SERVERS],
-            provider: 'metered-turn'
+            provider: 'metered-turn',
+            hasTurn: true
           };
         }
       }
@@ -109,13 +116,15 @@ export async function resolveIceServers(env = process.env, fetchImpl = fetch) {
         },
         ...DEFAULT_ICE_SERVERS
       ],
-      provider: 'custom-turn'
+      provider: 'custom-turn',
+      hasTurn: true
     };
   }
 
   return {
     iceServers: DEFAULT_ICE_SERVERS,
-    provider: 'stun-only'
+    provider: 'stun-only',
+    hasTurn: false
   };
 }
 
@@ -145,6 +154,6 @@ export default async function handler(req, res) {
     return;
   }
 
-  const result = await resolveIceServers(process.env, fetch);
+  const result = await resolveIceServers(process.env, fetch, verifiedUser.uid);
   res.status(200).json(result);
 }
