@@ -75,11 +75,16 @@ console.log({
 
 ### Tahap C — Pengiriman Indexing Wajib (Pasca-Deploy Live)
 
-1. **IndexNow (Wajib — Instan ke Bing, Yandex, Naver, Seznam, Yep):**
+1. **IndexNow + API Sitemap Otomatis (Wajib — Instan ke Bing, Yandex, Naver, Seznam, Yep, serta opsional Google GSC & Bing REST API):**
    ```bash
    npm run indexnow
+   # Atau jalankan sekaligus IndexNow + Bing SubmitFeed + Google GSC sitemaps.submit:
+   npm run seo:submit
    ```
-   Pastikan output menunjukkan `IndexNow status: 200 OK` (atau `202 Accepted`).
+   Pastikan `IndexNow` menunjukkan `200 OK` (atau `202 Accepted`).
+   - Untuk mengaktifkan pengiriman sitemap otomatis lewat `npm run seo:submit`:
+     - **Bing Webmaster API (`BING_WEBMASTER_API_KEY`):** buat API key di Bing Webmaster Tools → *Settings → API Access*, lalu simpan di `.env` sebagai `BING_WEBMASTER_API_KEY=...` (memanggil `SubmitFeed` untuk `sitemap.xml`).
+     - **Google Search Console API (`GSC_SERVICE_ACCOUNT_PATH`):** buat Service Account di Google Cloud (`awesomemathj`), aktifkan **Google Search Console API**, tambahkan email Service Account sebagai *Full User* di GSC (`https://dutaedukasi.vercel.app/`), lalu simpan file JSON ke `.secrets/gsc-service-account.json` (otomatis ter-gitignore). *Catatan: tombol "Minta Pengindeksan" (URL Inspection) tetap khusus UI browser dengan reCAPTCHA.*
 
 2. **Google Search Console (`https://search.google.com/search-console`):**
    - Pastikan properti aktif adalah **`https://dutaedukasi.vercel.app/`**.

@@ -23,16 +23,19 @@ dist-ssr
 *.sln
 *.sw?
 
-# Environment variables
+# Environment variables & credentials
 .env
 .env.local
 .env.*.local
+.secrets/
+*-service-account*.json
 
 # Scratch directory
 scratch/
 
 # Agent and test caches
 .agents/
+.claude/
 .vitest/
 
 # Local archive inbox (Drive & Instagram raw files + intermediate reports)
