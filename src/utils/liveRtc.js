@@ -72,21 +72,22 @@ export function optimizeSdpForLowBandwidth(sdp, { audioMaxBitrate = 24000 } = {}
   return lines.join(eol);
 }
 
-export async function fetchIceConfiguration(getIdToken) {
+export async function fetchIceConfiguration(getIdToken, roomId = '') {
   try {
     const token = typeof getIdToken === 'function' ? await getIdToken() : null;
     if (!token) {
-      return { iceServers: DEFAULT_ICE_SERVERS, provider: 'stun-only', hasTurn: false };
+      return { iceServers: DEFAULT_ICE_SERVERS, provider: 'stun-only', hasTurn: false, limitReached: false };
     }
     const res = await fetch('/api/turn-credentials', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`
-      }
+      },
+      body: JSON.stringify(roomId ? { roomId } : {})
     });
     if (!res.ok) {
-      return { iceServers: DEFAULT_ICE_SERVERS, provider: 'stun-only', hasTurn: false };
+      return { iceServers: DEFAULT_ICE_SERVERS, provider: 'stun-only', hasTurn: false, limitReached: false };
     }
     const data = await res.json();
     if (Array.isArray(data?.iceServers) && data.iceServers.length > 0) {
@@ -94,13 +95,14 @@ export async function fetchIceConfiguration(getIdToken) {
       return {
         iceServers: data.iceServers,
         provider,
-        hasTurn: Boolean(data.hasTurn ?? provider !== 'stun-only')
+        hasTurn: Boolean(data.hasTurn ?? provider !== 'stun-only'),
+        limitReached: Boolean(data.limitReached)
       };
     }
   } catch {
     // Fallback ke STUN bawaan bila endpoint tidak terjangkau (mis. vite dev tanpa serverless)
   }
-  return { iceServers: DEFAULT_ICE_SERVERS, provider: 'stun-only', hasTurn: false };
+  return { iceServers: DEFAULT_ICE_SERVERS, provider: 'stun-only', hasTurn: false, limitReached: false };
 }
 
 export async function enumerateMediaDevices() {

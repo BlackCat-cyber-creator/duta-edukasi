@@ -36,7 +36,11 @@ import {
   serializeBoardState,
   hydrateBoardState
 } from '../src/utils/liveWhiteboard.js';
-import handler, { resolveIceServers } from '../api/turn-credentials.js';
+import handler, {
+  resolveIceServers,
+  resetTurnUsageCache,
+  verifyLiveRoomParticipant
+} from '../api/turn-credentials.js';
 import { LiveRtcSession, formatMediaError, optimizeSdpForLowBandwidth } from '../src/utils/liveRtc.js';
 
 describe('Pesan galat kamera/mikrofon', () => {
@@ -347,6 +351,121 @@ describe('API /api/turn-credentials & Resolusi ICE', () => {
     await handler(req, res);
     expect(statusCode).toBe(401);
     expect(body?.error).toBeTruthy();
+  });
+
+  it('memblokir Cloudflare TURN saat CLOUDFLARE_TURN_ENABLED=false atau kuota bulanan mencapai batas 850 GB', async () => {
+    resetTurnUsageCache();
+    const disabledRes = await resolveIceServers({
+      CLOUDFLARE_TURN_ENABLED: 'false',
+      CLOUDFLARE_TURN_TOKEN_ID: 'tid',
+      CLOUDFLARE_TURN_API_TOKEN: 'tok'
+    });
+    expect(disabledRes.provider).toBe('stun-only');
+    expect(disabledRes.hasTurn).toBe(false);
+
+    resetTurnUsageCache();
+    let turnApiCalledWhenOver = false;
+    const overLimitFetch = async (url) => {
+      if (String(url).includes('/graphql')) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              viewer: {
+                accounts: [{ callsTurnUsageAdaptiveGroups: [{ sum: { egressBytes: 860_000_000_000 } }] }]
+              }
+            }
+          })
+        };
+      }
+      turnApiCalledWhenOver = true;
+      return { ok: true, json: async () => ({ iceServers: [] }) };
+    };
+    const blockedRes = await resolveIceServers(
+      {
+        CLOUDFLARE_TURN_TOKEN_ID: 'tid',
+        CLOUDFLARE_TURN_API_TOKEN: 'tok',
+        CLOUDFLARE_ACCOUNT_ID: 'acc-1',
+        CLOUDFLARE_ANALYTICS_API_TOKEN: 'an-tok',
+        CLOUDFLARE_TURN_MAX_GB: '850'
+      },
+      overLimitFetch
+    );
+    expect(turnApiCalledWhenOver).toBe(false);
+    expect(blockedRes.provider).toBe('stun-only');
+    expect(blockedRes.limitReached).toBe(true);
+    expect(blockedRes.usedGb).toBe(860);
+    expect(blockedRes.maxGb).toBe(850);
+
+    resetTurnUsageCache();
+    const underLimitFetch = async (url) => {
+      if (String(url).includes('/graphql')) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              viewer: {
+                accounts: [{ callsTurnUsageAdaptiveGroups: [{ sum: { egressBytes: 120_000_000_000 } }] }]
+              }
+            }
+          })
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          iceServers: [{ urls: ['turn:turn.cloudflare.com:3478'], username: 'u', credential: 'p' }]
+        })
+      };
+    };
+    const allowedRes = await resolveIceServers(
+      {
+        CLOUDFLARE_TURN_TOKEN_ID: 'tid',
+        CLOUDFLARE_TURN_API_TOKEN: 'tok',
+        CLOUDFLARE_ACCOUNT_ID: 'acc-2',
+        CLOUDFLARE_ANALYTICS_API_TOKEN: 'an-tok',
+        CLOUDFLARE_TURN_MAX_GB: '850'
+      },
+      underLimitFetch
+    );
+    expect(allowedRes.provider).toBe('cloudflare-turn');
+    expect(allowedRes.hasTurn).toBe(true);
+    expect(allowedRes.usedGb).toBe(120);
+    expect(allowedRes.maxGb).toBe(850);
+  });
+
+  it('verifyLiveRoomParticipant mengizinkan pengajar dan menolak non-peserta atau ruang yang sudah berakhir', async () => {
+    expect(
+      await verifyLiveRoomParticipant({ uid: 't1', email: 'jevon.naldo@gmail.com' }, 'tok', '')
+    ).toBe(true);
+
+    expect(
+      await verifyLiveRoomParticipant({ uid: 's1', email: 'other@gmail.com' }, 'tok', '')
+    ).toBe(false);
+
+    const endedRes = await verifyLiveRoomParticipant(
+      { uid: 's1', email: 'murid@gmail.com' },
+      'tok',
+      'live-room-1',
+      {},
+      async () => ({
+        ok: true,
+        json: async () => ({ name: 'doc', fields: { status: { stringValue: 'ended' } } })
+      })
+    );
+    expect(endedRes).toBe(false);
+
+    const activeRes = await verifyLiveRoomParticipant(
+      { uid: 's1', email: 'murid@gmail.com' },
+      'tok',
+      'live-room-1',
+      {},
+      async () => ({
+        ok: true,
+        json: async () => ({ name: 'doc', fields: { status: { stringValue: 'active' } } })
+      })
+    );
+    expect(activeRes).toBe(true);
   });
 });
 

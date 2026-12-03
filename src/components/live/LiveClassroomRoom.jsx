@@ -731,7 +731,7 @@ export function LiveClassroomRoom() {
       setMicOn(effectiveMicOn);
       setCamOn(effectiveCamOn);
 
-      const iceConfig = await fetchIceConfiguration(auth.getIdToken);
+      const iceConfig = await fetchIceConfiguration(auth.getIdToken, room.id);
       setIceProvider(iceConfig.provider);
 
       const session = new LiveRtcSession({
@@ -753,7 +753,7 @@ export function LiveClassroomRoom() {
           setConnState(state);
         },
         onIceRefreshNeeded: async () => {
-          const fresh = await fetchIceConfiguration(auth.getIdToken);
+          const fresh = await fetchIceConfiguration(auth.getIdToken, room.id);
           setIceProvider(fresh.provider);
           return fresh.iceServers;
         },
