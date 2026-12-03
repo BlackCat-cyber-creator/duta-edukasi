@@ -719,4 +719,23 @@ describe('Duta Live v2: Hemat Kuota, SDP Opus DTX, ICE Epoch Recovery & Whiteboa
       globalThis.MediaStream = origStream;
     }
   });
+
+  it('addBoardPage dengan targetPageCount bersifat idempoten dan dual-path sync menjaga opId + join gate', () => {
+    let state = createInitialBoardState();
+    state = addBoardPage(state, 2);
+    expect(state.pages.length).toBe(2);
+    expect(state.currentPage).toBe(1);
+
+    // Panggilan kedua untuk targetPageCount=2 (misal P2P + Firestore) tidak boleh membuat halaman ke-3
+    state = addBoardPage(state, 2);
+    expect(state.pages.length).toBe(2);
+    expect(state.currentPage).toBe(1);
+
+    const roomSrc = fs.readFileSync(path.join(ROOT, 'src/components/live/LiveClassroomRoom.jsx'), 'utf8');
+    expect(roomSrc).toContain('if (!joined || !isAuthorized || isRoomEnded || !roomId)');
+    expect(roomSrc).toContain("isVisible={workspaceMode === 'whiteboard'}");
+
+    const wbSrc = fs.readFileSync(path.join(ROOT, 'src/components/live/LiveWhiteboard.jsx'), 'utf8');
+    expect(wbSrc).toContain('seenOpIdsRef.current.has(msg.opId)');
+  });
 });

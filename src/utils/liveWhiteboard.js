@@ -289,7 +289,17 @@ export function clearBoardPage(state, pageIdx, { recordUndo = true } = {}) {
   return { ...state, pages, undoStacks, redoStacks };
 }
 
-export function addBoardPage(state) {
+export function addBoardPage(state, targetPageCount = null) {
+  if (Number.isInteger(targetPageCount) && targetPageCount >= 1) {
+    const { pages, undoStacks, redoStacks } = ensurePageArrays(state, targetPageCount - 1);
+    return {
+      ...state,
+      pages,
+      undoStacks,
+      redoStacks,
+      currentPage: targetPageCount - 1
+    };
+  }
   const pages = [...state.pages, []];
   const undoStacks = [...state.undoStacks, []];
   const redoStacks = [...state.redoStacks, []];

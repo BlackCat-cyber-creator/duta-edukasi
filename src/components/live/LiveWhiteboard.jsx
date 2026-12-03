@@ -68,7 +68,8 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
     onToggleStudentDraw,
     onSendData,
     onPersistSyncOp,
-    syncStatusLabel
+    syncStatusLabel,
+    isVisible = true
   },
   ref
 ) {
@@ -93,13 +94,18 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
   const lastEmitTimeRef = useRef(0);
   const laserClearTimerRef = useRef(null);
   const rafDrawRef = useRef(null);
+  const seenOpIdsRef = useRef(new Set());
 
   const canDraw = role === 'teacher' || allowStudentDraw;
 
   const emitBoth = useCallback(
     (op) => {
-      onSendData?.(op);
-      onPersistSyncOp?.(op);
+      if (!op || typeof op !== 'object') return;
+      const stamped = op.opId
+        ? op
+        : { ...op, opId: `op-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}` };
+      onSendData?.(stamped);
+      onPersistSyncOp?.(stamped);
     },
     [onSendData, onPersistSyncOp]
   );
@@ -166,6 +172,24 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
     };
   }, [redraw]);
 
+  useEffect(() => {
+    if (!isVisible) return;
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!wrap || !canvas) return;
+    const rect = wrap.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const dpr = window.devicePixelRatio || 1;
+      const targetW = Math.round(rect.width * dpr);
+      const targetH = Math.round(rect.height * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+    }
+    redraw();
+  }, [isVisible, redraw]);
+
   const sendFullSync = useCallback(() => {
     if (!onSendData) return;
     onSendData({
@@ -181,6 +205,10 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
       sendFullSync,
       handleRemoteMessage(msg) {
         if (!msg || typeof msg !== 'object') return;
+        if (msg.opId) {
+          if (seenOpIdsRef.current.has(msg.opId)) return;
+          seenOpIdsRef.current.add(msg.opId);
+        }
         switch (msg.type) {
           case 'wb-stroke-start':
             setBoard((prev) => addStrokeToBoard(prev, msg.pageIdx, msg.stroke, { recordUndo: false }));
@@ -213,7 +241,9 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
             setBoard((prev) => clearBoardPage(prev, msg.pageIdx, { recordUndo: false }));
             break;
           case 'wb-page-add':
-            setBoard((prev) => addBoardPage(prev));
+            setBoard((prev) =>
+              addBoardPage(prev, Number.isInteger(msg.pageCount) ? msg.pageCount : null)
+            );
             break;
           case 'wb-page-set':
             setBoard((prev) => setBoardPage(prev, msg.pageIdx));
@@ -428,7 +458,7 @@ export const LiveWhiteboard = forwardRef(function LiveWhiteboard(
     const next = addBoardPage(boardRef.current);
     boardRef.current = next;
     setBoard(next);
-    emitBoth({ type: 'wb-page-add' });
+    emitBoth({ type: 'wb-page-add', pageCount: next.pages.length, pageIdx: next.currentPage });
   };
 
   const handleGoPage = (targetIdx) => {

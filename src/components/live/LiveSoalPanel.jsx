@@ -44,6 +44,7 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
   const pendingPointsRef = useRef([]);
   const rafDrawRef = useRef(null);
   const lastEmitRef = useRef(0);
+  const seenOpIdsRef = useRef(new Set());
   const skipNextBridgePathRef = useRef('');
   const laserTimerRef = useRef(null);
   const savedScrollRef = useRef({ path: currentPath || '/paket-soal', ratio: 0 });
@@ -216,6 +217,10 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
       },
       handleRemoteMessage(msg) {
         if (!msg || typeof msg !== 'object') return;
+        if (msg.opId) {
+          if (seenOpIdsRef.current.has(msg.opId)) return;
+          seenOpIdsRef.current.add(msg.opId);
+        }
         switch (msg.type) {
           case 'soal-nav': {
             if (!syncEnabled || !msg.path) break;
@@ -355,7 +360,11 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
       if (active) {
         const finalStroke = { ...active, points: simplifyPoints(active.points) };
         setOverlayBoard((prev) => upsertStrokeToBoard(prev, 0, finalStroke, { recordUndo: false }));
-        const op = { type: 'soal-draw-commit', stroke: finalStroke };
+        const op = {
+          type: 'soal-draw-commit',
+          opId: `op-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+          stroke: finalStroke
+        };
         onSendData?.(op);
         onPersistSyncOp?.(op);
       }
@@ -376,7 +385,10 @@ export const LiveSoalPanel = forwardRef(function LiveSoalPanel(
 
   const handleClearOverlay = () => {
     setOverlayBoard((prev) => clearBoardPage(prev, 0, { recordUndo: false }));
-    const op = { type: 'soal-draw-clear' };
+    const op = {
+      type: 'soal-draw-clear',
+      opId: `op-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
+    };
     onSendData?.(op);
     onPersistSyncOp?.(op);
   };

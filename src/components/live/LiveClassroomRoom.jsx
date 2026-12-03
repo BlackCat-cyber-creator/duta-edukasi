@@ -454,16 +454,17 @@ export function LiveClassroomRoom() {
 
   // Subscribe syncEvents Firestore agar whiteboard, coretan soal, dan chat selalu tersinkron meski P2P putus
   useEffect(() => {
-    if (!isAuthorized || isRoomEnded || !roomId) {
+    if (!joined || !isAuthorized || isRoomEnded || !roomId) {
       return undefined;
     }
+    const seenIds = seenSyncEventIdsRef.current;
     const unsub = subscribeLiveSyncEvents(
       roomId,
       (events) => {
         setCloudSyncReady(true);
         for (const ev of events) {
-          if (!ev?.id || seenSyncEventIdsRef.current.has(ev.id)) continue;
-          seenSyncEventIdsRef.current.add(ev.id);
+          if (!ev?.id || seenIds.has(ev.id)) continue;
+          seenIds.add(ev.id);
           if (ev.clientId === clientIdRef.current) continue;
 
           const ops = Array.isArray(ev.ops) ? ev.ops : ev.op ? [ev.op] : [];
@@ -482,8 +483,11 @@ export function LiveClassroomRoom() {
       },
       () => {}
     );
-    return () => unsub();
-  }, [isAuthorized, isRoomEnded, roomId]);
+    return () => {
+      unsub();
+      seenIds.clear();
+    };
+  }, [joined, isAuthorized, isRoomEnded, roomId]);
 
   const analyserLocalAudio = useAudioLevel(localStreamState, !isRoomEnded, micOn, localMediaRev);
   const analyserRemoteAudio = useAudioLevel(remoteStreamState, joined, remoteMedia.micOn, remoteMediaRev);
@@ -769,6 +773,7 @@ export function LiveClassroomRoom() {
           });
           session.sendData({ type: 'video-demand', level: localVideoDemandRef.current });
           if (isTeacher) {
+            whiteboardRef.current?.sendFullSync();
             soalRef.current?.sendCurrentSync();
           }
         },
@@ -1590,6 +1595,7 @@ export function LiveClassroomRoom() {
               onSendData={sendData}
               onPersistSyncOp={queuePersistSyncOp}
               syncStatusLabel={dcOpen ? 'P2P + Cloud' : cloudSyncReady ? 'Cloud Aktif' : ''}
+              isVisible={workspaceMode === 'whiteboard'}
             />
           </div>
 
