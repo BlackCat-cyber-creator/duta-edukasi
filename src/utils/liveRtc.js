@@ -359,24 +359,35 @@ export class LiveRtcSession {
     this.disconnectTimer = null;
     this.reconnectTimer = null;
     this.networkTimer = null;
+    this.encodingSettleTimer = null;
     this.consecutiveFailures = 0;
+    this.lastFailureAt = 0;
     this.forceRelay = false;
     this.wasConnectedOnce = false;
     this.unsubCandidates = () => {};
 
     this.cumulativeBytesOffset = 0;
     this.lastPcBytes = 0;
-    this.prevSample = null;
+    this.prevRateSample = null;
+    this.lastRateMetrics = { txKbps: 0, rxKbps: 0, packetLossPct: 0 };
     this.chunkChain = Promise.resolve();
 
     this.handleNetworkShift = () => {
       if (this.destroyed || this.networkTimer) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      const st = this.pc?.connectionState;
+      const ist = this.pc?.iceConnectionState;
+      if (st === 'connected' || ist === 'connected' || ist === 'completed') {
+        return;
+      }
       this.networkTimer = setTimeout(() => {
         this.networkTimer = null;
-        if (!this.destroyed && this.pc) {
-          this.restartIce({ forceFreshTurn: false }).catch(() => {});
-        }
-      }, 1200);
+        if (this.destroyed || !this.pc) return;
+        const curSt = this.pc.connectionState;
+        const curIst = this.pc.iceConnectionState;
+        if (curSt === 'connected' || curIst === 'connected' || curIst === 'completed') return;
+        this.restartIce({ forceFreshTurn: false }).catch(() => {});
+      }, 1500);
     };
 
     if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
@@ -528,6 +539,13 @@ export class LiveRtcSession {
       }
       this.onConnectionState('connected');
       this.applySenderEncodingParams().catch(() => {});
+      if (this.encodingSettleTimer) clearTimeout(this.encodingSettleTimer);
+      this.encodingSettleTimer = setTimeout(() => {
+        this.encodingSettleTimer = null;
+        if (!this.destroyed && this.pc) {
+          this.applySenderEncodingParams().catch(() => {});
+        }
+      }, 1500);
       if (wasReconnect) {
         this.onReconnected();
       }
@@ -535,9 +553,12 @@ export class LiveRtcSession {
 
     const scheduleFailureRecovery = () => {
       if (this.destroyed || this.reconnectTimer) return;
+      const now = Date.now();
+      if (now - this.lastFailureAt < 3000) return;
+      this.lastFailureAt = now;
       this.consecutiveFailures += 1;
 
-      if (this.consecutiveFailures >= 2 && this.hasTurnServers() && !this.forceRelay) {
+      if (!this.wasConnectedOnce && this.consecutiveFailures >= 3 && this.hasTurnServers() && !this.forceRelay) {
         this.forceRelay = true;
         this.rebuildPeerConnection({ iceTransportPolicy: 'relay' })
           .then(() => this.restartIce({ forceFreshTurn: false }))
@@ -568,7 +589,7 @@ export class LiveRtcSession {
             if (!this.destroyed && this.pc?.connectionState !== 'connected') {
               this.restartIce({ forceFreshTurn: false }).catch(() => {});
             }
-          }, 3500);
+          }, 6500);
         }
       } else if (state === 'failed') {
         scheduleFailureRecovery();
@@ -598,7 +619,8 @@ export class LiveRtcSession {
     if (this.destroyed) return;
     this.cumulativeBytesOffset += this.lastPcBytes;
     this.lastPcBytes = 0;
-    this.prevSample = null;
+    this.prevRateSample = null;
+    this.lastRateMetrics = { txKbps: 0, rxKbps: 0, packetLossPct: 0 };
     if (this.dc) {
       try {
         this.dc.close();
@@ -697,6 +719,7 @@ export class LiveRtcSession {
     }
 
     if (this.videoSender?.getParameters && this.videoSender?.setParameters) {
+      let desiredPref = null;
       try {
         const vParams = this.videoSender.getParameters();
         if (!Array.isArray(vParams.encodings) || vParams.encodings.length === 0) {
@@ -708,7 +731,7 @@ export class LiveRtcSession {
           vParams.encodings[0].maxBitrate = preset.screen.maxBitrate;
           vParams.encodings[0].maxFramerate = preset.screen.maxFramerate;
           vParams.encodings[0].scaleResolutionDownBy = 1;
-          vParams.degradationPreference = 'maintain-resolution';
+          desiredPref = 'maintain-resolution';
         } else if (
           !this.cameraTrack ||
           !this.cameraTrack.enabled ||
@@ -718,17 +741,29 @@ export class LiveRtcSession {
           vParams.encodings[0].active = false;
         } else {
           const tier = (this.remoteVideoDemand === 'stage' ? preset.stage : preset.thumb) || {
-            maxBitrate: 150000,
-            maxFramerate: 12,
-            scaleResolutionDownBy: 2
+            maxBitrate: 95000,
+            maxFramerate: 10,
+            scaleResolutionDownBy: 1.5
           };
           vParams.encodings[0].active = true;
           vParams.encodings[0].maxBitrate = tier.maxBitrate;
           vParams.encodings[0].maxFramerate = tier.maxFramerate;
           vParams.encodings[0].scaleResolutionDownBy = tier.scaleResolutionDownBy;
-          vParams.degradationPreference = 'maintain-framerate';
+          desiredPref = 'maintain-framerate';
         }
         await this.videoSender.setParameters(vParams);
+
+        if (desiredPref) {
+          try {
+            const prefParams = this.videoSender.getParameters();
+            if (prefParams && prefParams.degradationPreference !== desiredPref) {
+              prefParams.degradationPreference = desiredPref;
+              await this.videoSender.setParameters(prefParams);
+            }
+          } catch {
+            // Abaikan jika browser menolak perubahan degradationPreference
+          }
+        }
       } catch {
         // Abaikan bila browser belum siap menerima setParameters
       }
@@ -808,6 +843,13 @@ export class LiveRtcSession {
 
   async restartIce({ forceFreshTurn = false } = {}) {
     if (this.destroyed || !this.pc) return;
+    if (forceFreshTurn) {
+      this.consecutiveFailures = 0;
+      if (this.forceRelay) {
+        this.forceRelay = false;
+        await this.rebuildPeerConnection({ iceTransportPolicy: 'all' });
+      }
+    }
     if (forceFreshTurn && this.onIceRefreshNeeded) {
       try {
         const fresh = await this.onIceRefreshNeeded();
@@ -1159,20 +1201,21 @@ export class LiveRtcSession {
       this.lastPcBytes = currentPcBytes;
       const totalBytes = this.cumulativeBytesOffset + currentPcBytes;
 
-      let txKbps = 0;
-      let rxKbps = 0;
-      let packetLossPct = 0;
-      if (this.prevSample && now > this.prevSample.now) {
-        const dtSec = Math.max(0.1, (now - this.prevSample.now) / 1000);
-        txKbps = Math.max(0, Math.round(((bytesSent - this.prevSample.bytesSent) * 8) / dtSec / 1000));
-        rxKbps = Math.max(0, Math.round(((bytesReceived - this.prevSample.bytesReceived) * 8) / dtSec / 1000));
-        const dLost = Math.max(0, packetsLost - this.prevSample.packetsLost);
-        const dRecv = Math.max(0, packetsReceived - this.prevSample.packetsReceived);
-        if (dLost + dRecv > 0) {
-          packetLossPct = Number(((dLost / (dLost + dRecv)) * 100).toFixed(1));
-        }
+      if (!this.prevRateSample) {
+        this.prevRateSample = { now, bytesSent, bytesReceived, packetsLost, packetsReceived };
+      } else if (now - this.prevRateSample.now >= 1500) {
+        const dtSec = (now - this.prevRateSample.now) / 1000;
+        const txKbps = Math.max(0, Math.round(((bytesSent - this.prevRateSample.bytesSent) * 8) / dtSec / 1000));
+        const rxKbps = Math.max(0, Math.round(((bytesReceived - this.prevRateSample.bytesReceived) * 8) / dtSec / 1000));
+        const dLost = Math.max(0, packetsLost - this.prevRateSample.packetsLost);
+        const dRecv = Math.max(0, packetsReceived - this.prevRateSample.packetsReceived);
+        const packetLossPct =
+          dLost + dRecv > 0 ? Number(((dLost / (dLost + dRecv)) * 100).toFixed(1)) : 0;
+        this.lastRateMetrics = { txKbps, rxKbps, packetLossPct };
+        this.prevRateSample = { now, bytesSent, bytesReceived, packetsLost, packetsReceived };
       }
-      this.prevSample = { now, bytesSent, bytesReceived, packetsLost, packetsReceived };
+
+      const { txKbps, rxKbps, packetLossPct } = this.lastRateMetrics;
 
       return {
         localLevel,
@@ -1368,6 +1411,10 @@ export class LiveRtcSession {
     if (this.networkTimer) {
       clearTimeout(this.networkTimer);
       this.networkTimer = null;
+    }
+    if (this.encodingSettleTimer) {
+      clearTimeout(this.encodingSettleTimer);
+      this.encodingSettleTimer = null;
     }
     if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
       window.removeEventListener('online', this.handleNetworkShift);

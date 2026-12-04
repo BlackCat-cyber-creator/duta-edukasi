@@ -24,13 +24,13 @@ export const LIVE_QUALITY_PRESETS = {
     id: 'saver',
     label: 'Hemat Kuota',
     shortLabel: 'Hemat',
-    estLabel: '~150 MB/jam',
+    estLabel: '~90 MB/jam',
     videoEnabled: true,
-    audioBitrate: 24000,
-    capture: { width: 640, height: 360, frameRate: 15 },
-    thumb: { maxBitrate: 150000, maxFramerate: 12, scaleResolutionDownBy: 2 },
-    stage: { maxBitrate: 450000, maxFramerate: 20, scaleResolutionDownBy: 1 },
-    screen: { maxBitrate: 450000, maxFramerate: 8 }
+    audioBitrate: 18000,
+    capture: { width: 480, height: 270, frameRate: 15 },
+    thumb: { maxBitrate: 95000, maxFramerate: 10, scaleResolutionDownBy: 1.5 },
+    stage: { maxBitrate: 360000, maxFramerate: 18, scaleResolutionDownBy: 1 },
+    screen: { maxBitrate: 420000, maxFramerate: 8 }
   },
   standard: {
     id: 'standard',

@@ -743,4 +743,72 @@ describe('Duta Live v2: Hemat Kuota, SDP Opus DTX, ICE Epoch Recovery & Whiteboa
     const wbSrc = fs.readFileSync(path.join(ROOT, 'src/components/live/LiveWhiteboard.jsx'), 'utf8');
     expect(wbSrc).toContain('seenOpIdsRef.current.has(msg.opId)');
   });
+
+  it('tidak memutus P2P sehat saat navigator.connection berubah dan tetap menerapkan maxBitrate meski degradationPreference ditolak', async () => {
+    expect(LIVE_QUALITY_PRESETS.saver.thumb.maxBitrate).toBeLessThanOrEqual(100000);
+    expect(LIVE_QUALITY_PRESETS.saver.audioBitrate).toBeLessThanOrEqual(20000);
+
+    const origPC = globalThis.RTCPeerConnection;
+    const origStream = globalThis.MediaStream;
+
+    let appliedBitrate = 0;
+    const fakeVideoSender = {
+      getParameters: () => ({ encodings: [{}], degradationPreference: 'balanced' }),
+      setParameters: async (p) => {
+        if (p.degradationPreference === 'maintain-framerate') {
+          throw new Error('Unsupported degradationPreference');
+        }
+        appliedBitrate = p.encodings?.[0]?.maxBitrate || 0;
+      }
+    };
+
+    globalThis.MediaStream = class {
+      constructor(tracks = []) {
+        this.tracks = [...tracks];
+      }
+      getTracks() {
+        return this.tracks;
+      }
+      getVideoTracks() {
+        return this.tracks.filter((t) => t.kind === 'video');
+      }
+      getAudioTracks() {
+        return this.tracks.filter((t) => t.kind === 'audio');
+      }
+    };
+    globalThis.RTCPeerConnection = class {
+      constructor() {
+        this.connectionState = 'connected';
+        this.iceConnectionState = 'connected';
+      }
+      close() {}
+    };
+
+    try {
+      const camTrack = { kind: 'video', id: 'v1', enabled: true, readyState: 'live', stop() {} };
+      const session = new LiveRtcSession({
+        roomId: 'live-stable-p2p',
+        role: 'student',
+        localStream: new globalThis.MediaStream([camTrack]),
+        qualityMode: 'saver'
+      });
+
+      let restartCalled = false;
+      session.restartIce = async () => {
+        restartCalled = true;
+      };
+      session.handleNetworkShift();
+      expect(session.networkTimer).toBeNull();
+      expect(restartCalled).toBe(false);
+
+      session.videoSender = fakeVideoSender;
+      await session.applySenderEncodingParams();
+      expect(appliedBitrate).toBe(LIVE_QUALITY_PRESETS.saver.thumb.maxBitrate);
+
+      session.destroy();
+    } finally {
+      globalThis.RTCPeerConnection = origPC;
+      globalThis.MediaStream = origStream;
+    }
+  });
 });
