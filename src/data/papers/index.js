@@ -170,6 +170,18 @@ import olimAmoMockG4 from './olimpiade-mat/sd/amo-mock-grade-4.js';
 import olimAmoMockG5 from './olimpiade-mat/sd/amo-mock-grade-5.js';
 import olimAmoMockG7 from './olimpiade-mat/smp/amo-mock-grade-7.js';
 import olimAmoMockG8 from './olimpiade-mat/smp/amo-mock-grade-8.js';
+import mat9IbcEntranceMathSetA from './matematika/smp/sma-ibc-entrance-math-set-a.js';
+import mat9IbcEntranceMathSetB from './matematika/smp/sma-ibc-entrance-math-set-b.js';
+import mat9IbcEntranceMath2024 from './matematika/smp/sma-ibc-entrance-math-2024.js';
+import mat9IbcEntranceMath2026 from './matematika/smp/sma-ibc-entrance-math-2026.js';
+import fis9IbcEntrancePhysicsSetA from './fisika/smp/sma-ibc-entrance-physics-set-a.js';
+import fis9IbcEntrancePhysicsSetB from './fisika/smp/sma-ibc-entrance-physics-set-b.js';
+import kim9IbcEntranceChemistrySetA from './kimia/smp/sma-ibc-entrance-chemistry-set-a.js';
+import kim9IbcEntranceChemistrySetB from './kimia/smp/sma-ibc-entrance-chemistry-set-b.js';
+import kim9IbcEntranceChemistry2024 from './kimia/smp/sma-ibc-entrance-chemistry-2024.js';
+import bio9IbcEntranceBiologySetA from './biologi/smp/sma-ibc-entrance-biology-set-a.js';
+import bio9IbcEntranceBiologySetB from './biologi/smp/sma-ibc-entrance-biology-set-b.js';
+import bio9IbcEntranceBiology2025 from './biologi/smp/sma-ibc-entrance-biology-2025.js';
 
 import {
   PAPER_SUBJECT_META,
@@ -376,7 +388,19 @@ export const ALL_PAPERS = [
   olimAmoMockG4,
   olimAmoMockG5,
   olimAmoMockG7,
-  olimAmoMockG8
+  olimAmoMockG8,
+  mat9IbcEntranceMathSetA,
+  mat9IbcEntranceMathSetB,
+  mat9IbcEntranceMath2024,
+  mat9IbcEntranceMath2026,
+  fis9IbcEntrancePhysicsSetA,
+  fis9IbcEntrancePhysicsSetB,
+  kim9IbcEntranceChemistrySetA,
+  kim9IbcEntranceChemistrySetB,
+  kim9IbcEntranceChemistry2024,
+  bio9IbcEntranceBiologySetA,
+  bio9IbcEntranceBiologySetB,
+  bio9IbcEntranceBiology2025
 ];
 
 export const PUBLISHED_PAPERS = ALL_PAPERS.filter((p) => p.status === 'published');

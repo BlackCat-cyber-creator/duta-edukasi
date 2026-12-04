@@ -4,6 +4,10 @@
 
 Setiap sesi Study ditutup dengan catatan singkat tentang pekerjaan yang selesai, bukti yang bisa ditinjau, dan hal yang masih terbuka. Antigravity menentukan sendiri prioritas dan cara meninjaunya.
 
+**5 Desember 2026 WIB**
+
+- **12 Paket Soal Tes Masuk SMA IBC (OneDrive).** Seluruh 9 berkas PDF dari folder OneDrive `Contoh Soal Tes Masuk SMA IBC` diarsipkan ke `content-inbox/immanuel/`. Bagian Matematika & Sains dipisah ke mapel masing-masing (`matematika` 4 paket, `fisika` 2 paket, `kimia` 3 paket, `biologi` 3 paket; total `179 paket` terpublikasi): `5b. Chemistry.pdf` dipakai sebagai revisi kanonis menggantikan `5a. Chemistry.pdf` (koreksi `Na+ p=11`), sementara bagian Bahasa Inggris (`6. English.pdf`, Set A/B English) tidak diterbitkan karena portal berfokus pada Matematika dan Sains. Seluruh 35 diagram `.webp` dipotong bersih tanpa tajuk sekolah/nama guru/kotak nilai siswa, dan seluruh perhitungan diverifikasi ulang.
+
 **2 Desember 2026 WIB**
 
 - **Peninjauan & perbaikan working tree pasca-sesi OpenCode.** Tujuh bagian temuan telah diperbaiki langsung pada working tree: (1) `nasa-kutub-utara-magnetik.js` mengubah tabel `observations` ke display math `$$...$$`, merapikan `source`, serta memperbaiki kunci/pembahasan/rubrik nomor 2(b) agar menjawab eksplisit `"Tidak setuju."` dan menyebut selang terlama `1831–1904` dengan en-dash; (2) `nasa-siklus-bintik-matahari.js` merapikan `source.org`, `source.file`, `source.url#page=13`, dan `source.license` ringkas; (3) `PaperDetailPage.jsx` mengganti pembungkus `q.stem` dari `<p>` menjadi `<div>` agar tidak bersarang dengan display math `<div>`; (4) `quizQuestionText` di `scripts/prerender.mjs` diperluas untuk tabel berheader penuh, `array` umum, `aligned`, dan batas 800 karakter sehingga tabel dan seluruh prompt soal 1–2 NASA serta soal `array`/`aligned` lainnya tidak bocor atau terpotong di JSON-LD `Quiz`; (5) `tests/seoAudit.test.js` menambah uji regresi JSON-LD NASA dan bebas kebocoran `array`/`aligned`/`\\` lintas semua paket; (6) `.gitignore` mengabaikan `.claude/`; (7) `README.md` diperbarui menjadi `167 paket`.
