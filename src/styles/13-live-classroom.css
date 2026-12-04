@@ -842,37 +842,7 @@
   }
 }
 
-/* Duta Live v2: Mode Hemat Kuota, Telemetri & Cloud Sync */
-.live-data-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.24rem 0.55rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #CBD5E1;
-  white-space: nowrap;
-}
-
-.live-quality-select {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.08);
-  color: #F8FAFC;
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 0.24rem 0.45rem;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.live-quality-select option {
-  background: #0F172A;
-  color: #F8FAFC;
-}
-
+/* Duta Live v2: Cloud Sync & Reconnect Banner */
 .live-reconnect-banner {
   background: rgba(245, 158, 11, 0.16);
   color: #FDE68A;
@@ -893,51 +863,4 @@
   background: #DCFCE7;
   color: #166534;
   border: 1px solid #86EFAC;
-}
-
-.live-quality-picker {
-  border: 1px solid var(--border-subtle);
-  background: #F8FAFC;
-  border-radius: 10px;
-  padding: 0.55rem 0.65rem;
-}
-
-.live-quality-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.38rem;
-}
-
-.live-quality-chip {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.1rem;
-  border: 1px solid var(--border-subtle);
-  background: #FFFFFF;
-  color: var(--text-primary);
-  border-radius: 8px;
-  padding: 0.38rem 0.55rem;
-  cursor: pointer;
-  text-align: left;
-  transition: border-color 0.14s ease, background 0.14s ease;
-}
-
-.live-quality-chip strong {
-  font-size: 0.76rem;
-}
-
-.live-quality-chip span {
-  font-size: 0.68rem;
-  color: var(--text-muted);
-}
-
-.live-quality-chip.active {
-  border-color: var(--brand-navy);
-  background: var(--brand-navy-light);
-  color: var(--brand-navy);
-}
-
-.live-quality-chip.active span {
-  color: var(--brand-navy);
 }

@@ -23,20 +23,17 @@ import {
   Loader2,
   ShieldAlert,
   LogOut,
-  Volume2,
-  Activity
+  Volume2
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import {
   DEFAULT_QUALITY_MODE,
-  LIVE_QUALITY_PRESETS,
   buildRoomUrl,
   buildWhatsappInviteUrl,
   formatCallDuration,
   formatDataBytes,
   formatKbps,
-  getQualityPreset,
   isLiveTeacherEmail,
   normalizeEmail,
   sanitizeLivePath
@@ -287,7 +284,6 @@ export function LiveClassroomRoom() {
   const [connState, setConnState] = useState('new');
   const [dcOpen, setDcOpen] = useState(false);
   const [cloudSyncReady, setCloudSyncReady] = useState(false);
-  const [qualityMode, setQualityMode] = useState(DEFAULT_QUALITY_MODE);
   const [netStats, setNetStats] = useState({
     totalBytes: 0,
     totalKbps: 0,
@@ -324,7 +320,6 @@ export function LiveClassroomRoom() {
   const roomRef = useRef(null);
   const joinedRef = useRef(false);
   const mediaInitPromiseRef = useRef(null);
-  const qualityModeRef = useRef(qualityMode);
   const localVideoDemandRef = useRef('thumb');
   const soalPathRef = useRef(soalPath);
   const lastAppliedDocModeRef = useRef('');
@@ -355,10 +350,6 @@ export function LiveClassroomRoom() {
   useEffect(() => {
     joinedRef.current = joined;
   }, [joined]);
-
-  useEffect(() => {
-    qualityModeRef.current = qualityMode;
-  }, [qualityMode]);
 
   useEffect(() => {
     soalPathRef.current = soalPath;
@@ -532,9 +523,9 @@ export function LiveClassroomRoom() {
 
     let cancelled = false;
     const promise = acquireLocalMedia({
-      video: getQualityPreset(qualityModeRef.current).videoEnabled,
+      video: true,
       audio: true,
-      qualityMode: qualityModeRef.current
+      qualityMode: DEFAULT_QUALITY_MODE
     });
     mediaInitPromiseRef.current = promise;
 
@@ -691,12 +682,11 @@ export function LiveClassroomRoom() {
       }
 
       let localStream = localStreamRef.current;
-      const preset = getQualityPreset(qualityModeRef.current);
       if (!localStream || localStream.getTracks().length === 0) {
         const res = await acquireLocalMedia({
-          video: preset.videoEnabled && camOn,
+          video: camOn,
           audio: true,
-          qualityMode: qualityModeRef.current
+          qualityMode: DEFAULT_QUALITY_MODE
         });
         localStream = res.stream;
         localStreamRef.current = localStream;
@@ -706,7 +696,7 @@ export function LiveClassroomRoom() {
         setCamOn(res.hasVideo);
         if (res.warning) setMediaWarning(res.warning);
       } else if (!localStream.getAudioTracks().some((t) => t.readyState === 'live')) {
-        const { track } = await requestSingleTrack('audio', selectedMicId, qualityModeRef.current);
+        const { track } = await requestSingleTrack('audio', selectedMicId, DEFAULT_QUALITY_MODE);
         if (track) {
           localStream.addTrack(track);
           setMicOn(true);
@@ -717,7 +707,7 @@ export function LiveClassroomRoom() {
       const finalHasAudio = localStream?.getAudioTracks().some((t) => t.readyState === 'live');
       const finalHasVideo = localStream?.getVideoTracks().some((t) => t.readyState === 'live');
       const effectiveMicOn = Boolean(finalHasAudio && micOn);
-      const effectiveCamOn = Boolean(finalHasVideo && camOn && preset.videoEnabled);
+      const effectiveCamOn = Boolean(finalHasVideo && camOn);
 
       localStream?.getAudioTracks().forEach((t) => {
         t.enabled = effectiveMicOn;
@@ -746,7 +736,7 @@ export function LiveClassroomRoom() {
         studentUid: auth.uid,
         initialStudentJoinedAt: roomRef.current?.studentJoinedAt || null,
         initialStudentReconnectAt: roomRef.current?.studentReconnectAt || null,
-        qualityMode: qualityModeRef.current,
+        qualityMode: DEFAULT_QUALITY_MODE,
         onRemoteStream: (stream, rev) => {
           remoteStreamRef.current = stream;
           setRemoteStreamState(stream);
@@ -876,11 +866,10 @@ export function LiveClassroomRoom() {
 
   const retryAcquireMedia = useCallback(async () => {
     localStreamRef.current?.getTracks().forEach((t) => t.stop());
-    const preset = getQualityPreset(qualityModeRef.current);
     const res = await acquireLocalMedia({
-      video: preset.videoEnabled,
+      video: true,
       audio: true,
-      qualityMode: qualityModeRef.current
+      qualityMode: DEFAULT_QUALITY_MODE
     });
     localStreamRef.current = res.stream;
     setLocalStreamState(res.stream);
@@ -910,7 +899,7 @@ export function LiveClassroomRoom() {
       const { track, error } = await requestSingleTrack(
         kind,
         kind === 'video' ? selectedCamId : selectedMicId,
-        qualityModeRef.current
+        DEFAULT_QUALITY_MODE
       );
       if (!track) {
         setMediaWarning(error);
@@ -961,11 +950,6 @@ export function LiveClassroomRoom() {
   const toggleCam = useCallback(async () => {
     const next = !camOn;
     if (next) {
-      if (qualityModeRef.current === 'audio') {
-        qualityModeRef.current = DEFAULT_QUALITY_MODE;
-        setQualityMode(DEFAULT_QUALITY_MODE);
-        await sessionRef.current?.setQualityMode(DEFAULT_QUALITY_MODE);
-      }
       const track = await ensureTrack('video');
       if (!track) {
         setCamOn(false);
@@ -991,45 +975,6 @@ export function LiveClassroomRoom() {
       setLocalMediaRev((v) => v + 1);
     }
   }, [camOn, ensureTrack]);
-
-  const handleQualityChange = useCallback(
-    async (nextMode) => {
-      const preset = getQualityPreset(nextMode);
-      qualityModeRef.current = preset.id;
-      setQualityMode(preset.id);
-
-      if (!preset.videoEnabled) {
-        setCamOn(false);
-        if (sessionRef.current) {
-          await sessionRef.current.setQualityMode(preset.id);
-          await sessionRef.current.setCamEnabled(false);
-        } else {
-          localStreamRef.current?.getVideoTracks().forEach((t) => {
-            localStreamRef.current.removeTrack(t);
-            t.stop();
-          });
-        }
-        setLocalMediaRev((v) => v + 1);
-        return;
-      }
-
-      if (sessionRef.current) {
-        await sessionRef.current.setQualityMode(preset.id);
-      } else if (localStreamRef.current) {
-        const vTrack = localStreamRef.current.getVideoTracks()[0];
-        if (vTrack?.applyConstraints && preset.capture) {
-          vTrack
-            .applyConstraints({
-              width: { ideal: preset.capture.width },
-              height: { ideal: preset.capture.height },
-              frameRate: { ideal: preset.capture.frameRate, max: Math.max(24, preset.capture.frameRate) }
-            })
-            .catch(() => {});
-        }
-      }
-    },
-    []
-  );
 
   const toggleScreenShare = async () => {
     const session = sessionRef.current;
@@ -1361,25 +1306,6 @@ export function LiveClassroomRoom() {
               <span>{joining ? 'Menghubungkan...' : 'Gabung ke Kelas Sekarang'}</span>
             </button>
 
-            <div className="live-quality-picker" role="group" aria-label="Pilih mode hemat kuota">
-              <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.32rem' }}>
-                Mode Data &amp; Kualitas Video
-              </div>
-              <div className="live-quality-grid">
-                {Object.values(LIVE_QUALITY_PRESETS).map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    className={`live-quality-chip ${qualityMode === preset.id ? 'active' : ''}`}
-                    onClick={() => handleQualityChange(preset.id)}
-                  >
-                    <strong>{preset.label}</strong>
-                    <span>{preset.estLabel}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
             {isTeacher && (
               <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
                 <button type="button" className="btn btn-outline" onClick={handleCopyRoomLink} style={{ flex: 1, justifyContent: 'center', fontSize: '0.8rem' }}>
@@ -1458,32 +1384,13 @@ export function LiveClassroomRoom() {
             <strong>{room.topic || 'Duta Live · Kelas 1-on-1'}</strong>
             <span>{counterpartLabel}</span>
           </div>
-          <span className={`live-conn-badge ${connClass}`}>
+          <span
+            className={`live-conn-badge ${connClass}`}
+            title={`Kuota sesi: ${formatDataBytes(netStats.totalBytes)} (${formatKbps(netStats.totalKbps)})${netStats.rttMs !== null ? ` · Ping: ${netStats.rttMs} ms` : ''} · Loss: ${netStats.packetLossPct}%`}
+          >
             <span className="live-conn-dot" />
             {connLabel}
           </span>
-          <span
-            className="live-data-badge"
-            title={`Total kuota P2P sesi: ${formatDataBytes(netStats.totalBytes)} · Kecepatan: ${formatKbps(netStats.totalKbps)}${netStats.rttMs !== null ? ` · Ping: ${netStats.rttMs} ms` : ''} · Loss: ${netStats.packetLossPct}%`}
-          >
-            <Activity size={12} />
-            <span>{formatDataBytes(netStats.totalBytes)}</span>
-            <span style={{ opacity: 0.7 }}>·</span>
-            <span>{formatKbps(netStats.totalKbps)}</span>
-          </span>
-          <select
-            aria-label="Mode hemat kuota"
-            className="live-quality-select"
-            value={qualityMode}
-            onChange={(e) => handleQualityChange(e.target.value)}
-            title="Atur penggunaan kuota & kualitas video"
-          >
-            {Object.values(LIVE_QUALITY_PRESETS).map((preset) => (
-              <option key={preset.id} value={preset.id}>
-                {preset.shortLabel} ({preset.estLabel})
-              </option>
-            ))}
-          </select>
           <span className={`live-timer-badge ${elapsedSec >= 5400 ? 'is-long' : ''}`} title="Durasi sesi berjalan">
             {formatCallDuration(elapsedSec)}
           </span>
@@ -1565,7 +1472,7 @@ export function LiveClassroomRoom() {
         <div className="live-reconnect-banner" role="status">
           <span>
             {iceProvider === 'stun-only'
-              ? 'Koneksi audio/video terganggu (NAT/Wi-Fi). Whiteboard & Soal tetap tersinkron lewat Cloud — coba klik "Hubungkan Ulang" atau aktifkan Mode Audio Saja.'
+              ? 'Koneksi audio/video terganggu (NAT/Wi-Fi). Whiteboard & Soal tetap tersinkron lewat Cloud — coba klik "Hubungkan Ulang" atau matikan kamera sementara.'
               : 'Koneksi audio/video sedang menyambung ulang otomatis. Whiteboard & Soal tetap tersinkron lewat Cloud.'}
           </span>
         </div>
@@ -1750,19 +1657,12 @@ export function LiveClassroomRoom() {
               ))}
             </select>
           </label>
-          <label>
-            <span>Mode Kuota &amp; Kualitas Video</span>
-            <select
-              value={qualityMode}
-              onChange={(e) => handleQualityChange(e.target.value)}
-            >
-              {Object.values(LIVE_QUALITY_PRESETS).map((preset) => (
-                <option key={preset.id} value={preset.id}>
-                  {preset.label} ({preset.estLabel})
-                </option>
-              ))}
-            </select>
-          </label>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', fontSize: '0.74rem', color: '#94A3B8' }}>
+            <span>Kuota Sesi (Otomatis Hemat):</span>
+            <strong style={{ color: '#E2E8F0' }}>
+              {formatDataBytes(netStats.totalBytes)} · {formatKbps(netStats.totalKbps)}
+            </strong>
+          </div>
           <button
             type="button"
             className="live-top-btn"

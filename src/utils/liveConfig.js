@@ -29,7 +29,7 @@ export const LIVE_QUALITY_PRESETS = {
     audioBitrate: 24000,
     capture: { width: 640, height: 360, frameRate: 15 },
     thumb: { maxBitrate: 150000, maxFramerate: 12, scaleResolutionDownBy: 2 },
-    stage: { maxBitrate: 280000, maxFramerate: 15, scaleResolutionDownBy: 1.5 },
+    stage: { maxBitrate: 450000, maxFramerate: 20, scaleResolutionDownBy: 1 },
     screen: { maxBitrate: 450000, maxFramerate: 8 }
   },
   standard: {
