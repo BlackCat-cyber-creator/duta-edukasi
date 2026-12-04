@@ -122,7 +122,7 @@ export async function checkCloudflareTurnMonthlyUsage(
         accounts(filter: { accountTag: $accountTag }) {
           callsTurnUsageAdaptiveGroups(
             limit: 1000
-            filter: { datetime_geq: "${startIso}", datetime_lte: "${endIso}" }
+            filter: { datetime_geq: "${startIso}", datetime_leq: "${endIso}" }
           ) {
             sum { egressBytes }
           }

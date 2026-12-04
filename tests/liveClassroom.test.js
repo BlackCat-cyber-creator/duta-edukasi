@@ -365,8 +365,10 @@ describe('API /api/turn-credentials & Resolusi ICE', () => {
 
     resetTurnUsageCache();
     let turnApiCalledWhenOver = false;
-    const overLimitFetch = async (url) => {
+    let gqlBody = '';
+    const overLimitFetch = async (url, init) => {
       if (String(url).includes('/graphql')) {
+        gqlBody = String(init?.body || '');
         return {
           ok: true,
           json: async () => ({
@@ -391,6 +393,9 @@ describe('API /api/turn-credentials & Resolusi ICE', () => {
       },
       overLimitFetch
     );
+    expect(gqlBody).toContain('datetime_geq');
+    expect(gqlBody).toContain('datetime_leq');
+    expect(gqlBody).not.toContain('datetime_lte');
     expect(turnApiCalledWhenOver).toBe(false);
     expect(blockedRes.provider).toBe('stun-only');
     expect(blockedRes.limitReached).toBe(true);
