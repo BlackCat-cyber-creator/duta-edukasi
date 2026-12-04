@@ -899,7 +899,12 @@ export class LiveRtcSession {
         this.lastStudentJoinedAt = room.studentJoinedAt;
         if (!isInitial || !room.offer) {
           const nextEpoch = Math.max(this.currentEpoch + 1, Number(room.callEpoch || 1) + 1);
-          await this.startTeacherCall({ epoch: nextEpoch, iceRestart: true }).catch((err) =>
+          if (!isInitial && (this.wasConnectedOnce || !this.dc || this.dc.readyState !== 'open')) {
+            this.forceRelay = false;
+            this.consecutiveFailures = 0;
+            await this.rebuildPeerConnection({ iceTransportPolicy: 'all' });
+          }
+          await this.startTeacherCall({ epoch: nextEpoch, iceRestart: false }).catch((err) =>
             this.onError(err?.message || 'Gagal memulai ulang koneksi.')
           );
           return;

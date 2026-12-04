@@ -811,4 +811,80 @@ describe('Duta Live v2: Hemat Kuota, SDP Opus DTX, ICE Epoch Recovery & Whiteboa
       globalThis.MediaStream = origStream;
     }
   });
+
+  it('teacher membuat ulang PeerConnection dan DataChannel saat murid bergabung ulang', async () => {
+    const origPC = globalThis.RTCPeerConnection;
+    const origStream = globalThis.MediaStream;
+
+    let pcCount = 0;
+    let dcCount = 0;
+
+    globalThis.MediaStream = class {
+      constructor(tracks = []) {
+        this.tracks = [...tracks];
+      }
+      getTracks() {
+        return this.tracks;
+      }
+      getVideoTracks() {
+        return this.tracks.filter((t) => t.kind === 'video');
+      }
+      getAudioTracks() {
+        return this.tracks.filter((t) => t.kind === 'audio');
+      }
+    };
+    globalThis.RTCPeerConnection = class {
+      constructor() {
+        pcCount += 1;
+        this.signalingState = 'stable';
+      }
+      addTransceiver() {
+        return { sender: { replaceTrack: async () => {}, getParameters: () => ({ encodings: [{}] }), setParameters: async () => {} } };
+      }
+      createDataChannel() {
+        dcCount += 1;
+        return { readyState: 'open', close() {} };
+      }
+      async createOffer() {
+        return { type: 'offer', sdp: 'v=0' };
+      }
+      async setLocalDescription() {}
+      close() {}
+    };
+
+    try {
+      const session = new LiveRtcSession({
+        roomId: 'live-rejoin-test',
+        role: 'teacher',
+        localStream: new globalThis.MediaStream([]),
+        initialStudentJoinedAt: '2026-12-05T05:00:00Z'
+      });
+      session.dc = { readyState: 'closed', close() {} };
+      session.wasConnectedOnce = true;
+
+      let startOpts = null;
+      session.startTeacherCall = async (opts) => {
+        startOpts = opts;
+      };
+
+      await session.handleRoomSnapshot({
+        callEpoch: 1,
+        offer: { sdp: 'v=0', epoch: 1 },
+        studentJoinedAt: '2026-12-05T05:15:00Z'
+      });
+
+      expect(pcCount).toBe(2);
+      expect(dcCount).toBe(2);
+      expect(startOpts?.epoch).toBe(2);
+      expect(startOpts?.iceRestart).toBe(false);
+
+      const roomSrc = fs.readFileSync(path.join(ROOT, 'src/components/live/LiveClassroomRoom.jsx'), 'utf8');
+      expect(roomSrc).toContain("senderRole: isTeacher ? 'teacher' : 'student'");
+
+      session.destroy();
+    } finally {
+      globalThis.RTCPeerConnection = origPC;
+      globalThis.MediaStream = origStream;
+    }
+  });
 });
