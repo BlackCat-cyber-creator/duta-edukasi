@@ -972,6 +972,9 @@ export function LiveClassroomRoom() {
         localStreamRef.current.removeTrack(t);
         t.stop();
       });
+      if (prejoinVideoRef.current) {
+        prejoinVideoRef.current.srcObject = null;
+      }
       setLocalMediaRev((v) => v + 1);
     }
   }, [camOn, ensureTrack]);
@@ -1209,12 +1212,20 @@ export function LiveClassroomRoom() {
         <div className="live-prejoin-card">
           <div>
             <div className="live-prejoin-preview">
-              <video ref={prejoinVideoRef} autoPlay playsInline muted className="live-mirrored" />
+              <video
+                ref={prejoinVideoRef}
+                autoPlay
+                playsInline
+                muted
+                className="live-mirrored"
+                style={{ visibility: camOn ? 'visible' : 'hidden' }}
+              />
               {!camOn && (
                 <div
                   style={{
                     position: 'absolute',
                     inset: 0,
+                    background: '#1E293B',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -1523,6 +1534,7 @@ export function LiveClassroomRoom() {
                   playsInline
                   muted
                   className={screenSharing ? '' : 'live-mirrored'}
+                  style={{ visibility: camOn || screenSharing ? 'visible' : 'hidden' }}
                 />
                 <span className="live-video-card-label">
                   {screenSharing ? 'Layar Anda' : 'Anda'}
@@ -1543,6 +1555,9 @@ export function LiveClassroomRoom() {
                 title="Klik untuk perbesar video/layar"
               >
                 <video ref={dockRemoteVideoRef} autoPlay playsInline muted />
+                {!remoteMedia.camOn && !remoteMedia.screenSharing && (
+                  <div style={{ position: 'absolute', inset: 0, background: '#1E293B' }} />
+                )}
                 <span className="live-video-card-label">
                   {remoteMedia.micOn && remoteMedia.hasAudioTrack !== false ? (
                     <Mic size={11} style={{ color: '#4ADE80' }} />
@@ -1560,6 +1575,7 @@ export function LiveClassroomRoom() {
                   playsInline
                   muted
                   className={screenSharing ? '' : 'live-mirrored'}
+                  style={{ visibility: camOn || screenSharing ? 'visible' : 'hidden' }}
                 />
                 <span className="live-video-card-label">
                   {micOn ? (
