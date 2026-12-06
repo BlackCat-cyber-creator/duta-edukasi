@@ -26,7 +26,7 @@ export const LIVE_QUALITY_PRESETS = {
     shortLabel: 'Hemat',
     estLabel: '~90 MB/jam',
     videoEnabled: true,
-    audioBitrate: 18000,
+    audioBitrate: 24000,
     capture: { width: 480, height: 270, frameRate: 15 },
     thumb: { maxBitrate: 95000, maxFramerate: 10, scaleResolutionDownBy: 1.5 },
     stage: { maxBitrate: 360000, maxFramerate: 18, scaleResolutionDownBy: 1 },

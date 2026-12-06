@@ -32,7 +32,7 @@ export function optimizeSdpForLowBandwidth(sdp, { audioMaxBitrate = 24000 } = {}
   const desiredParams = {
     minptime: '10',
     useinbandfec: '1',
-    usedtx: '1',
+    usedtx: '0',
     stereo: '0',
     'sprop-stereo': '0',
     maxaveragebitrate: String(Math.max(12000, Number(audioMaxBitrate) || 24000))
@@ -312,6 +312,7 @@ export class LiveRtcSession {
     onDataChannelState,
     onReconnected,
     onIceRefreshNeeded,
+    onLocalTrackEnded,
     onError
   }) {
     this.roomId = roomId;
@@ -328,6 +329,7 @@ export class LiveRtcSession {
     this.onDataChannelState = onDataChannelState || (() => {});
     this.onReconnected = onReconnected || (() => {});
     this.onIceRefreshNeeded = typeof onIceRefreshNeeded === 'function' ? onIceRefreshNeeded : null;
+    this.onLocalTrackEnded = typeof onLocalTrackEnded === 'function' ? onLocalTrackEnded : null;
     this.onError = onError || (() => {});
 
     this.pc = null;
@@ -336,9 +338,11 @@ export class LiveRtcSession {
     this.videoSender = null;
     this.cameraTrack = this.localStream.getVideoTracks()[0] || null;
     this.audioTrack = this.localStream.getAudioTracks()[0] || null;
+    this.bindAudioTrackMonitor(this.audioTrack);
     if (this.cameraTrack && 'contentHint' in this.cameraTrack) {
       this.cameraTrack.contentHint = 'motion';
     }
+    this.iceFetchedAt = Date.now();
     this.screenStream = null;
     this.remoteStream = new MediaStream();
     this.remoteStreamRev = 0;
@@ -398,6 +402,37 @@ export class LiveRtcSession {
     }
 
     this.initPeerConnection();
+  }
+
+  bindAudioTrackMonitor(track) {
+    if (!track || track.kind !== 'audio') return;
+    track.onended = () => {
+      if (this.destroyed) return;
+      if (this.audioTrack === track) {
+        this.onLocalTrackEnded?.('audio');
+      }
+    };
+  }
+
+  async refreshIceServersIfNeeded(force = false) {
+    if (this.destroyed || !this.onIceRefreshNeeded) return;
+    const iceAgeMs = Date.now() - (this.iceFetchedAt || 0);
+    if (!force && iceAgeMs < 45 * 60 * 1000) return;
+    try {
+      const fresh = await this.onIceRefreshNeeded();
+      if (Array.isArray(fresh) && fresh.length > 0) {
+        this.iceServers = fresh;
+        this.iceFetchedAt = Date.now();
+        if (this.pc?.setConfiguration) {
+          this.pc.setConfiguration({
+            iceServers: this.iceServers,
+            ...(this.forceRelay ? { iceTransportPolicy: 'relay' } : {})
+          });
+        }
+      }
+    } catch {
+      // Abaikan jika refresh ICE gagal
+    }
   }
 
   hasTurnServers() {
@@ -476,13 +511,11 @@ export class LiveRtcSession {
     this.pc.ontrack = (event) => {
       const track = event.track;
       if (!track) return;
-      const existing = this.remoteStream.getTracks().find((t) => t.kind === track.kind);
-      if (existing && existing.id !== track.id) {
-        this.remoteStream.removeTrack(existing);
-      }
-      if (!this.remoteStream.getTracks().some((t) => t.id === track.id)) {
-        this.remoteStream.addTrack(track);
-      }
+      const nextTracks = this.remoteStream
+        .getTracks()
+        .filter((t) => t.kind !== track.kind && t.id !== track.id && t.readyState !== 'ended');
+      nextTracks.push(track);
+      this.remoteStream = new MediaStream(nextTracks);
       track.onunmute = emitRemoteStream;
       emitRemoteStream();
     };
@@ -850,22 +883,7 @@ export class LiveRtcSession {
         await this.rebuildPeerConnection({ iceTransportPolicy: 'all' });
       }
     }
-    if (forceFreshTurn && this.onIceRefreshNeeded) {
-      try {
-        const fresh = await this.onIceRefreshNeeded();
-        if (Array.isArray(fresh) && fresh.length > 0) {
-          this.iceServers = fresh;
-          if (this.pc.setConfiguration) {
-            this.pc.setConfiguration({
-              iceServers: this.iceServers,
-              ...(this.forceRelay ? { iceTransportPolicy: 'relay' } : {})
-            });
-          }
-        }
-      } catch {
-        // Abaikan jika refresh ICE gagal
-      }
-    }
+    await this.refreshIceServersIfNeeded(forceFreshTurn);
 
     if (this.role === 'teacher') {
       const nextEpoch = this.currentEpoch + 1;
@@ -898,6 +916,7 @@ export class LiveRtcSession {
         const isInitial = this.lastStudentJoinedAt === null;
         this.lastStudentJoinedAt = room.studentJoinedAt;
         if (!isInitial || !room.offer) {
+          await this.refreshIceServersIfNeeded(false);
           const nextEpoch = Math.max(this.currentEpoch + 1, Number(room.callEpoch || 1) + 1);
           if (!isInitial && (this.wasConnectedOnce || !this.dc || this.dc.readyState !== 'open')) {
             this.forceRelay = false;
@@ -915,6 +934,7 @@ export class LiveRtcSession {
         const isInitialReconnect = this.lastStudentReconnectAt === null && !this.wasConnectedOnce;
         this.lastStudentReconnectAt = room.studentReconnectAt;
         if (!isInitialReconnect) {
+          await this.refreshIceServersIfNeeded(false);
           const nextEpoch = Math.max(this.currentEpoch + 1, Number(room.callEpoch || 1) + 1);
           await this.startTeacherCall({ epoch: nextEpoch, iceRestart: true }).catch((err) =>
             this.onError(err?.message || 'Gagal menyambung ulang koneksi.')
@@ -1051,10 +1071,12 @@ export class LiveRtcSession {
       this.sendData({ type: 'media-state', camOn: true });
     } else if (track.kind === 'audio') {
       if (this.audioTrack && this.audioTrack !== track) {
+        this.audioTrack.onended = null;
         this.localStream.removeTrack(this.audioTrack);
         this.audioTrack.stop?.();
       }
       this.audioTrack = track;
+      this.bindAudioTrackMonitor(track);
       if (!this.localStream.getTracks().includes(track)) this.localStream.addTrack(track);
       if (this.audioSender) {
         this.audioSender.setStreams?.(this.localStream);
@@ -1297,10 +1319,12 @@ export class LiveRtcSession {
         const wasEnabled = this.audioTrack ? this.audioTrack.enabled : true;
         newAudio.enabled = wasEnabled;
         if (this.audioTrack) {
+          this.audioTrack.onended = null;
           this.localStream.removeTrack(this.audioTrack);
           this.audioTrack.stop();
         }
         this.audioTrack = newAudio;
+        this.bindAudioTrackMonitor(newAudio);
         this.localStream.addTrack(newAudio);
         if (this.audioSender) {
           this.audioSender.setStreams?.(this.localStream);
@@ -1405,6 +1429,9 @@ export class LiveRtcSession {
 
   destroy() {
     this.destroyed = true;
+    if (this.audioTrack) {
+      this.audioTrack.onended = null;
+    }
     if (this.disconnectTimer) {
       clearTimeout(this.disconnectTimer);
       this.disconnectTimer = null;

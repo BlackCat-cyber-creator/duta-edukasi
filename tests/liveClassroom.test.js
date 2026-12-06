@@ -289,17 +289,22 @@ describe('API /api/turn-credentials & Resolusi ICE', () => {
     expect(res.iceServers).toEqual(DEFAULT_ICE_SERVERS);
   });
 
-  it('memanggil Cloudflare Realtime TURN jika token tersedia', async () => {
-    const mockFetch = async () => ({
-      ok: true,
-      json: async () => ({
-        iceServers: [{ urls: ['turn:turn.cloudflare.com:3478'], username: 'u', credential: 'p' }]
-      })
-    });
+  it('memanggil Cloudflare Realtime TURN dengan TTL 14400 detik jika token tersedia', async () => {
+    let cfPostBody = '';
+    const mockFetch = async (_url, init) => {
+      cfPostBody = String(init?.body || '');
+      return {
+        ok: true,
+        json: async () => ({
+          iceServers: [{ urls: ['turn:turn.cloudflare.com:3478'], username: 'u', credential: 'p' }]
+        })
+      };
+    };
     const res = await resolveIceServers(
       { CLOUDFLARE_TURN_TOKEN_ID: 'tid', CLOUDFLARE_TURN_API_TOKEN: 'tok' },
       mockFetch
     );
+    expect(cfPostBody).toContain('"ttl":14400');
     expect(res.provider).toBe('cloudflare-turn');
     expect(res.iceServers[0].username).toBe('u');
     expect(res.iceServers.length).toBeGreaterThan(DEFAULT_ICE_SERVERS.length);
@@ -566,7 +571,7 @@ describe('Duta Live v2: Hemat Kuota, SDP Opus DTX, ICE Epoch Recovery & Whiteboa
     expect(state.pages[0].map((s) => s.id)).toEqual(['s2']);
   });
 
-  it('optimizeSdpForLowBandwidth mengaktifkan Opus DTX, FEC, mono, dan maxaveragebitrate', () => {
+  it('optimizeSdpForLowBandwidth menjaga Opus kontinu (usedtx=0), FEC, mono, dan maxaveragebitrate', () => {
     const rawSdp = [
       'v=0',
       'm=audio 9 UDP/TLS/RTP/SAVPF 111',
@@ -577,7 +582,7 @@ describe('Duta Live v2: Hemat Kuota, SDP Opus DTX, ICE Epoch Recovery & Whiteboa
 
     const opt = optimizeSdpForLowBandwidth(rawSdp, { audioMaxBitrate: 24000 });
     expect(opt).toContain('a=fmtp:111 ');
-    expect(opt).toContain('usedtx=1');
+    expect(opt).toContain('usedtx=0');
     expect(opt).toContain('useinbandfec=1');
     expect(opt).toContain('stereo=0');
     expect(opt).toContain('maxaveragebitrate=24000');
@@ -746,7 +751,7 @@ describe('Duta Live v2: Hemat Kuota, SDP Opus DTX, ICE Epoch Recovery & Whiteboa
 
   it('tidak memutus P2P sehat saat navigator.connection berubah dan tetap menerapkan maxBitrate meski degradationPreference ditolak', async () => {
     expect(LIVE_QUALITY_PRESETS.saver.thumb.maxBitrate).toBeLessThanOrEqual(100000);
-    expect(LIVE_QUALITY_PRESETS.saver.audioBitrate).toBeLessThanOrEqual(20000);
+    expect(LIVE_QUALITY_PRESETS.saver.audioBitrate).toBe(24000);
 
     const origPC = globalThis.RTCPeerConnection;
     const origStream = globalThis.MediaStream;
@@ -886,5 +891,117 @@ describe('Duta Live v2: Hemat Kuota, SDP Opus DTX, ICE Epoch Recovery & Whiteboa
       globalThis.RTCPeerConnection = origPC;
       globalThis.MediaStream = origStream;
     }
+  });
+
+  it('menjaga ketahanan audio sesi >1 jam: MediaStream baru pada ontrack, deteksi mic mati, auto-refresh TURN >=45 menit, dan bebas AudioContext remote', async () => {
+    const origPC = globalThis.RTCPeerConnection;
+    const origStream = globalThis.MediaStream;
+
+    globalThis.MediaStream = class {
+      constructor(tracks = []) {
+        this.tracks = [...tracks];
+      }
+      getTracks() {
+        return this.tracks;
+      }
+      getVideoTracks() {
+        return this.tracks.filter((t) => t.kind === 'video');
+      }
+      getAudioTracks() {
+        return this.tracks.filter((t) => t.kind === 'audio');
+      }
+      addTrack(t) {
+        this.tracks.push(t);
+      }
+      removeTrack(t) {
+        this.tracks = this.tracks.filter((x) => x !== t);
+      }
+    };
+
+    const setConfigs = [];
+    globalThis.RTCPeerConnection = class {
+      constructor() {
+        this.signalingState = 'stable';
+      }
+      addTransceiver() {
+        return {
+          sender: {
+            setStreams() {},
+            replaceTrack: async () => {},
+            getParameters: () => ({ encodings: [{}] }),
+            setParameters: async () => {}
+          }
+        };
+      }
+      createDataChannel() {
+        return { readyState: 'open', close() {} };
+      }
+      setConfiguration(cfg) {
+        setConfigs.push(cfg);
+      }
+      async createOffer() {
+        return { type: 'offer', sdp: 'v=0' };
+      }
+      async setLocalDescription() {}
+      close() {}
+    };
+
+    try {
+      const emittedStreams = [];
+      let endedAudioCalls = 0;
+      let iceRefreshCalls = 0;
+
+      const mic1 = { kind: 'audio', id: 'mic-1', enabled: true, readyState: 'live', stop() {} };
+      const mic2 = { kind: 'audio', id: 'mic-2', enabled: true, readyState: 'live', stop() {} };
+
+      const session = new LiveRtcSession({
+        roomId: 'live-long-audio-test',
+        role: 'student',
+        localStream: new globalThis.MediaStream([mic1]),
+        onRemoteStream: (stream) => emittedStreams.push(stream),
+        onLocalTrackEnded: (kind) => {
+          if (kind === 'audio') endedAudioCalls += 1;
+        },
+        onIceRefreshNeeded: async () => {
+          iceRefreshCalls += 1;
+          return [{ urls: ['turn:turn.cloudflare.com:3478'], username: 'fresh-u', credential: 'fresh-p' }];
+        }
+      });
+
+      // 1. ontrack replacement harus memancarkan referensi MediaStream baru agar <audio> rebind bersih
+      session.pc.ontrack({ track: { kind: 'audio', id: 'rem-aud-1', readyState: 'live' } });
+      session.pc.ontrack({ track: { kind: 'audio', id: 'rem-aud-2', readyState: 'live' } });
+      expect(emittedStreams.length).toBe(2);
+      expect(emittedStreams[0]).not.toBe(emittedStreams[1]);
+      expect(emittedStreams[1].getAudioTracks().map((t) => t.id)).toEqual(['rem-aud-2']);
+
+      // 2. mic1 mati mendadak memicu onLocalTrackEnded, tetapi penggantian via attachTrack tidak memicunya
+      mic1.onended();
+      expect(endedAudioCalls).toBe(1);
+      await session.attachTrack(mic2);
+      mic1.onended?.();
+      expect(endedAudioCalls).toBe(1);
+      mic2.onended();
+      expect(endedAudioCalls).toBe(2);
+
+      // 3. restartIce({ forceFreshTurn: false }) tetap me-refresh TURN otomatis jika usia kredensial >= 45 menit
+      const oldTs = Date.now() - 46 * 60 * 1000;
+      session.iceFetchedAt = oldTs;
+      session.role = 'teacher';
+      session.startTeacherCall = async () => {};
+      await session.restartIce({ forceFreshTurn: false });
+      expect(iceRefreshCalls).toBe(1);
+      expect(setConfigs.at(-1)?.iceServers?.[0]?.username).toBe('fresh-u');
+      expect(session.iceFetchedAt).toBeGreaterThan(oldTs);
+
+      session.destroy();
+    } finally {
+      globalThis.RTCPeerConnection = origPC;
+      globalThis.MediaStream = origStream;
+    }
+
+    const roomSrc = fs.readFileSync(path.join(ROOT, 'src/components/live/LiveClassroomRoom.jsx'), 'utf8');
+    expect(roomSrc).not.toContain('analyserRemoteAudio');
+    expect(roomSrc).toContain('auth.getIdToken(true)');
   });
 });

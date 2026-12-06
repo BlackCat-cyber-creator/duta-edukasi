@@ -202,7 +202,7 @@ export async function resolveIceServers(env = process.env, fetchImpl = fetch, cu
     try {
       const cleanCustomId = String(customIdentifier || '').trim().slice(0, 64);
       const cfBody = {
-        ttl: 7200,
+        ttl: 14400,
         ...(cleanCustomId ? { customIdentifier: cleanCustomId } : {})
       };
       const cfRes = await fetchImpl(

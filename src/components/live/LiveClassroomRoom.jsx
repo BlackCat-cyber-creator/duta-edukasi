@@ -297,9 +297,7 @@ export function LiveClassroomRoom() {
   const [remoteMedia, setRemoteMedia] = useState({ micOn: true, camOn: true, screenSharing: false, hasAudioTrack: true });
   const [audioPlayBlocked, setAudioPlayBlocked] = useState(false);
   const [localStreamState, setLocalStreamState] = useState(null);
-  const [remoteStreamState, setRemoteStreamState] = useState(null);
   const [localMediaRev, setLocalMediaRev] = useState(0);
-  const [remoteMediaRev, setRemoteMediaRev] = useState(0);
   const [statsLevels, setStatsLevels] = useState({ local: 0, remote: 0 });
 
   const [workspaceMode, setWorkspaceMode] = useState('soal'); // 'soal' | 'whiteboard' | 'video'
@@ -328,6 +326,12 @@ export function LiveClassroomRoom() {
   const screenSharingRef = useRef(screenSharing);
   const workspaceModeRef = useRef(workspaceMode);
   const allowStudentDrawRef = useRef(allowStudentDraw);
+  const dcOpenRef = useRef(false);
+  const selectedMicIdRef = useRef(selectedMicId);
+  const audioRecoveringRef = useRef(false);
+  const lastAudioRecoveryAtRef = useRef(0);
+  const lastPersistedMediaSigRef = useRef('');
+  const recoverLocalAudioRef = useRef(null);
 
   const [clientId] = useState(() => `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`);
   const clientIdRef = useRef(clientId);
@@ -379,6 +383,14 @@ export function LiveClassroomRoom() {
   useEffect(() => {
     allowStudentDrawRef.current = allowStudentDraw;
   }, [allowStudentDraw]);
+
+  useEffect(() => {
+    dcOpenRef.current = dcOpen;
+  }, [dcOpen]);
+
+  useEffect(() => {
+    selectedMicIdRef.current = selectedMicId;
+  }, [selectedMicId]);
 
   const roomLoading = Boolean(auth.isAuthenticated && roomId && loadedRoomKey !== roomId);
 
@@ -457,15 +469,29 @@ export function LiveClassroomRoom() {
     (op, { immediate = false } = {}) => {
       if (!op || !roomId) return;
       pendingSyncOpsRef.current.push(op);
-      if (immediate || pendingSyncOpsRef.current.length >= 8) {
+      const p2pReady = dcOpenRef.current;
+      const maxBatch = p2pReady ? 25 : 10;
+      const delayMs = p2pReady ? 2500 : 500;
+      if (immediate || pendingSyncOpsRef.current.length >= maxBatch) {
         flushSyncOps();
         return;
       }
       if (!syncFlushTimerRef.current) {
-        syncFlushTimerRef.current = setTimeout(flushSyncOps, 320);
+        syncFlushTimerRef.current = setTimeout(flushSyncOps, delayMs);
       }
     },
     [roomId, flushSyncOps]
+  );
+
+  const persistMediaStateIfChanged = useCallback(
+    (payload) => {
+      if (!payload) return;
+      const sig = `${payload.micOn}|${payload.camOn}|${payload.screenSharing}|${payload.hasAudioTrack}`;
+      if (sig === lastPersistedMediaSigRef.current) return;
+      lastPersistedMediaSigRef.current = sig;
+      queuePersistSyncOp(payload, { immediate: true });
+    },
+    [queuePersistSyncOp]
   );
 
   // Subscribe syncEvents Firestore agar whiteboard, coretan soal, dan chat selalu tersinkron meski P2P putus
@@ -518,12 +544,9 @@ export function LiveClassroomRoom() {
     };
   }, [joined, isAuthorized, isRoomEnded, roomId, isTeacher]);
 
-  const analyserLocalAudio = useAudioLevel(localStreamState, !isRoomEnded, micOn, localMediaRev);
-  const analyserRemoteAudio = useAudioLevel(remoteStreamState, joined, remoteMedia.micOn, remoteMediaRev);
-  const localAudioLevel = micOn ? Math.max(analyserLocalAudio, joined ? statsLevels.local : 0) : 0;
-  const remoteAudioLevel = remoteMedia.micOn
-    ? Math.max(analyserRemoteAudio, joined ? statsLevels.remote : 0)
-    : 0;
+  const analyserLocalAudio = useAudioLevel(localStreamState, !joined && !isRoomEnded, micOn, localMediaRev);
+  const localAudioLevel = micOn ? (joined ? statsLevels.local : analyserLocalAudio) : 0;
+  const remoteAudioLevel = remoteMedia.micOn && joined ? statsLevels.remote : 0;
 
   useEffect(() => {
     if (!joined) return undefined;
@@ -543,6 +566,27 @@ export function LiveClassroomRoom() {
           videoHeight: s.videoHeight,
           videoFps: s.videoFps
         });
+        if (
+          micOnRef.current &&
+          !localStreamRef.current?.getAudioTracks?.().some((t) => t.readyState === 'live')
+        ) {
+          recoverLocalAudioRef.current?.();
+        }
+        const audioEl = remoteAudioRef.current;
+        const remStream = remoteStreamRef.current;
+        if (audioEl && remStream?.getAudioTracks?.().some((t) => t.readyState === 'live')) {
+          if (audioEl.srcObject !== remStream) {
+            audioEl.srcObject = remStream;
+          }
+          if (audioEl.paused || audioEl.muted) {
+            audioEl.muted = false;
+            audioEl.volume = 1;
+            const p = audioEl.play?.();
+            if (p && typeof p.then === 'function') {
+              p.then(() => setAudioPlayBlocked(false)).catch(() => setAudioPlayBlocked(true));
+            }
+          }
+        }
       }
     }, 250);
     return () => clearInterval(timer);
@@ -637,6 +681,75 @@ export function LiveClassroomRoom() {
   useEffect(() => {
     if (joined) attachStreams();
   }, [joined, workspaceMode, dockCollapsed, screenSharing, attachStreams]);
+
+  const recoverLocalAudio = useCallback(async () => {
+    if (!joinedRef.current || !micOnRef.current || !sessionRef.current || audioRecoveringRef.current) {
+      return;
+    }
+    if (localStreamRef.current?.getAudioTracks?.().some((t) => t.readyState === 'live')) {
+      return;
+    }
+    const now = Date.now();
+    if (now - lastAudioRecoveryAtRef.current < 4000) return;
+    lastAudioRecoveryAtRef.current = now;
+    audioRecoveringRef.current = true;
+    try {
+      let { track } = await requestSingleTrack('audio', selectedMicIdRef.current, DEFAULT_QUALITY_MODE);
+      if (!track && selectedMicIdRef.current) {
+        ({ track } = await requestSingleTrack('audio', '', DEFAULT_QUALITY_MODE));
+      }
+      if (!track) return;
+      if (!joinedRef.current || !sessionRef.current) {
+        track.stop();
+        return;
+      }
+      track.enabled = micOnRef.current;
+      let target = localStreamRef.current;
+      if (!target) {
+        target = new MediaStream();
+        localStreamRef.current = target;
+      }
+      target.getAudioTracks().forEach((old) => {
+        if (old !== track) {
+          old.onended = null;
+          target.removeTrack(old);
+          old.stop?.();
+        }
+      });
+      target.addTrack(track);
+      setLocalStreamState(target);
+      setLocalMediaRev((v) => v + 1);
+      await sessionRef.current.attachTrack(track);
+      const newDeviceId = track.getSettings?.()?.deviceId;
+      if (newDeviceId) setSelectedMicId(newDeviceId);
+      attachStreams();
+      setMediaWarning('');
+      enumerateMediaDevices().then(setDevices).catch(() => {});
+    } finally {
+      audioRecoveringRef.current = false;
+    }
+  }, [attachStreams]);
+
+  useEffect(() => {
+    recoverLocalAudioRef.current = recoverLocalAudio;
+  }, [recoverLocalAudio]);
+
+  useEffect(() => {
+    if (!joined || typeof navigator === 'undefined' || !navigator.mediaDevices?.addEventListener) {
+      return undefined;
+    }
+    const handleDeviceChange = () => {
+      enumerateMediaDevices().then(setDevices).catch(() => {});
+      if (
+        micOnRef.current &&
+        !localStreamRef.current?.getAudioTracks?.().some((t) => t.readyState === 'live')
+      ) {
+        recoverLocalAudioRef.current?.();
+      }
+    };
+    navigator.mediaDevices.addEventListener('devicechange', handleDeviceChange);
+    return () => navigator.mediaDevices.removeEventListener('devicechange', handleDeviceChange);
+  }, [joined]);
 
   // Timer durasi sesi
   useEffect(() => {
@@ -775,17 +888,20 @@ export function LiveClassroomRoom() {
         initialStudentJoinedAt: roomRef.current?.studentJoinedAt || null,
         initialStudentReconnectAt: roomRef.current?.studentReconnectAt || null,
         qualityMode: DEFAULT_QUALITY_MODE,
-        onRemoteStream: (stream, rev) => {
+        onRemoteStream: (stream) => {
           remoteStreamRef.current = stream;
-          setRemoteStreamState(stream);
-          setRemoteMediaRev(rev || ((v) => v + 1));
           attachStreams();
+        },
+        onLocalTrackEnded: (kind) => {
+          if (kind === 'audio') {
+            recoverLocalAudioRef.current?.();
+          }
         },
         onConnectionState: (state) => {
           setConnState(state);
         },
         onIceRefreshNeeded: async () => {
-          const fresh = await fetchIceConfiguration(auth.getIdToken, room.id);
+          const fresh = await fetchIceConfiguration(() => auth.getIdToken(true), room.id);
           setIceProvider(fresh.provider);
           return fresh.iceServers;
         },
@@ -800,7 +916,7 @@ export function LiveClassroomRoom() {
             hasAudioTrack: hasAudioNow
           };
           session.sendData(payload);
-          queuePersistSyncOp(payload, { immediate: true });
+          persistMediaStateIfChanged(payload);
           session.sendData({ type: 'video-demand', level: localVideoDemandRef.current });
           if (isTeacher) {
             session.sendData({ type: 'wb-permission', allowStudentDraw: allowStudentDrawRef.current });
@@ -811,7 +927,11 @@ export function LiveClassroomRoom() {
         },
         onDataChannelState: (state) => {
           const open = state === 'open';
+          dcOpenRef.current = open;
           setDcOpen(open);
+          if (!open && pendingSyncOpsRef.current.length > 0) {
+            flushSyncOps();
+          }
           if (open) {
             const hasAudioNow = Boolean(localStreamRef.current?.getAudioTracks().some((t) => t.readyState === 'live'));
             const payload = {
@@ -823,7 +943,7 @@ export function LiveClassroomRoom() {
               hasAudioTrack: hasAudioNow
             };
             session.sendData(payload);
-            queuePersistSyncOp(payload, { immediate: true });
+            persistMediaStateIfChanged(payload);
             session.sendData({ type: 'video-demand', level: localVideoDemandRef.current });
             if (isTeacher) {
               session.sendData({ type: 'wb-permission', allowStudentDraw: allowStudentDrawRef.current });
@@ -888,17 +1008,14 @@ export function LiveClassroomRoom() {
       micOnRef.current = effectiveMicOn;
       camOnRef.current = effectiveCamOn;
       setJoined(true);
-      queuePersistSyncOp(
-        {
-          type: 'media-state',
-          senderRole: isTeacher ? 'teacher' : 'student',
-          micOn: effectiveMicOn,
-          camOn: effectiveCamOn,
-          screenSharing: screenSharingRef.current,
-          hasAudioTrack: Boolean(finalHasAudio)
-        },
-        { immediate: true }
-      );
+      persistMediaStateIfChanged({
+        type: 'media-state',
+        senderRole: isTeacher ? 'teacher' : 'student',
+        micOn: effectiveMicOn,
+        camOn: effectiveCamOn,
+        screenSharing: screenSharingRef.current,
+        hasAudioTrack: Boolean(finalHasAudio)
+      });
 
       if (isTeacher) {
         const latestRoom = roomRef.current || room;
