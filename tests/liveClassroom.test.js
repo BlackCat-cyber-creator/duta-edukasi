@@ -520,6 +520,14 @@ describe('Isolasi Publik, Keamanan & SEO /kelas', () => {
       expect(sitemap).not.toMatch(/\/kelas(?:<\/loc>|\/)/);
     }
   });
+
+  it('main.jsx menekan auto-reload PWA service worker (onNeedReload) dan melewati registrasi SW di iframe', () => {
+    const mainSrc = fs.readFileSync(path.join(ROOT, 'src/main.jsx'), 'utf8');
+    expect(mainSrc).toContain('onNeedReload');
+    expect(mainSrc).toContain('window.self !== window.top');
+    expect(mainSrc).toContain('vite:preloadError');
+    expect(mainSrc).toContain("pathname.startsWith('/kelas/')");
+  });
 });
 
 describe('Duta Live v2: Hemat Kuota, SDP Opus DTX, ICE Epoch Recovery & Whiteboard Sync', () => {

@@ -64,6 +64,7 @@ Endpoint [`api/turn-credentials.js`](../api/turn-credentials.js) membaca 5 varia
 | `476a9d7` | Sembunyikan `<video>` dan tampilkan latar gelap `#1E293B` solid saat kamera dimatikan (pre-join, dock, PiP, remote). | Frame kamera terakhir sempat membeku di layar atau tampak terang saat kamera dimatikan. |
 | `6badbaa` | Pengajar membangun ulang `RTCPeerConnection` & `DataChannel` saat `studentJoinedAt` berubah; sinkronkan `media-state` (`senderRole`) lewat DataChannel + Cloud; kirim `mode-change` saat DC terbuka. | Ketika guru mematikan mic, layar murid kadang masih menampilkan ikon mic hijau nyala (atau sebaliknya) setelah reconnect/rejoin karena `DataChannel` lama tidak terbangun ulang atau paket status hilang. |
 | `3e04d30` | Hardening audio sesi >1 jam (`usedtx=0`, `24 kbps`, `new MediaStream` di `ontrack`, hapus `AudioContext` remote, auto-recovery mic mati & `<audio>` terjeda, TURN TTL `14400s` + refresh $\ge 45$ menit + `auth.getIdToken(true)`) & batching Firestore 5×–6× lebih hemat. | Pada sesi nyata >1 jam, suara pengajar tiba-tiba tidak terdengar oleh murid, sementara volume tulis Firestore mencapai ~2.7K writes/2 jam karena flush per 320 ms. |
+| `(SW no-reload)` | Matikan `window.location.reload()` otomatis saat Service Worker PWA baru aktif (`onNeedReload() {}` + skip registrasi SW di iframe + guard `/kelas` pada `vite:preloadError`) di [`src/main.jsx`](../src/main.jsx). | Setiap habis deploy baru, pengunjung `/kelas` mengalami auto-refresh mendadak 1× setelah SW baru aktif (melempar dari ruang kelas kembali ke Pre-Join). |
 
 ---
 
@@ -181,6 +182,13 @@ Endpoint [`api/turn-credentials.js`](../api/turn-credentials.js) membaca 5 varia
 
 ---
 
+### ADR-14: Menekan Auto-Reload Service Worker (`onNeedReload() {}`) & Skip Registrasi SW di Iframe
+- **Keputusan:** Di [`src/main.jsx`](../src/main.jsx), `registerSW({ immediate: true, onNeedReload() {} })` wajib menyertakan callback `onNeedReload` kosong dan hanya dipanggil pada top-level window (`window.self === window.top`). Listener `vite:preloadError` juga sengaja melewati rute `/kelas` dan `/kelas/*`.
+- **Kenapa Terlihat Tidak Biasa (Peringatan untuk Reviewer/Model Baru):** Dokumen resmi `vite-plugin-pwa` dengan mode `registerType: 'autoUpdate'` memakai `registerSW({ immediate: true })` tanpa `onNeedReload`.
+- **Bukti Nyata & Alasan Teknis:** Di implementasi internal `vite-plugin-pwa`, ketika `autoUpdate` aktif dan `onNeedReload` tidak diberikan, browser akan langsung mengeksekusi `window.location.reload()` begitu `/sw.js` hasil deploy baru selesai aktivasi (`event.isUpdate || event.isExternal`). Akibatnya, guru atau murid yang sudah membuka `/kelas/:roomId` beberapa detik setelah deploy langsung ter-refresh ke layar Pre-Join secara tiba-tiba. Dengan mengosongkan `onNeedReload`, pembaruan aset tetap terpasang diam-diam di latar belakang (`skipWaiting` + `clientsClaim`) tanpa memutus sesi aktif.
+
+---
+
 ## 5. Invarian Terkunci di Otomasi Test
 
 Suite [`tests/liveClassroom.test.js`](../tests/liveClassroom.test.js) (24 test) bersama [`tests/deployConfig.test.js`](../tests/deployConfig.test.js) memverifikasi secara otomatis sebelum setiap rilis bahwa tidak ada perubahan yang secara tidak sengaja merusak:
@@ -194,6 +202,7 @@ Suite [`tests/liveClassroom.test.js`](../tests/liveClassroom.test.js) (24 test) 
 8. Guru membangun ulang `RTCPeerConnection` & `DataChannel` ketika `studentJoinedAt` berubah, dan `media-state` menyertakan `senderRole`.
 9. [`api/turn-credentials.js`](../api/turn-credentials.js) mengirim `ttl: 14400`, memakai `datetime_leq` (bukan `datetime_lte`), menolak unauthenticated request (`401`), memvalidasi keanggotaan room (`403`), dan memblokir TURN bila pemakaian bulanan mencapai `850 GB`.
 10. [`vercel.json`](../vercel.json), [`public/robots.txt`](../public/robots.txt), [`firestore.rules`](../firestore.rules), dan `dist/sitemap.xml` menjaga privasi & isolasi SEO `/kelas`.
+11. [`src/main.jsx`](../src/main.jsx) menyertakan `onNeedReload`, memeriksa `window.self !== window.top`, dan melindungi `/kelas` dari auto-reload pada `vite:preloadError`.
 
 ---
 
