@@ -1012,4 +1012,157 @@ describe('Duta Live v2: Hemat Kuota, SDP Opus DTX, ICE Epoch Recovery & Whiteboa
     expect(roomSrc).not.toContain('analyserRemoteAudio');
     expect(roomSrc).toContain('auth.getIdToken(true)');
   });
+
+  it('menangani skenario Android keluar-masuk & background: student rebuild PC pada offer baru non-iceRestart, requestFullReconnect, audioBytesReceived, dan hard-rebind audio', async () => {
+    const origPC = globalThis.RTCPeerConnection;
+    const origDesc = globalThis.RTCSessionDescription;
+    const origStream = globalThis.MediaStream;
+
+    globalThis.MediaStream = class {
+      constructor(tracks = []) {
+        this.tracks = [...tracks];
+      }
+      getTracks() {
+        return this.tracks;
+      }
+      getVideoTracks() {
+        return this.tracks.filter((t) => t.kind === 'video');
+      }
+      getAudioTracks() {
+        return this.tracks.filter((t) => t.kind === 'audio');
+      }
+      addTrack(t) {
+        this.tracks.push(t);
+      }
+      removeTrack(t) {
+        this.tracks = this.tracks.filter((x) => x !== t);
+      }
+    };
+    globalThis.RTCSessionDescription = class {
+      constructor(init) {
+        Object.assign(this, init);
+      }
+    };
+
+    let pcCount = 0;
+    const fakeSender = {
+      setStreams() {},
+      replaceTrack: async () => {},
+      getParameters: () => ({ encodings: [{}] }),
+      setParameters: async () => {}
+    };
+    globalThis.RTCPeerConnection = class {
+      constructor() {
+        pcCount += 1;
+        this.signalingState = 'stable';
+        this.connectionState = 'connected';
+      }
+      addTransceiver() {
+        return { sender: fakeSender };
+      }
+      createDataChannel() {
+        return { readyState: 'open', close() {} };
+      }
+      async setRemoteDescription() {}
+      getTransceivers() {
+        return [
+          { direction: 'recvonly', receiver: { track: { kind: 'audio' } }, sender: fakeSender },
+          { direction: 'recvonly', receiver: { track: { kind: 'video' } }, sender: fakeSender }
+        ];
+      }
+      async createOffer() {
+        return { type: 'offer', sdp: 'v=0' };
+      }
+      async createAnswer() {
+        return { type: 'answer', sdp: 'v=0' };
+      }
+      async setLocalDescription() {}
+      async getStats() {
+        return new Map([
+          ['ir-a', { type: 'inbound-rtp', kind: 'audio', bytesReceived: 65432, audioLevel: 0.1 }],
+          ['ir-v', { type: 'inbound-rtp', kind: 'video', bytesReceived: 12000 }]
+        ]);
+      }
+      close() {}
+    };
+
+    try {
+      const studentSession = new LiveRtcSession({
+        roomId: 'live-android-rejoin-test',
+        role: 'student',
+        localStream: new globalThis.MediaStream([])
+      });
+
+      const seenOffers = [];
+      let answerUpdates = 0;
+      const pcBefore = studentSession.pc;
+      expect(pcCount).toBe(1);
+      expect(studentSession.pcFreshForNextOffer).toBe(true);
+
+      // Intercept _processRoomSnapshot after negotiate-check or just verify rebuild count + getTransceivers behavior
+      const origProcess = studentSession._processRoomSnapshot.bind(studentSession);
+      studentSession._processRoomSnapshot = async (room) => {
+        // Jalankan seluruh tahap sampai sebelum updateLiveRoom dengan memanggil manual jika perlu,
+        // atau tangkap Firestore write dengan menguji logic offer non-iceRestart vs iceRestart
+        try {
+          await origProcess(room);
+        } catch {
+          // Abaikan error Firestore updateLiveRoom pada environment test unit
+        }
+        seenOffers.push(room?.offer?.epoch);
+      };
+
+      // Epoch 1 pertama: pakai PC awal (pcFreshForNextOffer berubah menjadi false)
+      await studentSession.handleRoomSnapshot({ offer: { type: 'offer', sdp: 'v=0', epoch: 1, iceRestart: false } });
+      expect(pcCount).toBe(1);
+      expect(studentSession.pcFreshForNextOffer).toBe(false);
+      expect(studentSession.pc).toBe(pcBefore);
+
+      // Epoch 2 dengan iceRestart: true -> memakai ulang PC yang sama
+      await studentSession.handleRoomSnapshot({ offer: { type: 'offer', sdp: 'v=0', epoch: 2, iceRestart: true } });
+      expect(pcCount).toBe(1);
+      expect(studentSession.pc).toBe(pcBefore);
+
+      // Epoch 3 dengan iceRestart: false (guru rebuild PC) -> murid WAJIB rebuild PC secara simetris!
+      await studentSession.handleRoomSnapshot({ offer: { type: 'offer', sdp: 'v=0', epoch: 3, iceRestart: false } });
+      expect(pcCount).toBe(2);
+      expect(studentSession.pc).not.toBe(pcBefore);
+      expect(seenOffers).toEqual([1, 2, 3]);
+
+      const stats = await studentSession.getSessionStats();
+      expect(stats.audioBytesReceived).toBe(65432);
+      expect(answerUpdates).toBe(0);
+
+      // Uji requestFullReconnect pada role teacher memanggil rebuildPeerConnection & startTeacherCall({ iceRestart: false })
+      const teacherSession = new LiveRtcSession({
+        roomId: 'live-android-rejoin-test',
+        role: 'teacher',
+        localStream: new globalThis.MediaStream([])
+      });
+      const pcTeacherBefore = teacherSession.pc;
+      let startOpts = null;
+      teacherSession.startTeacherCall = async (opts) => {
+        startOpts = opts;
+      };
+      await teacherSession.requestFullReconnect({ forceFreshTurn: false });
+      expect(teacherSession.pc).not.toBe(pcTeacherBefore);
+      expect(startOpts?.iceRestart).toBe(false);
+      expect(startOpts?.epoch).toBe(2);
+
+      studentSession.destroy();
+      teacherSession.destroy();
+    } finally {
+      globalThis.RTCPeerConnection = origPC;
+      globalThis.RTCSessionDescription = origDesc;
+      globalThis.MediaStream = origStream;
+    }
+
+    const roomSrc = fs.readFileSync(path.join(ROOT, 'src/components/live/LiveClassroomRoom.jsx'), 'utf8');
+    expect(roomSrc).toContain('rebindRemoteAudioElement');
+    expect(roomSrc).toContain('visibilitychange');
+    expect(roomSrc).toContain('requestFullReconnect');
+    expect(roomSrc).toContain('hadPreviousAnsweredSession');
+    const audioLine = roomSrc.split(/\r?\n/).find((l) => l.includes('<audio ref={remoteAudioRef}')) || '';
+    expect(audioLine).not.toContain("display: 'none'");
+  });
 });

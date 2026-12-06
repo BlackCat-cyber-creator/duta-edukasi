@@ -65,6 +65,7 @@ Endpoint [`api/turn-credentials.js`](../api/turn-credentials.js) membaca 5 varia
 | `6badbaa` | Pengajar membangun ulang `RTCPeerConnection` & `DataChannel` saat `studentJoinedAt` berubah; sinkronkan `media-state` (`senderRole`) lewat DataChannel + Cloud; kirim `mode-change` saat DC terbuka. | Ketika guru mematikan mic, layar murid kadang masih menampilkan ikon mic hijau nyala (atau sebaliknya) setelah reconnect/rejoin karena `DataChannel` lama tidak terbangun ulang atau paket status hilang. |
 | `3e04d30` | Hardening audio sesi >1 jam (`usedtx=0`, `24 kbps`, `new MediaStream` di `ontrack`, hapus `AudioContext` remote, auto-recovery mic mati & `<audio>` terjeda, TURN TTL `14400s` + refresh $\ge 45$ menit + `auth.getIdToken(true)`) & batching Firestore 5×–6× lebih hemat. | Pada sesi nyata >1 jam, suara pengajar tiba-tiba tidak terdengar oleh murid, sementara volume tulis Firestore mencapai ~2.7K writes/2 jam karena flush per 320 ms. |
 | `(SW no-reload)` | Matikan `window.location.reload()` otomatis saat Service Worker PWA baru aktif (`onNeedReload() {}` + skip registrasi SW di iframe + guard `/kelas` pada `vite:preloadError`) di [`src/main.jsx`](../src/main.jsx). | Setiap habis deploy baru, pengunjung `/kelas` mengalami auto-refresh mendadak 1× setelah SW baru aktif (melempar dari ruang kelas kembali ke Pre-Join). |
+| `(Android rejoin audio)` | Rebuild PC simetris di sisi murid saat offer non-ICE-restart datang, antrian snapshot berurutan (`snapshotChain`), skip offer basi saat rejoin, hard-rebind `<audio>` pada foreground `visibilitychange`/`pointerdown` + hapus `display: none`, `requestFullReconnect`, dan watchdog *zombie audio* 8 detik via `audioBytesReceived`. | Di Android, ketika murid keluar-masuk browser atau pindah aplikasi sementara lalu kembali, DTLS/SRTP mismatch atau kehilangan AudioFocus/socket zombie membuat suara guru hilang meski status koneksi tampak hijau. |
 
 ---
 
@@ -189,6 +190,16 @@ Endpoint [`api/turn-credentials.js`](../api/turn-credentials.js) membaca 5 varia
 
 ---
 
+### ADR-15: Pemulihan Audio Android (Rebuild PC Simetris Saat Rejoin, Hard-Rebind `<audio>` di Foreground & Zombie-Audio Watchdog)
+- **Keputusan:**
+  1. Setiap `offer` yang dikirim guru menyertakan `iceRestart: Boolean(iceRestart)`. Murid menserialisasi `handleRoomSnapshot` lewat `snapshotChain` dan **ikut menjalankan `rebuildPeerConnection()`** setiap menerima offer baru `iceRestart: false` setelah PC sebelumnya sudah terpakai (`!this.pcFreshForNextOffer`).
+  2. Saat murid menekan *Gabung* ulang pada room yang sudah punya `studentJoinedAt && answer` (`hadPreviousAnsweredSession`), murid langsung memanggil `announceStudentJoined()` dan **tidak menjawab offer basi dari PC lama guru**, menunggu guru mengirim offer Epoch baru dari PC hasil rebuild.
+  3. Di [`LiveClassroomRoom.jsx`](../src/components/live/LiveClassroomRoom.jsx), `<audio ref={remoteAudioRef} autoPlay playsInline` tidak memakai `display: 'none'` (pakai ukuran 0 px transparan), serta menjalankan `rebindRemoteAudioElement()` (`pause` → `srcObject = null` → `srcObject = remote` → `play()`) saat browser kembali ke foreground (`visibilitychange` / `pageshow` + satu kali di sentuhan pertama `pointerdown`).
+  4. Jika P2P tampak `connected` tetapi `audioBytesReceived` stagnan 4 detik (`rebindRemoteAudioElement`) hingga 8 detik ketika mic lawan aktif dan tab terlihat (*zombie audio*), klien otomatis memanggil `requestFullReconnect()`. Tombol *Hubungkan Ulang* juga memanggil `requestFullReconnect({ forceFreshTurn: true })`.
+- **Bukti Nyata & Alasan Teknis:** Di Android Chrome, keluar sementara ke aplikasi lain sering mencabut AudioFocus serta membekukan sink audio DOM atau mematikan UDP socket tanpa langsung memicu state `failed`; sementara menutup dan membuka ulang tab memicu mismatch DTLS jika murid sempat menjawab offer sesi lama sebelum guru membangun ulang `RTCPeerConnection`.
+
+---
+
 ## 5. Invarian Terkunci di Otomasi Test
 
 Suite [`tests/liveClassroom.test.js`](../tests/liveClassroom.test.js) (24 test) bersama [`tests/deployConfig.test.js`](../tests/deployConfig.test.js) memverifikasi secara otomatis sebelum setiap rilis bahwa tidak ada perubahan yang secara tidak sengaja merusak:
@@ -203,6 +214,7 @@ Suite [`tests/liveClassroom.test.js`](../tests/liveClassroom.test.js) (24 test) 
 9. [`api/turn-credentials.js`](../api/turn-credentials.js) mengirim `ttl: 14400`, memakai `datetime_leq` (bukan `datetime_lte`), menolak unauthenticated request (`401`), memvalidasi keanggotaan room (`403`), dan memblokir TURN bila pemakaian bulanan mencapai `850 GB`.
 10. [`vercel.json`](../vercel.json), [`public/robots.txt`](../public/robots.txt), [`firestore.rules`](../firestore.rules), dan `dist/sitemap.xml` menjaga privasi & isolasi SEO `/kelas`.
 11. [`src/main.jsx`](../src/main.jsx) menyertakan `onNeedReload`, memeriksa `window.self !== window.top`, dan melindungi `/kelas` dari auto-reload pada `vite:preloadError`.
+12. Murid melakukan rebuild `RTCPeerConnection` simetris pada offer non-`iceRestart` berikutnya, `getSessionStats()` melaporkan `audioBytesReceived`, `requestFullReconnect()` membangun ulang koneksi bersih, dan `<audio ref={remoteAudioRef}` di [`LiveClassroomRoom.jsx`](../src/components/live/LiveClassroomRoom.jsx) tidak memakai `display: 'none'` serta memulihkan AudioFocus via `rebindRemoteAudioElement` & `visibilitychange`.
 
 ---
 

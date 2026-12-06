@@ -375,6 +375,8 @@ export class LiveRtcSession {
     this.prevRateSample = null;
     this.lastRateMetrics = { txKbps: 0, rxKbps: 0, packetLossPct: 0 };
     this.chunkChain = Promise.resolve();
+    this.snapshotChain = Promise.resolve();
+    this.pcFreshForNextOffer = true;
 
     this.handleNetworkShift = () => {
       if (this.destroyed || this.networkTimer) return;
@@ -473,6 +475,7 @@ export class LiveRtcSession {
   initPeerConnection({ iceTransportPolicy = 'all' } = {}) {
     this.unsubCandidates();
     this.seenCandidateIds.clear();
+    this.pcFreshForNextOffer = true;
 
     const rtcConfig = {
       iceServers: this.iceServers,
@@ -485,7 +488,10 @@ export class LiveRtcSession {
     this.pc = new RTCPeerConnection(rtcConfig);
 
     if (this.role === 'teacher') {
-      const audioTransceiver = this.pc.addTransceiver('audio', { direction: 'sendrecv' });
+      const hasLiveAudio = Boolean(this.audioTrack && this.audioTrack.readyState === 'live');
+      const audioTransceiver = hasLiveAudio
+        ? this.pc.addTransceiver(this.audioTrack, { direction: 'sendrecv', streams: [this.localStream] })
+        : this.pc.addTransceiver('audio', { direction: 'sendrecv' });
       const videoTransceiver = this.pc.addTransceiver('video', { direction: 'sendrecv' });
       this.applyCodecPreferences(videoTransceiver);
       this.audioSender = audioTransceiver.sender;
@@ -650,6 +656,18 @@ export class LiveRtcSession {
 
   async rebuildPeerConnection({ iceTransportPolicy = 'all' } = {}) {
     if (this.destroyed) return;
+    if (this.disconnectTimer) {
+      clearTimeout(this.disconnectTimer);
+      this.disconnectTimer = null;
+    }
+    if (this.reconnectTimer) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
+    if (this.encodingSettleTimer) {
+      clearTimeout(this.encodingSettleTimer);
+      this.encodingSettleTimer = null;
+    }
     this.cumulativeBytesOffset += this.lastPcBytes;
     this.lastPcBytes = 0;
     this.prevRateSample = null;
@@ -671,6 +689,7 @@ export class LiveRtcSession {
       this.pc = null;
     }
     this.pendingRemoteCandidates = [];
+    this.remoteStream = new MediaStream();
     this.initPeerConnection({ iceTransportPolicy });
   }
 
@@ -868,10 +887,27 @@ export class LiveRtcSession {
       offer: {
         type: appliedOffer.type,
         sdp: appliedOffer.sdp,
-        epoch
+        epoch,
+        iceRestart: Boolean(iceRestart)
       },
       answer: null
     });
+  }
+
+  async requestFullReconnect({ forceFreshTurn = false } = {}) {
+    if (this.destroyed || !this.pc) return;
+    if (forceFreshTurn) {
+      this.consecutiveFailures = 0;
+    }
+    this.forceRelay = false;
+    await this.refreshIceServersIfNeeded(forceFreshTurn);
+    await this.rebuildPeerConnection({ iceTransportPolicy: 'all' });
+    if (this.role === 'teacher') {
+      const nextEpoch = this.currentEpoch + 1;
+      await this.startTeacherCall({ epoch: nextEpoch, iceRestart: false });
+    } else {
+      await this.announceStudentJoined();
+    }
   }
 
   async restartIce({ forceFreshTurn = false } = {}) {
@@ -904,7 +940,15 @@ export class LiveRtcSession {
     });
   }
 
-  async handleRoomSnapshot(room) {
+  handleRoomSnapshot(room) {
+    if (!room || this.destroyed) return Promise.resolve();
+    this.snapshotChain = this.snapshotChain
+      .then(() => this._processRoomSnapshot(room))
+      .catch(() => {});
+    return this.snapshotChain;
+  }
+
+  async _processRoomSnapshot(room) {
     if (!room || this.destroyed || !this.pc) return;
 
     if (this.role === 'teacher') {
@@ -963,9 +1007,17 @@ export class LiveRtcSession {
     const offer = room.offer;
     const offerEpoch = Number(offer?.epoch || 1);
     if (offer?.sdp && offerEpoch > this.lastHandledOfferEpoch) {
+      const shouldRebuildForFreshOffer =
+        this.lastHandledOfferEpoch > 0 && offer.iceRestart !== true && !this.pcFreshForNextOffer;
       this.lastHandledOfferEpoch = offerEpoch;
       this.currentEpoch = offerEpoch;
       this.pendingRemoteCandidates = [];
+      if (shouldRebuildForFreshOffer) {
+        this.forceRelay = false;
+        this.consecutiveFailures = 0;
+        await this.rebuildPeerConnection({ iceTransportPolicy: 'all' });
+      }
+      this.pcFreshForNextOffer = false;
       this.adoptBufferedCandidatesForEpoch(offerEpoch);
 
       await this.pc.setRemoteDescription(new RTCSessionDescription({ type: offer.type, sdp: offer.sdp }));
@@ -1115,7 +1167,8 @@ export class LiveRtcSession {
       transportType: '...',
       videoWidth: 0,
       videoHeight: 0,
-      videoFps: 0
+      videoFps: 0,
+      audioBytesReceived: 0
     };
     if (!this.pc?.getStats || this.destroyed) {
       return empty;
@@ -1127,6 +1180,7 @@ export class LiveRtcSession {
       let remoteLevel = 0;
       let bytesSent = 0;
       let bytesReceived = 0;
+      let audioBytesReceived = 0;
       let packetsLost = 0;
       let packetsReceived = 0;
       let videoWidth = 0;
@@ -1158,6 +1212,9 @@ export class LiveRtcSession {
             packetsReceived += Math.max(0, Number(report.packetsReceived));
           }
           if (report.kind === 'audio') {
+            if (Number.isFinite(Number(report.bytesReceived))) {
+              audioBytesReceived += Number(report.bytesReceived);
+            }
             if (Number.isFinite(Number(report.audioLevel))) {
               remoteLevel = Math.max(
                 remoteLevel,
@@ -1256,7 +1313,8 @@ export class LiveRtcSession {
         transportType,
         videoWidth,
         videoHeight,
-        videoFps
+        videoFps,
+        audioBytesReceived
       };
     } catch {
       return empty;

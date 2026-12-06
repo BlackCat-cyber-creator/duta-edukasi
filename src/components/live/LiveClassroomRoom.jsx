@@ -332,6 +332,15 @@ export function LiveClassroomRoom() {
   const lastAudioRecoveryAtRef = useRef(0);
   const lastPersistedMediaSigRef = useRef('');
   const recoverLocalAudioRef = useRef(null);
+  const connStateRef = useRef('new');
+  const remoteMediaRef = useRef({ micOn: true, camOn: true, screenSharing: false, hasAudioTrack: true });
+  const hiddenAtRef = useRef(0);
+  const fgAudioKickRef = useRef(false);
+  const fgResumeTimerRef = useRef(null);
+  const lastAudioBytesRef = useRef(0);
+  const audioStallSecRef = useRef(0);
+  const lastZombieReconnectAtRef = useRef(0);
+  const rebindRemoteAudioRef = useRef(null);
 
   const [clientId] = useState(() => `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`);
   const clientIdRef = useRef(clientId);
@@ -391,6 +400,14 @@ export function LiveClassroomRoom() {
   useEffect(() => {
     selectedMicIdRef.current = selectedMicId;
   }, [selectedMicId]);
+
+  useEffect(() => {
+    connStateRef.current = connState;
+  }, [connState]);
+
+  useEffect(() => {
+    remoteMediaRef.current = remoteMedia;
+  }, [remoteMedia]);
 
   const roomLoading = Boolean(auth.isAuthenticated && roomId && loadedRoomKey !== roomId);
 
@@ -587,6 +604,37 @@ export function LiveClassroomRoom() {
             }
           }
         }
+        const isVisible = typeof document === 'undefined' || document.visibilityState === 'visible';
+        if (
+          connStateRef.current === 'connected' &&
+          remoteMediaRef.current.micOn &&
+          remoteMediaRef.current.hasAudioTrack !== false &&
+          isVisible
+        ) {
+          if (s.audioBytesReceived > lastAudioBytesRef.current) {
+            lastAudioBytesRef.current = s.audioBytesReceived;
+            audioStallSecRef.current = 0;
+          } else {
+            if (s.audioBytesReceived < lastAudioBytesRef.current) {
+              lastAudioBytesRef.current = s.audioBytesReceived;
+            }
+            audioStallSecRef.current += 1;
+            if (audioStallSecRef.current === 4) {
+              rebindRemoteAudioRef.current?.();
+            }
+            if (audioStallSecRef.current >= 8) {
+              const now = Date.now();
+              if (now - lastZombieReconnectAtRef.current >= 30000) {
+                lastZombieReconnectAtRef.current = now;
+                audioStallSecRef.current = 0;
+                sessionRef.current?.requestFullReconnect({ forceFreshTurn: false }).catch(() => {});
+              }
+            }
+          }
+        } else {
+          audioStallSecRef.current = 0;
+          lastAudioBytesRef.current = s.audioBytesReceived || 0;
+        }
       }
     }, 250);
     return () => clearInterval(timer);
@@ -682,6 +730,33 @@ export function LiveClassroomRoom() {
     if (joined) attachStreams();
   }, [joined, workspaceMode, dockCollapsed, screenSharing, attachStreams]);
 
+  const rebindRemoteAudioElement = useCallback(() => {
+    const audioEl = remoteAudioRef.current;
+    const remote = remoteStreamRef.current;
+    if (!audioEl || !remote || !remote.getAudioTracks?.().some((t) => t.readyState === 'live')) {
+      return;
+    }
+    try {
+      audioEl.pause?.();
+      audioEl.srcObject = null;
+      audioEl.srcObject = remote;
+      audioEl.muted = false;
+      audioEl.volume = 1;
+      const p = audioEl.play?.();
+      if (p && typeof p.then === 'function') {
+        p.then(() => setAudioPlayBlocked(false)).catch(() => setAudioPlayBlocked(true));
+      } else {
+        setAudioPlayBlocked(false);
+      }
+    } catch {
+      setAudioPlayBlocked(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    rebindRemoteAudioRef.current = rebindRemoteAudioElement;
+  }, [rebindRemoteAudioElement]);
+
   const recoverLocalAudio = useCallback(async () => {
     if (!joinedRef.current || !micOnRef.current || !sessionRef.current || audioRecoveringRef.current) {
       return;
@@ -749,6 +824,78 @@ export function LiveClassroomRoom() {
     };
     navigator.mediaDevices.addEventListener('devicechange', handleDeviceChange);
     return () => navigator.mediaDevices.removeEventListener('devicechange', handleDeviceChange);
+  }, [joined]);
+
+  // Pulihkan AudioFocus & koneksi WebRTC saat murid keluar-masuk browser di Android (background -> foreground)
+  useEffect(() => {
+    if (!joined || typeof document === 'undefined') return undefined;
+
+    const handleResume = (forceFromPageShow = false) => {
+      if (!forceFromPageShow && document.visibilityState !== 'visible') {
+        hiddenAtRef.current = Date.now();
+        return;
+      }
+      if (!forceFromPageShow && !hiddenAtRef.current) return;
+
+      const hiddenMs = hiddenAtRef.current ? Date.now() - hiddenAtRef.current : 0;
+      hiddenAtRef.current = 0;
+      fgAudioKickRef.current = true;
+      rebindRemoteAudioRef.current?.();
+
+      if (
+        micOnRef.current &&
+        !localStreamRef.current?.getAudioTracks?.().some((t) => t.readyState === 'live')
+      ) {
+        recoverLocalAudioRef.current?.();
+      }
+
+      if (fgResumeTimerRef.current) clearTimeout(fgResumeTimerRef.current);
+      fgResumeTimerRef.current = setTimeout(() => {
+        fgResumeTimerRef.current = null;
+        rebindRemoteAudioRef.current?.();
+        const session = sessionRef.current;
+        if (!session || !joinedRef.current) return;
+        const st = session.pc?.connectionState;
+        const ist = session.pc?.iceConnectionState;
+        const dcReady = session.dc?.readyState === 'open';
+        const healthy = (st === 'connected' || ist === 'connected' || ist === 'completed') && dcReady;
+        if (!healthy) {
+          if (hiddenMs >= 10000 || st === 'failed' || st === 'closed' || !session.pc) {
+            session.requestFullReconnect({ forceFreshTurn: false }).catch(() => {});
+          } else {
+            session.restartIce({ forceFreshTurn: false }).catch(() => {});
+          }
+        }
+      }, 600);
+    };
+
+    const onVisibilityChange = () => handleResume(false);
+    const onPageShow = (event) => {
+      if (event?.persisted) handleResume(true);
+    };
+    const onFirstPointerKick = () => {
+      if (!fgAudioKickRef.current) return;
+      fgAudioKickRef.current = false;
+      rebindRemoteAudioRef.current?.();
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    if (typeof window !== 'undefined') {
+      window.addEventListener('pageshow', onPageShow);
+    }
+    document.addEventListener('pointerdown', onFirstPointerKick, { passive: true });
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('pageshow', onPageShow);
+      }
+      document.removeEventListener('pointerdown', onFirstPointerKick);
+      if (fgResumeTimerRef.current) {
+        clearTimeout(fgResumeTimerRef.current);
+        fgResumeTimerRef.current = null;
+      }
+    };
   }, [joined]);
 
   // Timer durasi sesi
@@ -898,6 +1045,7 @@ export function LiveClassroomRoom() {
           }
         },
         onConnectionState: (state) => {
+          connStateRef.current = state;
           setConnState(state);
         },
         onIceRefreshNeeded: async () => {
@@ -1022,10 +1170,13 @@ export function LiveClassroomRoom() {
         const epoch = latestRoom.offer ? Math.max(1, Number(latestRoom.callEpoch || 1)) + 1 : 1;
         await session.startTeacherCall({ epoch });
       } else {
+        const hadPreviousAnsweredSession = Boolean(
+          roomRef.current?.studentJoinedAt && roomRef.current?.answer
+        );
         await session.announceStudentJoined();
-      }
-      if (roomRef.current?.offer && !isTeacher) {
-        await session.handleRoomSnapshot(roomRef.current);
+        if (roomRef.current?.offer && !hadPreviousAnsweredSession) {
+          await session.handleRoomSnapshot(roomRef.current);
+        }
       }
     } catch (err) {
       setMediaWarning(err?.message || 'Gagal memulai koneksi panggilan.');
@@ -1587,6 +1738,11 @@ export function LiveClassroomRoom() {
         : '';
 
   const unlockRemoteAudio = () => {
+    const remStream = remoteStreamRef.current;
+    if (remStream?.getAudioTracks?.().some((t) => t.readyState === 'live')) {
+      rebindRemoteAudioElement();
+      return;
+    }
     const audioEl = remoteAudioRef.current;
     if (!audioEl) return;
     audioEl.muted = false;
@@ -1602,7 +1758,7 @@ export function LiveClassroomRoom() {
   return (
     <div className="live-studio" onClick={audioPlayBlocked ? unlockRemoteAudio : undefined}>
       {/* Elemen audio persisten agar suara tetap lancar saat pindah tab Soal / Whiteboard / Video */}
-      <audio ref={remoteAudioRef} autoPlay playsInline style={{ display: 'none' }} />
+      <audio ref={remoteAudioRef} autoPlay playsInline style={{ position: 'absolute', width: 0, height: 0, opacity: 0, pointerEvents: 'none' }} />
       {/* Top Bar */}
       <header className="live-topbar">
         <div className="live-topbar-brand">
@@ -1953,7 +2109,10 @@ export function LiveClassroomRoom() {
         <button
           type="button"
           className="live-ctrl-btn"
-          onClick={() => sessionRef.current?.restartIce({ forceFreshTurn: true }).catch(() => {})}
+          onClick={() => {
+            rebindRemoteAudioElement();
+            sessionRef.current?.requestFullReconnect({ forceFreshTurn: true }).catch(() => {});
+          }}
           title="Segarkan koneksi audio/video bila jaringan sempat putus"
         >
           <RefreshCw size={15} />
