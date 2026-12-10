@@ -135,8 +135,9 @@ items.push(
   }
 );
 
+// Tanpa timestamp agar output deterministik: build berulang tidak mengubah file
+// ketika isi katalog tidak berubah (menghindari diff/churn di git).
 const catalog = {
-  generatedAt: new Date().toISOString(),
   stats: {
     totalPapers: PUBLISHED_PAPERS.length,
     totalSchoolChapters: ALL_CHAPTERS_INDEX.length + ALL_IPA_CHAPTERS_INDEX.length + ALL_KIMIA_CHAPTERS_INDEX.length + ALL_BIOLOGI_CHAPTERS_INDEX.length,

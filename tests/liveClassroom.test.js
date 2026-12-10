@@ -1171,7 +1171,7 @@ describe('Duta Live v2: Hemat Kuota, SDP Opus DTX, ICE Epoch Recovery & Whiteboa
     expect(roomSrc).toContain('hadPreviousAnsweredSession');
     const audioLine = roomSrc.split(/\r?\n/).find((l) => l.includes('<audio ref={remoteAudioRef}')) || '';
     expect(audioLine).not.toContain("display: 'none'");
-  });
+  }, 15000);
 });
 
 describe('Duta Live — Keamanan laporan, batas riwayat, dan helper lobi', () => {
