@@ -1,10 +1,13 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import {
   Eye,
   EyeOff,
   CheckCircle2,
+  XCircle,
+  Circle,
+  PenLine,
   BookOpen,
   Printer,
   RotateCcw,
@@ -13,7 +16,13 @@ import {
   Bookmark,
   ArrowLeft,
   ArrowRight,
-  Trophy
+  Trophy,
+  ListChecks,
+  ChevronDown,
+  ChevronUp,
+  Maximize2,
+  ImageOff,
+  X
 } from 'lucide-react';
 import {
   PUBLISHED_PAPER_MANIFEST,
@@ -25,7 +34,10 @@ import {
   subjectHubPath,
   formatPaperMeta,
   getRelatedPapers,
-  competitionOfPaper
+  competitionOfPaper,
+  normalizePaperFacets,
+  TOPIC_TAGS,
+  DIFFICULTY_BANDS
 } from '../data/papers/manifest';
 import { findChapterIndex } from '../data/curriculumData';
 import { ORGANIZATION } from '../data/siteInfo';
@@ -42,6 +54,108 @@ import {
 } from '../utils/progress';
 import { MathText } from './MathRenderer';
 import { parsePaperPart, evaluatePaperPartAnswer } from '../utils/paperInteractive';
+import {
+  buildPartIndex,
+  nextUnansweredPart,
+  relatedPapersBySharedTags,
+  summarizePaperProgress
+} from '../utils/paperStudy';
+
+const TOPIC_TAG_LABELS = Object.fromEntries(
+  Object.values(TOPIC_TAGS).flat().map((tag) => [tag.id, tag.label])
+);
+
+const PART_STATUS_META = {
+  unanswered: { label: 'Belum dijawab', Icon: Circle },
+  answered: { label: 'Terjawab', Icon: PenLine },
+  correct: { label: 'Benar', Icon: CheckCircle2 },
+  incorrect: { label: 'Salah', Icon: XCircle },
+  essay: { label: 'Esai', Icon: BookOpen }
+};
+
+function tagLabel(tagId) {
+  return TOPIC_TAG_LABELS[tagId] || tagId;
+}
+
+function PaperFigure({ fig, style }) {
+  const [failed, setFailed] = useState(false);
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const dialogRef = useRef(null);
+  const caption = fig.caption || '';
+  const alt = fig.alt || caption || 'Gambar soal';
+
+  useEffect(() => {
+    if (!zoomOpen) return undefined;
+    const previouslyFocused = typeof document !== 'undefined' ? document.activeElement : null;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setZoomOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    if (dialogRef.current) dialogRef.current.focus();
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus();
+      }
+    };
+  }, [zoomOpen]);
+
+  const handleImageError = () => {
+    setFailed(true);
+    setZoomOpen(false);
+  };
+
+  return (
+    <figure className={`paper-figure${failed ? ' is-failed' : ''}`} style={style}>
+      {failed ? (
+        <div className="paper-figure-fallback" role="status">
+          <ImageOff size={22} aria-hidden="true" />
+          <p>Gambar tidak dapat dimuat.</p>
+          <a href={fig.src} target="_blank" rel="noopener noreferrer">
+            Buka gambar di tab baru
+          </a>
+        </div>
+      ) : (
+        <>
+          <img src={fig.src} alt={alt} loading="lazy" decoding="async" onError={handleImageError} />
+          <div className="paper-figure-tools no-print">
+            <button type="button" className="paper-figure-zoom" onClick={() => setZoomOpen(true)}>
+              <Maximize2 size={13} aria-hidden="true" /> Perbesar
+            </button>
+          </div>
+        </>
+      )}
+      {caption && <figcaption>{caption}</figcaption>}
+      {zoomOpen && (
+        <div
+          className="paper-lightbox no-print"
+          role="dialog"
+          aria-modal="true"
+          aria-label={alt}
+          tabIndex={-1}
+          ref={dialogRef}
+          onClick={() => setZoomOpen(false)}
+        >
+          <div className="paper-lightbox-body" onClick={(event) => event.stopPropagation()}>
+            <button
+              type="button"
+              className="paper-lightbox-close"
+              aria-label="Tutup pratinjau gambar"
+              onClick={() => setZoomOpen(false)}
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+            <img src={fig.src} alt={alt} onError={handleImageError} />
+            {caption && <p className="paper-lightbox-caption">{caption}</p>}
+          </div>
+        </div>
+      )}
+    </figure>
+  );
+}
 
 function parseRubricMarks(code) {
   const m = String(code || '').match(/^[BMA](\d+)$/i);
@@ -94,6 +208,7 @@ function PaperDetailInner({ subject, slug }) {
     manifestEntry ? isBookmarked(paperPath(manifestEntry)) : false
   ));
   const [printMode, setPrintMode] = useState('full');
+  const [indexOpen, setIndexOpen] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
 
   const routeKey = manifestEntry ? `${manifestEntry.subject}/${manifestEntry.slug}` : '';
@@ -368,6 +483,27 @@ function PaperDetailInner({ subject, slug }) {
     .map((id) => findChapterIndex(id))
     .filter(Boolean);
 
+  const facets = normalizePaperFacets(manifestEntry);
+  const difficultyLabel = DIFFICULTY_BANDS.find((band) => band.id === facets.difficulty)?.label || facets.difficulty;
+  const heroTags = facets.tags.slice(0, 4).map((id) => ({ id, label: tagLabel(id) }));
+  const levelLabel = [facets.level, paper.grade ? `Kelas ${paper.grade}` : null].filter(Boolean).join(' · ');
+  const paperYear = Number.isInteger(paper.year)
+    ? paper.year
+    : (Number.isInteger(manifestEntry.year) ? manifestEntry.year : null);
+  const partIndex = buildPartIndex(paper, responses, checkedParts);
+  const studyProgress = summarizePaperProgress(paper, responses, checkedParts);
+  const nextPart = nextUnansweredPart(partIndex);
+  const sharedTagPapers = relatedPapersBySharedTags(manifestEntry, PUBLISHED_PAPER_MANIFEST, 4);
+  const showStudyIndex = partIndex.length > 6;
+
+  const jumpToNextPart = () => {
+    if (!nextPart || typeof document === 'undefined') return;
+    const target = document.getElementById(nextPart.anchor);
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (typeof target.focus === 'function') target.focus({ preventScroll: true });
+  };
+
   const canonicalPaperUrl = `${SITE_URL}${paperPath(paper)}`;
 
   const jumpTargets = paper.questions.length > 1
@@ -411,6 +547,14 @@ function PaperDetailInner({ subject, slug }) {
           <span className="lang-pill" title="Bahasa soal" aria-label={`Bahasa soal: ${info.lang}`}>{info.lang}</span>
           <span className="badge badge-subtle">{info.itemsLabel}{info.score ? ` · ${info.score}` : ''}</span>
           <span className="badge badge-subtle">{paper.source?.license || ORGANIZATION.licenseName}</span>
+          {paperYear && <span className="paper-year-pill" title="Tahun paket">{paperYear}</span>}
+          {levelLabel && <span className="paper-year-pill" title="Jenjang dan kelas">{levelLabel}</span>}
+          <span className={`paper-difficulty-pill is-${facets.difficulty}`} title="Tingkat kesulitan">
+            {difficultyLabel}
+          </span>
+          {heroTags.map((tag) => (
+            <span key={tag.id} className="paper-topic-tag" title={`Topik: ${tag.label}`}>{tag.label}</span>
+          ))}
           {completed && <span className="paper-status-pill is-done"><CheckCircle2 size={12} /> Selesai</span>}
         </div>
 
@@ -451,6 +595,79 @@ function PaperDetailInner({ subject, slug }) {
         </div>
       </section>
 
+      <div className="paper-study-toolbar no-print" role="region" aria-label="Progres belajar paket soal">
+        <div className="paper-study-stats">
+          <span>Terjawab <strong>{studyProgress.answered}/{studyProgress.total}</strong></span>
+          <span>Diperiksa <strong>{studyProgress.checked}</strong></span>
+          <span className="is-correct">Benar <strong>{studyProgress.correct}</strong></span>
+          {studyProgress.incorrect > 0 && (
+            <span className="is-incorrect">Salah <strong>{studyProgress.incorrect}</strong></span>
+          )}
+          {studyProgress.essay > 0 && <span>Esai <strong>{studyProgress.essay}</strong></span>}
+          <span>Rubrik <strong>{earnedMarks}/{paper.totalMarks}</strong></span>
+        </div>
+        <div
+          className="paper-study-progress"
+          role="progressbar"
+          aria-label="Progres menjawab soal"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={studyProgress.percent}
+          aria-valuetext={`${studyProgress.answered} dari ${studyProgress.total} bagian terjawab`}
+        >
+          <span className="paper-study-progress-fill" style={{ width: `${studyProgress.percent}%` }} />
+        </div>
+        <button
+          type="button"
+          className="btn btn-royal paper-study-next"
+          onClick={jumpToNextPart}
+          disabled={!nextPart}
+          title={nextPart ? `Lompat ke soal ${nextPart.questionNo}(${nextPart.label})` : 'Semua soal yang dapat dijawab sudah terisi'}
+        >
+          <ArrowRight size={14} aria-hidden="true" /> Berikutnya belum dijawab
+        </button>
+      </div>
+
+      {showStudyIndex && (
+        <section className="paper-study-index no-print" aria-label="Daftar soal">
+          <button
+            type="button"
+            className="paper-study-index-toggle"
+            aria-expanded={indexOpen}
+            aria-controls="paper-study-index-panel"
+            onClick={() => setIndexOpen((open) => !open)}
+          >
+            <span className="paper-study-index-toggle-label">
+              <ListChecks size={15} aria-hidden="true" /> Daftar soal ({partIndex.length})
+            </span>
+            {indexOpen ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
+          </button>
+          <div className="paper-study-index-panel" id="paper-study-index-panel" hidden={!indexOpen}>
+            <ol className="paper-study-index-list">
+              {partIndex.map((entry) => {
+                const meta = PART_STATUS_META[entry.status] || PART_STATUS_META.unanswered;
+                const StatusIcon = meta.Icon;
+                const itemLabel = `Soal ${entry.questionNo}${entry.label ? `(${entry.label})` : ''}`;
+                return (
+                  <li key={entry.key}>
+                    <a
+                      href={`#${entry.anchor}`}
+                      className={`paper-study-index-link is-${entry.status}`}
+                      title={`${itemLabel}: ${meta.label}`}
+                    >
+                      <span className="paper-study-index-number">{itemLabel}</span>
+                      <span className="paper-study-index-status">
+                        <StatusIcon size={13} aria-hidden="true" /> {meta.label}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+      )}
+
       {jumpTargets.length >= 6 && (
         <nav className="paper-jump-rail no-print" aria-label="Lompat ke nomor soal">
           <span className="paper-jump-label">Lompat ke soal:</span>
@@ -489,10 +706,7 @@ function PaperDetailInner({ subject, slug }) {
           </div>
 
           {(q.figures || []).map((fig) => (
-            <figure key={fig.src} className="paper-figure">
-              <img src={fig.src} alt={fig.alt} loading="lazy" decoding="async" />
-              <figcaption>{fig.caption}</figcaption>
-            </figure>
+            <PaperFigure key={fig.src} fig={fig} />
           ))}
 
           <div>
@@ -506,7 +720,7 @@ function PaperDetailInner({ subject, slug }) {
               const evalResult = isPartChecked ? evaluatePaperPartAnswer(pt, userVal) : null;
               const isEn = paper.lang === 'en';
               return (
-                <div key={pt.label} className="paper-part" id={`soal-${q.no}-${pt.label}`}>
+                <div key={pt.label} className="paper-part" id={`soal-${q.no}-${pt.label}`} tabIndex={-1}>
                   <div className="paper-part-head">
                     <div style={{ flex: 1 }}>
                       <strong>({pt.label})</strong> <MathText text={parsed.stemPrompt} />
@@ -515,10 +729,11 @@ function PaperDetailInner({ subject, slug }) {
                   </div>
 
                   {(pt.figures || []).map((fig) => (
-                    <figure key={fig.src} className="paper-figure" style={{ marginTop: '0.6rem', marginBottom: '0.6rem' }}>
-                      <img src={fig.src} alt={fig.alt} loading="lazy" decoding="async" />
-                      <figcaption>{fig.caption}</figcaption>
-                    </figure>
+                    <PaperFigure
+                      key={fig.src}
+                      fig={fig}
+                      style={{ marginTop: '0.6rem', marginBottom: '0.6rem' }}
+                    />
                   ))}
 
                   {parsed.kind === 'mcq' && (
@@ -785,7 +1000,7 @@ function PaperDetailInner({ subject, slug }) {
       )}
 
       {/* Paket Soal Terkait & Pusat Kompetisi */}
-      {(relatedPapers.length > 0 || comp) && (
+      {(relatedPapers.length > 0 || sharedTagPapers.length > 0 || comp) && (
         <aside className="info-card no-print" style={{ marginTop: '1.25rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.65rem' }}>
             <h2 style={{ fontSize: '1.05rem', margin: 0 }}>Paket Soal Terkait</h2>
@@ -807,6 +1022,23 @@ function PaperDetailInner({ subject, slug }) {
                 );
               })}
             </ul>
+          )}
+          {sharedTagPapers.length > 0 && (
+            <div className="paper-related-topics">
+              <h3>Topik sama</h3>
+              <ul className="paper-related-topics-list">
+                {sharedTagPapers.map(({ paper: rp, sharedTags }) => (
+                  <li key={rp.id}>
+                    <Link to={paperPath(rp)}>{rp.title}</Link>{' '}
+                    <span className="paper-related-shared-tags">
+                      {sharedTags.slice(0, 4).map((tagId) => (
+                        <span key={tagId} className="paper-topic-tag">{tagLabel(tagId)}</span>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </aside>
       )}
