@@ -7079,6 +7079,39 @@ export const PAPER_MANIFEST = [
     "difficulty": "olimpiade",
     "language": "en",
     "level": "SMA"
+  },
+  {
+    "id": "ipho-2019-theory",
+    "slug": "ipho-2019-theory",
+    "subject": "olimpiade-fis",
+    "grade": 11,
+    "track": "olimpiade-sma",
+    "accessTier": "free",
+    "topic": "IPhO 2019 theory: mekanika pegas zero-length dan slinky yang jatuh bebas (usaha-energi dan momentum), magnetron oven mikrogelombang serta pemanasan dielektrik air, dan mesin termoakustik pada tabung tertutup (termodinamika dan gelombang bunyi).",
+    "relatedChapterIds": [],
+    "lang": "en",
+    "langDisplay": "EN",
+    "competition": "IPhO",
+    "year": 2019,
+    "title": "IPhO 2019 Theory Examination",
+    "totalMarks": 30,
+    "itemCount": 32,
+    "questionCount": 3,
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "olimpiade",
+    "competitionId": "ipho",
+    "competitionLabel": "IPhO",
+    "round": null,
+    "tags": [
+      "mekanika",
+      "listrik-magnet",
+      "gelombang-optik",
+      "termodinamika"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMA"
   }
 ];
 
@@ -7287,7 +7320,8 @@ export const PAPER_LOADERS = {
   'olimpiade-astro/osnk-astronomi-sma-simulasi-2': () => import('./olimpiade-astro/sma/osnk-astronomi-sma-simulasi-2.js'),
   'olimpiade-kebumian/osnk-kebumian-sma-simulasi-2': () => import('./olimpiade-kebumian/sma/osnk-kebumian-sma-simulasi-2.js'),
   'olimpiade-eko/osnk-ekonomi-sma-simulasi-2': () => import('./olimpiade-eko/sma/osnk-ekonomi-sma-simulasi-2.js'),
-  'olimpiade-astro/ioaa-2025-theory': () => import('./olimpiade-astro/sma/ioaa-2025-theory.js')
+  'olimpiade-astro/ioaa-2025-theory': () => import('./olimpiade-astro/sma/ioaa-2025-theory.js'),
+  'olimpiade-fis/ipho-2019-theory': () => import('./olimpiade-fis/sma/ipho-2019-theory.js')
 };
 
 const paperCache = new Map();

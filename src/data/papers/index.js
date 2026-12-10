@@ -190,6 +190,7 @@ import olimOsnkAstroSmaSim2 from './olimpiade-astro/sma/osnk-astronomi-sma-simul
 import olimOsnkKebumianSmaSim2 from './olimpiade-kebumian/sma/osnk-kebumian-sma-simulasi-2.js';
 import olimOsnkEkoSmaSim2 from './olimpiade-eko/sma/osnk-ekonomi-sma-simulasi-2.js';
 import olimIoaa2025Theory from './olimpiade-astro/sma/ioaa-2025-theory.js';
+import olimIpho2019Theory from './olimpiade-fis/sma/ipho-2019-theory.js';
 
 import {
   PAPER_SUBJECT_META,
@@ -416,7 +417,8 @@ export const ALL_PAPERS = [
   olimOsnkAstroSmaSim2,
   olimOsnkKebumianSmaSim2,
   olimOsnkEkoSmaSim2,
-  olimIoaa2025Theory
+  olimIoaa2025Theory,
+  olimIpho2019Theory
 ];
 
 export const PUBLISHED_PAPERS = ALL_PAPERS.filter((p) => p.status === 'published');

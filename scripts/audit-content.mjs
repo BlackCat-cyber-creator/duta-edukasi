@@ -218,7 +218,7 @@ function paperPartRef(paper, question, part) {
 }
 
 function rubricMarks(code) {
-  const match = String(code ?? '').match(/^[BMA](\d+)$/i);
+  const match = String(code ?? '').match(/^[BMA](\d+(?:\.\d+)?)$/i);
   return match ? Number(match[1]) : 0;
 }
 
@@ -293,7 +293,7 @@ function runPaperChecks() {
       addFinding('ERROR', 'paper-structure', `${id}: questions[] kosong`);
     }
 
-    let paperPartSum = 0;
+    let paperPartSumCents = 0;
     let realPartCount = 0;
 
     for (const question of questions) {
@@ -302,7 +302,7 @@ function runPaperChecks() {
         addFinding('ERROR', 'paper-structure', `${id} Q${question?.no ?? '?'}: parts[] kosong`);
       }
 
-      let questionPartSum = 0;
+      let questionPartSumCents = 0;
 
       for (const part of parts) {
         realPartCount += 1;
@@ -312,27 +312,27 @@ function runPaperChecks() {
         if (!Number.isFinite(marks) || marks <= 0) {
           addFinding('ERROR', 'paper-marks', `${location}: marks harus angka > 0 (didapat ${part?.marks})`);
         }
-        questionPartSum += Number.isFinite(marks) ? marks : 0;
+        questionPartSumCents += Number.isFinite(marks) ? Math.round(marks * 100) : 0;
 
         const rubric = Array.isArray(part?.rubric) ? part.rubric : [];
         if (!rubric.length) {
           addFinding('ERROR', 'paper-marks', `${location}: rubric[] kosong`);
         }
 
-        let rubricSum = 0;
+        let rubricSumCents = 0;
         for (const item of rubric) {
           const code = String(item?.code ?? '');
-          if (!/^[BMA]\d+$/i.test(code)) {
+          if (!/^[BMA]\d+(?:\.\d+)?$/i.test(code)) {
             addFinding('ERROR', 'paper-marks', `${location}: kode rubrik tidak valid "${code}"`);
           } else {
-            rubricSum += rubricMarks(code);
+            rubricSumCents += Math.round(rubricMarks(code) * 100);
           }
         }
-        if (rubricSum !== marks) {
+        if (rubricSumCents !== Math.round(marks * 100)) {
           addFinding(
             'ERROR',
             'paper-marks',
-            `${location}: jumlah rubrik ${rubricSum} != marks ${marks}`
+            `${location}: jumlah rubrik ${rubricSumCents / 100} != marks ${marks}`
           );
         }
 
@@ -363,12 +363,12 @@ function runPaperChecks() {
         }
       }
 
-      paperPartSum += questionPartSum;
-      if (questionPartSum !== Number(question?.marks)) {
+      paperPartSumCents += questionPartSumCents;
+      if (questionPartSumCents !== Math.round(Number(question?.marks) * 100)) {
         addFinding(
           'ERROR',
           'paper-marks',
-          `${id} Q${question?.no ?? '?'}: jumlah marks bagian ${questionPartSum} != question.marks ${question?.marks}`
+          `${id} Q${question?.no ?? '?'}: jumlah marks bagian ${questionPartSumCents / 100} != question.marks ${question?.marks}`
         );
       }
     }
@@ -410,11 +410,14 @@ function runPaperChecks() {
       }
     }
 
-    if (!Number.isFinite(Number(paper?.totalMarks)) || Number(paper.totalMarks) !== paperPartSum) {
+    if (
+      !Number.isFinite(Number(paper?.totalMarks)) ||
+      Math.round(Number(paper.totalMarks) * 100) !== paperPartSumCents
+    ) {
       addFinding(
         'ERROR',
         'paper-marks',
-        `${id}: totalMarks ${paper?.totalMarks} != jumlah marks bagian ${paperPartSum}`
+        `${id}: totalMarks ${paper?.totalMarks} != jumlah marks bagian ${paperPartSumCents / 100}`
       );
     }
 

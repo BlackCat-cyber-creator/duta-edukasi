@@ -8,7 +8,7 @@ import { PAPER_MANIFEST, PAPER_LOADERS } from '../src/data/papers/manifest.js';
 const PUBLIC_DIR = path.resolve(__dirname, '../public');
 
 function parseRubricMarks(code) {
-  const m = String(code || '').match(/^[BMA](\d+)$/i);
+  const m = String(code || '').match(/^[BMA](\d+(?:\.\d+)?)$/i);
   return m ? Number(m[1]) : 0;
 }
 
@@ -51,9 +51,9 @@ describe('Paket Soal Terstruktur (papers schema & integrity)', { timeout: 60000 
 
   it('jumlah bobot nilai bagian -> soal -> totalMarks serta bobot rubrik cocok 100%', () => {
     for (const p of ALL_PAPERS) {
-      let paperSum = 0;
+      let paperSumCents = 0;
       for (const q of p.questions) {
-        let qSum = 0;
+        let qSumCents = 0;
         for (const part of q.parts) {
           expect(part.marks).toBeGreaterThan(0);
           expect(part.prompt).toBeTruthy();
@@ -61,14 +61,14 @@ describe('Paket Soal Terstruktur (papers schema & integrity)', { timeout: 60000 
           expect(part.solution).toBeTruthy();
           expect(part.principle).toBeTruthy();
           expect(Array.isArray(part.rubric) && part.rubric.length > 0).toBe(true);
-          const rubricSum = part.rubric.reduce((acc, r) => acc + parseRubricMarks(r.code), 0);
-          expect(rubricSum, `${p.id} Q${q.no}(${part.label}) rubric sum`).toBe(part.marks);
-          qSum += part.marks;
+          const rubricCents = part.rubric.reduce((acc, r) => acc + Math.round(parseRubricMarks(r.code) * 100), 0);
+          expect(rubricCents, `${p.id} Q${q.no}(${part.label}) rubric sum`).toBe(Math.round(part.marks * 100));
+          qSumCents += Math.round(part.marks * 100);
         }
-        expect(qSum, `${p.id} Q${q.no} sum`).toBe(q.marks);
-        paperSum += q.marks;
+        expect(qSumCents, `${p.id} Q${q.no} sum`).toBe(Math.round(q.marks * 100));
+        paperSumCents += Math.round(q.marks * 100);
       }
-      expect(paperSum, `${p.id} totalMarks`).toBe(p.totalMarks);
+      expect(paperSumCents, `${p.id} totalMarks`).toBe(Math.round(p.totalMarks * 100));
     }
   });
 
@@ -143,6 +143,33 @@ describe('Paket Soal Terstruktur (papers schema & integrity)', { timeout: 60000 
       const partCount = full.questions.reduce((sum, q) => sum + q.parts.length, 0);
       expect(meta.itemCount).toBe(partCount);
       expect(typeof PAPER_LOADERS[`${full.subject}/${full.slug}`]).toBe('function');
+    }
+  });
+});
+
+describe('Rubrik desimal', () => {
+  it('kode rubrik desimal diurai dan dijumlahkan tepat', () => {
+    expect(parseRubricMarks('B1')).toBe(1);
+    expect(parseRubricMarks('M0.5')).toBe(0.5);
+    expect(parseRubricMarks('A0.05')).toBe(0.05);
+    expect(parseRubricMarks('B1.25')).toBe(1.25);
+    expect(parseRubricMarks('X1')).toBe(0);
+
+    const codes = ['B0.1', 'M0.2', 'A0.2'];
+    const cents = codes.reduce((acc, code) => acc + Math.round(parseRubricMarks(code) * 100), 0);
+    expect(cents).toBe(50);
+  });
+
+  it('paket IPhO 2019 memakai marks resmi 30 poin dengan rubrik desimal', () => {
+    const ipho = ALL_PAPERS.find((p) => p.id === 'ipho-2019-theory');
+    expect(ipho).toBeTruthy();
+    expect(ipho.totalMarks).toBe(30);
+    expect(ipho.questions.map((q) => q.marks)).toEqual([10, 10, 10]);
+    for (const q of ipho.questions) {
+      for (const part of q.parts) {
+        const cents = part.rubric.reduce((acc, r) => acc + Math.round(parseRubricMarks(r.code) * 100), 0);
+        expect(cents, `${part.label} rubric sum`).toBe(Math.round(part.marks * 100));
+      }
     }
   });
 });

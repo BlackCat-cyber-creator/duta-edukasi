@@ -158,7 +158,7 @@ function PaperFigure({ fig, style }) {
 }
 
 function parseRubricMarks(code) {
-  const m = String(code || '').match(/^[BMA](\d+)$/i);
+  const m = String(code || '').match(/^[BMA](\d+(?:\.\d+)?)$/i);
   return m ? Number(m[1]) : 0;
 }
 
@@ -173,7 +173,7 @@ function computeEarnedMarks(paper, checkedRubrics, routeKey) {
       });
     }
   }
-  return earned;
+  return Math.round(earned * 100) / 100;
 }
 
 export function PaperDetailPage() {
