@@ -6901,6 +6901,154 @@ export const PAPER_MANIFEST = [
     "difficulty": "lanjut",
     "language": "id",
     "level": "SMA"
+  },
+  {
+    "id": "osnk-inf-sma-simulasi-2",
+    "slug": "osnk-informatika-sma-simulasi-2",
+    "subject": "olimpiade-inf",
+    "grade": 11,
+    "track": "olimpiade-sma",
+    "accessTier": "free",
+    "topic": "Simulasi OSN-K Informatika SMA: pelacakan pseudocode, kompleksitas waktu, rekursi, array dan string, pencarian biner, teori graf, aritmetika biner, serta kombinatorika untuk algoritma",
+    "relatedChapterIds": [
+      "sma10-bab2-barisan-deret",
+      "sma12-bab3-kaidah-pencacahan",
+      "sma10-bab8-peluang"
+    ],
+    "lang": "id",
+    "langDisplay": "ID",
+    "competition": "OSN-K",
+    "year": null,
+    "title": "Simulasi OSN-K Informatika SMA — Paket 2",
+    "totalMarks": 25,
+    "itemCount": 15,
+    "questionCount": 2,
+    "status": "published",
+    "subjectGroup": "informatika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "algoritma",
+      "struktur-data",
+      "graf"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
+  },
+  {
+    "id": "osnk-astro-sma-simulasi-2",
+    "slug": "osnk-astronomi-sma-simulasi-2",
+    "subject": "olimpiade-astro",
+    "grade": 11,
+    "track": "olimpiade-sma",
+    "accessTier": "free",
+    "topic": "Simulasi OSN-K Astronomi SMA: koordinat bola langit, hukum Kepler, magnitudo bintang, radiasi benda hitam, jarak bintang, mekanika orbit, rotasi dan waktu sideris, serta interpretasi data pengamatan",
+    "relatedChapterIds": [
+      "ipa10-bab3-gerak-parabola-dan-melingkar",
+      "ipa10-bab4-usaha-energi-dan-energi-terbarukan",
+      "ipa11-bab1-dinamika-gerak-dan-hukum-newton",
+      "sma10-bab4-trigonometri"
+    ],
+    "lang": "id",
+    "langDisplay": "ID",
+    "competition": "OSN-K",
+    "year": null,
+    "title": "Simulasi OSN-K Astronomi SMA — Paket 2",
+    "totalMarks": 25,
+    "itemCount": 15,
+    "questionCount": 2,
+    "status": "published",
+    "subjectGroup": "astronomi",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mekanika-langit",
+      "astrofisika",
+      "observasi"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
+  },
+  {
+    "id": "osnk-kebumian-sma-simulasi-2",
+    "slug": "osnk-kebumian-sma-simulasi-2",
+    "subject": "olimpiade-kebumian",
+    "grade": 11,
+    "track": "olimpiade-sma",
+    "accessTier": "free",
+    "topic": "Simulasi OSN-K Kebumian SMA: siklus batuan, tektonik lempeng dan seismologi, atmosfer dan cuaca, arus laut dan pasang surut, serta musim dan fase Bulan",
+    "relatedChapterIds": [
+      "ipa10-bab5-pemanasan-global-dan-fisika-iklim",
+      "ipa11-bab4-fluida-statis-dan-dinamis",
+      "ipa11-bab5-getaran-gelombang-dan-bunyi",
+      "ipa12-bab6-fisika-modern-radioaktivitas-dan-digital"
+    ],
+    "lang": "id",
+    "langDisplay": "ID",
+    "competition": "OSN-K",
+    "year": null,
+    "title": "Simulasi OSN-K Kebumian SMA — Paket 2",
+    "totalMarks": 25,
+    "itemCount": 15,
+    "questionCount": 2,
+    "status": "published",
+    "subjectGroup": "kebumian",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "geologi",
+      "meteorologi",
+      "oseanografi",
+      "astronomi-bumi"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
+  },
+  {
+    "id": "osnk-eko-sma-simulasi-2",
+    "slug": "osnk-ekonomi-sma-simulasi-2",
+    "subject": "olimpiade-eko",
+    "grade": 11,
+    "track": "olimpiade-sma",
+    "accessTier": "free",
+    "topic": "Simulasi OSN-K Ekonomi SMA: permintaan dan penawaran, elastisitas, biaya peluang, kebijakan fiskal dan moneter, inflasi dan PDB, bunga majemuk, diversifikasi risiko, serta interpretasi data ekonomi",
+    "relatedChapterIds": [
+      "sma10-bab5-spltv-sptldv",
+      "sma10-bab7-statistika",
+      "sma11-bab5-turunan",
+      "sma12-bab2-investasi-pinjaman"
+    ],
+    "lang": "id",
+    "langDisplay": "ID",
+    "competition": "OSN-K",
+    "year": null,
+    "title": "Simulasi OSN-K Ekonomi SMA — Paket 2",
+    "totalMarks": 25,
+    "itemCount": 15,
+    "questionCount": 2,
+    "status": "published",
+    "subjectGroup": "ekonomi",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mikro",
+      "makro",
+      "keuangan"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   }
 ];
 
@@ -7104,7 +7252,11 @@ export const PAPER_LOADERS = {
   'biologi/sma-ibc-entrance-biology-2025': () => import('./biologi/smp/sma-ibc-entrance-biology-2025.js'),
   'olimpiade-fis/osnk-fisika-sma-simulasi-2': () => import('./olimpiade-fis/sma/osnk-fisika-sma-simulasi-2.js'),
   'olimpiade-kim/osnk-kimia-sma-simulasi-2': () => import('./olimpiade-kim/sma/osnk-kimia-sma-simulasi-2.js'),
-  'olimpiade-bio/osnk-biologi-sma-simulasi-2': () => import('./olimpiade-bio/sma/osnk-biologi-sma-simulasi-2.js')
+  'olimpiade-bio/osnk-biologi-sma-simulasi-2': () => import('./olimpiade-bio/sma/osnk-biologi-sma-simulasi-2.js'),
+  'olimpiade-inf/osnk-informatika-sma-simulasi-2': () => import('./olimpiade-inf/sma/osnk-informatika-sma-simulasi-2.js'),
+  'olimpiade-astro/osnk-astronomi-sma-simulasi-2': () => import('./olimpiade-astro/sma/osnk-astronomi-sma-simulasi-2.js'),
+  'olimpiade-kebumian/osnk-kebumian-sma-simulasi-2': () => import('./olimpiade-kebumian/sma/osnk-kebumian-sma-simulasi-2.js'),
+  'olimpiade-eko/osnk-ekonomi-sma-simulasi-2': () => import('./olimpiade-eko/sma/osnk-ekonomi-sma-simulasi-2.js')
 };
 
 const paperCache = new Map();
