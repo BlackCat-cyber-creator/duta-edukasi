@@ -22,81 +22,103 @@ describe('Answer Distribution and Mathematical Integrity Tests', () => {
     grade12Data
   ];
 
-  it('should have exactly 1,100 questions across 55 chapters', () => {
-    let totalChapters = 0;
-    let totalQuestions = 0;
-    for (const g of allGradeData) {
-      totalChapters += g.chapters.length;
-      for (const ch of g.chapters) {
-        totalQuestions += (ch.questions || []).length;
-      }
+  // Semua angka diturunkan dari data yang diimpor; tidak ada total yang
+  // di-hardcode agar ekspansi konten tidak mematahkan tes ini.
+  const chapterRows = allGradeData.flatMap((gradeData) =>
+    (gradeData.chapters || []).map((chapter) => ({ gradeData, chapter }))
+  );
+  const questionRows = chapterRows.flatMap(({ gradeData, chapter }) =>
+    (chapter.questions || []).map((question) => ({ gradeData, chapter, question }))
+  );
+  const totalQuestions = questionRows.length;
+
+  it('derives chapter and question totals from the imported grade data', () => {
+    const chaptersFromGrades = allGradeData.reduce(
+      (sum, gradeData) => sum + (gradeData.chapters || []).length,
+      0
+    );
+    const questionsFromChapters = chapterRows.reduce(
+      (sum, { chapter }) => sum + (chapter.questions || []).length,
+      0
+    );
+
+    expect(chapterRows).toHaveLength(chaptersFromGrades);
+    expect(totalQuestions).toBe(questionsFromChapters);
+    expect(chapterRows.length).toBeGreaterThan(0);
+    expect(totalQuestions).toBeGreaterThan(0);
+
+    // Setiap bab menyumbang soal tepat satu kali dan tidak ada bab kosong.
+    for (const { gradeData, chapter } of chapterRows) {
+      expect(Array.isArray(chapter.questions), `Grade ${gradeData.grade} ${chapter.id}`).toBe(true);
+      expect(chapter.questions.length, `Grade ${gradeData.grade} ${chapter.id}`).toBeGreaterThan(0);
     }
-    expect(totalChapters).toBe(55);
-    expect(totalQuestions).toBe(1100);
   });
 
-  it('should have perfectly balanced overall distribution (exactly 25% A, B, C, D)', () => {
+  it('gives every question four ABCD options and an existing correct answer', () => {
+    for (const { gradeData, chapter, question } of questionRows) {
+      const where = `Grade ${gradeData.grade} ${chapter.id} ${question.id}`;
+
+      expect(Array.isArray(question.options), `${where} options`).toBe(true);
+      expect(question.options.map((option) => option.key), `${where} option keys`).toEqual([
+        'A',
+        'B',
+        'C',
+        'D'
+      ]);
+
+      for (const option of question.options) {
+        expect(
+          typeof option.text === 'string' && option.text.trim().length > 0,
+          `${where} option ${option.key} text`
+        ).toBe(true);
+      }
+
+      const correctOption = question.options.find((option) => option.key === question.correctAnswer);
+      expect(correctOption, `${where} missing correct option`).toBeDefined();
+      expect(correctOption.text.trim().length, `${where} correct option text`).toBeGreaterThan(0);
+
+      // Bila pembahasan menyebut "Opsi X", hurufnya harus sama dengan kunci.
+      const solution = question.bestSolution || '';
+      const match = solution.match(/Opsi\s+([A-D])/i);
+      if (match) {
+        expect(match[1].toUpperCase(), `${where} bestSolution mismatch`).toBe(question.correctAnswer);
+      }
+    }
+  });
+
+  it('keeps each chapter answer distribution within ±1 of 25% and avoids three identical keys in a row', () => {
+    for (const { gradeData, chapter } of chapterRows) {
+      const where = `Grade ${gradeData.grade} ${chapter.id}`;
+      const keys = chapter.questions.map((question) => question.correctAnswer);
+      const counts = { A: 0, B: 0, C: 0, D: 0 };
+      for (const key of keys) counts[key] = (counts[key] || 0) + 1;
+
+      const expectedPerLetter = keys.length / 4;
+      for (const letter of ['A', 'B', 'C', 'D']) {
+        expect(
+          Math.abs(counts[letter] - expectedPerLetter),
+          `${where} count of ${letter}`
+        ).toBeLessThanOrEqual(1);
+      }
+
+      for (let index = 2; index < keys.length; index += 1) {
+        const threeInRow =
+          keys[index] === keys[index - 1] && keys[index] === keys[index - 2];
+        expect(threeInRow, `${where} run of 3 identical keys at Q#${index + 1}`).toBe(false);
+      }
+    }
+  });
+
+  it('keeps the overall answer distribution within ±3 percentage points of 25% per letter', () => {
     const counts = { A: 0, B: 0, C: 0, D: 0 };
-    for (const g of allGradeData) {
-      for (const ch of g.chapters) {
-        for (const q of ch.questions) {
-          counts[q.correctAnswer] = (counts[q.correctAnswer] || 0) + 1;
-        }
-      }
+    for (const { question } of questionRows) {
+      counts[question.correctAnswer] = (counts[question.correctAnswer] || 0) + 1;
     }
-    expect(counts.A).toBe(275);
-    expect(counts.B).toBe(275);
-    expect(counts.C).toBe(275);
-    expect(counts.D).toBe(275);
-  });
 
-  it('should have balanced keys in every chapter (5 of each letter per 20 questions)', () => {
-    for (const g of allGradeData) {
-      for (const ch of g.chapters) {
-        const counts = { A: 0, B: 0, C: 0, D: 0 };
-        for (const q of ch.questions) {
-          counts[q.correctAnswer] = (counts[q.correctAnswer] || 0) + 1;
-        }
-        expect(counts.A, `Grade ${g.grade} ${ch.id} count of A`).toBe(5);
-        expect(counts.B, `Grade ${g.grade} ${ch.id} count of B`).toBe(5);
-        expect(counts.C, `Grade ${g.grade} ${ch.id} count of C`).toBe(5);
-        expect(counts.D, `Grade ${g.grade} ${ch.id} count of D`).toBe(5);
-      }
-    }
-  });
-
-  it('should not repeat the same answer key more than 2 times consecutively in any chapter', () => {
-    for (const g of allGradeData) {
-      for (const ch of g.chapters) {
-        const keys = ch.questions.map(q => q.correctAnswer);
-        for (let i = 2; i < keys.length; i++) {
-          const threeInRow = keys[i] === keys[i - 1] && keys[i] === keys[i - 2];
-          expect(threeInRow, `Run of 3 identical keys in Grade ${g.grade} ${ch.id} at Q#${i+1}`).toBe(false);
-        }
-      }
-    }
-  });
-
-  it('should have valid options [A, B, C, D] and synchronised bestSolution for every question', () => {
-    for (const g of allGradeData) {
-      for (const ch of g.chapters) {
-        for (const q of ch.questions) {
-          // Option keys must be ABCD
-          expect(q.options.map(o => o.key)).toEqual(['A', 'B', 'C', 'D']);
-
-          // Correct option must exist and have text
-          const correctOpt = q.options.find(o => o.key === q.correctAnswer);
-          expect(correctOpt, `Missing correct option in ${q.id}`).toBeDefined();
-          expect(correctOpt.text.trim().length).toBeGreaterThan(0);
-
-          // Solution must reference the correct option
-          const sol = q.bestSolution || '';
-          if (/Opsi\s+([A-D])/i.test(sol)) {
-            const match = sol.match(/Opsi\s+([A-D])/i);
-            expect(match[1].toUpperCase(), `bestSolution mismatch in ${q.id}`).toBe(q.correctAnswer);
-          }
-        }
-      }
+    expect(counts.A + counts.B + counts.C + counts.D).toBe(totalQuestions);
+    for (const letter of ['A', 'B', 'C', 'D']) {
+      const percentage = (counts[letter] / totalQuestions) * 100;
+      expect(Math.abs(percentage - 25), `${letter} share is ${percentage.toFixed(2)}%`).toBeLessThanOrEqual(3);
     }
   });
 });

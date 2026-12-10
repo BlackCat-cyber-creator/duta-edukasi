@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "node scripts/generate-paper-manifest.mjs && node scripts/generate-ai-catalog.mjs && vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
+    "audit": "node scripts/audit-content.mjs",
     "test": "vitest run",
     "preview": "vite preview",
     "indexnow": "node scripts/ping-indexnow.mjs",
