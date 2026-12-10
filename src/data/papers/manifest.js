@@ -7112,6 +7112,37 @@ export const PAPER_MANIFEST = [
     "difficulty": "menengah",
     "language": "en",
     "level": "SMA"
+  },
+  {
+    "id": "ieo-2026-open-questions",
+    "slug": "ieo-2026-open-questions",
+    "subject": "olimpiade-eko",
+    "grade": 11,
+    "track": "olimpiade-sma",
+    "accessTier": "free",
+    "topic": "Mikroekonomi dan keuangan IEO 2026: monopoli ekspor AI dengan eksternalitas keamanan, biaya pengelolaan reksa dana dan closet indexing, keunggulan komparatif desain dan manufaktur chip, utilitas dengan aversion ketimpangan serta kontribusi barang publik, dan lokasi pusat data AI di Bumi versus orbit.",
+    "relatedChapterIds": [],
+    "lang": "en",
+    "langDisplay": "EN",
+    "competition": "IEO",
+    "year": 2026,
+    "title": "IEO 2026 Economics & Finance Open Questions",
+    "totalMarks": 150,
+    "itemCount": 21,
+    "questionCount": 5,
+    "status": "published",
+    "subjectGroup": "ekonomi",
+    "context": "olimpiade",
+    "competitionId": "ieo",
+    "competitionLabel": "IEO",
+    "round": null,
+    "tags": [
+      "mikro",
+      "keuangan"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   }
 ];
 
@@ -7321,7 +7352,8 @@ export const PAPER_LOADERS = {
   'olimpiade-kebumian/osnk-kebumian-sma-simulasi-2': () => import('./olimpiade-kebumian/sma/osnk-kebumian-sma-simulasi-2.js'),
   'olimpiade-eko/osnk-ekonomi-sma-simulasi-2': () => import('./olimpiade-eko/sma/osnk-ekonomi-sma-simulasi-2.js'),
   'olimpiade-astro/ioaa-2025-theory': () => import('./olimpiade-astro/sma/ioaa-2025-theory.js'),
-  'olimpiade-fis/ipho-2019-theory': () => import('./olimpiade-fis/sma/ipho-2019-theory.js')
+  'olimpiade-fis/ipho-2019-theory': () => import('./olimpiade-fis/sma/ipho-2019-theory.js'),
+  'olimpiade-eko/ieo-2026-open-questions': () => import('./olimpiade-eko/sma/ieo-2026-open-questions.js')
 };
 
 const paperCache = new Map();
