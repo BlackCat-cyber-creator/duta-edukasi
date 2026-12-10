@@ -47,7 +47,12 @@ describe('Taksonomi paket soal (facet model)', () => {
   });
 
   it('setiap paket terbit memiliki facet valid dan minimal satu tag', () => {
-    expect(PUBLISHED_PAPERS.length).toBe(179);
+    // Jangan hardcode jumlah paket: hitung dari registry agar ekspansi konten
+    // tidak mematahkan tes ini tanpa gagal nyata.
+    expect(PUBLISHED_PAPERS.length).toBeGreaterThan(0);
+    expect(PUBLISHED_PAPERS.every((paper) => paper.status === 'published')).toBe(true);
+    expect(publishedFacets).toHaveLength(PUBLISHED_PAPERS.length);
+    expect(PAPER_MANIFEST.filter((paper) => paper.status === 'published')).toHaveLength(PUBLISHED_PAPERS.length);
 
     for (const { paper, facet } of publishedFacets) {
       const where = paper.id;

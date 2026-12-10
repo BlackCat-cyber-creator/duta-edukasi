@@ -182,6 +182,9 @@ import kim9IbcEntranceChemistry2024 from './kimia/smp/sma-ibc-entrance-chemistry
 import bio9IbcEntranceBiologySetA from './biologi/smp/sma-ibc-entrance-biology-set-a.js';
 import bio9IbcEntranceBiologySetB from './biologi/smp/sma-ibc-entrance-biology-set-b.js';
 import bio9IbcEntranceBiology2025 from './biologi/smp/sma-ibc-entrance-biology-2025.js';
+import olimOsnkFisSmaSim2 from './olimpiade-fis/sma/osnk-fisika-sma-simulasi-2.js';
+import olimOsnkKimSmaSim2 from './olimpiade-kim/sma/osnk-kimia-sma-simulasi-2.js';
+import olimOsnkBioSmaSim2 from './olimpiade-bio/sma/osnk-biologi-sma-simulasi-2.js';
 
 import {
   PAPER_SUBJECT_META,
@@ -400,7 +403,10 @@ export const ALL_PAPERS = [
   kim9IbcEntranceChemistry2024,
   bio9IbcEntranceBiologySetA,
   bio9IbcEntranceBiologySetB,
-  bio9IbcEntranceBiology2025
+  bio9IbcEntranceBiology2025,
+  olimOsnkFisSmaSim2,
+  olimOsnkKimSmaSim2,
+  olimOsnkBioSmaSim2
 ];
 
 export const PUBLISHED_PAPERS = ALL_PAPERS.filter((p) => p.status === 'published');
