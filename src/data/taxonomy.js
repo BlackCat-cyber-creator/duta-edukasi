@@ -289,6 +289,13 @@ export const COMPETITION_FAMILIES = [
     rounds: []
   },
   {
+    id: 'ioi',
+    label: 'IOI',
+    aliases: ['IOI'],
+    context: 'olimpiade',
+    rounds: []
+  },
+  {
     id: 'lainnya',
     label: 'Lainnya',
     aliases: [],

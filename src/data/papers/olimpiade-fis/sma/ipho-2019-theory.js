@@ -24,11 +24,9 @@ export default {
   topic:
     'IPhO 2019 theory: mekanika pegas zero-length dan slinky yang jatuh bebas (usaha-energi dan momentum), magnetron oven mikrogelombang serta pemanasan dielektrik air, dan mesin termoakustik pada tabung tertutup (termodinamika dan gelombang bunyi).',
   totalMarks: 30,
-  instructions: `This paper reproduces all three problems of the official IPhO 2019 Theory Examination (Th1, Th2, Th3) and all 32 sub-parts, in the original order and with the original labels (A.1, A.2, ..., B.7). The official point allocation printed beside every part is preserved literally, including decimal values such as 0.5 and 1.9; the paper totals the official 30 points (10 points per problem). No part was skipped and no part has an inferred score.
+  instructions: `Read each problem carefully. All data needed are given in the problem statement. Show your working; partial credit is available for correct reasoning. The total is 30 points (10 points per problem).
 
-The original figures are not reproduced, but no part depends on an unavailable image. Figure 1 of Th1 is described in the stem. The resonator of Figure 1 of Th2 is described in words and its printed dimensions (d = 1 mm, l = 6 mm, R = 7 mm, h = 17.5 mm) are given in the text. Figures 2 and 3 of Th2 (field-line maps with labelled electrons) are replaced by the explicit local field components and electron azimuths read from those figures, and Figure 4 is replaced by the stated spoke position and the four-fold symmetry; drawing tasks in Th2 A.2 and A.6 are answered by a complete description of the required diagram. Figures 1-3 of Th3 are simple sketches of the tube, the three labelled points A, B, C and the plate stack, all described in the stems and prompts.
-
-Solutions follow the official IPhO solutions; numerical values are quoted to the precision used there. Use $g = 9.80\\ \\text{m s}^{-2}$ for Th1 B.1. Throughout, $\\alpha = kL_0/(Mg)$, $k = 2\\pi/\\lambda$ and $\\omega = 2\\pi f$.`,
+Use $g = 9.80\\ \\text{m s}^{-2}$ for Th1 B.1. Throughout, $\\alpha = kL_0/(Mg)$, $k = 2\\pi/\\lambda$ and $\\omega = 2\\pi f$.`,
   source: {
     org: 'IPhO (International Physics Olympiad)',
     file: 'IPhO 2019 Theory Problems and Solutions',

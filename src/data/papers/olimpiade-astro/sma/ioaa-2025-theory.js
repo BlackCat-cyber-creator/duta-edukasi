@@ -21,9 +21,7 @@ export default {
   topic:
     'IOAA 2025 theory exam: astronomy and astrophysics problems on celestial mechanics, gravitational waves, extragalactic jets, Galactic rotation, accretion, black holes, atmospheric optics, cosmology and stellar structure.',
   totalMarks: 300,
-  instructions: `This paper reproduces all 12 problems (T01-T12) and all 81 sub-parts of the official IOAA 2025 Theory Examination, in the original order and with the original sub-part labels. The official point allocation printed beside every part is preserved; the total is 300 marks.
-
-The original figures are not reproduced. Every part that refers to a figure is self-contained: the prompt either describes the geometry completely in words or supplies the numerical values read from the figure. In particular, the quasar image measurements (T05.1), the Galactic-rotation graph read-off (T06.2), the deuterium abundance grid (T10.3), the helium-abundance compilation (T10.6), the stellar-structure and stellar-evolution graphs (T11.1-T11.2), the black-hole temperature histories (T12.1e) and the scale-factor plot (T12.2d) are represented by explicit data or tabulations in the prompts. Drawing tasks (T09.2a, T09.4a, T09.5 and the sketch parts of T11 and T12) are answered by a complete labelled description of the required diagram, so no part depends on an unavailable image.
+  instructions: `Read each problem carefully. All data needed are given in the problem statement or in the tables provided. Show your working; marks are awarded for correct reasoning as well as for the final answer. The total is 300 marks.
 
 Use $G = 6.674 \\times 10^{-11}\\ \\text{m}^3\\ \\text{kg}^{-1}\\ \\text{s}^{-2}$, $c = 2.998 \\times 10^{8}\\ \\text{m s}^{-1}$, $M_\\odot = 1.988 \\times 10^{30}\\ \\text{kg}$, $b = 2.898 \\times 10^{-3}\\ \\text{m K}$, $\\sigma = 5.670 \\times 10^{-8}\\ \\text{W m}^{-2}\\ \\text{K}^{-4}$ and $1\\ \\text{au} = 1.496 \\times 10^{11}\\ \\text{m}$ unless a part states otherwise. Numerical answers follow the official solutions; where the official solution quotes an intermediate value with a particular rounding, that value is retained.`,
   source: {

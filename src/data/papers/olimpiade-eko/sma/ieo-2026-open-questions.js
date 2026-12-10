@@ -26,11 +26,7 @@ export default {
   topic:
     'Mikroekonomi dan keuangan IEO 2026: monopoli ekspor AI dengan eksternalitas keamanan, biaya pengelolaan reksa dana dan closet indexing, keunggulan komparatif desain dan manufaktur chip, utilitas dengan aversion ketimpangan serta kontribusi barang publik, dan lokasi pusat data AI di Bumi versus orbit.',
   totalMarks: 150,
-  instructions: `This paper reproduces all five Open Questions of the official IEO 2026 Economics and Finance Open Questions and all 21 parts, in the original order and with the original part labels (a, b, c, ...). The official point allocation printed in the paper is preserved literally: 30 marks for each open question, distributed as Question 1 (a)-(e) 8 + 8 + 4 + 5 + 5, Question 2 (a)-(c) 12 + 12 + 6, Question 3 (a)-(d) 6 + 7 + 9 + 8, Question 4 (a)-(e) 6 + 6 + 6 + 6 + 6, and Question 5 (a)-(d) 6 + 9 + 8 + 7, for a total of 150 marks. No part was skipped and no mark was inferred; every part has an explicit official score.
-
-All data needed to answer the questions are stated in the prompts. The original paper contains no figure that is required for a part; the orbital and data-centre descriptions are entirely verbal. Monetary amounts that the original printed with a dollar sign are written here as USD (for example, USD 2,000 and USD 1,500/kg) to avoid any ambiguity with the mathematics delimiters. Amounts in pounds are written with the pound sign.
-
-Questions 1-5 are open-response questions. Show your method: the rubrics use B codes for a condition, principle or setup, M codes for a method or intermediate step, and A codes for a result or conclusion, and they follow the official partial-credit ladders (including error-carried-forward credit where the official scheme allows it). A bare correct number without visible method earns at most the answer point of the relevant criterion.`,
+  instructions: `Read each question carefully. Answer all parts and show your working. Marks for each part are shown in brackets; the total is 150 marks. Monetary amounts are in USD unless a pound sign is used.`,
   source: {
     org: 'IEO (International Economics Olympiad)',
     file: 'IEO 2026 Economics & Finance Open Questions',

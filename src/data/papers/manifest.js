@@ -7143,6 +7143,37 @@ export const PAPER_MANIFEST = [
     "difficulty": "olimpiade",
     "language": "en",
     "level": "SMA"
+  },
+  {
+    "id": "ioi-2024-day1",
+    "slug": "ioi-2024-day1",
+    "subject": "olimpiade-inf",
+    "grade": 11,
+    "track": "olimpiade-sma",
+    "accessTier": "free",
+    "topic": "IOI 2024 Day 1: minimum-cost pairing of artifacts under a boat-balance threshold (Nile), an interactive communication protocol in which 15 of 31 packet bits are adversarially controlled (Message), and a tree coefficient optimisation with subtree-sum bounds (Tree).",
+    "relatedChapterIds": [],
+    "lang": "en",
+    "langDisplay": "EN",
+    "competition": "IOI",
+    "year": 2024,
+    "title": "IOI 2024 Day 1 (Nile, Message, Tree)",
+    "totalMarks": 300,
+    "itemCount": 16,
+    "questionCount": 3,
+    "status": "published",
+    "subjectGroup": "informatika",
+    "context": "olimpiade",
+    "competitionId": "ioi",
+    "competitionLabel": "IOI",
+    "round": null,
+    "tags": [
+      "struktur-data",
+      "graf"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   }
 ];
 
@@ -7353,7 +7384,8 @@ export const PAPER_LOADERS = {
   'olimpiade-eko/osnk-ekonomi-sma-simulasi-2': () => import('./olimpiade-eko/sma/osnk-ekonomi-sma-simulasi-2.js'),
   'olimpiade-astro/ioaa-2025-theory': () => import('./olimpiade-astro/sma/ioaa-2025-theory.js'),
   'olimpiade-fis/ipho-2019-theory': () => import('./olimpiade-fis/sma/ipho-2019-theory.js'),
-  'olimpiade-eko/ieo-2026-open-questions': () => import('./olimpiade-eko/sma/ieo-2026-open-questions.js')
+  'olimpiade-eko/ieo-2026-open-questions': () => import('./olimpiade-eko/sma/ieo-2026-open-questions.js'),
+  'olimpiade-inf/ioi-2024-day1': () => import('./olimpiade-inf/sma/ioi-2024-day1.js')
 };
 
 const paperCache = new Map();
