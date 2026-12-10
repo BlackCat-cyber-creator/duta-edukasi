@@ -264,6 +264,16 @@ export const COMPETITION_FAMILIES = [
     competitive: false,
     rounds: []
   },
+  // Kompetisi internasional yang sumbernya sudah dikonversi menjadi paket soal.
+  // Tambahkan keluarga baru di sini hanya saat paket pertamanya benar-benar ada,
+  // agar tidak ada kosakata facet yang mati (dijaga tests/paperTaxonomy.test.js).
+  {
+    id: 'ioaa',
+    label: 'IOAA',
+    aliases: ['IOAA'],
+    context: 'olimpiade',
+    rounds: []
+  },
   {
     id: 'lainnya',
     label: 'Lainnya',

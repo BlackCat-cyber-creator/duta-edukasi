@@ -7049,6 +7049,36 @@ export const PAPER_MANIFEST = [
     "difficulty": "lanjut",
     "language": "id",
     "level": "SMA"
+  },
+  {
+    "id": "ioaa-2025-theory",
+    "slug": "ioaa-2025-theory",
+    "subject": "olimpiade-astro",
+    "grade": 11,
+    "track": "olimpiade-sma",
+    "accessTier": "free",
+    "topic": "IOAA 2025 theory exam: astronomy and astrophysics problems on celestial mechanics, gravitational waves, extragalactic jets, Galactic rotation, accretion, black holes, atmospheric optics, cosmology and stellar structure.",
+    "relatedChapterIds": [],
+    "lang": "en",
+    "langDisplay": "EN",
+    "competition": "IOAA",
+    "year": 2025,
+    "title": "IOAA 2025 Theory Examination",
+    "totalMarks": 300,
+    "itemCount": 81,
+    "questionCount": 12,
+    "status": "published",
+    "subjectGroup": "astronomi",
+    "context": "olimpiade",
+    "competitionId": "ioaa",
+    "competitionLabel": "IOAA",
+    "round": null,
+    "tags": [
+      "mekanika-langit"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   }
 ];
 
@@ -7256,7 +7286,8 @@ export const PAPER_LOADERS = {
   'olimpiade-inf/osnk-informatika-sma-simulasi-2': () => import('./olimpiade-inf/sma/osnk-informatika-sma-simulasi-2.js'),
   'olimpiade-astro/osnk-astronomi-sma-simulasi-2': () => import('./olimpiade-astro/sma/osnk-astronomi-sma-simulasi-2.js'),
   'olimpiade-kebumian/osnk-kebumian-sma-simulasi-2': () => import('./olimpiade-kebumian/sma/osnk-kebumian-sma-simulasi-2.js'),
-  'olimpiade-eko/osnk-ekonomi-sma-simulasi-2': () => import('./olimpiade-eko/sma/osnk-ekonomi-sma-simulasi-2.js')
+  'olimpiade-eko/osnk-ekonomi-sma-simulasi-2': () => import('./olimpiade-eko/sma/osnk-ekonomi-sma-simulasi-2.js'),
+  'olimpiade-astro/ioaa-2025-theory': () => import('./olimpiade-astro/sma/ioaa-2025-theory.js')
 };
 
 const paperCache = new Map();
