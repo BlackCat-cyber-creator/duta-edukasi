@@ -1163,3 +1163,21 @@
     display: none !important;
   }
 }
+
+/* Satu baris sumber yang tenang, tanpa badge lisensi yang ramai. */
+.paper-source-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-top: 1.25rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.paper-source-line a {
+  color: var(--text-secondary);
+}

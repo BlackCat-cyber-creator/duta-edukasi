@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, FileCheck2, Sigma } from 'lucide-react';
 import { curriculumFor } from '../data/curriculumData';
 import { PUBLISHED_PAPER_MANIFEST, PAPER_SUBJECT_META } from '../data/papers/manifest';
-import { ORGANIZATION } from '../data/siteInfo';
 import { subjectHubMeta, levelLabel } from '../utils/seoMeta';
 import { gradePath, chapterPath } from '../utils/seoRoutes';
 import { getSubjectHubFaqs } from '../utils/seoFaqs';
@@ -39,7 +38,6 @@ export function SubjectHubPage({ subject = 'matematika' }) {
         <div className="paper-card-badges" style={{ marginBottom: '0.45rem' }}>
           <span className="badge badge-smp">{meta.levelText}</span>
           <span className="badge badge-subtle">{grades.length} Kelas · {totalChapters} Bab</span>
-          <span className="badge badge-subtle">{ORGANIZATION.licenseName}</span>
         </div>
         <h1>Materi &amp; Latihan {meta.name} ({meta.levelText})</h1>
         <p style={{ margin: 0 }}>{meta.description}</p>

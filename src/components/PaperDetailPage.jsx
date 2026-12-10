@@ -546,7 +546,6 @@ function PaperDetailInner({ subject, slug }) {
           <span className="badge badge-smp" title={subjectLabel}>{info.tag}</span>
           <span className="lang-pill" title="Bahasa soal" aria-label={`Bahasa soal: ${info.lang}`}>{info.lang}</span>
           <span className="badge badge-subtle">{info.itemsLabel}{info.score ? ` · ${info.score}` : ''}</span>
-          <span className="badge badge-subtle">{paper.source?.license || ORGANIZATION.licenseName}</span>
           {paperYear && <span className="paper-year-pill" title="Tahun paket">{paperYear}</span>}
           {levelLabel && <span className="paper-year-pill" title="Jenjang dan kelas">{levelLabel}</span>}
           <span className={`paper-difficulty-pill is-${facets.difficulty}`} title="Tingkat kesulitan">
@@ -1074,17 +1073,12 @@ function PaperDetailInner({ subject, slug }) {
         </section>
       )}
 
-      <div className="info-card" style={{ marginTop: '1.25rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-        <strong>Sumber &amp; Lisensi:</strong> Materi oleh <strong>{paper.source?.org || ORGANIZATION.name}</strong> ({paper.source?.file}).
-        Diterbitkan di bawah lisensi{' '}
-        <a href={ORGANIZATION.licenseUrl} target="_blank" rel="noopener noreferrer">
-          {paper.source?.license || ORGANIZATION.licenseName}
-        </a>{' '}
-        — boleh digunakan dan dibagikan kembali dengan mencantumkan kredit <strong>{ORGANIZATION.name}</strong>.
-        <div className="no-print" style={{ marginTop: '0.45rem' }}>
-          <a href={`${paperPath(paper)}.md`}>Format Markdown + LaTeX (.md)</a> ·{' '}
-          <a href="/datasets/paket-soal-index.json">Dataset Terbuka (JSON)</a>
-        </div>
+      <div className="paper-source-line">
+        <span>Sumber: <strong>{paper.source?.org || ORGANIZATION.name}</strong></span>
+        <span className="no-print">
+          <a href={`${paperPath(paper)}.md`}>.md</a> ·{' '}
+          <a href="/datasets/paket-soal-index.json">Dataset</a>
+        </span>
       </div>
     </div>
   );

@@ -326,7 +326,7 @@ export function HomeHubPage() {
         <div className="home-about-body">
           <h2 className="home-about-title">Tentang {ORGANIZATION.name}</h2>
           <p>
-            {ORGANIZATION.name} adalah platform belajar Matematika &amp; Sains terbuka (lisensi {ORGANIZATION.licenseName}) dari
+            {ORGANIZATION.name} adalah platform belajar Matematika &amp; Sains terbuka dari
             Bimbingan Belajar Duta Edukasi, Pontianak: materi per bab, kuis, paket soal, dan arsip olimpiade.
           </p>
           <p className="home-about-address">{ORGANIZATION.fullAddress}</p>
