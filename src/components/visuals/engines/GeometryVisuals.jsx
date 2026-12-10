@@ -1,10 +1,11 @@
 import React from 'react';
 import { VISUAL_THEME } from '../theme';
 import { SvgContainer } from '../common/SvgContainer';
-import { DimensionLine, RightAngleMarker } from '../common/VisualElements';
+import { DimensionLine, RightAngleMarker, SvgBadge } from '../common/VisualElements';
+import { estimateTextWidth } from '../common/textFit';
 
-function pillWidth(label, minW = 56, scale = 6.6, pad = 16) {
-  return Math.max(minW, Math.ceil(String(label || '').length * scale) + pad);
+function pillWidth(label, minW = 56, fontSize = 10, pad = 16) {
+  return Math.max(minW, estimateTextWidth(label, { fontSize, fontWeight: 800 }) + pad);
 }
 
 /**
@@ -35,12 +36,12 @@ export function RightTriangleVisual({
   const isBaseTarget = String(baseLabel).includes('?');
   const isHeightTarget = String(heightLabel).includes('?');
 
-  const topW = pillWidth(vertices.top, 48);
-  const rightW = pillWidth(vertices.right, 48);
-  const farW = pillWidth(vertices.far, 56);
-  const baseW = pillWidth(baseLabel, 56);
-  const heightW = pillWidth(heightLabel, 72);
-  const hypW = pillWidth(hypLabel, 72, 6.8);
+  const topW = pillWidth(vertices.top, 48, 10);
+  const rightW = pillWidth(vertices.right, 48, 9.5);
+  const farW = pillWidth(vertices.far, 56, 9.5);
+  const baseW = pillWidth(baseLabel, 56, 10);
+  const heightW = pillWidth(heightLabel, 72, 10);
+  const hypW = pillWidth(hypLabel, 72, 10.5);
 
   return (
     <SvgContainer width={width} height={heightSvg} title={title} caption={caption}>
@@ -162,6 +163,7 @@ export function QuadrilateralVisual({
   width = 330,
   heightSvg = 155
 }) {
+  const dimTWidth = dimT ? pillWidth(dimT, 36, 10) : 36;
   return (
     <SvgContainer width={width} height={heightSvg} title={title} caption={caption}>
       {type === 'trapezoid' ? (
@@ -176,7 +178,7 @@ export function QuadrilateralVisual({
           <RightAngleMarker x={95} y={115} size={8} dirX={1} dirY={-1} color={VISUAL_THEME.danger} />
           {dimT && (
             <g transform="translate(82, 80)">
-              <rect x="-18" y="-8" width="36" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
+              <rect x={-dimTWidth / 2} y="-8" width={dimTWidth} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
               <text x="0" y="4" textAnchor="middle" fontSize="10" fontWeight="800" fill={VISUAL_THEME.dangerDark}>
                 {dimT}
               </text>
@@ -197,7 +199,7 @@ export function QuadrilateralVisual({
           <RightAngleMarker x={90} y={115} size={8} dirX={1} dirY={-1} color={VISUAL_THEME.danger} />
           {dimT && (
             <g transform="translate(78, 80)">
-              <rect x="-18" y="-8" width="36" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
+              <rect x={-dimTWidth / 2} y="-8" width={dimTWidth} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
               <text x="0" y="4" textAnchor="middle" fontSize="10" fontWeight="800" fill={VISUAL_THEME.dangerDark}>
                 {dimT}
               </text>
@@ -340,18 +342,27 @@ export function QuadrilateralVisual({
         </g>
       )}
 
-      {targetBadge && (() => {
-        const bw = pillWidth(targetBadge, 76);
-        const bx = Math.min(width - 65, width - bw / 2 - 8);
-        return (
-          <g transform={`translate(${bx}, 78)`}>
-            <rect x={-bw / 2} y="-14" width={bw} height="28" rx="5" fill={VISUAL_THEME.accentSoft} stroke={VISUAL_THEME.accent} strokeWidth="1.5" />
-            <text x="0" y="4" textAnchor="middle" fontSize="10.5" fontWeight="800" fill={VISUAL_THEME.accentDark}>
-              {targetBadge}
-            </text>
-          </g>
-        );
-      })()}
+      {targetBadge && (
+        <SvgBadge
+          x={width - 8}
+          y={64}
+          anchorX="right"
+          label={targetBadge}
+          minWidth={76}
+          maxWidth={Math.max(92, Math.round(width * 0.42))}
+          paddingX={9}
+          paddingY={6}
+          fontSize={10.5}
+          minFontSize={8}
+          fontWeight={800}
+          maxLines={2}
+          rx={5}
+          fill={VISUAL_THEME.accentSoft}
+          stroke={VISUAL_THEME.accent}
+          strokeWidth={1.5}
+          textFill={VISUAL_THEME.accentDark}
+        />
+      )}
     </SvgContainer>
   );
 }
@@ -439,18 +450,27 @@ export function TriangleVisual({
       )}
 
       {/* Target Badge */}
-      {targetBadge && (() => {
-        const bw = pillWidth(targetBadge, 72);
-        const bx = Math.min(width - 65, width - bw / 2 - 8);
-        return (
-          <g transform={`translate(${bx}, 78)`}>
-            <rect x={-bw / 2} y="-14" width={bw} height="28" rx="5" fill={VISUAL_THEME.accentSoft} stroke={VISUAL_THEME.accent} strokeWidth="1.5" />
-            <text x="0" y="4" textAnchor="middle" fontSize="10.5" fontWeight="800" fill={VISUAL_THEME.accentDark}>
-              {targetBadge}
-            </text>
-          </g>
-        );
-      })()}
+      {targetBadge && (
+        <SvgBadge
+          x={width - 8}
+          y={64}
+          anchorX="right"
+          label={targetBadge}
+          minWidth={72}
+          maxWidth={Math.max(92, Math.round(width * 0.42))}
+          paddingX={9}
+          paddingY={6}
+          fontSize={10.5}
+          minFontSize={8}
+          fontWeight={800}
+          maxLines={2}
+          rx={5}
+          fill={VISUAL_THEME.accentSoft}
+          stroke={VISUAL_THEME.accent}
+          strokeWidth={1.5}
+          textFill={VISUAL_THEME.accentDark}
+        />
+      )}
     </SvgContainer>
   );
 }
@@ -482,6 +502,23 @@ export function Solid3DVisual({
   width = 340,
   heightSvg = 160
 }) {
+  // Lebar tiap pil label dihitung dari teksnya agar label panjang
+  // (mis. "p = 10.000 cm") tidak meluber keluar kotak.
+  const pill = {
+    radius: pillWidth(radiusLabel, 48, 9.5),
+    radiusSmall: pillWidth(radiusLabel, 36, 8.5),
+    radiusMid: pillWidth(radiusLabel, 44, 9),
+    height: pillWidth(heightLabel, 44, 9.5),
+    heightNarrow: pillWidth(heightLabel, 36, 9.5),
+    heightMid: pillWidth(heightLabel, 40, 9),
+    radiusTop: pillWidth(radiusTopLabel, 48, 9),
+    radiusBottom: pillWidth(radiusBottomLabel, 52, 9),
+    slant: pillWidth(slantLabel, 48, 9.5),
+    length: pillWidth(lengthLabel || 'p', 56, 9.5),
+    width: pillWidth(widthLabel || 'l', 48, 9.5),
+    depth: pillWidth(heightLabel || 't', 44, 9.5)
+  };
+
   return (
     <SvgContainer width={width} height={heightSvg} title={title} caption={caption}>
       {/* 1. TABUNG (CYLINDER) */}
@@ -498,7 +535,7 @@ export function Solid3DVisual({
           <circle cx="85" cy="35" r="2.5" fill={VISUAL_THEME.danger} />
           
           <g transform="translate(107, 20)">
-            <rect x="-24" y="-8" width="48" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
+            <rect x={-pill.radius / 2} y="-8" width={pill.radius} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
             <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.dangerDark}>{radiusLabel}</text>
           </g>
 
@@ -519,7 +556,7 @@ export function Solid3DVisual({
           <RightAngleMarker x={80} y={115} size={7} dirX={1} dirY={-1} color={VISUAL_THEME.danger} />
           
           <g transform="translate(56, 70)">
-            <rect x="-22" y="-9" width="44" height="18" rx="4" fill="#FFFFFF" stroke={VISUAL_THEME.danger} strokeWidth="1" strokeDasharray={String(heightLabel).includes('?') ? '2 2' : 'none'} />
+            <rect x={-pill.height / 2} y="-9" width={pill.height} height="18" rx="4" fill="#FFFFFF" stroke={VISUAL_THEME.danger} strokeWidth="1" strokeDasharray={String(heightLabel).includes('?') ? '2 2' : 'none'} />
             <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.dangerDark}>
               {heightLabel}
             </text>
@@ -529,7 +566,7 @@ export function Solid3DVisual({
           <circle cx="80" cy="115" r="2.5" fill={VISUAL_THEME.primaryDark} />
           
           <g transform="translate(102, 134)">
-            <rect x="-24" y="-8" width="48" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
+            <rect x={-pill.radius / 2} y="-8" width={pill.radius} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
             <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.primaryDark}>
               {radiusLabel}
             </text>
@@ -537,7 +574,7 @@ export function Solid3DVisual({
 
           {slantLabel && (
             <g transform="translate(112, 65)">
-              <rect x="-24" y="-8" width="48" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.accent} strokeWidth="1" />
+              <rect x={-pill.slant / 2} y="-8" width={pill.slant} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.accent} strokeWidth="1" />
               <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.accentDark}>
                 {slantLabel}
               </text>
@@ -568,7 +605,7 @@ export function Solid3DVisual({
           <circle cx="49" cy="-22" r="2.5" fill={VISUAL_THEME.danger} />
 
           <g transform="translate(24, -24)">
-            <rect x="-24" y="-9" width="48" height="18" rx="4" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
+            <rect x={-pill.radius / 2} y="-9" width={pill.radius} height="18" rx="4" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
             <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.dangerDark}>
               {radiusLabel}
             </text>
@@ -590,7 +627,7 @@ export function Solid3DVisual({
           <circle cx="50" cy="0" r="2.5" fill={VISUAL_THEME.danger} />
 
           <g transform="translate(25, 14)">
-            <rect x="-24" y="-8" width="48" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
+            <rect x={-pill.radius / 2} y="-8" width={pill.radius} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
             <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.dangerDark}>{radiusLabel}</text>
           </g>
         </g>
@@ -614,17 +651,17 @@ export function Solid3DVisual({
           {/* Garis Tinggi */}
           <line x1="0" y1="35" x2="0" y2="105" stroke={VISUAL_THEME.danger} strokeWidth="1.75" strokeDasharray="3 2" />
           <g transform="translate(-18, 70)">
-            <rect x="-18" y="-8" width="36" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.danger} strokeWidth="1" />
+            <rect x={-pill.heightNarrow / 2} y="-8" width={pill.heightNarrow} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.danger} strokeWidth="1" />
             <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.dangerDark}>{heightLabel}</text>
           </g>
 
           {/* Label Jari-jari Atas & Bawah */}
           <g transform="translate(0, 18)">
-            <rect x="-24" y="-8" width="48" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
+            <rect x={-pill.radiusTop / 2} y="-8" width={pill.radiusTop} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
             <text x="0" y="4" textAnchor="middle" fontSize="9" fontWeight="800" fill={VISUAL_THEME.primaryDark}>{radiusTopLabel}</text>
           </g>
           <g transform="translate(0, 124)">
-            <rect x="-26" y="-8" width="52" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
+            <rect x={-pill.radiusBottom / 2} y="-8" width={pill.radiusBottom} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
             <text x="0" y="4" textAnchor="middle" fontSize="9" fontWeight="800" fill={VISUAL_THEME.primaryDark}>{radiusBottomLabel}</text>
           </g>
         </g>
@@ -644,14 +681,14 @@ export function Solid3DVisual({
           {/* Garis Tinggi Kerucut */}
           <line x1="0" y1="-52" x2="0" y2="0" stroke={VISUAL_THEME.danger} strokeWidth="1.75" strokeDasharray="3 2" />
           <g transform="translate(-18, -26)">
-            <rect x="-20" y="-8" width="40" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.danger} strokeWidth="1" />
+            <rect x={-pill.heightMid / 2} y="-8" width={pill.heightMid} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.danger} strokeWidth="1" />
             <text x="0" y="4" textAnchor="middle" fontSize="9" fontWeight="800" fill={VISUAL_THEME.dangerDark}>{heightLabel}</text>
           </g>
 
           {/* Jari-jari r */}
           <line x1="0" y1="0" x2="42" y2="0" stroke={VISUAL_THEME.primaryDark} strokeWidth="2" />
           <g transform="translate(21, 14)">
-            <rect x="-22" y="-8" width="44" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
+            <rect x={-pill.radiusMid / 2} y="-8" width={pill.radiusMid} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
             <text x="0" y="4" textAnchor="middle" fontSize="9" fontWeight="800" fill={VISUAL_THEME.primaryDark}>{radiusLabel}</text>
           </g>
         </g>
@@ -672,7 +709,7 @@ export function Solid3DVisual({
           {/* Label Jari-jari */}
           <line x1="0" y1="57" x2="42" y2="57" stroke={VISUAL_THEME.danger} strokeWidth="1.75" />
           <g transform="translate(20, 50)">
-            <rect x="-18" y="-7" width="36" height="14" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.danger} strokeWidth="1" />
+            <rect x={-pill.radiusSmall / 2} y="-7" width={pill.radiusSmall} height="14" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.danger} strokeWidth="1" />
             <text x="0" y="3.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill={VISUAL_THEME.dangerDark}>{radiusLabel}</text>
           </g>
 
@@ -697,37 +734,46 @@ export function Solid3DVisual({
 
           {/* Label Panjang p di Bawah Depan */}
           <g transform="translate(83, 126)">
-            <rect x="-28" y="-8" width="56" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
+            <rect x={-pill.length / 2} y="-8" width={pill.length} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
             <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.textDark}>{lengthLabel || 'p'}</text>
           </g>
 
           {/* Label Tinggi t di Sisi Kiri */}
-          <g transform="translate(14, 88)">
-            <rect x="-22" y="-8" width="44" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
+          <g transform={`translate(${Math.max(14, pill.depth / 2 + 2)}, 88)`}>
+            <rect x={-pill.depth / 2} y="-8" width={pill.depth} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
             <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.textDark}>{heightLabel || 't'}</text>
           </g>
 
           {/* Label Lebar l di Rusuk Atas Miring */}
           <g transform="translate(150, 46)">
-            <rect x="-24" y="-8" width="48" height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
+            <rect x={-pill.width / 2} y="-8" width={pill.width} height="16" rx="3" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
             <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.textDark}>{widthLabel || 'l'}</text>
           </g>
         </g>
       )}
 
       {/* Target Badge di Sisi Kanan (Bebas Tabrakan) */}
-      {targetLabel && (() => {
-        const bw = pillWidth(targetLabel, 76, 6.2);
-        const bx = Math.min(width - 58, width - bw / 2 - 8);
-        return (
-          <g transform={`translate(${bx}, 75)`}>
-            <rect x={-bw / 2} y="-15" width={bw} height="30" rx="6" fill={VISUAL_THEME.accentSoft} stroke={VISUAL_THEME.accent} strokeWidth="1.5" />
-            <text x="0" y="4.5" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.accentDark}>
-              {targetLabel}
-            </text>
-          </g>
-        );
-      })()}
+      {targetLabel && (
+        <SvgBadge
+          x={width - 10}
+          y={60}
+          anchorX="right"
+          label={targetLabel}
+          minWidth={76}
+          maxWidth={Math.max(96, Math.round(width * 0.42))}
+          paddingX={9}
+          paddingY={6}
+          fontSize={9.5}
+          minFontSize={8}
+          fontWeight={800}
+          maxLines={2}
+          rx={6}
+          fill={VISUAL_THEME.accentSoft}
+          stroke={VISUAL_THEME.accent}
+          strokeWidth={1.5}
+          textFill={VISUAL_THEME.accentDark}
+        />
+      )}
     </SvgContainer>
   );
 }
@@ -763,7 +809,7 @@ export function CircleAngleVisual({
         cy={cy}
         r={r}
         fill="#F8FAFC"
-        stroke={VISUAL_THEME.borderMedium}
+        stroke={VISUAL_THEME.borderSubtle}
         strokeWidth="2"
       />
 

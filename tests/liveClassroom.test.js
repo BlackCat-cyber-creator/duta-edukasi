@@ -6,16 +6,23 @@ import {
   DEFAULT_QUALITY_MODE,
   DEFAULT_TEACHER_EMAILS,
   LIVE_QUALITY_PRESETS,
+  LIVE_ROOM_STATUS_FILTERS,
+  TEACHER_ROOM_HISTORY_LIMIT,
   buildRoomUrl,
   buildWhatsappInviteUrl,
+  filterLiveRooms,
   formatCallDuration,
   formatDataBytes,
   formatKbps,
+  formatLiveRoomDateTime,
+  formatLiveRoomDuration,
+  getDeletableEndedRooms,
   getQualityPreset,
   isLiveTeacherEmail,
   isValidEmail,
   normalizeEmail,
-  sanitizeLivePath
+  sanitizeLivePath,
+  sortLiveRoomsByCreatedAt
 } from '../src/utils/liveConfig.js';
 import {
   createInitialBoardState,
@@ -1164,5 +1171,100 @@ describe('Duta Live v2: Hemat Kuota, SDP Opus DTX, ICE Epoch Recovery & Whiteboa
     expect(roomSrc).toContain('hadPreviousAnsweredSession');
     const audioLine = roomSrc.split(/\r?\n/).find((l) => l.includes('<audio ref={remoteAudioRef}')) || '';
     expect(audioLine).not.toContain("display: 'none'");
+  });
+});
+
+describe('Duta Live — Keamanan laporan, batas riwayat, dan helper lobi', () => {
+  const rules = fs.readFileSync(path.join(ROOT, 'firestore.rules'), 'utf8');
+
+  it('membatasi baca/hapus reports ke pengajar live, bukan semua pengguna terdaftar', () => {
+    const reportsStart = rules.indexOf('match /reports/{reportId}');
+    const reportsEnd = rules.indexOf('match /users/{userId}', reportsStart);
+    expect(reportsStart).toBeGreaterThan(-1);
+    expect(reportsEnd).toBeGreaterThan(reportsStart);
+    const reportsBlock = rules.slice(reportsStart, reportsEnd);
+
+    expect(reportsBlock).toContain('allow read, delete: if isLiveTeacher();');
+    expect(reportsBlock).not.toContain('allow read, delete: if isAuthenticated();');
+    // Validasi create publik tetap utuh.
+    expect(reportsBlock).toContain('hasOnly(');
+    expect(reportsBlock).toContain("request.resource.data.status == 'open'");
+    expect(reportsBlock).toContain('request.resource.data.category in');
+
+    // Fungsi allowlist harus dideklarasikan sebelum dipakai di blok reports.
+    const teacherFnIndex = rules.indexOf('function isLiveTeacher()');
+    expect(teacherFnIndex).toBeGreaterThan(-1);
+    expect(teacherFnIndex).toBeLessThan(reportsStart);
+    expect(rules).toContain('allow list: if isLiveTeacher() || isInvitedStudent(resource.data);');
+  });
+
+  it('menjaga email default pengajar di klien tetap sama dengan allowlist firestore.rules', () => {
+    const ruleEmails = [...rules.matchAll(/request\.auth\.token\.email\.lower\(\)\s*==\s*'([^']+)'/g)]
+      .map((m) => m[1].toLowerCase());
+    expect(ruleEmails.length).toBeGreaterThan(0);
+    expect(new Set(ruleEmails)).toEqual(new Set(DEFAULT_TEACHER_EMAILS));
+  });
+
+  it('membatasi subscribeTeacherRooms ke 50 dokumen tanpa orderBy/composite index baru', () => {
+    const src = fs.readFileSync(path.join(ROOT, 'src/firebase/liveRooms.js'), 'utf8');
+    const start = src.indexOf('export function subscribeTeacherRooms');
+    const end = src.indexOf('export function subscribeStudentIncomingRooms');
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    const fnBody = src.slice(start, end);
+
+    expect(TEACHER_ROOM_HISTORY_LIMIT).toBe(50);
+    expect(fnBody).toContain("where('teacherUid', '==', teacherUid)");
+    expect(fnBody).toContain('limit(maxRooms)');
+    expect(fnBody).not.toContain('orderBy');
+    expect(fnBody).toContain('sortLiveRoomsByCreatedAt(rooms)');
+    expect(fnBody).toContain('requestedLimit === null');
+  });
+
+  it('memfilter status, mengurutkan, dan memformat tanggal/durasi ruang secara murni', () => {
+    const rooms = [
+      {
+        id: 'a',
+        status: 'active',
+        createdAt: '2026-12-10T03:00:00.000Z',
+        studentJoinedAt: '2026-12-10T03:05:00.000Z'
+      },
+      {
+        id: 'b',
+        status: 'ended',
+        createdAt: '2026-12-09T03:00:00.000Z',
+        studentJoinedAt: '2026-12-09T03:10:00.000Z',
+        endedAt: '2026-12-09T04:40:00.000Z'
+      },
+      { id: 'c', status: 'ringing', createdAt: '2026-12-11T03:00:00.000Z' },
+      { id: 'd', status: 'ended', createdAt: '2026-12-08T03:00:00.000Z' }
+    ];
+
+    expect(LIVE_ROOM_STATUS_FILTERS.map((f) => f.id)).toEqual(['semua', 'aktif', 'selesai']);
+    expect(filterLiveRooms(rooms, 'semua').map((r) => r.id)).toEqual(['a', 'b', 'c', 'd']);
+    expect(filterLiveRooms(rooms, 'aktif').map((r) => r.id)).toEqual(['a', 'c']);
+    expect(filterLiveRooms(rooms, 'selesai').map((r) => r.id)).toEqual(['b', 'd']);
+    expect(filterLiveRooms(rooms, 'ngawur').map((r) => r.id)).toEqual(['a', 'b', 'c', 'd']);
+    expect(filterLiveRooms(null, 'semua')).toEqual([]);
+
+    expect(sortLiveRoomsByCreatedAt(rooms).map((r) => r.id)).toEqual(['c', 'a', 'b', 'd']);
+    expect(rooms.map((r) => r.id)).toEqual(['a', 'b', 'c', 'd']);
+
+    expect(formatLiveRoomDuration(rooms[1])).toBe('01:30:00');
+    expect(formatLiveRoomDuration(rooms[0])).toBe('');
+    expect(formatLiveRoomDuration(rooms[3])).toBe('');
+    expect(formatLiveRoomDuration(null)).toBe('');
+
+    const stamp = formatLiveRoomDateTime('2026-12-10T07:30:00.000Z');
+    expect(stamp).toContain('2026');
+    expect(stamp).toContain('WIB');
+    expect(formatLiveRoomDateTime('bukan-tanggal')).toBe('');
+    expect(formatLiveRoomDateTime('')).toBe('');
+
+    expect(getDeletableEndedRooms(rooms).map((r) => r.id)).toEqual(['b', 'd']);
+    expect(getDeletableEndedRooms([...rooms, { id: '', status: 'ended' }]).map((r) => r.id)).toEqual([
+      'b',
+      'd'
+    ]);
   });
 });

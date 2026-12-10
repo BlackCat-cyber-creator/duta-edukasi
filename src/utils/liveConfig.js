@@ -3,7 +3,31 @@
  * Terisolasi dari halaman publik dan tidak dibundel ke rute publik.
  */
 
+/**
+ * Sumber kebenaran tunggal email pengajar Duta Live untuk UI/preview.
+ *
+ * PENTING: firestore.rules hanya mengenali email yang tertulis eksplisit di
+ * function isLiveTeacher(). Menambah email di sini (atau lewat env
+ * VITE_LIVE_TEACHER_EMAILS) HANYA memperluas UI/preview; Firestore tetap
+ * menolak email tersebut sampai firestore.rules diperbarui dan dideploy.
+ * tests/liveClassroom.test.js memastikan daftar default ini tetap sama dengan
+ * email yang diizinkan firestore.rules.
+ */
 export const DEFAULT_TEACHER_EMAILS = ['jevon.naldo@gmail.com'];
+
+/**
+ * Batas jumlah dokumen liveRooms yang dibaca lobi pengajar per kunjungan.
+ * Query hanya memakai filter teacherUid (single-field index) + limit, tanpa
+ * orderBy, sehingga tidak membutuhkan composite index baru. Lobi menyediakan
+ * "Tampilkan semua riwayat" yang menaikkan batas ini secara eksplisit.
+ */
+export const TEACHER_ROOM_HISTORY_LIMIT = 50;
+
+export const LIVE_ROOM_STATUS_FILTERS = [
+  { id: 'semua', label: 'Semua' },
+  { id: 'aktif', label: 'Aktif' },
+  { id: 'selesai', label: 'Selesai' }
+];
 
 export const DEFAULT_QUALITY_MODE = 'saver';
 
@@ -118,6 +142,8 @@ export function isValidEmail(email) {
 }
 
 export function getTeacherEmails(envOverride) {
+  // Override env hanya untuk UI/preview. Firestore tetap memakai allowlist
+  // hardcoded di isLiveTeacher() sampai firestore.rules ikut diperbarui.
   const rawEnv =
     typeof envOverride === 'string'
       ? envOverride
@@ -192,4 +218,67 @@ export function formatCallDuration(totalSeconds) {
     return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
   }
   return `${pad(minutes)}:${pad(seconds)}`;
+}
+
+function toMillis(value) {
+  if (!value) return 0;
+  if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+  if (typeof value?.toMillis === 'function') return Number(value.toMillis()) || 0;
+  const parsed = new Date(value).getTime();
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+const LIVE_ROOM_DATE_FORMATTER = new Intl.DateTimeFormat('id-ID', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZone: 'Asia/Jakarta'
+});
+
+/** Tanggal + jam ruang kelas dalam zona WIB, atau '' bila timestamp tidak valid. */
+export function formatLiveRoomDateTime(value) {
+  const ms = toMillis(value);
+  if (!ms) return '';
+  return `${LIVE_ROOM_DATE_FORMATTER.format(new Date(ms))} WIB`;
+}
+
+/**
+ * Durasi sesi untuk ruang yang sudah selesai (dari murid bergabung hingga
+ * endedAt). Mengembalikan '' bila ruang belum selesai atau timestamp tidak
+ * lengkap, sehingga UI cukup memeriksa string kosong.
+ */
+export function formatLiveRoomDuration(room) {
+  if (!room || room.status !== 'ended') return '';
+  const endMs = toMillis(room.endedAt);
+  const startMs =
+    toMillis(room.studentJoinedAt) || toMillis(room.ringingAt) || toMillis(room.createdAt);
+  if (!endMs || !startMs || endMs <= startMs) return '';
+  return formatCallDuration((endMs - startMs) / 1000);
+}
+
+export function isLiveRoomActive(room) {
+  return room?.status === 'ringing' || room?.status === 'active';
+}
+
+/** Filter murni untuk tab status lobi; selalu mengembalikan array baru. */
+export function filterLiveRooms(rooms, filter = 'semua') {
+  const list = Array.isArray(rooms) ? rooms : [];
+  if (filter === 'aktif') return list.filter(isLiveRoomActive);
+  if (filter === 'selesai') return list.filter((room) => room?.status === 'ended');
+  return list.slice();
+}
+
+/** Urutkan terbaru dulu di klien agar query Firestore tidak butuh orderBy. */
+export function sortLiveRoomsByCreatedAt(rooms) {
+  const list = Array.isArray(rooms) ? [...rooms] : [];
+  return list.sort((a, b) => toMillis(b?.createdAt) - toMillis(a?.createdAt));
+}
+
+/** Hanya ruang berstatus selesai yang boleh dihapus massal. */
+export function getDeletableEndedRooms(rooms) {
+  return (Array.isArray(rooms) ? rooms : []).filter(
+    (room) => room?.status === 'ended' && Boolean(room.id)
+  );
 }

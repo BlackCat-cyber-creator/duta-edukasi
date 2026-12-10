@@ -24,7 +24,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 50,
     "itemCount": 13,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "mekanika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "fis10-kinematika2-p2",
@@ -45,7 +56,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 50,
     "itemCount": 13,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "mekanika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "fis10-kinematika1-ex1",
@@ -66,7 +88,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 42,
     "itemCount": 14,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "mekanika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "fis10-kinematika1-adv",
@@ -87,7 +120,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 14,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "mekanika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "fis10-kinematika2-adv",
@@ -108,7 +152,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 41,
     "itemCount": 13,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "mekanika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "kim11-laju-reaksi-p1",
@@ -129,7 +184,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 35,
     "itemCount": 19,
     "questionCount": 15,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "kesetimbangan"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "kim10-cambridge-essay",
@@ -150,7 +216,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 45,
     "itemCount": 15,
     "questionCount": 15,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "struktur-ikatan"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "bio10-biodiversity-p1",
@@ -172,7 +249,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "biologi",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "ekologi"
+    ],
+    "difficulty": "dasar",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "olim-smp-ipa-osk",
@@ -194,7 +282,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 60,
     "itemCount": 60,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "sel",
+      "ekologi"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "olim-sd-bilangan-basic1",
@@ -217,7 +317,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 40,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Basic 1",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "dasar",
+    "language": "bilingual",
+    "level": "SD"
   },
   {
     "id": "olim-sd-bilangan-basic2",
@@ -240,7 +351,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 40,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Basic 2",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "dasar",
+    "language": "bilingual",
+    "level": "SD"
   },
   {
     "id": "olim-sd-bilangan-int1",
@@ -263,7 +385,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 40,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Intermediate 1",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "menengah",
+    "language": "bilingual",
+    "level": "SD"
   },
   {
     "id": "olim-sd-bilangan-int2",
@@ -286,7 +419,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 40,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Intermediate 2",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "menengah",
+    "language": "bilingual",
+    "level": "SD"
   },
   {
     "id": "olim-sd-bilangan-adv1",
@@ -309,7 +453,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 40,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Advanced 1",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "lanjut",
+    "language": "bilingual",
+    "level": "SD"
   },
   {
     "id": "olim-sd-bilangan-adv2",
@@ -332,7 +487,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 40,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Advanced 2",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "lanjut",
+    "language": "bilingual",
+    "level": "SD"
   },
   {
     "id": "olim-sd-bilangan-exp1",
@@ -355,7 +521,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 40,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Expert 1",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "lanjut",
+    "language": "bilingual",
+    "level": "SD"
   },
   {
     "id": "olim-sd-bilangan-exp2",
@@ -378,7 +555,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 40,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Expert 2",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "lanjut",
+    "language": "bilingual",
+    "level": "SD"
   },
   {
     "id": "olim-sd-bilangan-elite",
@@ -400,7 +588,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 40,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Elite Olympiad",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "olimpiade",
+    "language": "bilingual",
+    "level": "SD"
   },
   {
     "id": "olim-smp-bilangan-basic1",
@@ -422,7 +621,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Basic 1",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "dasar",
+    "language": "bilingual",
+    "level": "SMP"
   },
   {
     "id": "olim-smp-bilangan-basic2",
@@ -444,7 +654,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Basic 2",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "dasar",
+    "language": "bilingual",
+    "level": "SMP"
   },
   {
     "id": "olim-smp-bilangan-int1",
@@ -466,7 +687,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Intermediate 1",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "menengah",
+    "language": "bilingual",
+    "level": "SMP"
   },
   {
     "id": "olim-smp-bilangan-int2",
@@ -488,7 +720,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Intermediate 2",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "menengah",
+    "language": "bilingual",
+    "level": "SMP"
   },
   {
     "id": "olim-smp-bilangan-adv1",
@@ -510,7 +753,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Advanced 1",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "lanjut",
+    "language": "bilingual",
+    "level": "SMP"
   },
   {
     "id": "olim-smp-bilangan-adv2",
@@ -532,7 +786,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Advanced 2",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "lanjut",
+    "language": "bilingual",
+    "level": "SMP"
   },
   {
     "id": "olim-smp-bilangan-exp1",
@@ -554,7 +819,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Expert 1",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "lanjut",
+    "language": "bilingual",
+    "level": "SMP"
   },
   {
     "id": "olim-smp-bilangan-exp2",
@@ -576,7 +852,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Expert 2",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "lanjut",
+    "language": "bilingual",
+    "level": "SMP"
   },
   {
     "id": "olim-smp-bilangan-elite",
@@ -598,7 +885,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "pembinaan-osn",
+    "competitionLabel": "Seri Pembinaan OSN",
+    "round": "Elite Olympiad",
+    "tags": [
+      "bilangan"
+    ],
+    "difficulty": "olimpiade",
+    "language": "bilingual",
+    "level": "SMP"
   },
   {
     "id": "kim11-asas-xi-p1",
@@ -622,7 +920,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 97,
     "itemCount": 32,
     "questionCount": 29,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "stoikiometri",
+      "struktur-ikatan",
+      "termokimia",
+      "kesetimbangan"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "kim11-termokimia-latihan",
@@ -643,7 +955,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 51,
     "itemCount": 20,
     "questionCount": 20,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "termokimia"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "bio10-blok-test-keanekaragaman-virus",
@@ -665,7 +988,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 105,
     "itemCount": 62,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "biologi",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "ekologi",
+      "bioteknologi"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "sasmo-2015-g8",
@@ -688,7 +1023,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "sasmo-2016-sec2",
@@ -711,7 +1060,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "simoc-2017-g4",
@@ -734,7 +1097,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "simoc",
+    "competitionLabel": "SIMOC",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "osnk-mat-sd-2026",
@@ -758,7 +1134,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 27,
     "itemCount": 27,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "timo-2022-2023-heat-sec2",
@@ -783,7 +1172,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 100,
     "itemCount": 25,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "timo",
+    "competitionLabel": "TIMO",
+    "round": "Heat Round",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "hkimo-sec2-prep",
@@ -806,7 +1210,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 150,
     "itemCount": 150,
     "questionCount": 25,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "hkimo",
+    "competitionLabel": "HKIMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "osnk-mat-smp-2026",
@@ -830,7 +1249,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 25,
     "itemCount": 25,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "to-osnk-mat-sma",
@@ -854,7 +1286,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 60,
     "itemCount": 20,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-mat-sma-2026",
@@ -880,7 +1326,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 54,
     "itemCount": 18,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-mat-sma-2025",
@@ -903,7 +1364,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 32,
     "itemCount": 8,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-mat-sma-2024",
@@ -927,7 +1401,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 10,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-mat-sma-2023",
@@ -951,7 +1438,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 10,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-mat-sma-2022",
@@ -975,7 +1475,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 36,
     "itemCount": 9,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-mat-smp-2024",
@@ -1003,7 +1516,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 23,
     "itemCount": 23,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "osnk-mat-smp-2020",
@@ -1032,7 +1559,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 24,
     "itemCount": 24,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "osnp-mat-smp-2019",
@@ -1061,7 +1602,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 32,
     "itemCount": 14,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-P",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "osnk-mat-sd-2025",
@@ -1088,7 +1643,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "osnk-mat-sd-2024",
@@ -1116,7 +1684,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "osnk-ipa-sd-2024",
@@ -1140,7 +1721,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 20,
     "itemCount": 20,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mekanika",
+      "gelombang-optik",
+      "fisiologi",
+      "ekologi"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "osnk-ipa-sd-2023",
@@ -1167,7 +1762,23 @@ export const PAPER_MANIFEST = [
     "totalMarks": 29,
     "itemCount": 29,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mekanika",
+      "listrik-magnet",
+      "gelombang-optik",
+      "fisiologi",
+      "ekologi",
+      "astronomi-bumi"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "osnk-ipa-smp-2025",
@@ -1200,7 +1811,27 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 40,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mekanika",
+      "listrik-magnet",
+      "gelombang-optik",
+      "termodinamika",
+      "sel",
+      "genetika",
+      "fisiologi",
+      "ekologi",
+      "bioteknologi",
+      "astronomi-bumi"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "osnp-ipa-smp-2024",
@@ -1233,7 +1864,26 @@ export const PAPER_MANIFEST = [
     "totalMarks": 32,
     "itemCount": 32,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-P",
+    "tags": [
+      "mekanika",
+      "listrik-magnet",
+      "gelombang-optik",
+      "sel",
+      "genetika",
+      "fisiologi",
+      "ekologi",
+      "bioteknologi",
+      "astronomi-bumi"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "osnk-fis-sma-2024",
@@ -1259,7 +1909,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 29,
     "itemCount": 29,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mekanika",
+      "gelombang-optik"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-fis-sma-2023",
@@ -1286,7 +1948,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 104,
     "itemCount": 26,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mekanika",
+      "gelombang-optik"
+    ],
+    "difficulty": "olimpiade",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnp-fis-sma-2024",
@@ -1311,7 +1985,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 75,
     "itemCount": 17,
     "questionCount": 6,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-P",
+    "tags": [
+      "mekanika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-kim-sma-2024",
@@ -1341,7 +2026,24 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "stoikiometri",
+      "struktur-ikatan",
+      "termokimia",
+      "kesetimbangan",
+      "asam-basa",
+      "redoks-elektrokimia",
+      "kimia-organik"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-kim-sma-2023",
@@ -1372,7 +2074,24 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "stoikiometri",
+      "struktur-ikatan",
+      "termokimia",
+      "kesetimbangan",
+      "asam-basa",
+      "redoks-elektrokimia",
+      "kimia-organik"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-bio-sma-2024",
@@ -1399,7 +2118,23 @@ export const PAPER_MANIFEST = [
     "totalMarks": 56,
     "itemCount": 56,
     "questionCount": 14,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "biologi",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "sel",
+      "genetika",
+      "fisiologi",
+      "ekologi",
+      "evolusi",
+      "bioteknologi"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-bio-sma-2023",
@@ -1425,7 +2160,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 24,
     "itemCount": 24,
     "questionCount": 6,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "biologi",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "sel",
+      "genetika",
+      "fisiologi",
+      "evolusi",
+      "bioteknologi"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "amc-8-2024",
@@ -1453,7 +2203,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 23,
     "itemCount": 23,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "amc-8-2023",
@@ -1480,7 +2244,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 15,
     "itemCount": 15,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "amc-10a-2024",
@@ -1507,7 +2285,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 21,
     "itemCount": 21,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "amc-10a-2023",
@@ -1537,7 +2330,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 23,
     "itemCount": 23,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "amc-12a-2024",
@@ -1566,7 +2374,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 24,
     "itemCount": 24,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "amc-12a-2023",
@@ -1595,7 +2418,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 23,
     "itemCount": 23,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "kangaroo-sg-2015-student",
@@ -1622,7 +2460,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 88,
     "itemCount": 21,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "ikmc",
+    "competitionLabel": "IKMC / Kangaroo",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "ikmc-kadett-2022-2024",
@@ -1648,7 +2500,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 48,
     "itemCount": 13,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "ikmc",
+    "competitionLabel": "IKMC / Kangaroo",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "kmnr-kelas-9-2016",
@@ -1676,7 +2541,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 20,
     "itemCount": 20,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "kmnr",
+    "competitionLabel": "KMNR",
+    "round": "Penyisihan",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "omvn-sma-2022",
@@ -1702,7 +2580,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 38,
     "itemCount": 16,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "kompetisi-nasional",
+    "competitionLabel": "Kompetisi Nasional",
+    "round": "Penyisihan",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "kombinatorika"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "ksm-mat-ma-2018",
@@ -1730,7 +2621,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 18,
     "itemCount": 18,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "ksm",
+    "competitionLabel": "KSM",
+    "round": "Kabupaten/Kota",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "smo-junior-2012",
@@ -1756,7 +2662,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 29,
     "itemCount": 29,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "smo",
+    "competitionLabel": "SMO (Singapore)",
+    "round": "First Round",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "smo-senior-2012",
@@ -1783,7 +2703,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 28,
     "itemCount": 28,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "smo",
+    "competitionLabel": "SMO (Singapore)",
+    "round": "First Round",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "smo-senior-2010",
@@ -1810,7 +2744,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 25,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "smo",
+    "competitionLabel": "SMO (Singapore)",
+    "round": "First Round",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "kombinatorika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "smo-open-2012",
@@ -1837,7 +2784,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 21,
     "itemCount": 21,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "smo",
+    "competitionLabel": "SMO (Singapore)",
+    "round": "First Round",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "kombinatorika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "amc-8-2025",
@@ -1866,7 +2826,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 25,
     "itemCount": 25,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "amc-10b-2024",
@@ -1892,7 +2866,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 21,
     "itemCount": 21,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "amc-12b-2024",
@@ -1921,7 +2910,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 23,
     "itemCount": 23,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "osnk-ipa-smp-2024",
@@ -1953,7 +2957,26 @@ export const PAPER_MANIFEST = [
     "totalMarks": 35,
     "itemCount": 35,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mekanika",
+      "listrik-magnet",
+      "gelombang-optik",
+      "termodinamika",
+      "sel",
+      "genetika",
+      "fisiologi",
+      "ekologi",
+      "bioteknologi"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "osnk-mat-smp-2019",
@@ -1984,7 +3007,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 20,
     "itemCount": 20,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "osnk-mat-sd-2023",
@@ -2013,7 +3050,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "osnk-kim-sma-2025",
@@ -2043,7 +3093,24 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "stoikiometri",
+      "struktur-ikatan",
+      "termokimia",
+      "kesetimbangan",
+      "asam-basa",
+      "redoks-elektrokimia",
+      "kimia-organik"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "ksm-kim-ma-2022",
@@ -2068,7 +3135,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 3,
     "itemCount": 3,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "olimpiade",
+    "competitionId": "ksm",
+    "competitionLabel": "KSM",
+    "round": "Kabupaten/Kota",
+    "tags": [
+      "struktur-ikatan",
+      "kesetimbangan",
+      "asam-basa",
+      "kimia-organik"
+    ],
+    "difficulty": "olimpiade",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnp-mat-sd-2025",
@@ -2098,7 +3179,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 20,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-P",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "osn-ipa-smp-fisika-2023",
@@ -2126,7 +3222,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 35,
     "itemCount": 30,
     "questionCount": 4,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mekanika",
+      "listrik-magnet",
+      "gelombang-optik",
+      "termodinamika",
+      "astronomi-bumi"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "osn-ipa-smp-biologi-2023",
@@ -2152,7 +3263,23 @@ export const PAPER_MANIFEST = [
     "totalMarks": 36,
     "itemCount": 30,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "sel",
+      "genetika",
+      "fisiologi",
+      "ekologi",
+      "evolusi",
+      "bioteknologi"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "hkimo-final-p6",
@@ -2180,7 +3307,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 120,
     "itemCount": 30,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "hkimo",
+    "competitionLabel": "HKIMO",
+    "round": "Final Round",
+    "tags": [
+      "bilangan",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "timo-2021-2022-final-p6",
@@ -2206,7 +3347,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 150,
     "itemCount": 30,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "timo",
+    "competitionLabel": "TIMO",
+    "round": "Final Round",
+    "tags": [
+      "bilangan",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "simoc-p3-mock",
@@ -2231,7 +3386,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 60,
     "itemCount": 20,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "simoc",
+    "competitionLabel": "SIMOC",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "sasmo-practice-2",
@@ -2257,7 +3425,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 96,
     "itemCount": 24,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "osk-mat-sd-bilangan-p1",
@@ -2284,7 +3466,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 15,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "aljabar"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "osk-mat-sd-aritmatika-p1",
@@ -2310,7 +3504,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 15,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "aljabar"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "osk-mat-sd-geometri-p1",
@@ -2337,7 +3543,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 32,
     "itemCount": 16,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "geometri"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "mat10-persamaan-kuadrat",
@@ -2358,7 +3575,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 21,
     "itemCount": 8,
     "questionCount": 8,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "aljabar"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "mat10-barisan-deret-aritmetika",
@@ -2379,7 +3607,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 14,
     "itemCount": 5,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "mat10-barisan-deret-geometri",
@@ -2400,7 +3640,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 10,
     "itemCount": 3,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "mat12-statistika-latihan-1",
@@ -2421,7 +3674,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 20,
     "itemCount": 20,
     "questionCount": 20,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "peluang"
+    ],
+    "difficulty": "dasar",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "mat12-peluang-kaidah-pencacahan",
@@ -2443,7 +3707,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 84,
     "itemCount": 48,
     "questionCount": 19,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "kim11-chemical-equilibrium",
@@ -2464,7 +3740,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 61,
     "itemCount": 30,
     "questionCount": 12,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "kesetimbangan"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "ipa9-edexcel-bio-genetics",
@@ -2485,7 +3772,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 92,
     "itemCount": 28,
     "questionCount": 28,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "ipa",
+    "context": "internasional",
+    "competitionId": "cambridge",
+    "competitionLabel": "Cambridge / IGCSE",
+    "round": null,
+    "tags": [
+      "genetika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "ipa8-bio-homeostasis",
@@ -2507,7 +3805,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 36,
     "itemCount": 27,
     "questionCount": 8,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "ipa",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "fisiologi"
+    ],
+    "difficulty": "dasar",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "sasmo-2022-p4",
@@ -2533,7 +3842,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "sasmo-2023-g9",
@@ -2558,7 +3881,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "osn-ipa-sd-latihan-1",
@@ -2588,7 +3925,25 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mekanika",
+      "listrik-magnet",
+      "gelombang-optik",
+      "termodinamika",
+      "fisiologi",
+      "ekologi",
+      "meteorologi",
+      "astronomi-bumi"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "sasmo-practice-1",
@@ -2614,7 +3969,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 120,
     "itemCount": 30,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "osnk-inf-sma-simulasi-1",
@@ -2637,7 +4006,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 20,
     "itemCount": 15,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "informatika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "algoritma",
+      "struktur-data",
+      "graf"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-astro-sma-simulasi-1",
@@ -2661,7 +4043,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 18,
     "itemCount": 15,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "astronomi",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mekanika-langit",
+      "astrofisika",
+      "observasi"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-kebumian-sma-simulasi-1",
@@ -2685,7 +4080,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 15,
     "itemCount": 15,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kebumian",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "geologi",
+      "meteorologi",
+      "oseanografi",
+      "astronomi-bumi"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnk-eko-sma-simulasi-1",
@@ -2709,7 +4118,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 18,
     "itemCount": 15,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "ekonomi",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mikro",
+      "makro",
+      "keuangan"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "osnp-mat-sma-simulasi-1",
@@ -2733,7 +4155,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 44,
     "itemCount": 12,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-P",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "aime-practice-set-1",
@@ -2757,7 +4193,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 15,
     "itemCount": 15,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "aime",
+    "competitionLabel": "AIME",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "utbk-snbt-penalaran-mat-1",
@@ -2781,7 +4231,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 20,
     "itemCount": 20,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "tes-masuk",
+    "competitionId": "utbk",
+    "competitionLabel": "UTBK / SNBT",
+    "round": null,
+    "tags": [
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "utbk-snbt-penalaran-mat-2",
@@ -2805,7 +4269,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 20,
     "itemCount": 20,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "tes-masuk",
+    "competitionId": "utbk",
+    "competitionLabel": "UTBK / SNBT",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kalkulus"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "mat6-ujian-sekolah-p1",
@@ -2829,7 +4307,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 20,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "dasar",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "mat8-pythagoras-spldv-p1",
@@ -2852,7 +4343,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 24,
     "itemCount": 16,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "aljabar",
+      "geometri"
+    ],
+    "difficulty": "dasar",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "mat9-bangun-ruang-kesebangunan-p1",
@@ -2874,7 +4377,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 24,
     "itemCount": 16,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "geometri"
+    ],
+    "difficulty": "dasar",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "ipa6-sains-terpadu-p1",
@@ -2898,7 +4412,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 20,
     "itemCount": 20,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "ipa",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "mekanika",
+      "listrik-magnet",
+      "fisiologi",
+      "astronomi-bumi"
+    ],
+    "difficulty": "dasar",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "ipa7-kalor-gerak-gaya-p1",
@@ -2920,7 +4448,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 24,
     "itemCount": 16,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "ipa",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "mekanika",
+      "termodinamika"
+    ],
+    "difficulty": "dasar",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "ipa7-nasa-kutub-utara-magnetik",
@@ -2942,7 +4482,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 19,
     "itemCount": 6,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "ipa",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "mekanika",
+      "astronomi-bumi"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "ipa7-nasa-siklus-bintik-matahari",
@@ -2963,7 +4515,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 12,
     "itemCount": 4,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "ipa",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "astrofisika",
+      "observasi"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "fis11-fluida-statis-dinamis-p1",
@@ -2985,7 +4549,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 15,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "mekanika"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "fis12-listrik-magnet-p1",
@@ -3008,7 +4583,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 15,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "sekolah",
+    "competitionId": "kurikulum",
+    "competitionLabel": "Latihan Kurikulum",
+    "round": null,
+    "tags": [
+      "listrik-magnet"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMA"
   },
   {
     "id": "mat10-igcse-0580-extended-p1",
@@ -3032,7 +4618,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 30,
     "questionCount": 10,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "internasional",
+    "competitionId": "cambridge",
+    "competitionLabel": "Cambridge / IGCSE",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "amc-8-2026",
@@ -3056,7 +4656,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 25,
     "itemCount": 25,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "amc-10a-2025",
@@ -3080,7 +4695,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 150,
     "itemCount": 25,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "amc-10a-2015",
@@ -3104,7 +4734,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 150,
     "itemCount": 25,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "asmopss-2025-secondary",
@@ -3128,7 +4772,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 100,
     "itemCount": 17,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "asmopss",
+    "competitionLabel": "ASMOPSS",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "cemc-gauss7-2025",
@@ -3152,7 +4810,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 150,
     "itemCount": 25,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "cemc",
+    "competitionLabel": "CEMC (Waterloo)",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "cemc-gauss8-2025",
@@ -3176,7 +4847,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 150,
     "itemCount": 25,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "cemc",
+    "competitionLabel": "CEMC (Waterloo)",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "cemc-pascal-2025",
@@ -3200,7 +4885,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 150,
     "itemCount": 25,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "cemc",
+    "competitionLabel": "CEMC (Waterloo)",
+    "round": null,
+    "tags": [
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "cemc-cayley-2025",
@@ -3224,7 +4922,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 150,
     "itemCount": 25,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "cemc",
+    "competitionLabel": "CEMC (Waterloo)",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "cemc-fermat-2025",
@@ -3247,7 +4958,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 150,
     "itemCount": 25,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "cemc",
+    "competitionLabel": "CEMC (Waterloo)",
+    "round": null,
+    "tags": [
+      "aljabar",
+      "geometri",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "cemc-euclid-2025",
@@ -3270,7 +4994,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 100,
     "itemCount": 25,
     "questionCount": 10,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "cemc",
+    "competitionLabel": "CEMC (Waterloo)",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "cemc-bcc78-2025",
@@ -3293,7 +5031,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 90,
     "itemCount": 15,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "informatika",
+    "context": "olimpiade",
+    "competitionId": "bcc",
+    "competitionLabel": "Beaver Computing Challenge (BCC)",
+    "round": null,
+    "tags": [
+      "berpikir-komputasional"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "cemc-bcc910-2025",
@@ -3316,7 +5065,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 90,
     "itemCount": 15,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "informatika",
+    "context": "olimpiade",
+    "competitionId": "bcc",
+    "competitionLabel": "Beaver Computing Challenge (BCC)",
+    "round": null,
+    "tags": [
+      "berpikir-komputasional"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "amc-10b-2025",
@@ -3340,7 +5100,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 150,
     "itemCount": 25,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amc",
+    "competitionLabel": "AMC 8 / 10 / 12",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   },
   {
     "id": "asmopss-2025-primary",
@@ -3364,7 +5139,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 100,
     "itemCount": 17,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "asmopss",
+    "competitionLabel": "ASMOPSS",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "geometri"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "imso-17-science-theory-1",
@@ -3388,7 +5175,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 50,
     "itemCount": 22,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "imso",
+    "competitionLabel": "IMSO",
+    "round": null,
+    "tags": [
+      "mekanika",
+      "gelombang-optik",
+      "fisiologi",
+      "ekologi",
+      "astronomi-bumi"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "imso-18-science-theory-1",
@@ -3412,7 +5214,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 30,
     "itemCount": 30,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "imso",
+    "competitionLabel": "IMSO",
+    "round": null,
+    "tags": [
+      "mekanika",
+      "listrik-magnet",
+      "gelombang-optik",
+      "ekologi"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "imso-mat-simulasi-1",
@@ -3436,7 +5252,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 25,
     "itemCount": 25,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "imso",
+    "competitionLabel": "IMSO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "osnk-mat-smp-2025",
@@ -3460,7 +5290,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 25,
     "itemCount": 25,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "osnk-ipa-sd-2025",
@@ -3484,7 +5329,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 95,
     "itemCount": 95,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mekanika",
+      "listrik-magnet",
+      "fisiologi",
+      "ekologi"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "osnp-ipa-sd-2024",
@@ -3508,7 +5367,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 34,
     "itemCount": 10,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-P",
+    "tags": [
+      "mekanika",
+      "listrik-magnet",
+      "gelombang-optik",
+      "fisiologi",
+      "ekologi"
+    ],
+    "difficulty": "olimpiade",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "osnp-mat-sd-2023",
@@ -3532,7 +5406,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 40,
     "itemCount": 20,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-P",
+    "tags": [
+      "bilangan",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "id",
+    "level": "SD"
   },
   {
     "id": "osnk-ipa-smp-2023",
@@ -3556,7 +5444,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 60,
     "itemCount": 60,
     "questionCount": 6,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "sains",
+    "context": "olimpiade",
+    "competitionId": "osn",
+    "competitionLabel": "OSN / OSK",
+    "round": "OSN-K",
+    "tags": [
+      "mekanika",
+      "gelombang-optik",
+      "sel",
+      "fisiologi"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "hkimo-2022-heat-p6",
@@ -3580,7 +5482,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 100,
     "itemCount": 25,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "hkimo",
+    "competitionLabel": "HKIMO",
+    "round": "Heat Round",
+    "tags": [
+      "bilangan",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "timo-2024-frr-s2",
@@ -3604,7 +5519,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 120,
     "itemCount": 30,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "timo",
+    "competitionLabel": "TIMO",
+    "round": "Final Round",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "ksm-2019-mts-nasional",
@@ -3628,7 +5558,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 25,
     "itemCount": 25,
     "questionCount": 1,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "ksm",
+    "competitionLabel": "KSM",
+    "round": "Nasional",
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "menengah",
+    "language": "id",
+    "level": "SMP"
   },
   {
     "id": "sasmo-2019-g4",
@@ -3652,7 +5597,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "sasmo-2019-g5",
@@ -3676,7 +5635,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "sasmo-2019-g6",
@@ -3700,7 +5673,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "sasmo-2019-g7",
@@ -3724,7 +5712,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "sasmo-2019-g8",
@@ -3748,7 +5751,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "sasmo-2019-g9",
@@ -3771,7 +5789,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "simoc-2019-g5",
@@ -3795,7 +5828,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "simoc",
+    "competitionLabel": "SIMOC",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "simoc-2019-g6",
@@ -3819,7 +5866,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "simoc",
+    "competitionLabel": "SIMOC",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "simoc-2019-g7",
@@ -3843,7 +5905,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "simoc",
+    "competitionLabel": "SIMOC",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "simoc-2019-g8",
@@ -3867,7 +5943,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "simoc",
+    "competitionLabel": "SIMOC",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "sasmo-2020-g4",
@@ -3891,7 +5981,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "sasmo-2020-g5",
@@ -3915,7 +6019,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "sasmo-2020-g6",
@@ -3939,7 +6057,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "sasmo-2020-g7",
@@ -3963,7 +6096,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "sasmo-2020-g8",
@@ -3987,7 +6135,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "sasmo-2020-g9",
@@ -4010,7 +6173,22 @@ export const PAPER_MANIFEST = [
     "totalMarks": 70,
     "itemCount": 25,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "sasmo",
+    "competitionLabel": "SASMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika",
+      "peluang"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "amo-mock-g4",
@@ -4034,7 +6212,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 100,
     "itemCount": 25,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amo",
+    "competitionLabel": "AMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "amo-mock-g5",
@@ -4058,7 +6250,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 100,
     "itemCount": 25,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amo",
+    "competitionLabel": "AMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SD"
   },
   {
     "id": "amo-mock-g7",
@@ -4082,7 +6288,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 100,
     "itemCount": 25,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amo",
+    "competitionLabel": "AMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "amo-mock-g8",
@@ -4106,7 +6326,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 100,
     "itemCount": 25,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "olimpiade",
+    "competitionId": "amo",
+    "competitionLabel": "AMO",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri",
+      "kombinatorika"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "mat9-ibc-entrance-math-set-a",
@@ -4130,7 +6364,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 20,
     "itemCount": 8,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "tes-masuk",
+    "competitionId": "tes-masuk-ibc",
+    "competitionLabel": "Tes Masuk SMA IBC",
+    "round": null,
+    "tags": [
+      "aljabar",
+      "geometri"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "mat9-ibc-entrance-math-set-b",
@@ -4154,7 +6400,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 28,
     "itemCount": 15,
     "questionCount": 5,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "tes-masuk",
+    "competitionId": "tes-masuk-ibc",
+    "competitionLabel": "Tes Masuk SMA IBC",
+    "round": null,
+    "tags": [
+      "aljabar",
+      "geometri"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "mat9-ibc-entrance-math-2024",
@@ -4178,7 +6436,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 22,
     "itemCount": 8,
     "questionCount": 4,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "tes-masuk",
+    "competitionId": "tes-masuk-ibc",
+    "competitionLabel": "Tes Masuk SMA IBC",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "mat9-ibc-entrance-math-2026",
@@ -4202,7 +6473,20 @@ export const PAPER_MANIFEST = [
     "totalMarks": 21,
     "itemCount": 8,
     "questionCount": 4,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "matematika",
+    "context": "tes-masuk",
+    "competitionId": "tes-masuk-ibc",
+    "competitionLabel": "Tes Masuk SMA IBC",
+    "round": null,
+    "tags": [
+      "bilangan",
+      "aljabar",
+      "geometri"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "fis9-ibc-entrance-physics-set-a",
@@ -4226,7 +6510,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 31,
     "itemCount": 11,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "tes-masuk",
+    "competitionId": "tes-masuk-ibc",
+    "competitionLabel": "Tes Masuk SMA IBC",
+    "round": null,
+    "tags": [
+      "mekanika"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "fis9-ibc-entrance-physics-set-b",
@@ -4249,7 +6544,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 26,
     "itemCount": 12,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "fisika",
+    "context": "tes-masuk",
+    "competitionId": "tes-masuk-ibc",
+    "competitionLabel": "Tes Masuk SMA IBC",
+    "round": null,
+    "tags": [
+      "mekanika"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "kim9-ibc-entrance-chemistry-set-a",
@@ -4273,7 +6579,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 12,
     "itemCount": 10,
     "questionCount": 8,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "tes-masuk",
+    "competitionId": "tes-masuk-ibc",
+    "competitionLabel": "Tes Masuk SMA IBC",
+    "round": null,
+    "tags": [
+      "struktur-ikatan",
+      "asam-basa"
+    ],
+    "difficulty": "dasar",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "kim9-ibc-entrance-chemistry-set-b",
@@ -4296,7 +6614,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 12,
     "itemCount": 5,
     "questionCount": 2,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "tes-masuk",
+    "competitionId": "tes-masuk-ibc",
+    "competitionLabel": "Tes Masuk SMA IBC",
+    "round": null,
+    "tags": [
+      "struktur-ikatan"
+    ],
+    "difficulty": "lanjut",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "kim9-ibc-entrance-chemistry-2024",
@@ -4319,7 +6648,18 @@ export const PAPER_MANIFEST = [
     "totalMarks": 14,
     "itemCount": 11,
     "questionCount": 4,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "tes-masuk",
+    "competitionId": "tes-masuk-ibc",
+    "competitionLabel": "Tes Masuk SMA IBC",
+    "round": null,
+    "tags": [
+      "struktur-ikatan"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "bio9-ibc-entrance-biology-set-a",
@@ -4343,7 +6683,21 @@ export const PAPER_MANIFEST = [
     "totalMarks": 18,
     "itemCount": 16,
     "questionCount": 12,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "biologi",
+    "context": "tes-masuk",
+    "competitionId": "tes-masuk-ibc",
+    "competitionLabel": "Tes Masuk SMA IBC",
+    "round": null,
+    "tags": [
+      "sel",
+      "genetika",
+      "fisiologi",
+      "ekologi"
+    ],
+    "difficulty": "dasar",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "bio9-ibc-entrance-biology-set-b",
@@ -4367,7 +6721,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 20,
     "itemCount": 10,
     "questionCount": 3,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "biologi",
+    "context": "tes-masuk",
+    "competitionId": "tes-masuk-ibc",
+    "competitionLabel": "Tes Masuk SMA IBC",
+    "round": null,
+    "tags": [
+      "fisiologi",
+      "ekologi"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMP"
   },
   {
     "id": "bio9-ibc-entrance-biology-2025",
@@ -4391,7 +6757,19 @@ export const PAPER_MANIFEST = [
     "totalMarks": 20,
     "itemCount": 13,
     "questionCount": 4,
-    "status": "published"
+    "status": "published",
+    "subjectGroup": "biologi",
+    "context": "tes-masuk",
+    "competitionId": "tes-masuk-ibc",
+    "competitionLabel": "Tes Masuk SMA IBC",
+    "round": null,
+    "tags": [
+      "sel",
+      "ekologi"
+    ],
+    "difficulty": "menengah",
+    "language": "en",
+    "level": "SMP"
   }
 ];
 

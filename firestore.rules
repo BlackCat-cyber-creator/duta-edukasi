@@ -10,6 +10,16 @@ service cloud.firestore {
       return isAuthenticated() && request.auth.uid == teacherId;
     }
 
+    // Email pengajar Duta Live. HARUS sinkron dengan DEFAULT_TEACHER_EMAILS
+    // di src/utils/liveConfig.js (dikunci oleh tests/liveClassroom.test.js).
+    // VITE_LIVE_TEACHER_EMAILS hanya memperluas UI/preview; daftar di bawah
+    // adalah satu-satunya allowlist yang berlaku di Firestore.
+    function isLiveTeacher() {
+      return isAuthenticated()
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() == 'jevon.naldo@gmail.com';
+    }
+
     // 1. Teacher Student CRM
     // Only the authenticated teacher can access their own student roster
     match /teachers/{teacherId} {
@@ -37,7 +47,9 @@ service cloud.firestore {
     }
 
     // 3. Laporan soal salah dari pengunjung (tanpa login, tanpa data pribadi).
-    // Bentuk data dibatasi ketat; hanya guru yang login yang bisa membaca dan menghapus.
+    // Bentuk data dibatasi ketat; hanya pengajar Duta Live (allowlist di
+    // isLiveTeacher) yang bisa membaca dan menghapus. Registrasi publik terbuka,
+    // jadi isAuthenticated() saja TIDAK cukup.
     match /reports/{reportId} {
       allow create: if request.resource.data.keys().hasOnly(['questionId', 'chapterId', 'context', 'category', 'note', 'path', 'questionNumber', 'status', 'createdAt'])
         && request.resource.data.keys().hasAll(['questionId', 'category', 'status', 'createdAt'])
@@ -50,7 +62,7 @@ service cloud.firestore {
         && request.resource.data.get('questionNumber', 0) is int
         && request.resource.data.status == 'open'
         && request.resource.data.createdAt is string && request.resource.data.createdAt.size() <= 40;
-      allow read, delete: if isAuthenticated();
+      allow read, delete: if isLiveTeacher();
     }
 
     // 4. Profil & Progres Belajar Pelajar — users/{userId}
@@ -59,12 +71,6 @@ service cloud.firestore {
     }
 
     // 5. Ruang Kelas Privat 1-on-1 (Duta Live) — liveRooms/{roomId}
-    function isLiveTeacher() {
-      return isAuthenticated()
-        && request.auth.token.email != null
-        && request.auth.token.email.lower() == 'jevon.naldo@gmail.com';
-    }
-
     function isInvitedStudent(roomData) {
       return isAuthenticated()
         && request.auth.token.email != null

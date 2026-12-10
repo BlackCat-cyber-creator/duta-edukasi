@@ -4,6 +4,14 @@
  */
 import { SITE_URL } from '../../utils/seoRoutes.js';
 
+/**
+ * Facet ternormalisasi (subject group, konteks, keluarga kompetisi, tag, kesulitan,
+ * bahasa, jenjang) adalah sumber tunggal di `src/data/taxonomy.js`.
+ * Re-export di sini agar konsumen lama (manifest/UI/tes) tetap cukup mengimpor
+ * dari `meta.js` atau `manifest.js` tanpa jalur baru.
+ */
+export * from '../taxonomy.js';
+
 export const PAPER_SUBJECT_META = {
   fisika: { id: 'fisika', label: 'Fisika', shortLabel: 'Fisika', color: '#0369A1' },
   kimia: { id: 'kimia', label: 'Kimia', shortLabel: 'Kimia', color: '#6D28D9' },

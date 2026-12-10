@@ -1,5 +1,6 @@
 import React from 'react';
 import { VISUAL_THEME } from '../theme';
+import { estimateTextWidth, measureLabel } from './textFit';
 
 /**
  * DimensionLine: Garis penunjuk dimensi dengan panah/pembatas di kedua ujungnya.
@@ -39,8 +40,11 @@ export function DimensionLine({
       )}
       {/* Label Dimensi */}
       {label && (() => {
-        const labelStr = String(label);
-        const boxW = Math.max(44, Math.ceil(labelStr.length * 6.4) + 14);
+        const labelFontSize = 10.5;
+        const boxW = Math.max(44, estimateTextWidth(label, {
+          fontSize: labelFontSize,
+          fontWeight: isTarget ? 800 : 700
+        }) + 14);
         return (
           <g transform={`translate(${midX}, ${midY + offset})`}>
             <rect
@@ -57,7 +61,7 @@ export function DimensionLine({
               x="0"
               y="4"
               textAnchor="middle"
-              fontSize="10.5"
+              fontSize={labelFontSize}
               fontWeight={isTarget ? "800" : "700"}
               fill={isTarget ? VISUAL_THEME.accentDark : VISUAL_THEME.textDark}
             >
@@ -151,6 +155,118 @@ export function GridBackdrop({ x = 0, y = 0, width = 300, height = 150, step = 2
       ))}
       {horizontalLines.map((lineY) => (
         <line key={`h-${lineY}`} x1={x} y1={lineY} x2={x + width} y2={lineY} stroke={VISUAL_THEME.gridLine} strokeWidth="0.75" />
+      ))}
+    </g>
+  );
+}
+
+/**
+ * SvgTextBlock: teks multi-baris dengan perataan tengah pada satu kotak.
+ * `y` adalah tepi atas kotak teks, bukan baseline, sehingga mudah disejajarkan
+ * dengan rect/segment.
+ */
+export function SvgTextBlock({
+  x = 0,
+  y = 0,
+  lines = [],
+  fontSize = 10,
+  lineHeight,
+  fontWeight = 700,
+  fill = VISUAL_THEME.textDark,
+  anchor = 'middle'
+}) {
+  if (!lines.length) return null;
+  const lh = lineHeight || Math.round(fontSize * 1.18 * 10) / 10;
+  const baselineOffset = (lh + fontSize * 0.7) / 2;
+
+  return (
+    <g>
+      {lines.map((line, index) => (
+        <text
+          key={`${line}-${index}`}
+          x={x}
+          y={y + lh * index + baselineOffset}
+          textAnchor={anchor}
+          fontSize={fontSize}
+          fontWeight={fontWeight}
+          fill={fill}
+        >
+          {line}
+        </text>
+      ))}
+    </g>
+  );
+}
+
+/**
+ * SvgBadge: lencana/pil dengan ukuran kotak mengikuti panjang teksnya.
+ * Teks otomatis dibungkus (wrap) dan diperkecil bila melebihi `maxWidth`,
+ * sehingga tidak pernah meluber keluar kotak.
+ *
+ * `x`/`y` adalah titik jangkar: `anchorX` menentukan apakah x = tepi kiri,
+ * titik tengah, atau tepi kanan lencana.
+ */
+export function SvgBadge({
+  x = 0,
+  y = 0,
+  label,
+  anchorX = 'center',
+  minWidth = 44,
+  maxWidth,
+  paddingX = 8,
+  paddingY = 6,
+  fontSize = 9.5,
+  minFontSize = 8,
+  fontWeight = 800,
+  maxLines = 2,
+  rx = 5,
+  fill = VISUAL_THEME.accentSoft,
+  stroke = VISUAL_THEME.accent,
+  strokeWidth = 1.5,
+  textFill = VISUAL_THEME.accentDark,
+  strokeDasharray,
+  opacity
+}) {
+  const badge = measureLabel(label, {
+    minWidth,
+    maxWidth,
+    paddingX,
+    paddingY,
+    fontSize,
+    minFontSize,
+    fontWeight,
+    maxLines
+  });
+
+  const left = anchorX === 'right' ? x - badge.width
+    : anchorX === 'left' ? x
+      : x - badge.width / 2;
+
+  return (
+    <g opacity={opacity}>
+      <rect
+        x={left}
+        y={y}
+        width={badge.width}
+        height={badge.height}
+        rx={rx}
+        fill={fill}
+        stroke={stroke}
+        strokeWidth={strokeWidth}
+        strokeDasharray={strokeDasharray}
+      />
+      {badge.lines.map((line, index) => (
+        <text
+          key={`badge-${index}`}
+          x={left + badge.width / 2}
+          y={y + badge.height / 2 + line.baseline}
+          textAnchor="middle"
+          fontSize={badge.fontSize}
+          fontWeight={fontWeight}
+          fill={textFill}
+        >
+          {line.text}
+        </text>
       ))}
     </g>
   );

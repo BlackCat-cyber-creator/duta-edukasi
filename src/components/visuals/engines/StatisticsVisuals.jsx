@@ -1,6 +1,7 @@
 import React from 'react';
 import { VISUAL_THEME } from '../theme';
 import { SvgContainer } from '../common/SvgContainer';
+import { SvgBadge } from '../common/VisualElements';
 
 /**
  * BarChartVisual:
@@ -126,12 +127,24 @@ export function ScatterPlotVisual({
 
       {/* Badge Tren */}
       {trendLabel && (
-        <g transform={`translate(${width / 2}, ${heightSvg - 10})`}>
-          <rect x="-60" y="-10" width="120" height="20" rx="4" fill={VISUAL_THEME.accentSoft} stroke={VISUAL_THEME.accent} strokeWidth="1" />
-          <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.accentDark}>
-            {trendLabel}
-          </text>
-        </g>
+        <SvgBadge
+          x={width / 2}
+          y={heightSvg - 20}
+          label={trendLabel}
+          minWidth={120}
+          maxWidth={Math.max(140, Math.round(width * 0.62))}
+          paddingX={8}
+          paddingY={5}
+          fontSize={9.5}
+          minFontSize={8}
+          fontWeight={800}
+          maxLines={2}
+          rx={4}
+          fill={VISUAL_THEME.accentSoft}
+          stroke={VISUAL_THEME.accent}
+          strokeWidth={1}
+          textFill={VISUAL_THEME.accentDark}
+        />
       )}
     </SvgContainer>
   );

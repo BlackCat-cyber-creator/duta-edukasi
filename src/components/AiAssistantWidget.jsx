@@ -81,12 +81,18 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const listRef = useRef(null);
+  const abortRef = useRef(null);
+  const requestIdRef = useRef(0);
 
   useEffect(() => {
     if (listRef.current) {
       listRef.current.scrollTop = listRef.current.scrollHeight;
     }
   }, [messages, busy]);
+
+  useEffect(() => () => {
+    abortRef.current?.abort();
+  }, []);
 
   if (!isAuthenticated) {
     return (
@@ -117,9 +123,22 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
     );
   }
 
+  const cancelRequest = () => {
+    if (!abortRef.current) return;
+    requestIdRef.current += 1;
+    abortRef.current.abort();
+    abortRef.current = null;
+    setBusy(false);
+    setError('Permintaan dibatalkan.');
+  };
+
   const sendMessage = async (textToSend) => {
     const clean = String(textToSend || '').trim();
     if (!clean || busy) return;
+    const requestId = requestIdRef.current + 1;
+    requestIdRef.current = requestId;
+    const controller = new AbortController();
+    abortRef.current = controller;
     setError('');
     const nextHistory = [...messages, { role: 'user', text: clean }];
     setMessages(nextHistory);
@@ -143,12 +162,17 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
           completedPaperIds
         },
         displayName,
-        idToken: token || ''
+        idToken: token || '',
+        signal: controller.signal
       });
 
-      if (!data.ok) {
+      if (requestIdRef.current !== requestId) return;
+      if (data?.aborted) {
+        setError('Permintaan dibatalkan.');
+      } else if (!data.ok) {
         setError(data?.error || 'Asisten AI sedang sibuk. Coba sesaat lagi.');
       } else {
+        if (data.warning) setError(data.warning);
         setMessages((prev) => [
           ...prev,
           {
@@ -160,9 +184,13 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
         ]);
       }
     } catch {
+      if (requestIdRef.current !== requestId) return;
       setError('Gagal terhubung ke layanan AI. Periksa koneksi internet Anda.');
     } finally {
-      setBusy(false);
+      if (requestIdRef.current === requestId) {
+        setBusy(false);
+        abortRef.current = null;
+      }
     }
   };
 
@@ -211,9 +239,24 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
         ))}
         {busy && (
           <div className="ai-bubble is-bot">
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Loader2 size={14} className="spinner" /> Menyiapkan rekomendasi...
-            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                <Loader2 size={14} className="spinner" /> Menyiapkan rekomendasi...
+              </span>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={cancelRequest}
+                style={{
+                  padding: '0.12rem 0.5rem',
+                  fontSize: '0.72rem',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: '6px'
+                }}
+              >
+                Batalkan
+              </button>
+            </div>
           </div>
         )}
       </div>

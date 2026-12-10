@@ -1,6 +1,8 @@
 /**
  * Membangkitkan `src/data/papers/manifest.js` dari `src/data/papers/index.js`:
- * - `PAPER_MANIFEST`: metadata ringan tiap paket tanpa isi `questions`
+ * - `PAPER_MANIFEST`: metadata ringan tiap paket tanpa isi `questions`, termasuk
+ *   facet ternormalisasi dari `src/data/taxonomy.js` (subjectGroup, context,
+ *   competitionId/Label, round, tags, difficulty, language, level)
  * - `PAPER_LOADERS`: peta `subject/slug -> () => import('./...')` dengan literal string statis agar Vite melakukan code-splitting per paket soal
  */
 import fs from 'fs';
@@ -8,6 +10,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { ALL_PAPERS, countPaperItems } from '../src/data/papers/index.js';
 import { extractPaperYear } from '../src/data/papers/meta.js';
+import { normalizePaperFacets } from '../src/data/taxonomy.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -32,25 +35,37 @@ if (varNames.length !== ALL_PAPERS.length) {
   throw new Error(`ALL_PAPERS length mismatch: parsed ${varNames.length} vs imported ${ALL_PAPERS.length}`);
 }
 
-const manifest = ALL_PAPERS.map((p) => ({
-  id: p.id,
-  slug: p.slug,
-  subject: p.subject,
-  grade: p.grade,
-  track: p.track,
-  accessTier: p.accessTier || 'free',
-  topic: p.topic,
-  relatedChapterIds: p.relatedChapterIds || [],
-  lang: p.lang,
-  langDisplay: p.langDisplay || (p.lang === 'en' ? 'EN' : 'ID'),
-  competition: p.competition,
-  year: extractPaperYear(p),
-  title: p.title,
-  totalMarks: p.totalMarks,
-  itemCount: countPaperItems(p),
-  questionCount: (p.questions || []).length,
-  status: p.status
-}));
+const manifest = ALL_PAPERS.map((p) => {
+  const facets = normalizePaperFacets(p);
+  return {
+    id: p.id,
+    slug: p.slug,
+    subject: p.subject,
+    grade: p.grade,
+    track: p.track,
+    accessTier: p.accessTier || 'free',
+    topic: p.topic,
+    relatedChapterIds: p.relatedChapterIds || [],
+    lang: p.lang,
+    langDisplay: p.langDisplay || (p.lang === 'en' ? 'EN' : 'ID'),
+    competition: p.competition,
+    year: extractPaperYear(p),
+    title: p.title,
+    totalMarks: p.totalMarks,
+    itemCount: countPaperItems(p),
+    questionCount: (p.questions || []).length,
+    status: p.status,
+    subjectGroup: facets.subjectGroup,
+    context: facets.context,
+    competitionId: facets.competitionId,
+    competitionLabel: facets.competitionLabel,
+    round: facets.round,
+    tags: facets.tags,
+    difficulty: facets.difficulty,
+    language: facets.language,
+    level: facets.level
+  };
+});
 
 const loaderLines = ALL_PAPERS.map((p, idx) => {
   const varName = varNames[idx];

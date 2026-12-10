@@ -1,6 +1,7 @@
 import React from 'react';
 import { VISUAL_THEME } from '../theme';
 import { SvgContainer } from '../common/SvgContainer';
+import { SvgBadge } from '../common/VisualElements';
 
 /**
  * NumberLineVisual:
@@ -44,10 +45,25 @@ function IntegerNumberLine({ title, caption, min, max, step, marks, targetLabel,
         </g>
       ))}
       {targetLabel && (
-        <g transform={`translate(${width - 70}, 22)`}>
-          <rect x="-58" y="-11" width="116" height="22" rx="5" fill={VISUAL_THEME.accentSoft} stroke={VISUAL_THEME.accent} strokeWidth="1.5" />
-          <text x="0" y="4" textAnchor="middle" fontSize="10" fontWeight="800" fill={VISUAL_THEME.accentDark}>{targetLabel}</text>
-        </g>
+        <SvgBadge
+          x={width - 8}
+          y={11}
+          anchorX="right"
+          label={targetLabel}
+          minWidth={116}
+          maxWidth={Math.max(132, Math.round(width * 0.5))}
+          paddingX={8}
+          paddingY={5}
+          fontSize={10}
+          minFontSize={8}
+          fontWeight={800}
+          maxLines={2}
+          rx={5}
+          fill={VISUAL_THEME.accentSoft}
+          stroke={VISUAL_THEME.accent}
+          strokeWidth={1.5}
+          textFill={VISUAL_THEME.accentDark}
+        />
       )}
     </SvgContainer>
   );
@@ -317,12 +333,24 @@ export function FractionStripVisual({
       })}
 
       {badgeText && (
-        <g transform={`translate(${width / 2}, ${startY + barH + 24})`}>
-          <rect x="-55" y="-12" width="110" height="24" rx="4" fill={VISUAL_THEME.primarySoft} stroke={VISUAL_THEME.primary} strokeWidth="1" />
-          <text x="0" y="4" textAnchor="middle" fontSize="11" fontWeight="800" fill={VISUAL_THEME.primaryDark}>
-            {badgeText}
-          </text>
-        </g>
+        <SvgBadge
+          x={width / 2}
+          y={startY + barH + 12}
+          label={badgeText}
+          minWidth={110}
+          maxWidth={Math.max(140, Math.round(width * 0.62))}
+          paddingX={8}
+          paddingY={5}
+          fontSize={11}
+          minFontSize={8}
+          fontWeight={800}
+          maxLines={2}
+          rx={4}
+          fill={VISUAL_THEME.primarySoft}
+          stroke={VISUAL_THEME.primary}
+          strokeWidth={1}
+          textFill={VISUAL_THEME.primaryDark}
+        />
       )}
     </SvgContainer>
   );
@@ -448,12 +476,25 @@ export function UnitGridVisual({
       </g>
 
       {/* Target Badge */}
-      <g transform={`translate(${width - 58}, ${startY + gridH / 2})`}>
-        <rect x="-38" y="-14" width="76" height="28" rx="5" fill={VISUAL_THEME.accentSoft} stroke={VISUAL_THEME.accent} strokeWidth="1.5" />
-        <text x="0" y="4.5" textAnchor="middle" fontSize="10" fontWeight="800" fill={VISUAL_THEME.accentDark}>
-          Luas = ? petak
-        </text>
-      </g>
+      <SvgBadge
+        x={width - 8}
+        y={startY + gridH / 2 - 13}
+        anchorX="right"
+        label="Luas = ? petak"
+        minWidth={76}
+        maxWidth={Math.max(96, Math.round(width * 0.4))}
+        paddingX={8}
+        paddingY={5}
+        fontSize={10}
+        minFontSize={8}
+        fontWeight={800}
+        maxLines={2}
+        rx={5}
+        fill={VISUAL_THEME.accentSoft}
+        stroke={VISUAL_THEME.accent}
+        strokeWidth={1.5}
+        textFill={VISUAL_THEME.accentDark}
+      />
     </SvgContainer>
   );
 }
@@ -507,12 +548,24 @@ export function PictogramVisual({
 
       {/* Kunci Legenda Piktogram di Bawah */}
       {unitLabel && (
-        <g transform={`translate(${width / 2}, ${heightSvg - 12})`}>
-          <rect x="-70" y="-10" width="140" height="20" rx="4" fill={VISUAL_THEME.primarySoft} stroke={VISUAL_THEME.primary} strokeWidth="1" />
-          <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill={VISUAL_THEME.primaryDark}>
-            Kunci: {unitLabel}
-          </text>
-        </g>
+        <SvgBadge
+          x={width / 2}
+          y={heightSvg - 22}
+          label={`Kunci: ${unitLabel}`}
+          minWidth={140}
+          maxWidth={Math.max(150, Math.round(width * 0.6))}
+          paddingX={8}
+          paddingY={5}
+          fontSize={9.5}
+          minFontSize={8}
+          fontWeight={800}
+          maxLines={1}
+          rx={4}
+          fill={VISUAL_THEME.primarySoft}
+          stroke={VISUAL_THEME.primary}
+          strokeWidth={1}
+          textFill={VISUAL_THEME.primaryDark}
+        />
       )}
     </SvgContainer>
   );
@@ -563,12 +616,25 @@ export function ProbabilityBagVisual({
           </g>
         ))}
 
-        <g transform="translate(0, 90)">
-          <rect width="115" height="24" rx="4" fill={VISUAL_THEME.accentSoft} stroke={VISUAL_THEME.accent} strokeWidth="1.25" />
-          <text x="57" y="16" textAnchor="middle" fontSize="10" fontWeight="800" fill={VISUAL_THEME.accentDark}>
-            {targetLabel}
-          </text>
-        </g>
+        <SvgBadge
+          x={0}
+          y={90}
+          anchorX="left"
+          label={targetLabel}
+          minWidth={115}
+          maxWidth={130}
+          paddingX={8}
+          paddingY={5}
+          fontSize={10}
+          minFontSize={8}
+          fontWeight={800}
+          maxLines={2}
+          rx={4}
+          fill={VISUAL_THEME.accentSoft}
+          stroke={VISUAL_THEME.accent}
+          strokeWidth={1.25}
+          textFill={VISUAL_THEME.accentDark}
+        />
       </g>
     </SvgContainer>
   );
@@ -755,12 +821,25 @@ export function ProbabilityObjectVisual({
       )}
 
       {/* Target Badge */}
-      <g transform={`translate(${width - 65}, 78)`}>
-        <rect x="-38" y="-14" width="76" height="28" rx="5" fill={VISUAL_THEME.accentSoft} stroke={VISUAL_THEME.accent} strokeWidth="1.5" />
-        <text x="0" y="4" textAnchor="middle" fontSize="10.5" fontWeight="800" fill={VISUAL_THEME.accentDark}>
-          {targetLabel}
-        </text>
-      </g>
+      <SvgBadge
+        x={width - 20}
+        y={64}
+        anchorX="right"
+        label={targetLabel}
+        minWidth={76}
+        maxWidth={104}
+        paddingX={8}
+        paddingY={5}
+        fontSize={10.5}
+        minFontSize={8}
+        fontWeight={800}
+        maxLines={2}
+        rx={5}
+        fill={VISUAL_THEME.accentSoft}
+        stroke={VISUAL_THEME.accent}
+        strokeWidth={1.5}
+        textFill={VISUAL_THEME.accentDark}
+      />
     </SvgContainer>
   );
 }

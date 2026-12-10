@@ -1,117 +1,143 @@
 import React from 'react';
 import { VISUAL_THEME } from '../theme';
 import { SvgContainer } from '../common/SvgContainer';
+import { SvgTextBlock, SvgBadge } from '../common/VisualElements';
+import { computeBarModelLayout } from '../common/barModelLayout';
 
 /**
  * BarModelVisual:
  * Visualisasi Singapore Math Bar Model untuk SPLDV, Rasio, dan Selisih.
+ * Seluruh teks diukur dan dibungkus agar tidak pernah keluar dari kotaknya.
  */
-export function BarModelVisual({ 
+export function BarModelVisual({
   title = "Diagram Model Pita SPLDV",
   caption,
-  bars: _bars = [], // [{ label: 'x', width: 130, color: 'blue' }, { label: 'y', width: 65, color: 'green' }]
-  rows = [], // [{ segments: [...], totalLabel: '10' }, { segments: [...], diffLabel: '4' }]
+  bars: _bars = [], // [{ label: 'x', width: 130, color: 'blue' }, ...] (dipertahankan demi kompatibilitas)
+  rows = [], // [{ segments: [...], totalLabel: '10', note: '...' }, ...]
   target = "(?, ?)",
   targetLabel = "Nilai (x, y)",
   width = 350,
   height = 150
 }) {
-  // Hitung lebar maksimum baris untuk auto-scale agar tidak bertabrakan dengan target badge
-  const hasTarget = Boolean(target);
-  const targetAreaWidth = hasTarget ? 85 : 20;
-  const maxAvailableBarWidth = width - 40 - targetAreaWidth; // misal 350 - 40 - 85 = 225
-
-  // Cek apakah ada baris yang lebarnya melebihi maxAvailableBarWidth
-  let maxRawWidth = 0;
-  rows.forEach(r => {
-    let rowW = (r.segments || []).reduce((sum, s) => sum + (s.width || 60) + (s.gap || 6), 0);
-    if (r.totalLabel) rowW += 72;
-    if (rowW > maxRawWidth) maxRawWidth = rowW;
-  });
-
-  const scaleFactor = (maxRawWidth > maxAvailableBarWidth && maxRawWidth > 0) 
-    ? (maxAvailableBarWidth / maxRawWidth) 
-    : 1;
+  const layout = computeBarModelLayout({ rows, target, targetLabel, width, height });
 
   return (
-    <SvgContainer width={width} height={height} title={title} caption={caption}>
-      <rect x="8" y="6" width={width - 16} height={height - 12} rx="8" fill="#FFFFFF" stroke={VISUAL_THEME.borderSubtle} strokeWidth="1" />
-      
-      {rows.map((row, rIdx) => {
-        const yPos = 36 + rIdx * 46;
-        let curX = 24;
+    <SvgContainer width={layout.width} height={layout.height} title={title} caption={caption}>
+      <rect
+        x={layout.frame.x}
+        y={layout.frame.y}
+        width={layout.frame.width}
+        height={layout.frame.height}
+        rx="8"
+        fill="#FFFFFF"
+        stroke={VISUAL_THEME.borderSubtle}
+        strokeWidth="1"
+      />
 
-        return (
-          <g key={`row-${rIdx}`}>
-            {row.segments.map((seg, sIdx) => {
-              const baseWidth = seg.width || 60;
-              const segWidth = Math.round(baseWidth * scaleFactor);
-              const isGreen = seg.color === 'green';
-              const isAmber = seg.color === 'amber';
+      {layout.rows.map((row, rowIndex) => (
+        <g key={`row-${rowIndex}`}>
+          {row.segments.map((segment, segIndex) => {
+            const isGreen = segment.color === 'green';
+            const isAmber = segment.color === 'amber';
+            const fill = isGreen ? VISUAL_THEME.secondarySoft : isAmber ? VISUAL_THEME.accentSoft : VISUAL_THEME.primarySoft;
+            const stroke = isGreen ? VISUAL_THEME.secondary : isAmber ? VISUAL_THEME.accent : VISUAL_THEME.primary;
+            const textFill = isGreen ? VISUAL_THEME.secondaryDark : isAmber ? VISUAL_THEME.accentDark : VISUAL_THEME.primaryDark;
 
-              const fill = isGreen ? VISUAL_THEME.secondarySoft : isAmber ? VISUAL_THEME.accentSoft : VISUAL_THEME.primarySoft;
-              const stroke = isGreen ? VISUAL_THEME.secondary : isAmber ? VISUAL_THEME.accent : VISUAL_THEME.primary;
-              const textFill = isGreen ? VISUAL_THEME.secondaryDark : isAmber ? VISUAL_THEME.accentDark : VISUAL_THEME.primaryDark;
-
-              const element = (
-                <g key={`seg-${sIdx}`}>
-                  <rect 
-                    x={curX} 
-                    y={yPos} 
-                    width={segWidth} 
-                    height="28" 
-                    rx="4" 
-                    fill={fill} 
-                    stroke={stroke} 
-                    strokeWidth="1.75" 
-                    strokeDasharray={seg.dashed ? "3 2" : "none"}
-                  />
-                  <text 
-                    x={curX + segWidth / 2} 
-                    y={yPos + 18} 
-                    textAnchor="middle" 
-                    fontSize={segWidth < 30 ? "9.5" : "11"} 
-                    fontWeight="800" 
-                    fill={textFill}
-                  >
-                    {seg.label}
-                  </text>
-                </g>
-              );
-              curX += segWidth + (seg.gap || 6);
-              return element;
-            })}
-
-            {/* Total Bracket / Label */}
-            {row.totalLabel && (
-              <g transform={`translate(${curX + 6}, ${yPos})`}>
-                <rect width="64" height="28" rx="5" fill={VISUAL_THEME.primarySoft} stroke={VISUAL_THEME.primary} strokeWidth="1.25" />
-                <text x="32" y="18" textAnchor="middle" fontSize="10.5" fontWeight="800" fill={VISUAL_THEME.primaryDark}>
-                  = {row.totalLabel}
-                </text>
+            return (
+              <g key={`seg-${segIndex}`}>
+                <rect
+                  x={segment.x}
+                  y={segment.y}
+                  width={segment.width}
+                  height={segment.height}
+                  rx="4"
+                  fill={fill}
+                  stroke={stroke}
+                  strokeWidth="1.75"
+                  strokeDasharray={segment.dashed ? "3 2" : "none"}
+                />
+                <SvgTextBlock
+                  x={segment.x + segment.width / 2}
+                  y={segment.y + (segment.height - segment.lines.length * segment.lineHeight) / 2}
+                  lines={segment.lines}
+                  fontSize={segment.fontSize}
+                  lineHeight={segment.lineHeight}
+                  fontWeight={800}
+                  fill={textFill}
+                />
               </g>
-            )}
+            );
+          })}
 
-            {/* Difference / Note */}
-            {row.note && (
-              <text x={curX + 10} y={yPos + 18} fontSize="10" fontWeight="700" fill={VISUAL_THEME.accentDark}>
-                {row.note}
-              </text>
-            )}
-          </g>
-        );
-      })}
+          {row.total && (
+            <g>
+              <rect
+                x={row.total.x}
+                y={row.total.y}
+                width={row.total.width}
+                height={row.total.height}
+                rx="5"
+                fill={VISUAL_THEME.primarySoft}
+                stroke={VISUAL_THEME.primary}
+                strokeWidth="1.25"
+              />
+              <SvgTextBlock
+                x={row.total.x + row.total.width / 2}
+                y={row.total.y + 4}
+                lines={row.total.lines}
+                fontSize={row.total.fontSize}
+                lineHeight={row.total.lineHeight}
+                fontWeight={800}
+                fill={VISUAL_THEME.primaryDark}
+              />
+            </g>
+          )}
 
-      {/* Target Focus Badge */}
-      {target && (
-        <g transform={`translate(${width - 82}, 78)`}>
-          <rect width="70" height="46" rx="6" fill={VISUAL_THEME.dangerSoft} stroke={VISUAL_THEME.danger} strokeWidth="1.5" />
-          <text x="35" y="18" textAnchor="middle" fontSize="9" fontWeight="700" fill={VISUAL_THEME.dangerDark}>
-            {targetLabel}
-          </text>
-          <text x="35" y="36" textAnchor="middle" fontSize="13" fontWeight="900" fill={VISUAL_THEME.danger}>
-            {target}
-          </text>
+          {row.note && (
+            <SvgTextBlock
+              x={row.note.x}
+              y={row.note.y}
+              lines={row.note.lines}
+              fontSize={row.note.fontSize}
+              lineHeight={row.note.lineHeight}
+              fontWeight={700}
+              fill={VISUAL_THEME.accentDark}
+              anchor="start"
+            />
+          )}
+        </g>
+      ))}
+
+      {layout.badge && (
+        <g>
+          <rect
+            x={layout.badge.x}
+            y={layout.badge.y}
+            width={layout.badge.width}
+            height={layout.badge.height}
+            rx="6"
+            fill={VISUAL_THEME.dangerSoft}
+            stroke={VISUAL_THEME.danger}
+            strokeWidth="1.5"
+          />
+          <SvgTextBlock
+            x={layout.badge.x + layout.badge.width / 2}
+            y={layout.badge.labelTop}
+            lines={layout.badge.labelLines}
+            fontSize={layout.badge.labelFontSize}
+            lineHeight={layout.badge.labelLineHeight}
+            fontWeight={700}
+            fill={VISUAL_THEME.dangerDark}
+          />
+          <SvgTextBlock
+            x={layout.badge.x + layout.badge.width / 2}
+            y={layout.badge.targetTop}
+            lines={layout.badge.targetLines}
+            fontSize={layout.badge.targetFontSize}
+            lineHeight={layout.badge.targetLineHeight}
+            fontWeight={900}
+            fill={VISUAL_THEME.danger}
+          />
         </g>
       )}
     </SvgContainer>
@@ -250,10 +276,22 @@ export function ShoppingVisual({
             </g>
 
             {/* Tag Harga Paket */}
-            <rect x="210" y="8" width="94" height="30" rx="5" fill={VISUAL_THEME.primarySoft} stroke={VISUAL_THEME.primary} strokeWidth="1.5" />
-            <text x="257" y="27" textAnchor="middle" fontSize="11" fontWeight="800" fill={VISUAL_THEME.primaryDark}>
-              {pkg.price}
-            </text>
+            <SvgBadge
+              x={210}
+              y={8}
+              anchorX="left"
+              label={pkg.price}
+              minWidth={94}
+              maxWidth={110}
+              fontSize={11}
+              minFontSize={8.5}
+              fontWeight={800}
+              maxLines={1}
+              fill={VISUAL_THEME.primarySoft}
+              stroke={VISUAL_THEME.primary}
+              strokeWidth={1.5}
+              textFill={VISUAL_THEME.primaryDark}
+            />
           </g>
         );
       })}

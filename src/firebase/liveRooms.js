@@ -9,12 +9,18 @@ import {
   addDoc,
   query,
   where,
+  limit,
   onSnapshot
 } from 'firebase/firestore';
 import { db } from './config';
 import { sanitizeForFirestore } from './firestore';
 import { generateId } from '../utils/idGenerator';
-import { normalizeEmail, sanitizeLivePath } from '../utils/liveConfig';
+import {
+  TEACHER_ROOM_HISTORY_LIMIT,
+  normalizeEmail,
+  sanitizeLivePath,
+  sortLiveRoomsByCreatedAt
+} from '../utils/liveConfig';
 
 function requireDb() {
   if (!db) {
@@ -86,15 +92,34 @@ export function subscribeLiveRoom(roomId, onData, onError) {
   );
 }
 
-export function subscribeTeacherRooms(teacherUid, onData, onError) {
+/**
+ * Riwayat ruang pengajar dengan batas baca default 50 dokumen.
+ *
+ * Query sengaja hanya memakai satu filter equality (teacherUid) + limit,
+ * tanpa orderBy, agar cukup memakai single-field index bawaan Firestore dan
+ * tidak membutuhkan composite index baru. Pengurutan terbaru dilakukan di
+ * klien. `options.maxRooms === null` (dipicu tombol "Tampilkan semua riwayat")
+ * menghapus limit secara eksplisit; selain itu nilai default/positif dipakai.
+ */
+export function subscribeTeacherRooms(teacherUid, onData, onError, options = {}) {
   if (!teacherUid || !db) return () => {};
-  const q = query(collection(db, 'liveRooms'), where('teacherUid', '==', teacherUid));
+  const requestedLimit = options?.maxRooms;
+  const maxRooms =
+    requestedLimit === null
+      ? 0
+      : Number.isFinite(Number(requestedLimit)) && Number(requestedLimit) > 0
+        ? Math.floor(Number(requestedLimit))
+        : TEACHER_ROOM_HISTORY_LIMIT;
+  const roomsQuery = query(
+    collection(db, 'liveRooms'),
+    where('teacherUid', '==', teacherUid)
+  );
+  const q = maxRooms > 0 ? query(roomsQuery, limit(maxRooms)) : roomsQuery;
   return onSnapshot(
     q,
     (snapshot) => {
       const rooms = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      rooms.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-      onData(rooms);
+      onData(sortLiveRoomsByCreatedAt(rooms));
     },
     (err) => {
       if (onError) onError(err);

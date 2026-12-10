@@ -1,7 +1,12 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { retrieveCatalogContext, buildFallbackReply, isGreetingOrSmallTalk } from './_retriever.js';
+import {
+  retrieveCatalogContext,
+  buildFallbackReply,
+  isGreetingOrSmallTalk,
+  sanitizeUserContext
+} from './_retriever.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = path.join(__dirname, '_catalog.json');
@@ -16,9 +21,17 @@ function getCatalog() {
   return cachedCatalog;
 }
 
-const DEFAULT_FIREBASE_WEB_API_KEY = process.env.FIREBASE_WEB_API_KEY || process.env.VITE_FIREBASE_API_KEY || 'AIzaSyAYoJsUL0x7dBAGNX69psNZpmquqaoTnjM';
+// Wajib dari environment. Sengaja tanpa fallback hardcoded agar API key tidak
+// ikut tersimpan di source control.
+function getFirebaseWebApiKey() {
+  return String(process.env.FIREBASE_WEB_API_KEY || '').trim()
+    || String(process.env.VITE_FIREBASE_API_KEY || '').trim();
+}
+
 const RATE_LIMIT_MAX = 25;
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
+// Rate limit in-memory bersifat per instance Vercel dan reset saat cold start.
+// Sengaja tidak memakai Firestore/Redis agar endpoint tetap ringan.
 const rateBuckets = new Map();
 
 function checkRateLimit(uid) {
@@ -30,10 +43,10 @@ function checkRateLimit(uid) {
   return true;
 }
 
-async function verifyFirebaseIdToken(idToken) {
-  if (!idToken) return null;
+async function verifyFirebaseIdToken(idToken, apiKey) {
+  if (!idToken || !apiKey) return null;
   try {
-    const url = `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(DEFAULT_FIREBASE_WEB_API_KEY)}`;
+    const url = `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`;
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -60,9 +73,18 @@ export default async function handler(req, res) {
     return;
   }
 
+  const firebaseWebApiKey = getFirebaseWebApiKey();
+  if (!firebaseWebApiKey) {
+    console.error('Konfigurasi /api/ai-chat tidak lengkap: FIREBASE_WEB_API_KEY belum diset.');
+    res.status(500).json({
+      error: 'Konfigurasi server belum lengkap: set FIREBASE_WEB_API_KEY atau VITE_FIREBASE_API_KEY.'
+    });
+    return;
+  }
+
   const authHeader = String(req.headers.authorization || '');
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-  const verifiedUser = await verifyFirebaseIdToken(token);
+  const verifiedUser = await verifyFirebaseIdToken(token, firebaseWebApiKey);
   if (!verifiedUser) {
     res.status(401).json({ error: 'Silakan masuk ke akun Duta e-dukasi terlebih dahulu untuk menggunakan Asisten AI.' });
     return;
@@ -106,11 +128,19 @@ export default async function handler(req, res) {
     return;
   }
 
-  const userContext = body?.userContext && typeof body.userContext === 'object' ? body.userContext : {};
-  const studentName = verifiedUser.displayName || String(userContext.displayName || '').trim() || 'Pelajar';
+  const rawUserContext = body?.userContext && typeof body.userContext === 'object' ? body.userContext : {};
+  const safeContext = sanitizeUserContext(
+    rawUserContext,
+    verifiedUser.displayName || String(rawUserContext.displayName || '')
+  );
+  // completedPaperIds tetap dipertahankan untuk retriever, tetapi tidak masuk instruction.
+  safeContext.completedPaperIds = Array.isArray(rawUserContext.completedPaperIds)
+    ? rawUserContext.completedPaperIds.slice(0, 200)
+    : [];
+
   const isGreeting = isGreetingOrSmallTalk(latestUserMsg);
   const catalog = getCatalog();
-  const matches = isGreeting ? [] : retrieveCatalogContext(latestUserMsg, catalog, userContext, 12);
+  const matches = isGreeting ? [] : retrieveCatalogContext(latestUserMsg, catalog, safeContext, 12);
   const recommendations = isGreeting
     ? []
     : matches.slice(0, 5).map(({ id, type, title, path: p, subject, level, count }) => ({
@@ -120,7 +150,7 @@ export default async function handler(req, res) {
   const geminiKey = process.env.GEMINI_API_KEY;
   if (!geminiKey) {
     res.status(200).json({
-      reply: buildFallbackReply(latestUserMsg, matches, userContext),
+      reply: buildFallbackReply(latestUserMsg, matches, safeContext),
       recommendations,
       mode: 'catalog-fallback'
     });
@@ -146,7 +176,7 @@ export default async function handler(req, res) {
   const systemInstruction = [
     'Kamu adalah Asisten Belajar & Tutor AI Duta e-dukasi (Matematika, IPA, Fisika, Kimia, Biologi, Informatika, Astronomi, Kebumian, Ekonomi Kelas 4–12, TKA, UTBK, serta Olimpiade OSN/AMC/AIME/SASMO/SMO/HKIMO/TIMO/SIMOC/IKMC).',
     `Statistik portal Duta e-dukasi saat ini: ${catalog.stats.totalPapers} Paket Soal terstruktur, ${catalog.stats.totalSchoolChapters} bab kurikulum sekolah, dan ${catalog.stats.totalAmcChapters} modul AMC.`,
-    `Konteks pelajar: nama="${studentName}", jenjang="${userContext.targetLevel || 'belum diisi'}", target="${(userContext.targetCompetitions || []).join(', ') || 'umum'}", halamanSaatIni="${userContext.currentPath || '/'}".`,
+    `Konteks pelajar: nama="${safeContext.displayName}", jenjang="${safeContext.targetLevel || 'belum diisi'}", target="${safeContext.targetCompetitions.join(', ') || 'umum'}", halamanSaatIni="${safeContext.currentPath || '/'}".`,
     'Aturan:',
     '1. Jawab ringkas, ramah pelajar, dan akurat dalam Bahasa Indonesia (atau Bahasa Inggris jika pengguna bertanya dalam Bahasa Inggris).',
     '2. Untuk sapaan atau obrolan ringan ("Hi", "Halo", "Terima kasih"), balas ramah dan singkat tanpa memaksa daftar rekomendasi atau tautan.',
@@ -198,7 +228,7 @@ export default async function handler(req, res) {
   }
 
   res.status(200).json({
-    reply: buildFallbackReply(latestUserMsg, matches, userContext),
+    reply: buildFallbackReply(latestUserMsg, matches, safeContext),
     recommendations,
     mode: 'catalog-fallback'
   });

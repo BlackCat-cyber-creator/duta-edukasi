@@ -2,32 +2,126 @@
  * Retriever katalog lokal untuk Asisten Belajar AI Duta e-dukasi.
  * Murni JS tanpa ketergantungan eksternal agar cepat di client (`firebase/ai`),
  * Vercel Serverless, dan mudah diuji di Vitest.
+ *
+ * Desain skor:
+ * - Normalisasi aksen/tanda baca + alias & sinonim ID/EN (query dan katalog).
+ * - Field weight: title > topic > subject/competition > keywords > meta.
+ * - IDF: istilah yang muncul di hampir semua item diturunkan bobotnya.
+ * - Prefix (token >= 4 huruf) dan fuzzy 1 edit (token >= 5 huruf) untuk typo ringan.
+ * - Bonus frasa persis multi-kata + boost jenjang/kompetisi/halaman saat ini.
+ * - Diversitas: maksimal 2 hasil per subjek.
  */
 
-const ALIAS_MAP = {
+const MAX_RESULTS_PER_SUBJECT = 2;
+const MAX_QUERY_TOKENS = 12;
+
+// Alias & sinonim ID/EN -> token kanonik. Dipakai untuk query DAN isi katalog
+// agar "physics" dapat menemukan "Fisika" (dan sebaliknya).
+const SYNONYM_MAP = {
+  // Mapel inti
   mtk: 'matematika',
+  mat: 'matematika',
   math: 'matematika',
+  maths: 'matematika',
+  mathematics: 'matematika',
+  mathematic: 'matematika',
   fis: 'fisika',
+  physics: 'fisika',
+  physic: 'fisika',
   kim: 'kimia',
+  chemistry: 'kimia',
+  chem: 'kimia',
   bio: 'biologi',
+  biology: 'biologi',
   inf: 'informatika',
+  informatics: 'informatika',
+  computer: 'informatika',
+  komputer: 'informatika',
   astro: 'astronomi',
+  astronomy: 'astronomi',
+  bumi: 'kebumian',
+  geology: 'kebumian',
+  earth: 'kebumian',
   eko: 'ekonomi',
+  economics: 'ekonomi',
+  economy: 'ekonomi',
+  // Bahasa & istilah kurikulum
+  english: 'english',
+  inggris: 'english',
+  inggeris: 'english',
+  bilingual: 'english',
+  international: 'english',
+  internasional: 'english',
+  class: 'kelas',
+  grade: 'kelas',
+  chapter: 'bab',
+  // Jenis konten
+  ujian: 'tka',
+  exam: 'tka',
+  formula: 'rumus',
+  formulas: 'rumus',
+  // Kompetisi
+  olympiad: 'olimpiade',
   osk: 'osn',
   osp: 'osn',
   ksn: 'osn',
-  soal: 'paket',
-  latihan: 'paket',
-  ujian: 'tka',
-  formula: 'rumus',
-  inggris: 'english'
+  osnk: 'osn',
+  osnp: 'osn',
+  // Topik umum (ID/EN)
+  fraction: 'pecahan',
+  fractions: 'pecahan',
+  number: 'bilangan',
+  numbers: 'bilangan',
+  probability: 'peluang',
+  geometry: 'geometri',
+  algebra: 'aljabar',
+  trigonometry: 'trigonometri',
+  calculus: 'kalkulus',
+  thermochemistry: 'termokimia',
+  stoichiometry: 'stoikiometri',
+  genetics: 'genetika',
+  ecosystem: 'ekosistem',
+  kinematics: 'kinematika',
+  dynamics: 'dinamika',
+  electricity: 'listrik',
+  electric: 'listrik',
+  wave: 'gelombang',
+  waves: 'gelombang',
+  optics: 'optik',
+  permutation: 'permutasi',
+  permutations: 'permutasi',
+  combination: 'kombinasi',
+  combinations: 'kombinasi',
+  sequence: 'barisan',
+  sequences: 'barisan',
+  prime: 'prima',
+  primes: 'prima',
+  divisibility: 'keterbagian',
+  factor: 'faktor',
+  factors: 'faktor',
+  gcd: 'fpb',
+  lcm: 'kpk',
+  triangle: 'segitiga',
+  triangles: 'segitiga',
+  circle: 'lingkaran',
+  circles: 'lingkaran',
+  motion: 'gerak',
+  force: 'gaya',
+  forces: 'gaya',
+  energy: 'energi',
+  pressure: 'tekanan',
+  temperature: 'suhu'
 };
 
 const STOPWORDS = new Set([
   'hi', 'hai', 'halo', 'hello', 'hey', 'hei', 'yang', 'dan', 'di', 'ke', 'dari', 'untuk',
   'apa', 'ada', 'bisa', 'saya', 'aku', 'kamu', 'tolong', 'dong', 'mau', 'ingin',
   'the', 'and', 'for', 'what', 'how', 'can', 'you', 'me', 'is', 'are', 'to', 'of', 'in',
-  'ya', 'nih', 'kak', 'pak', 'bu', 'min', 'sih', 'nya', 'ini', 'itu', 'dengan', 'atau'
+  'ya', 'nih', 'kak', 'pak', 'bu', 'min', 'sih', 'nya', 'ini', 'itu', 'dengan', 'atau',
+  'carikan', 'carikanlah', 'cari', 'mohon', 'bantu', 'bantuan', 'please', 'find', 'search',
+  'recommend', 'recommendation', 'rekomendasi', 'saran', 'sarankan', 'tentang', 'topik', 'materi',
+  // Kata jenis konten generik: jangan sampai "latihan" mengalahkan mapel/topik yang dicari.
+  'soal', 'latihan', 'paket', 'paper', 'papers', 'worksheet', 'latih'
 ]);
 
 const ACADEMIC_OR_SITE_KEYWORD_RE = /\b(matematika|mtk|math|ipa|fisika|kimia|biologi|informatika|astronomi|kebumian|ekonomi|rumus|formula|bab|materi|paket|soal|latihan|osn|osk|osp|ksn|amc|aime|sasmo|smo|hkimo|timo|simoc|ikmc|kangaroo|ksm|kmnr|amo|asmopss|imso|cemc|tka|utbk|snbt|igcse|cambridge|aljabar|geometri|bilangan|peluang|trigonometri|kalkulus|kinematika|dinamika|termokimia|stoikiometri|genetika|ekosistem|sd|smp|sma|kelas)\b/i;
@@ -36,6 +130,33 @@ const PURE_GREETING_RE = /^(hi+|hai+|halo+|hello+|hey+|hei+|p|tes+|test+|pagi|si
 
 const GRATITUDE_OR_ACK_RE = /^(ok|oke|okay|siap|makasih|terima\s+kasih|thanks|thank\s+you|tq|thx)[!.,?\s]*$/i;
 
+// Urutan field menentukan prioritas; bobot dipakai saat menjumlahkan skor token.
+const FIELD_WEIGHTS = [
+  ['title', 6],
+  ['topic', 3],
+  ['subject', 2.5],
+  ['competition', 2.5],
+  ['keywords', 1.2],
+  ['meta', 1.5]
+];
+
+const PHRASE_BONUSES = [
+  ['title', 10],
+  ['topic', 5],
+  ['subject', 4],
+  ['competition', 4],
+  ['keywords', 2],
+  ['meta', 1.5]
+];
+
+const EMPTY_INDEX = {
+  docs: [],
+  df: new Map(),
+  size: 0
+};
+
+const INDEX_CACHE = new WeakMap();
+
 export function isGreetingOrSmallTalk(text) {
   const clean = String(text || '').trim();
   if (!clean) return false;
@@ -43,83 +164,303 @@ export function isGreetingOrSmallTalk(text) {
   return PURE_GREETING_RE.test(clean);
 }
 
-export function tokenizeQuery(text) {
-  return String(text || '')
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .split(/\s+/)
-    .filter((w) => w.length >= 2 && !STOPWORDS.has(w))
-    .map((w) => ALIAS_MAP[w] || w);
+/**
+ * Sanitasi nilai yang akan diinterpolasi ke system instruction:
+ * buang karakter kontrol/newline, rapatkan spasi, dan batasi panjang.
+ */
+export function sanitizePromptValue(value, maxLength = 120) {
+  const cap = Number.isFinite(maxLength) && maxLength > 0 ? Math.floor(maxLength) : 120;
+  return String(value ?? '')
+    // eslint-disable-next-line no-control-regex -- sengaja membuang karakter kontrol dari prompt
+    .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2060\uFEFF]/g, ' ')
+    // Cegah nilai keluar dari tanda kutip pada template `nama="..."`.
+    .replace(/"/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, cap);
 }
 
-function splitWords(text) {
-  return String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+/**
+ * Sanitasi konteks pelajar sebelum masuk ke system instruction.
+ * Field lain (mis. completedPaperIds) tidak diikutkan agar tetap dipakai retriever.
+ */
+export function sanitizeUserContext(userContext = {}, displayName = '') {
+  const ctx = userContext && typeof userContext === 'object' ? userContext : {};
+  const competitions = Array.isArray(ctx.targetCompetitions) ? ctx.targetCompetitions : [];
+  return {
+    displayName: sanitizePromptValue(displayName, 60) || 'Pelajar',
+    targetLevel: sanitizePromptValue(ctx.targetLevel, 20),
+    targetCompetitions: competitions
+      .slice(0, 8)
+      .map((competition) => sanitizePromptValue(competition, 40))
+      .filter(Boolean),
+    currentPath: sanitizePromptValue(ctx.currentPath, 120)
+  };
+}
+
+function normalizeText(text) {
+  return String(text ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036F]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function stemToken(token) {
+  if (token.length > 5 && token.endsWith('nya')) return token.slice(0, -3);
+  if (token.length > 4 && token.endsWith('s') && !/(ss|us|is|as|os|es)$/.test(token)) {
+    return token.slice(0, -1);
+  }
+  return token;
+}
+
+function canonicalToken(raw) {
+  const direct = SYNONYM_MAP[raw];
+  if (direct) return direct;
+  const stemmed = stemToken(raw);
+  return SYNONYM_MAP[stemmed] || stemmed;
+}
+
+export function tokenizeQuery(text) {
+  const tokens = [];
+  for (const raw of normalizeText(text).split(' ')) {
+    if (!raw) continue;
+    if (raw.length < 2 && !/^\d+$/.test(raw)) continue;
+    if (STOPWORDS.has(raw)) continue;
+    const token = canonicalToken(raw);
+    if (!token || STOPWORDS.has(token)) continue;
+    if (!tokens.includes(token)) tokens.push(token);
+    if (tokens.length >= MAX_QUERY_TOKENS) break;
+  }
+  return tokens;
+}
+
+function fieldTexts(item) {
+  const meta = [
+    item.level || '',
+    item.grade !== undefined && item.grade !== null ? `kelas ${item.grade} ${item.grade}` : '',
+    item.type || '',
+    item.lang || ''
+  ].join(' ');
+  return {
+    title: item.title || '',
+    topic: item.topic || '',
+    subject: item.subject || '',
+    competition: item.competition || '',
+    keywords: item.keywords || '',
+    meta
+  };
+}
+
+function buildIndex(catalog) {
+  const docs = [];
+  const df = new Map();
+
+  for (const item of catalog.items) {
+    if (!item || typeof item.path !== 'string' || !item.path.startsWith('/')) continue;
+    const texts = fieldTexts(item);
+    const fields = {};
+    const normalized = {};
+    const allTokens = new Set();
+
+    for (const [field] of FIELD_WEIGHTS) {
+      const normalizedText = normalizeText(texts[field]);
+      normalized[field] = normalizedText;
+      const tokens = new Set(normalizedText.split(' ').filter(Boolean).map(canonicalToken));
+      fields[field] = tokens;
+      for (const token of tokens) allTokens.add(token);
+    }
+
+    for (const token of allTokens) {
+      df.set(token, (df.get(token) || 0) + 1);
+    }
+
+    docs.push({ item, fields, normalized, tokens: allTokens });
+  }
+
+  return { docs, df, size: docs.length };
+}
+
+function getIndex(catalog) {
+  if (!catalog || !Array.isArray(catalog.items) || catalog.items.length === 0) {
+    return EMPTY_INDEX;
+  }
+  let index = INDEX_CACHE.get(catalog);
+  if (!index) {
+    index = buildIndex(catalog);
+    INDEX_CACHE.set(catalog, index);
+  }
+  return index;
+}
+
+function idfFor(index, token) {
+  const docFreq = index.df.get(token) || 0;
+  return Math.log(1 + index.size / (1 + docFreq));
+}
+
+function isOneEditAway(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i += 1;
+      j += 1;
+      continue;
+    }
+    edits += 1;
+    if (edits > 1) return false;
+    if (a.length > b.length) i += 1;
+    else if (a.length < b.length) j += 1;
+    else {
+      i += 1;
+      j += 1;
+    }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+
+/**
+ * Skor satu token pada satu field. Prefix/fuzzy memakai IDF kata katalog yang
+ * benar-benar cocok, bukan IDF token typo (yang df-nya 0).
+ */
+function matchFieldScore(words, token, index) {
+  if (words.has(token)) return idfFor(index, token);
+
+  if (token.length >= 4) {
+    let bestPrefix = 0;
+    for (const word of words) {
+      if (word.length > token.length && word.startsWith(token)) {
+        bestPrefix = Math.max(bestPrefix, idfFor(index, word));
+      }
+    }
+    if (bestPrefix > 0) return bestPrefix * 0.65;
+  }
+
+  if (token.length >= 5) {
+    let bestFuzzy = 0;
+    for (const word of words) {
+      if (Math.abs(word.length - token.length) <= 1 && isOneEditAway(token, word)) {
+        bestFuzzy = Math.max(bestFuzzy, idfFor(index, word));
+      }
+    }
+    if (bestFuzzy > 0) return bestFuzzy * 0.4;
+  }
+
+  return 0;
+}
+
+function buildContext(query, userContext) {
+  const ctx = userContext && typeof userContext === 'object' ? userContext : {};
+  const targetLevel = normalizeText(ctx.targetLevel);
+  const targetCompetitions = (Array.isArray(ctx.targetCompetitions) ? ctx.targetCompetitions : [])
+    .map((competition) => normalizeText(competition))
+    .filter(Boolean);
+  return {
+    targetLevel,
+    targetCompetitions,
+    currentPath: typeof ctx.currentPath === 'string' ? ctx.currentPath.trim() : '',
+    completedIds: new Set(Array.isArray(ctx.completedPaperIds) ? ctx.completedPaperIds : []),
+    wantsPapers: /\b(paket|soal|latihan|osn|amc|aime|sasmo|smo|hkimo|timo|simoc|ikmc|ksm|kmnr|utbk|snbt|try\s*out)\b/i.test(query),
+    wantsMaterial: /\b(materi|bab|belajar|konsep|rumus|jelaskan)\b/i.test(query),
+    asksRecommendation: /\b(rekomendasi|saran|mulai|jalur|rencana|paket|soal|materi|latihan)\b/i.test(query)
+  };
+}
+
+function selectDiverse(candidates, limit) {
+  const picked = [];
+  const seenPaths = new Set();
+  const perSubject = new Map();
+
+  for (const item of candidates) {
+    if (picked.length >= limit) break;
+    if (!item || typeof item.path !== 'string' || !item.path.startsWith('/')) continue;
+    if (seenPaths.has(item.path)) continue;
+
+    const subjectKey = String(item.subject || item.type || 'lainnya').toLowerCase();
+    const count = perSubject.get(subjectKey) || 0;
+    if (count >= MAX_RESULTS_PER_SUBJECT) continue;
+
+    perSubject.set(subjectKey, count + 1);
+    seenPaths.add(item.path);
+    picked.push(item);
+  }
+
+  return picked;
 }
 
 /**
  * Mengembalikan item katalog paling relevan untuk pertanyaan pengguna + konteks profilnya.
  */
 export function retrieveCatalogContext(query, catalog, userContext = {}, limit = 12) {
-  const items = catalog?.items || [];
-  if (!items.length || isGreetingOrSmallTalk(query)) return [];
+  const index = getIndex(catalog);
+  if (!index.docs.length || isGreetingOrSmallTalk(query)) return [];
 
+  const maxResults = Math.max(1, Math.min(50, Number(limit) || 12));
   const tokens = tokenizeQuery(query);
-  const completedIds = new Set(userContext?.completedPaperIds || []);
-  const targetLevel = String(userContext?.targetLevel || '').toUpperCase();
-  const targetComps = (userContext?.targetCompetitions || []).map((c) => String(c).toLowerCase());
-  const wantsPapers = /\b(paket|soal|latihan|osn|amc|aime|sasmo|smo|hkimo|timo|simoc|ikmc|ksm|kmnr|utbk|snbt|try\s*out)\b/i.test(query);
-  const wantsMaterial = /\b(materi|bab|belajar|konsep|rumus|jelaskan)\b/i.test(query);
-  const asksRecommendation = /\b(rekomendasi|saran|mulai|jalur|rencana|paket|soal|materi|latihan)\b/i.test(query);
+  const context = buildContext(query, userContext);
 
-  const scored = items.map((item) => {
-    let score = 0;
-    const titleLow = String(item.title || '').toLowerCase();
-    const titleWords = splitWords(titleLow);
-    const hay = `${titleLow} ${item.topic || ''} ${item.subject || ''} ${item.competition || ''} ${item.level || ''} ${item.grade ? `kelas ${item.grade}` : ''} ${item.keywords || ''}`.toLowerCase();
-    const hayWords = splitWords(hay);
+  if (tokens.length > 0) {
+    const phrase = tokens.join(' ');
+    const scored = [];
 
-    for (const tok of tokens) {
-      if (titleWords.includes(tok)) {
-        score += 10;
-      } else if (hayWords.includes(tok)) {
-        score += 5;
-      } else if (tok.length >= 4) {
-        if (titleWords.some((w) => w.startsWith(tok))) score += 6;
-        else if (hayWords.some((w) => w.startsWith(tok))) score += 3;
+    for (const doc of index.docs) {
+      let score = 0;
+
+      for (const token of tokens) {
+        for (const [field, weight] of FIELD_WEIGHTS) {
+          const fieldScore = matchFieldScore(doc.fields[field], token, index);
+          if (fieldScore > 0) score += fieldScore * weight;
+        }
       }
+
+      if (score <= 0) continue;
+
+      if (tokens.length >= 2) {
+        for (const [field, bonus] of PHRASE_BONUSES) {
+          const text = doc.normalized[field];
+          // Padding spasi memastikan frasa cocok per kata, bukan potongan kata.
+          if (text && ` ${text} `.includes(` ${phrase} `)) score += bonus;
+        }
+      }
+
+      const item = doc.item;
+      if (context.wantsPapers && (item.type === 'paper' || item.type === 'competition')) score += 4;
+      if (context.wantsMaterial && (item.type === 'chapter' || item.type === 'amc' || item.id === 'rumus')) score += 4;
+      if (context.targetLevel && normalizeText(item.level) === context.targetLevel) score += 3;
+      if (context.targetCompetitions.length && item.competition) {
+        const competition = normalizeText(item.competition);
+        if (context.targetCompetitions.some((target) => competition.includes(target))) score += 4;
+      }
+      if (context.currentPath && item.path === context.currentPath) score += 4;
+      if (item.type === 'paper' && context.completedIds.has(item.id)) score -= 2;
+
+      scored.push({ item, score });
     }
 
-    if (score > 0) {
-      if (wantsPapers && (item.type === 'paper' || item.type === 'competition')) score += 3;
-      if (wantsMaterial && (item.type === 'chapter' || item.type === 'amc' || item.id === 'rumus')) score += 3;
-      if (targetLevel && item.level === targetLevel) score += 2.5;
-      if (targetComps.length && item.competition) {
-        const compLow = item.competition.toLowerCase();
-        if (targetComps.some((tc) => compLow.includes(tc))) score += 3;
-      }
-      if (item.type === 'paper' && completedIds.has(item.id)) score -= 2;
-      if (userContext?.currentPath && item.path === userContext.currentPath) score += 2;
+    if (scored.length > 0) {
+      scored.sort((a, b) => b.score - a.score);
+      return selectDiverse(scored.map((entry) => entry.item), maxResults);
     }
-
-    return { item, score };
-  });
-
-  const positives = scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
-  if (positives.length > 0) {
-    return positives.slice(0, limit).map((x) => x.item);
   }
 
-  // Fallback rekomendasi awal hanya jika user memang meminta saran/rekomendasi/latihan
-  if (asksRecommendation) {
-    const fallback = items.filter((it) => !targetLevel || it.level === targetLevel || it.type === 'competition');
-    return fallback.slice(0, limit);
+  // Fallback rekomendasi awal hanya jika user memang meminta saran/rekomendasi/latihan.
+  if (context.asksRecommendation) {
+    const targetLevel = context.targetLevel;
+    const fallback = index.docs
+      .map((doc) => doc.item)
+      .filter((item) => !targetLevel || normalizeText(item.level) === targetLevel || item.type === 'competition');
+    return selectDiverse(fallback, maxResults);
   }
 
   return [];
 }
 
 export function buildFallbackReply(query, matches = [], userContext = {}) {
-  const levelNote = userContext?.targetLevel ? ` untuk jenjang **${userContext.targetLevel}**` : '';
+  const safeLevel = sanitizePromptValue(userContext?.targetLevel, 20);
+  const levelNote = safeLevel ? ` untuk jenjang **${safeLevel}**` : '';
   if (isGreetingOrSmallTalk(query)) {
     if (GRATITUDE_OR_ACK_RE.test(String(query || '').trim())) {
       return 'Sama-sama! Kalau ada materi, rumus, atau paket soal yang ingin dicari, langsung tanyakan saja ya.';

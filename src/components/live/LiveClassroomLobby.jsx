@@ -16,9 +16,15 @@ import {
 import { useAuth } from '../../hooks/useAuth';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import {
+  LIVE_ROOM_STATUS_FILTERS,
   LIVE_SOAL_SHORTCUTS,
+  TEACHER_ROOM_HISTORY_LIMIT,
   buildRoomUrl,
   buildWhatsappInviteUrl,
+  filterLiveRooms,
+  formatLiveRoomDateTime,
+  formatLiveRoomDuration,
+  getDeletableEndedRooms,
   isLiveTeacherEmail,
   isValidEmail,
   normalizeEmail
@@ -176,17 +182,36 @@ export function LiveClassroomLobby() {
 
   const [rooms, setRooms] = useState([]);
   const [copiedId, setCopiedId] = useState('');
+  const [statusFilter, setStatusFilter] = useState('semua');
+  const [roomLimit, setRoomLimit] = useState(TEACHER_ROOM_HISTORY_LIMIT);
+  const [busyAction, setBusyAction] = useState('');
+  const [actionError, setActionError] = useState('');
+  const [actionNotice, setActionNotice] = useState('');
 
   useEffect(() => {
     if (!isTeacher || !auth.uid) {
       return undefined;
     }
-    return subscribeTeacherRooms(auth.uid, (list) => {
-      setRooms(list);
-    });
-  }, [isTeacher, auth.uid]);
+    return subscribeTeacherRooms(
+      auth.uid,
+      (list) => {
+        setRooms(list);
+      },
+      () => {
+        setActionError('Gagal memuat daftar ruang kelas. Periksa koneksi lalu muat ulang halaman.');
+      },
+      { maxRooms: roomLimit }
+    );
+  }, [isTeacher, auth.uid, roomLimit]);
 
-  const visibleRooms = isTeacher && auth.uid ? rooms : [];
+  const visibleRooms = isTeacher && auth.uid ? filterLiveRooms(rooms, statusFilter) : [];
+  const roomCounts = {
+    semua: rooms.length,
+    aktif: filterLiveRooms(rooms, 'aktif').length,
+    selesai: filterLiveRooms(rooms, 'selesai').length
+  };
+  const endedRooms = getDeletableEndedRooms(rooms);
+  const historyCapped = roomLimit !== null && rooms.length >= roomLimit;
 
   if (auth.isLoading) {
     return (
@@ -261,7 +286,25 @@ export function LiveClassroomLobby() {
     }
   };
 
+  const runRoomAction = async (key, action) => {
+    if (busyAction) return;
+    setBusyAction(key);
+    setActionError('');
+    setActionNotice('');
+    try {
+      await action();
+    } catch (err) {
+      setActionError(err?.message || 'Aksi gagal. Periksa koneksi lalu coba lagi.');
+    } finally {
+      setBusyAction('');
+    }
+  };
+
   const handleCopy = async (roomId) => {
+    if (busyAction) return;
+    setBusyAction(`copy:${roomId}`);
+    setActionError('');
+    setActionNotice('');
     const url = buildRoomUrl(roomId);
     try {
       await navigator.clipboard.writeText(url);
@@ -269,7 +312,79 @@ export function LiveClassroomLobby() {
       setTimeout(() => setCopiedId(''), 2000);
     } catch {
       window.prompt('Salin link kelas privat:', url);
+    } finally {
+      setBusyAction('');
     }
+  };
+
+  const handleRingRoom = (room) => {
+    runRoomAction(`ring:${room.id}`, async () => {
+      await ringLiveRoom(room.id);
+      setActionNotice('Panggilan ulang dikirim ke murid.');
+    });
+  };
+
+  const handleEndRoom = (room) => {
+    const label = room.studentName || room.studentEmail || 'ini';
+    if (!window.confirm(`Akhiri sesi kelas ${label}? Murid akan keluar dari ruang kelas.`)) return;
+    runRoomAction(`end:${room.id}`, async () => {
+      await endLiveRoom(room.id);
+      setActionNotice('Sesi kelas diakhiri.');
+    });
+  };
+
+  const handleDeleteRoom = (room) => {
+    const label = room.studentName || room.studentEmail || 'ini';
+    if (!window.confirm(`Hapus riwayat kelas ${label}? Tindakan ini tidak dapat dibatalkan.`)) return;
+    runRoomAction(`delete:${room.id}`, async () => {
+      await deleteLiveRoom(room.id);
+      setActionNotice('Riwayat kelas dihapus.');
+    });
+  };
+
+  const handleDeleteEndedRooms = () => {
+    const ended = getDeletableEndedRooms(rooms);
+    if (ended.length === 0) return;
+    const partialNote = historyCapped
+      ? ' Hanya riwayat yang sudah dimuat yang akan dihapus; klik "Tampilkan semua riwayat" lebih dulu untuk menghapus seluruhnya.'
+      : '';
+    if (
+      !window.confirm(
+        `Hapus ${ended.length} riwayat kelas selesai?${partialNote} Tindakan ini tidak dapat dibatalkan.`
+      )
+    ) {
+      return;
+    }
+    runRoomAction('bulk-delete', async () => {
+      let failed = 0;
+      for (const room of ended) {
+        try {
+          await deleteLiveRoom(room.id);
+        } catch {
+          failed += 1;
+        }
+      }
+      if (failed > 0) {
+        setActionError(
+          `${failed} dari ${ended.length} riwayat gagal dihapus. Periksa koneksi lalu coba lagi.`
+        );
+      } else {
+        setActionNotice(`${ended.length} riwayat kelas selesai dihapus.`);
+      }
+    });
+  };
+
+  const handleShowAllRooms = () => {
+    if (
+      !window.confirm(
+        'Muat seluruh riwayat ruang? Tindakan ini membaca lebih banyak dokumen Firestore.'
+      )
+    ) {
+      return;
+    }
+    setActionError('');
+    setActionNotice('');
+    setRoomLimit(null);
   };
 
   return (
@@ -375,13 +490,103 @@ export function LiveClassroomLobby() {
         </section>
 
         <section className="info-card">
-          <h2 style={{ fontSize: '1.1rem', marginBottom: '0.8rem' }}>
-            Ruang Aktif &amp; Riwayat ({visibleRooms.length})
-          </h2>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '0.6rem',
+              flexWrap: 'wrap',
+              marginBottom: '0.65rem'
+            }}
+          >
+            <h2 style={{ fontSize: '1.1rem', margin: 0 }}>Ruang Aktif &amp; Riwayat</h2>
+            {endedRooms.length > 0 && (
+              <button
+                type="button"
+                className="btn btn-outline"
+                style={{ fontSize: '0.76rem', padding: '0.35rem 0.65rem', color: 'var(--status-brick)' }}
+                onClick={handleDeleteEndedRooms}
+                disabled={Boolean(busyAction)}
+              >
+                <Trash2 size={13} />
+                {busyAction === 'bulk-delete'
+                  ? 'Menghapus...'
+                  : `Hapus Semua Riwayat Selesai (${endedRooms.length})`}
+              </button>
+            )}
+          </div>
 
-          {visibleRooms.length === 0 ? (
+          <div className="nav-pill-group" role="tablist" style={{ marginBottom: '0.75rem' }}>
+            {LIVE_ROOM_STATUS_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={statusFilter === f.id}
+                className={`nav-pill ${statusFilter === f.id ? 'active' : ''}`}
+                onClick={() => setStatusFilter(f.id)}
+              >
+                {f.label} ({roomCounts[f.id] || 0})
+              </button>
+            ))}
+          </div>
+
+          {actionError && (
+            <p className="account-error" role="alert">
+              {actionError}
+            </p>
+          )}
+          {actionNotice && (
+            <p
+              role="status"
+              style={{ margin: '0 0 0.65rem', color: 'var(--status-emerald)', fontSize: '0.82rem' }}
+            >
+              {actionNotice}
+            </p>
+          )}
+
+          {historyCapped && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.6rem',
+                flexWrap: 'wrap',
+                marginBottom: '0.75rem',
+                padding: '0.55rem 0.65rem',
+                borderRadius: '8px',
+                border: '1px solid var(--border-subtle)',
+                background: 'var(--bg-subtle, #F8FAFC)',
+                fontSize: '0.78rem',
+                color: 'var(--text-muted)'
+              }}
+            >
+              <span>Maksimal {roomLimit} ruang dimuat demi hemat kuota baca Firestore.</span>
+              <button
+                type="button"
+                className="btn btn-outline"
+                style={{ fontSize: '0.76rem', padding: '0.3rem 0.6rem' }}
+                onClick={handleShowAllRooms}
+                disabled={Boolean(busyAction)}
+              >
+                Tampilkan semua riwayat
+              </button>
+            </div>
+          )}
+
+          {rooms.length === 0 ? (
             <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.88rem' }}>
               Belum ada ruang kelas. Masukkan email murid di sebelah kiri untuk memulai panggilan pertama.
+            </p>
+          ) : visibleRooms.length === 0 ? (
+            <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+              {statusFilter === 'aktif'
+                ? 'Tidak ada ruang aktif saat ini.'
+                : statusFilter === 'selesai'
+                  ? 'Belum ada riwayat kelas yang selesai.'
+                  : 'Belum ada ruang kelas pada filter ini.'}
             </p>
           ) : (
             <ul className="live-room-list">
@@ -398,6 +603,10 @@ export function LiveClassroomLobby() {
                   r.status === 'ringing' ? 'Memanggil' : r.status === 'active' ? 'Berlangsung' : 'Selesai';
                 const statusClass =
                   r.status === 'ringing' ? 'is-ringing' : r.status === 'active' ? 'is-active' : 'is-ended';
+                const createdLabel = formatLiveRoomDateTime(r.createdAt);
+                const endedLabel = formatLiveRoomDateTime(r.endedAt);
+                const durationLabel = formatLiveRoomDuration(r);
+                const actionPending = Boolean(busyAction);
 
                 return (
                   <li key={r.id} className="live-room-item">
@@ -410,6 +619,13 @@ export function LiveClassroomLobby() {
                           {r.studentEmail}
                           {r.topic ? ` · ${r.topic}` : ''}
                         </div>
+                        {createdLabel && (
+                          <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+                            Dibuat {createdLabel}
+                            {r.status === 'ended' && endedLabel ? ` · Selesai ${endedLabel}` : ''}
+                            {r.status === 'ended' && durationLabel ? ` · Durasi ${durationLabel}` : ''}
+                          </div>
+                        )}
                       </div>
                       <span className={`live-status-pill ${statusClass}`}>{statusLabel}</span>
                     </div>
@@ -422,6 +638,7 @@ export function LiveClassroomLobby() {
                             className="btn btn-royal"
                             style={{ fontSize: '0.76rem', padding: '0.35rem 0.65rem' }}
                             onClick={() => navigate(`/kelas/${encodeURIComponent(r.id)}`)}
+                            disabled={actionPending}
                           >
                             <ArrowRight size={13} /> Masuk
                           </button>
@@ -430,6 +647,7 @@ export function LiveClassroomLobby() {
                             className="btn btn-outline"
                             style={{ fontSize: '0.76rem', padding: '0.35rem 0.65rem' }}
                             onClick={() => handleCopy(r.id)}
+                            disabled={actionPending}
                           >
                             {copiedId === r.id ? <Check size={13} /> : <Copy size={13} />}
                             {copiedId === r.id ? 'Disalin' : 'Salin Link'}
@@ -439,7 +657,14 @@ export function LiveClassroomLobby() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn btn-outline"
-                            style={{ fontSize: '0.76rem', padding: '0.35rem 0.65rem', textDecoration: 'none' }}
+                            style={{
+                              fontSize: '0.76rem',
+                              padding: '0.35rem 0.65rem',
+                              textDecoration: 'none',
+                              pointerEvents: actionPending ? 'none' : 'auto',
+                              opacity: actionPending ? 0.55 : 1
+                            }}
+                            aria-disabled={actionPending}
                           >
                             <MessageCircle size={13} /> WhatsApp
                           </a>
@@ -447,18 +672,26 @@ export function LiveClassroomLobby() {
                             type="button"
                             className="btn btn-outline"
                             style={{ fontSize: '0.76rem', padding: '0.35rem 0.65rem' }}
-                            onClick={() => ringLiveRoom(r.id)}
+                            onClick={() => handleRingRoom(r)}
+                            disabled={actionPending}
                             title="Bunyikan panggilan ulang jika murid sedang membuka website"
                           >
-                            <PhoneCall size={13} /> Panggil Ulang
+                            <PhoneCall size={13} />
+                            {busyAction === `ring:${r.id}` ? 'Memanggil...' : 'Panggil Ulang'}
                           </button>
                           <button
                             type="button"
                             className="btn btn-outline"
-                            style={{ fontSize: '0.76rem', padding: '0.35rem 0.65rem', color: 'var(--status-brick)' }}
-                            onClick={() => endLiveRoom(r.id)}
+                            style={{
+                              fontSize: '0.76rem',
+                              padding: '0.35rem 0.65rem',
+                              color: 'var(--status-brick)'
+                            }}
+                            onClick={() => handleEndRoom(r)}
+                            disabled={actionPending}
                           >
-                            <PowerOff size={13} /> Akhiri
+                            <PowerOff size={13} />
+                            {busyAction === `end:${r.id}` ? 'Mengakhiri...' : 'Akhiri'}
                           </button>
                         </>
                       )}
@@ -466,10 +699,16 @@ export function LiveClassroomLobby() {
                         <button
                           type="button"
                           className="btn btn-outline"
-                          style={{ fontSize: '0.76rem', padding: '0.35rem 0.65rem', color: 'var(--status-brick)' }}
-                          onClick={() => deleteLiveRoom(r.id)}
+                          style={{
+                            fontSize: '0.76rem',
+                            padding: '0.35rem 0.65rem',
+                            color: 'var(--status-brick)'
+                          }}
+                          onClick={() => handleDeleteRoom(r)}
+                          disabled={actionPending}
                         >
-                          <Trash2 size={13} /> Hapus Riwayat
+                          <Trash2 size={13} />
+                          {busyAction === `delete:${r.id}` ? 'Menghapus...' : 'Hapus Riwayat'}
                         </button>
                       )}
                     </div>

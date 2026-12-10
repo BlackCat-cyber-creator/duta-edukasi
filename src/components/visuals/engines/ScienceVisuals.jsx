@@ -1,6 +1,7 @@
 import React from 'react';
 import { VISUAL_THEME as T } from '../theme';
 import { SvgContainer } from '../common/SvgContainer';
+import { estimateTextWidth } from '../common/textFit';
 
 /**
  * Gambar stimulus IPA. Semua angka berasal dari props (data soal) agar sama dengan
@@ -410,7 +411,7 @@ export function MotionGraphVisual({
 export function FoodWebVisual({ title = 'Jaring-Jaring Makanan', caption, nodes = [], edges = [] }) {
   const width = 340;
   const height = 200;
-  const pillWidth = (n) => Math.max(54, n.label.length * 6.6 + 14);
+  const pillWidth = (n) => Math.max(54, estimateTextWidth(n.label, { fontSize: 10.5, fontWeight: 800 }) + 16);
   const pos = Object.fromEntries(
     nodes.map((n) => [n.id, { x: 40 + n.x * 260, y: 24 + n.y * 150, hw: pillWidth(n) / 2, hh: 11 }])
   );

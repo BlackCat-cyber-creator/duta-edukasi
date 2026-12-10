@@ -1,7 +1,8 @@
 import React from 'react';
 import { VISUAL_THEME } from '../theme';
 import { SvgContainer } from '../common/SvgContainer';
-import { GridBackdrop } from '../common/VisualElements';
+import { GridBackdrop, SvgBadge } from '../common/VisualElements';
+import { measureLabel } from '../common/textFit';
 
 /**
  * CartesianPlotVisual:
@@ -156,24 +157,66 @@ export function CartesianPlotVisual({
       {/* Titik Bayangan Target yang Dicari (?) */}
       {targetPoint && !targetHasPosition && (
         // Tanpa koordinat: hanya label pertanyaan, agar posisi jawaban tidak terbaca dari grid
-        <g transform={`translate(${width - 62}, 18)`}>
-          <rect x="-54" y="-10" width="108" height="20" rx="4" fill={VISUAL_THEME.accentSoft} stroke={VISUAL_THEME.accent} strokeWidth="1.25" />
-          <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="900" fill={VISUAL_THEME.accentDark}>
-            {targetPoint.label || "?"}
-          </text>
-        </g>
+        <SvgBadge
+          x={width - 8}
+          y={8}
+          anchorX="right"
+          label={targetPoint.label || '?'}
+          minWidth={108}
+          maxWidth={Math.max(120, Math.round(width * 0.5))}
+          paddingX={8}
+          paddingY={4}
+          fontSize={9.5}
+          minFontSize={8}
+          fontWeight={900}
+          maxLines={2}
+          rx={4}
+          fill={VISUAL_THEME.accentSoft}
+          stroke={VISUAL_THEME.accent}
+          strokeWidth={1.25}
+          textFill={VISUAL_THEME.accentDark}
+        />
       )}
       {targetHasPosition && (() => {
         const tp = toCanvas(targetPoint.x, targetPoint.y);
+        const badgeOptions = {
+          maxWidth: 120,
+          paddingX: 7,
+          paddingY: 4,
+          fontSize: 9.5,
+          minFontSize: 7.5,
+          fontWeight: 900,
+          maxLines: 2
+        };
+        const badgeLabel = targetPoint.label || "A'(?, ?)";
+        const measured = measureLabel(badgeLabel, badgeOptions);
+        // Jaga lencana tetap di dalam kanvas meski titik berada di tepi.
+        const badgeX = Math.min(
+          Math.max(tp.x + 8, measured.width / 2 + 4),
+          width - measured.width / 2 - 4
+        );
         return (
           <g>
             <circle cx={tp.x} cy={tp.y} r="6" fill={VISUAL_THEME.accentSoft} stroke={VISUAL_THEME.accent} strokeWidth="2" strokeDasharray="2 2" />
-            <g transform={`translate(${tp.x + 8}, ${tp.y + 16})`}>
-              <rect x="-26" y="-9" width="52" height="18" rx="4" fill={VISUAL_THEME.accentSoft} stroke={VISUAL_THEME.accent} strokeWidth="1.25" />
-              <text x="0" y="4" textAnchor="middle" fontSize="9.5" fontWeight="900" fill={VISUAL_THEME.accentDark}>
-                {targetPoint.label || "A'(?, ?)"}
-              </text>
-            </g>
+            <SvgBadge
+              x={badgeX}
+              y={tp.y + 7}
+              anchorX="center"
+              label={badgeLabel}
+              minWidth={36}
+              maxWidth={badgeOptions.maxWidth}
+              paddingX={badgeOptions.paddingX}
+              paddingY={badgeOptions.paddingY}
+              fontSize={badgeOptions.fontSize}
+              minFontSize={badgeOptions.minFontSize}
+              fontWeight={badgeOptions.fontWeight}
+              maxLines={badgeOptions.maxLines}
+              rx={4}
+              fill={VISUAL_THEME.accentSoft}
+              stroke={VISUAL_THEME.accent}
+              strokeWidth={1.25}
+              textFill={VISUAL_THEME.accentDark}
+            />
           </g>
         );
       })()}
