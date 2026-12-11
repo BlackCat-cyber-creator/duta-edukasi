@@ -7174,6 +7174,37 @@ export const PAPER_MANIFEST = [
     "difficulty": "olimpiade",
     "language": "en",
     "level": "SMA"
+  },
+  {
+    "id": "icho-2023-theory",
+    "slug": "icho-2023-theory",
+    "subject": "olimpiade-kim",
+    "grade": 11,
+    "track": "olimpiade-sma",
+    "accessTier": "free",
+    "topic": "IChO 2023 theoretical exam: nuclear medicine and technetium chemistry, electrochemical CO2 reduction, artificial photosynthesis with cobalt catalysts, hypervalent fluorine compounds, hydrodesulfurization and isotope exchange, methane-to-methanol conversion over copper zeolites, enzyme kinetics, the Nazarov electrocyclization, organic electrosynthesis, and peptide drug synthesis.",
+    "relatedChapterIds": [],
+    "lang": "en",
+    "langDisplay": "EN",
+    "competition": "IChO",
+    "year": 2023,
+    "title": "IChO 2023 Theoretical Examination",
+    "totalMarks": 317.5,
+    "itemCount": 75,
+    "questionCount": 10,
+    "status": "published",
+    "subjectGroup": "kimia",
+    "context": "olimpiade",
+    "competitionId": "icho",
+    "competitionLabel": "IChO",
+    "round": null,
+    "tags": [
+      "struktur-ikatan",
+      "kimia-organik"
+    ],
+    "difficulty": "olimpiade",
+    "language": "en",
+    "level": "SMA"
   }
 ];
 
@@ -7385,7 +7416,8 @@ export const PAPER_LOADERS = {
   'olimpiade-astro/ioaa-2025-theory': () => import('./olimpiade-astro/sma/ioaa-2025-theory.js'),
   'olimpiade-fis/ipho-2019-theory': () => import('./olimpiade-fis/sma/ipho-2019-theory.js'),
   'olimpiade-eko/ieo-2026-open-questions': () => import('./olimpiade-eko/sma/ieo-2026-open-questions.js'),
-  'olimpiade-inf/ioi-2024-day1': () => import('./olimpiade-inf/sma/ioi-2024-day1.js')
+  'olimpiade-inf/ioi-2024-day1': () => import('./olimpiade-inf/sma/ioi-2024-day1.js'),
+  'olimpiade-kim/icho-2023-theory': () => import('./olimpiade-kim/sma/icho-2023-theory.js')
 };
 
 const paperCache = new Map();

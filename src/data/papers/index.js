@@ -193,6 +193,7 @@ import olimIoaa2025Theory from './olimpiade-astro/sma/ioaa-2025-theory.js';
 import olimIpho2019Theory from './olimpiade-fis/sma/ipho-2019-theory.js';
 import olimIeo2026OpenQuestions from './olimpiade-eko/sma/ieo-2026-open-questions.js';
 import olimIoi2024Day1 from './olimpiade-inf/sma/ioi-2024-day1.js';
+import olimIcho2023Theory from './olimpiade-kim/sma/icho-2023-theory.js';
 
 import {
   PAPER_SUBJECT_META,
@@ -422,7 +423,8 @@ export const ALL_PAPERS = [
   olimIoaa2025Theory,
   olimIpho2019Theory,
   olimIeo2026OpenQuestions,
-  olimIoi2024Day1
+  olimIoi2024Day1,
+  olimIcho2023Theory
 ];
 
 export const PUBLISHED_PAPERS = ALL_PAPERS.filter((p) => p.status === 'published');
