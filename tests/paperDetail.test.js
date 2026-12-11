@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import {
   buildPartIndex,
   nextUnansweredPart,
+  progressIdSets,
   relatedPapersBySharedTags,
   summarizePaperProgress
 } from '../src/utils/paperStudy.js';
@@ -300,6 +301,26 @@ describe('paperStudy: relatedPapersBySharedTags', () => {
     ];
 
     expect(relatedPapersBySharedTags(self, titleYearManifest).map((entry) => entry.paper.id)).toEqual(['new', 'old']);
+  });
+});
+
+describe('paperStudy: progressIdSets', () => {
+  it('memisahkan paket yang disimpan dan yang selesai dari peta progres', () => {
+    const { savedIds, completedIds } = progressIdSets({
+      a: { bookmarked: true },
+      b: { completed: true },
+      c: { bookmarked: true, completed: true },
+      d: {},
+      e: null
+    });
+
+    expect([...savedIds].sort()).toEqual(['a', 'c']);
+    expect([...completedIds].sort()).toEqual(['b', 'c']);
+  });
+
+  it('aman untuk peta kosong atau tidak valid', () => {
+    expect(progressIdSets()).toEqual({ savedIds: new Set(), completedIds: new Set() });
+    expect(progressIdSets(null)).toEqual({ savedIds: new Set(), completedIds: new Set() });
   });
 });
 

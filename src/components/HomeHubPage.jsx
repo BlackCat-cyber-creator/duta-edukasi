@@ -36,7 +36,7 @@ const LEVEL_TABS = [
   { id: 'smp', label: 'SMP (7–9)' },
   { id: 'sma', label: 'SMA (10–12)' },
   { id: 'olimpiade', label: 'Olimpiade' },
-  { id: 'en', label: 'Internasional (EN)' }
+  { id: 'en', label: 'English / Bilingual' }
 ];
 
 /** Lima mata pelajaran sekolah dengan satu pola baris yang seragam. */
@@ -82,8 +82,9 @@ export function HomeHubPage() {
   }, []);
 
   const filteredPapers = PUBLISHED_PAPERS.filter((p) => matchesLevel(p, levelFilter));
-  const englishPapers = PUBLISHED_PAPERS.filter(englishPapersFilter).slice(0, 6);
-  const paperCountBySubject = PUBLISHED_PAPERS.reduce((acc, p) => {
+  // Hitungan chip mengikuti tab jenjang yang aktif, bukan seluruh bank soal.
+  const englishPapers = filteredPapers.filter(englishPapersFilter);
+  const paperCountBySubject = filteredPapers.reduce((acc, p) => {
     acc[p.subject] = (acc[p.subject] || 0) + 1;
     return acc;
   }, {});
@@ -223,8 +224,8 @@ export function HomeHubPage() {
               <div className="hub-pillar-title-row">
                 <span className="hub-icon-box hub-icon-sky"><Globe size={18} /></span>
                 <div>
-                  <h2 className="hub-pillar-title">Internasional / Bilingual (EN)</h2>
-                  <p className="hub-pillar-sub">Soal bahasa Inggris berstandar Cambridge &amp; IGCSE serta kompetisi internasional.</p>
+                  <h2 className="hub-pillar-title">English &amp; Bilingual</h2>
+                  <p className="hub-pillar-sub">Soal berbahasa Inggris atau dwibahasa: Cambridge &amp; IGCSE serta kompetisi internasional.</p>
                 </div>
               </div>
             </div>
@@ -236,7 +237,7 @@ export function HomeHubPage() {
                 </Link>
               ))}
               <Link to="/paket-soal/english" className="hub-more-link" style={{ marginTop: '0.25rem' }}>
-                Semua paket English ({PUBLISHED_PAPERS.filter(englishPapersFilter).length}) <ArrowRight size={13} />
+                Semua paket English &amp; Bilingual ({englishPapers.length}) <ArrowRight size={13} />
               </Link>
             </div>
           </article>

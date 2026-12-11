@@ -236,3 +236,21 @@ export function relatedPapersBySharedTags(paper, manifest, limit = 4) {
 
   return ranked.slice(0, max);
 }
+
+/**
+ * Ekstrak id paket yang disimpan dan yang sudah selesai dari peta progres
+ * (`getStudyState().papers`). Murni, tanpa localStorage.
+ *
+ * @param {Record<string, {bookmarked?: boolean, completed?: boolean}>} [progressMap]
+ * @returns {{ savedIds: Set<string>, completedIds: Set<string> }}
+ */
+export function progressIdSets(progressMap = {}) {
+  const savedIds = new Set();
+  const completedIds = new Set();
+  for (const [id, value] of Object.entries(progressMap || {})) {
+    if (!id) continue;
+    if (value?.bookmarked) savedIds.add(id);
+    if (value?.completed) completedIds.add(id);
+  }
+  return { savedIds, completedIds };
+}

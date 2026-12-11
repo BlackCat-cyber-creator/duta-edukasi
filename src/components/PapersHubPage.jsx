@@ -23,6 +23,7 @@ import { englishPapersHubMeta, papersHubMeta } from '../utils/seoMeta';
 import { PAPERS_HUB_FAQS, ENGLISH_PAPERS_HUB_FAQS } from '../utils/seoFaqs';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { getStudyState, STUDY_STATE_EVENT } from '../utils/progress';
+import { progressIdSets } from '../utils/paperStudy';
 
 const PAGE_SIZE = 24;
 const SEARCH_DEBOUNCE_MS = 200;
@@ -108,6 +109,8 @@ export function PapersHubPage() {
   const difficultyFilter = DIFFICULTY_IDS.has(params.get('kesulitan')) ? params.get('kesulitan') : 'all';
   const tagFilter = TAG_IDS.has(params.get('tag')) ? params.get('tag') : 'all';
   const sortBy = parseSort(params.get('sort'));
+  const savedOnly = params.get('simpan') === '1';
+  const completedOnly = params.get('selesai') === '1';
 
   // /paket-soal/english selalu membatasi bank soal ke paket English + dwibahasa.
   const rawLanguage = params.get('lang') || 'all';
@@ -163,6 +166,8 @@ export function PapersHubPage() {
     return () => window.removeEventListener(STUDY_STATE_EVENT, sync);
   }, []);
 
+  const { savedIds, completedIds } = useMemo(() => progressIdSets(paperProgressMap), [paperProgressMap]);
+
   const englishCount = useMemo(
     () => filterPapers(PUBLISHED_PAPERS, { language: ['en', 'bilingual'] }).length,
     []
@@ -193,6 +198,8 @@ export function PapersHubPage() {
     if (yearFilter !== 'all') next.year = yearFilter;
     if (difficultyFilter !== 'all') next.difficulty = difficultyFilter;
     if (tagFilter !== 'all') next.tag = tagFilter;
+    if (savedOnly) next.savedIds = savedIds;
+    if (completedOnly) next.completedIds = completedIds;
     if (searchTerm) next.search = searchTerm;
     return next;
   }, [
@@ -206,7 +213,11 @@ export function PapersHubPage() {
     yearFilter,
     difficultyFilter,
     tagFilter,
-    searchTerm
+    searchTerm,
+    savedOnly,
+    completedOnly,
+    savedIds,
+    completedIds
   ]);
 
   const matchingPapers = useMemo(() => filterPapers(scopePapers, filters), [scopePapers, filters]);
@@ -301,6 +312,12 @@ export function PapersHubPage() {
   }
   if (tagFilter !== 'all') {
     activeFilters.push({ key: 'tag', label: 'Tag topik', value: TAG_LABELS.get(tagFilter) });
+  }
+  if (savedOnly) {
+    activeFilters.push({ key: 'simpan', label: 'Progres', value: 'Disimpan' });
+  }
+  if (completedOnly) {
+    activeFilters.push({ key: 'selesai', label: 'Progres', value: 'Selesai' });
   }
 
   const hasActiveFilters = activeFilters.length > 0;
@@ -480,6 +497,41 @@ export function PapersHubPage() {
             ))}
           </div>
         </fieldset>
+
+        {(savedIds.size > 0 || completedIds.size > 0) && (
+          <fieldset className="papers-facet-group">
+            <legend className="papers-facet-legend">Progres saya</legend>
+            <div className="papers-facet-row">
+              <button
+                type="button"
+                className={`btn papers-facet-pill ${!savedOnly && !completedOnly ? 'is-active' : ''}`}
+                aria-pressed={!savedOnly && !completedOnly}
+                onClick={() => {
+                  updateFilter('simpan', null);
+                  updateFilter('selesai', null);
+                }}
+              >
+                Semua
+              </button>
+              <button
+                type="button"
+                className={`btn papers-facet-pill ${savedOnly ? 'is-active' : ''}`}
+                aria-pressed={savedOnly}
+                onClick={() => updateFilter('simpan', savedOnly ? 'all' : '1')}
+              >
+                Disimpan <span className="papers-facet-count">({savedIds.size})</span>
+              </button>
+              <button
+                type="button"
+                className={`btn papers-facet-pill ${completedOnly ? 'is-active' : ''}`}
+                aria-pressed={completedOnly}
+                onClick={() => updateFilter('selesai', completedOnly ? 'all' : '1')}
+              >
+                Selesai <span className="papers-facet-count">({completedIds.size})</span>
+              </button>
+            </div>
+          </fieldset>
+        )}
 
         <div className="papers-select-grid">
           <label className="papers-select-field">
