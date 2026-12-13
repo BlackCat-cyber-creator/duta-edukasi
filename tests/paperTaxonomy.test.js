@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { ALL_PAPERS, PUBLISHED_PAPERS } from '../src/data/papers/index.js';
 import { PAPER_MANIFEST } from '../src/data/papers/manifest.js';
+import { OLYMPIAD_COMPETITIONS } from '../src/data/papers/meta.js';
 import {
   SUBJECT_GROUPS,
   CONTEXTS,
@@ -123,6 +124,16 @@ describe('Taksonomi paket soal (facet model)', () => {
       const paper = PUBLISHED_PAPERS.find((p) => p.id === id);
       expect(paper, id).toBeTruthy();
       expect(facetOf(paper).difficulty, id).toBe('olimpiade');
+    }
+  });
+
+  it('OLYMPIAD_COMPETITIONS mencakup seluruh alias keluarga kompetisi konteks olimpiade', () => {
+    const covered = new Set(OLYMPIAD_COMPETITIONS.flatMap((c) => c.competitions));
+    for (const family of COMPETITION_FAMILIES) {
+      if (family.context !== 'olimpiade') continue;
+      for (const alias of family.aliases) {
+        expect(covered.has(alias), `alias ${alias} (${family.id}) belum tercakup di OLYMPIAD_COMPETITIONS`).toBe(true);
+      }
     }
   });
 

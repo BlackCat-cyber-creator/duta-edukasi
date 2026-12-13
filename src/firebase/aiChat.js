@@ -1,4 +1,4 @@
-import { retrieveCatalogContext, buildFallbackReply, isGreetingOrSmallTalk, sanitizeUserContext } from '../utils/aiRetriever';
+import { retrieveCatalogContext, buildAiSystemInstruction, buildFallbackReply, isGreetingOrSmallTalk } from '../utils/aiRetriever';
 
 const MODEL_NAME = 'gemini-3.5-flash-lite';
 const RATE_LIMIT_KEY = 'duta_ai_rate_v1';
@@ -84,31 +84,6 @@ function normalizeContents(messages) {
     }
   }
   return merged;
-}
-
-function buildSystemInstruction(catalog, matches, userContext, displayName) {
-  const stats = catalog?.stats || {};
-  const safeContext = sanitizeUserContext(userContext, displayName);
-  const catalogLines = matches.length
-    ? matches
-      .map((m) => `- [${m.title}](${m.path}) | tipe=${m.type} | mapel=${m.subject} | level=${m.level || '-'} | topik=${m.topic || '-'}`)
-      .join('\n')
-    : '(tidak ada katalog spesifik untuk pesan ini)';
-
-  return [
-    'Kamu adalah Asisten Belajar & Tutor AI Duta e-dukasi (Matematika, IPA, Fisika, Kimia, Biologi, Informatika, Astronomi, Kebumian, Ekonomi Kelas 4–12, TKA, UTBK, serta Olimpiade OSN/AMC/AIME/SASMO/SMO/HKIMO/TIMO/SIMOC/IKMC).',
-    `Statistik portal Duta e-dukasi saat ini: ${stats.totalPapers || 100}+ Paket Soal terstruktur, ${stats.totalSchoolChapters || 70}+ bab kurikulum sekolah, dan ${stats.totalAmcChapters || 10}+ modul AMC.`,
-    `Konteks pelajar: nama="${safeContext.displayName}", jenjang="${safeContext.targetLevel || 'belum diisi'}", target="${safeContext.targetCompetitions.join(', ') || 'umum'}", halamanSaatIni="${safeContext.currentPath || '/'}".`,
-    'Aturan:',
-    '1. Jawab ringkas, ramah pelajar, dan akurat dalam Bahasa Indonesia (atau Bahasa Inggris jika pengguna bertanya dalam Bahasa Inggris).',
-    '2. Untuk sapaan atau obrolan ringan ("Hi", "Halo", "Terima kasih"), balas ramah dan singkat tanpa memaksa daftar rekomendasi atau tautan.',
-    '3. Kamu boleh menjawab pertanyaan umum Matematika, Sains, dan Olimpiade secara langsung (menjelaskan konsep, rumus dengan LaTeX $...$, pembuktian, atau langkah penyelesaian) — pengetahuanmu tidak dibatasi hanya pada isi website.',
-    '4. Jika merekomendasikan materi atau paket soal di Duta e-dukasi, HANYA gunakan URL/path yang ada dalam daftar KATALOG RELEVAN di bawah dengan format Markdown [Judul](path). JANGAN mengarang URL atau paket yang tidak ada di daftar.',
-    '5. Jika pelajar meminta rencana belajar atau latihan berikutnya, susun urutan 2–4 tautan dari mudah ke menantang.',
-    '',
-    'KATALOG RELEVAN:',
-    catalogLines
-  ].join('\n');
 }
 
 /**
@@ -261,7 +236,7 @@ export async function sendFirebaseAiChat({ messages, userContext = {}, displayNa
       const ai = getAI(app, { backend: new GoogleAIBackend() });
       const model = getGenerativeModel(ai, {
         model: MODEL_NAME,
-        systemInstruction: buildSystemInstruction(catalog, matches, userContext, displayName),
+        systemInstruction: buildAiSystemInstruction({ catalog, matches, userContext, displayName }),
         generationConfig: { temperature: 0.4, maxOutputTokens: 650 }
       });
       const result = await model.generateContent({ contents });

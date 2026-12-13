@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import {
   retrieveCatalogContext,
+  buildAiSystemInstruction,
   buildFallbackReply,
   isGreetingOrSmallTalk,
   sanitizeUserContext
@@ -134,30 +135,12 @@ export default async function handler(req, res) {
     'gemini-3.1-flash-lite',
     ...(envModel === 'gemini-2.5-flash-lite' ? ['gemini-2.5-flash-lite'] : [])
   ])];
-  const catalogLines = matches.length
-    ? matches.map((m) => {
-      const extra = [
-        m.difficulty ? `kesulitan=${m.difficulty}` : '',
-        Array.isArray(m.tags) && m.tags.length ? `tag=${m.tags.join(',')}` : ''
-      ].filter(Boolean).join(' | ');
-      return `- [${m.title}](${m.path}) | tipe=${m.type} | mapel=${m.subject} | level=${m.level || '-'} | topik=${m.topic || '-'}${extra ? ` | ${extra}` : ''}`;
-    }).join('\n')
-    : '(tidak ada katalog spesifik untuk pesan ini)';
-
-  const systemInstruction = [
-    'Kamu adalah Asisten Belajar & Tutor AI Duta e-dukasi (Matematika, IPA, Fisika, Kimia, Biologi, Informatika, Astronomi, Kebumian, Ekonomi Kelas 4–12, TKA, UTBK, serta Olimpiade OSN/AMC/AIME/SASMO/SMO/HKIMO/TIMO/SIMOC/IKMC/IPhO/IChO/IOAA/IOI/IEO).',
-    `Statistik portal Duta e-dukasi saat ini: ${catalog.stats.totalPapers} Paket Soal terstruktur, ${catalog.stats.totalSchoolChapters} bab kurikulum sekolah, dan ${catalog.stats.totalAmcChapters} modul AMC.`,
-    `Konteks pelajar: nama="${safeContext.displayName}", jenjang="${safeContext.targetLevel || 'belum diisi'}", target="${safeContext.targetCompetitions.join(', ') || 'umum'}", halamanSaatIni="${safeContext.currentPath || '/'}".`,
-    'Aturan:',
-    '1. Jawab ringkas, ramah pelajar, dan akurat dalam Bahasa Indonesia (atau Bahasa Inggris jika pengguna bertanya dalam Bahasa Inggris).',
-    '2. Untuk sapaan atau obrolan ringan ("Hi", "Halo", "Terima kasih"), balas ramah dan singkat tanpa memaksa daftar rekomendasi atau tautan.',
-    '3. Kamu boleh menjawab pertanyaan umum Matematika, Sains, dan Olimpiade secara langsung (menjelaskan konsep, rumus dengan LaTeX $...$, pembuktian, atau langkah penyelesaian) — pengetahuanmu tidak dibatasi hanya pada isi website.',
-    '4. Jika merekomendasikan materi atau paket soal di Duta e-dukasi, HANYA gunakan URL/path yang ada dalam daftar KATALOG RELEVAN di bawah dengan format Markdown [Judul](path). JANGAN mengarang URL atau paket yang tidak ada di daftar.',
-    '5. Jika pelajar meminta rencana belajar atau latihan berikutnya, susun urutan 2–4 tautan dari mudah ke menantang.',
-    '',
-    'KATALOG RELEVAN:',
-    catalogLines
-  ].join('\n');
+  const systemInstruction = buildAiSystemInstruction({
+    catalog,
+    matches,
+    userContext: safeContext,
+    displayName: safeContext.displayName
+  });
 
   for (const model of candidateModels) {
     try {

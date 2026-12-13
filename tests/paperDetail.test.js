@@ -11,6 +11,7 @@ import {
 } from '../src/utils/paperStudy.js';
 import { PaperDetailPage } from '../src/components/PaperDetailPage.jsx';
 import { MathText } from '../src/components/MathRenderer.jsx';
+import { getStudyState, toggleBookmark } from '../src/utils/progress.js';
 
 const clean = (html) => html.replace(/<!--[\s\S]*?-->/g, '');
 
@@ -367,5 +368,40 @@ describe('MathRenderer: blok kode dan kode sebaris', () => {
     expect(html).toContain('<code class="math-inline-code">mod</code>');
     expect(html).toContain('<code class="math-inline-code">send_packet</code>');
     expect(html).not.toContain('katex-error');
+  });
+});
+
+describe('progress: toggleBookmark sinkronisasi atomik', () => {
+  it('menyinkronkan bookmarks dan papers[id].bookmarked dalam satu kali simpan', () => {
+    const store = new Map();
+    const origWindow = globalThis.window;
+    const origStorage = globalThis.localStorage;
+    const mockStorage = {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => { store.set(k, String(v)); },
+      removeItem: (k) => { store.delete(k); }
+    };
+    globalThis.window = { dispatchEvent: () => {} };
+    globalThis.localStorage = mockStorage;
+    try {
+      const saved = toggleBookmark({
+        path: '/paket-soal/fisika/demo-paket',
+        title: 'Demo Paket',
+        type: 'paper',
+        meta: 'Fisika · 10 Soal',
+        paperId: 'demo-paket'
+      });
+      expect(saved).toBe(true);
+      expect(getStudyState().bookmarks['/paket-soal/fisika/demo-paket']?.paperId).toBe('demo-paket');
+      expect(progressIdSets(getStudyState().papers).savedIds.has('demo-paket')).toBe(true);
+
+      const removed = toggleBookmark({ path: '/paket-soal/fisika/demo-paket', title: 'Demo Paket' });
+      expect(removed).toBe(false);
+      expect(getStudyState().bookmarks['/paket-soal/fisika/demo-paket']).toBeUndefined();
+      expect(progressIdSets(getStudyState().papers).savedIds.has('demo-paket')).toBe(false);
+    } finally {
+      globalThis.window = origWindow;
+      globalThis.localStorage = origStorage;
+    }
   });
 });

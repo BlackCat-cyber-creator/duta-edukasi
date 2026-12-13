@@ -138,19 +138,48 @@ export function isBookmarked(path) {
   return Boolean(getStudyState().bookmarks[path]);
 }
 
-export function toggleBookmark({ path, title, type = 'paper', meta = '' }) {
+export function toggleBookmark({ path, title, type = 'paper', meta = '', paperId = '' }) {
   if (!path) return false;
   const state = getStudyState();
   const nextBookmarks = { ...state.bookmarks };
+  const existing = nextBookmarks[path];
+  const resolvedPaperId = paperId || existing?.paperId || '';
+  const now = new Date().toISOString();
   let saved;
-  if (nextBookmarks[path]) {
+  if (existing) {
     delete nextBookmarks[path];
     saved = false;
   } else {
-    nextBookmarks[path] = { path, title, type, meta, savedAt: new Date().toISOString() };
+    nextBookmarks[path] = {
+      path,
+      title,
+      type,
+      meta,
+      ...(resolvedPaperId ? { paperId: resolvedPaperId } : {}),
+      savedAt: now
+    };
     saved = true;
   }
-  saveStudyState({ ...state, bookmarks: nextBookmarks, updatedAt: new Date().toISOString() });
+  let nextPapers = state.papers;
+  if (resolvedPaperId) {
+    const prevPaper = state.papers[resolvedPaperId] || {
+      completed: false,
+      bookmarked: false,
+      earnedMarks: 0,
+      totalMarks: 0,
+      checkedRubrics: {},
+      lastVisitedAt: null
+    };
+    nextPapers = {
+      ...state.papers,
+      [resolvedPaperId]: {
+        ...prevPaper,
+        bookmarked: saved,
+        lastVisitedAt: prevPaper.lastVisitedAt || now
+      }
+    };
+  }
+  saveStudyState({ ...state, papers: nextPapers, bookmarks: nextBookmarks, updatedAt: now });
   return saved;
 }
 

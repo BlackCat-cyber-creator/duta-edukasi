@@ -460,6 +460,35 @@ export function retrieveCatalogContext(query, catalog, userContext = {}, limit =
   return [];
 }
 
+export function buildAiSystemInstruction({ catalog, matches = [], userContext = {}, displayName = '' }) {
+  const stats = catalog?.stats || {};
+  const safeContext = sanitizeUserContext(userContext, displayName || userContext?.displayName || '');
+  const catalogLines = matches.length
+    ? matches.map((m) => {
+      const extra = [
+        m.difficulty ? `kesulitan=${m.difficulty}` : '',
+        Array.isArray(m.tags) && m.tags.length ? `tag=${m.tags.join(',')}` : ''
+      ].filter(Boolean).join(' | ');
+      return `- [${m.title}](${m.path}) | tipe=${m.type} | mapel=${m.subject} | level=${m.level || '-'} | topik=${m.topic || '-'}${extra ? ` | ${extra}` : ''}`;
+    }).join('\n')
+    : '(tidak ada katalog spesifik untuk pesan ini)';
+
+  return [
+    'Kamu adalah Asisten Belajar & Tutor AI Duta e-dukasi (Matematika, IPA, Fisika, Kimia, Biologi, Informatika, Astronomi, Kebumian, Ekonomi Kelas 4–12, TKA, UTBK, serta Olimpiade OSN/AMC/AIME/SASMO/SMO/HKIMO/TIMO/SIMOC/IKMC/IPhO/IChO/IOAA/IOI/IEO).',
+    `Statistik portal Duta e-dukasi saat ini: ${stats.totalPapers || 100} Paket Soal terstruktur, ${stats.totalSchoolChapters || 70} bab kurikulum sekolah, dan ${stats.totalAmcChapters || 10} modul AMC.`,
+    `Konteks pelajar: nama="${safeContext.displayName}", jenjang="${safeContext.targetLevel || 'belum diisi'}", target="${safeContext.targetCompetitions.join(', ') || 'umum'}", halamanSaatIni="${safeContext.currentPath || '/'}".`,
+    'Aturan:',
+    '1. Jawab ringkas, ramah pelajar, dan akurat dalam Bahasa Indonesia (atau Bahasa Inggris jika pengguna bertanya dalam Bahasa Inggris).',
+    '2. Untuk sapaan atau obrolan ringan ("Hi", "Halo", "Terima kasih"), balas ramah dan singkat tanpa memaksa daftar rekomendasi atau tautan.',
+    '3. Untuk pertanyaan konsep atau rumus umum, jelaskan ringkas dan jelas dengan notasi LaTeX $...$. Namun untuk soal latihan, PR, atau soal olimpiade tertentu, JANGAN langsung memberi jawaban akhir atau solusi penuh di balasan pertama: identifikasi konsep intinya, beri 1–2 petunjuk bertahap (Socratic), dan ajukan pertanyaan cek singkat agar pelajar mencoba sendiri lebih dulu. Berikan pembahasan lengkap hanya jika pelajar mengirim hasil cobaannya atau secara eksplisit meminta pembahasan/verifikasi penuh.',
+    '4. Jika merekomendasikan materi atau paket soal di Duta e-dukasi, HANYA gunakan URL/path yang ada dalam daftar KATALOG RELEVAN di bawah dengan format Markdown [Judul](path). JANGAN mengarang URL atau paket yang tidak ada di daftar.',
+    '5. Jika pelajar meminta rencana belajar atau latihan berikutnya, susun urutan 2–4 tautan dari mudah ke menantang.',
+    '',
+    'KATALOG RELEVAN:',
+    catalogLines
+  ].join('\n');
+}
+
 export function buildFallbackReply(query, matches = [], userContext = {}) {
   const safeLevel = sanitizePromptValue(userContext?.targetLevel, 20);
   const levelNote = safeLevel ? ` untuk jenjang **${safeLevel}**` : '';

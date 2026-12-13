@@ -1,15 +1,40 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, X, ArrowRight } from 'lucide-react';
-import { searchSite } from '../utils/siteSearch';
+
+let cachedSearchSite = null;
+let loadingPromise = null;
+
+function loadSearchSite() {
+  if (cachedSearchSite) return Promise.resolve(cachedSearchSite);
+  if (!loadingPromise) {
+    loadingPromise = import('../utils/siteSearch').then((mod) => {
+      cachedSearchSite = mod.searchSite;
+      return cachedSearchSite;
+    });
+  }
+  return loadingPromise;
+}
 
 /** Kotak pencarian terpadu lintas materi bab, Paket Soal, Olimpiade, TKA, dan Rumus. */
 export function SiteSearch() {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(-1);
-  const results = useMemo(() => (query.trim().length >= 2 ? searchSite(query, 10) : []), [query]);
-  const showEmpty = query.trim().length >= 2 && results.length === 0;
+  const [searchFn, setSearchFn] = useState(() => cachedSearchSite);
+
+  const ensureSearchLoaded = () => {
+    if (searchFn) return;
+    loadSearchSite().then((fn) => {
+      if (fn) setSearchFn(() => fn);
+    }).catch(() => {});
+  };
+
+  const results = useMemo(
+    () => (query.trim().length >= 2 && searchFn ? searchFn(query, 10) : []),
+    [query, searchFn]
+  );
+  const showEmpty = query.trim().length >= 2 && Boolean(searchFn) && results.length === 0;
 
   const handleKeyDown = (e) => {
     if (!query.trim()) return;
@@ -41,7 +66,12 @@ export function SiteSearch() {
         <input
           type="search"
           value={query}
-          onChange={(e) => { setQuery(e.target.value); setActiveIdx(-1); }}
+          onFocus={ensureSearchLoaded}
+          onChange={(e) => {
+            ensureSearchLoaded();
+            setQuery(e.target.value);
+            setActiveIdx(-1);
+          }}
           onKeyDown={handleKeyDown}
           placeholder="Cari materi, paket soal, atau olimpiade (mis. OSN 2025, SASMO, pecahan)"
           aria-label="Cari materi, paket soal, dan olimpiade"

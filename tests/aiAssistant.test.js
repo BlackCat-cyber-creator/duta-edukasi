@@ -6,7 +6,8 @@ import {
   buildFallbackReply,
   isGreetingOrSmallTalk,
   sanitizePromptValue,
-  sanitizeUserContext
+  sanitizeUserContext,
+  buildAiSystemInstruction
 } from '../api/_retriever.js';
 import * as clientRetriever from '../src/utils/aiRetriever.js';
 import { sendFirebaseAiChat, resetServerCooldown } from '../src/firebase/aiChat.js';
@@ -365,5 +366,18 @@ describe('Server /api/ai-chat', () => {
     const pathValue = instruction.match(/halamanSaatIni="([^"]*)"/)?.[1] || '';
     expect(pathValue).not.toContain('\n');
     expect(pathValue.length).toBeLessThanOrEqual(120);
+  });
+
+  it('buildAiSystemInstruction menyertakan pagar Socratic (petunjuk bertahap sebelum jawaban akhir)', () => {
+    const instr = buildAiSystemInstruction({
+      catalog,
+      matches: [],
+      userContext: { targetLevel: 'SMP', currentPath: '/paket-soal' },
+      displayName: 'Budi'
+    });
+    expect(instr).toContain('nama="Budi"');
+    expect(instr).toContain('jenjang="SMP"');
+    expect(instr).toContain('JANGAN langsung memberi jawaban akhir');
+    expect(instr).toContain('Socratic');
   });
 });

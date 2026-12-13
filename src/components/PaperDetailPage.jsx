@@ -418,10 +418,10 @@ function PaperDetailInner({ subject, slug }) {
       path: paperPath(paper),
       title: paper.title,
       type: 'paper',
-      meta: `${info.tag} · ${info.itemsLabel}`
+      meta: `${info.tag} · ${info.itemsLabel}`,
+      paperId: paper.id
     });
     setBookmarked(saved);
-    updatePaperProgress(paper.id, { bookmarked: saved });
   };
 
   const revealAll = (open) => {

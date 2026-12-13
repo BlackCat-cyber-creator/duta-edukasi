@@ -12,16 +12,18 @@ import {
   Loader2,
   ArrowRight,
   Trash2,
-  Video
+  Video,
+  Flag,
+  Check
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { isLiveTeacherEmail } from '../utils/liveConfig';
+import { groupReportsByQuestion, reportCategoryLabel } from '../utils/reports';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import {
   getProgress,
   getStudyState,
   updateStudentProfile,
-  updatePaperProgress,
   toggleBookmark,
   MAX_RECENT_ITEMS,
   PROGRESS_EVENT,
@@ -78,6 +80,33 @@ export function AccountPage() {
   const [activeTab, setActiveTab] = useState('recent');
   const [studyState, setStudyState] = useState(() => getStudyState());
   const [chapterProgress, setChapterProgress] = useState(() => getProgress());
+  const [reports, setReports] = useState([]);
+  const [reportsError, setReportsError] = useState('');
+  const isTeacherUser = isAuthenticated && isLiveTeacherEmail(email);
+
+  useEffect(() => {
+    if (!isTeacherUser || activeTab !== 'reports') return undefined;
+    let unsub = () => {};
+    let active = true;
+    import('../firebase/firestore')
+      .then(({ subscribeReports }) => {
+        if (!active) return;
+        unsub = subscribeReports(
+          (list) => {
+            setReports(list);
+            setReportsError('');
+          },
+          () => setReportsError('Gagal memuat laporan soal dari Firestore.')
+        );
+      })
+      .catch(() => {
+        if (active) setReportsError('Gagal memuat modul laporan.');
+      });
+    return () => {
+      active = false;
+      unsub();
+    };
+  }, [isTeacherUser, activeTab]);
 
   useEffect(() => {
     const refresh = () => {
@@ -131,12 +160,20 @@ export function AccountPage() {
   const findPaperMeta = (id) => PUBLISHED_PAPER_MANIFEST.find((p) => p.id === id);
 
   const handleRemoveBookmark = (bm) => {
-    toggleBookmark(bm);
-    const matched = PUBLISHED_PAPER_MANIFEST.find((p) => paperPath(p) === bm.path);
-    if (matched) {
-      updatePaperProgress(matched.id, { bookmarked: false });
+    const matchedId = bm.paperId || PUBLISHED_PAPER_MANIFEST.find((p) => paperPath(p) === bm.path)?.id || '';
+    toggleBookmark({ ...bm, paperId: matchedId });
+  };
+
+  const handleResolveReport = async (reportId) => {
+    try {
+      const { deleteReportCloud } = await import('../firebase/firestore');
+      await deleteReportCloud(reportId);
+    } catch {
+      setReportsError('Gagal menghapus laporan.');
     }
   };
+
+  const groupedReports = groupReportsByQuestion(reports);
 
   if (isLoading) {
     return (
@@ -347,7 +384,8 @@ export function AccountPage() {
               { id: 'recent', label: 'Terakhir Dipelajari', Icon: Clock },
               { id: 'bookmarks', label: 'Tersimpan', Icon: Bookmark },
               { id: 'progress', label: 'Progres Paket & Bab', Icon: CheckCircle2 },
-              { id: 'ai', label: 'Asisten AI', Icon: Sparkles }
+              { id: 'ai', label: 'Asisten AI', Icon: Sparkles },
+              ...(isTeacherUser ? [{ id: 'reports', label: 'Laporan Soal', Icon: Flag }] : [])
             ].map(({ id, label, Icon }) => (
               <button
                 key={id}
@@ -481,6 +519,54 @@ export function AccountPage() {
           {activeTab === 'ai' && (
             <section className="info-card" style={{ padding: 0, overflow: 'hidden' }}>
               <AiAssistantPanel embedded />
+            </section>
+          )}
+
+          {activeTab === 'reports' && isTeacherUser && (
+            <section className="info-card">
+              <h2 style={{ fontSize: '1.08rem' }}>Laporan Soal Masuk ({reports.length})</h2>
+              {reportsError && <p className="account-error">{reportsError}</p>}
+              {groupedReports.length === 0 ? (
+                <p style={{ color: 'var(--text-muted)', margin: 0 }}>Belum ada laporan soal yang perlu ditinjau.</p>
+              ) : (
+                <ul className="account-item-list">
+                  {groupedReports.map((g) => (
+                    <li key={g.questionId} style={{ padding: '0.65rem 0', borderBottom: '1px solid var(--border-subtle)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        <strong>
+                          {g.path ? <Link to={g.path}>{g.questionId}</Link> : g.questionId}
+                        </strong>
+                        <small style={{ color: 'var(--text-muted)' }}>
+                          {g.reports.length} laporan{g.questionNumber ? ` · Soal #${g.questionNumber}` : ''}
+                        </small>
+                      </div>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', marginTop: '0.45rem' }}>
+                        {g.reports.map((r) => (
+                          <div key={r.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.6rem', fontSize: '0.84rem', background: 'var(--bg-surface-subtle)', padding: '0.45rem 0.65rem', borderRadius: '6px' }}>
+                            <div>
+                              <strong>{reportCategoryLabel(r.category)}</strong>
+                              {r.note ? ` — ${r.note}` : ''}
+                              {r.createdAt && (
+                                <span style={{ display: 'block', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                                  {new Date(r.createdAt).toLocaleString('id-ID')}
+                                </span>
+                              )}
+                            </div>
+                            <button
+                              type="button"
+                              className="btn btn-subtle"
+                              style={{ fontSize: '0.76rem', padding: '0.28rem 0.6rem', flexShrink: 0 }}
+                              onClick={() => handleResolveReport(r.id)}
+                            >
+                              <Check size={13} /> Tandai Selesai
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           )}
         </div>

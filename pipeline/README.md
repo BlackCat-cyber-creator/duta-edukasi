@@ -1,8 +1,12 @@
 # Curriculum Alignment Pipeline
 
-Pipeline terstruktur untuk melakukan ekstraksi, pemodelan, dan penyelarasan materi matematika dari buku teks resmi ke dalam platform web **Duta e-dukasi**.
+Pipeline terstruktur untuk melakukan ekstraksi, pemodelan, dan audit konten dari buku teks resmi ke dalam platform web **Duta e-dukasi**.
 
-> Skrip pembuat data lama ada di `pipeline/archive/` dan tidak boleh dijalankan lagi (lihat README di sana).
+Skrip aktif yang tersisa di direktori ini:
+- `build_chapter_index.mjs` — membangun indeks bab kurikulum
+- `audit.cjs` & `audit_visuals.cjs` & `validator.cjs` — pemeriksaan integritas data dan visual
+- `extract_chapter.py` & `catalog_manifest.json` — ekstraksi teks bab dari PDF sumber
+- `inventory_paper_sources.py` & `status.py` — inventaris sumber paket dan status pipeline
 
 ---
 

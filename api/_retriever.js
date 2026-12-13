@@ -4,6 +4,7 @@
 export {
   tokenizeQuery,
   retrieveCatalogContext,
+  buildAiSystemInstruction,
   buildFallbackReply,
   isGreetingOrSmallTalk,
   sanitizePromptValue,
