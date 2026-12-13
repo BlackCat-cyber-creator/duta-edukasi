@@ -7,6 +7,7 @@ import {
   isGreetingOrSmallTalk,
   sanitizeUserContext
 } from './_retriever.js';
+import { verifyFirebaseIdToken } from './_firebaseAuth.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = path.join(__dirname, '_catalog.json');
@@ -19,13 +20,6 @@ function getCatalog() {
     cachedCatalog = JSON.parse(raw);
   }
   return cachedCatalog;
-}
-
-// Wajib dari environment. Sengaja tanpa fallback hardcoded agar API key tidak
-// ikut tersimpan di source control.
-function getFirebaseWebApiKey() {
-  return String(process.env.FIREBASE_WEB_API_KEY || '').trim()
-    || String(process.env.VITE_FIREBASE_API_KEY || '').trim();
 }
 
 const RATE_LIMIT_MAX = 25;
@@ -43,24 +37,6 @@ function checkRateLimit(uid) {
   return true;
 }
 
-async function verifyFirebaseIdToken(idToken, apiKey) {
-  if (!idToken || !apiKey) return null;
-  try {
-    const url = `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ idToken })
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const u = data?.users?.[0];
-    return u?.localId ? { uid: u.localId, email: u.email || '', displayName: u.displayName || '' } : null;
-  } catch {
-    return null;
-  }
-}
-
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
@@ -73,18 +49,9 @@ export default async function handler(req, res) {
     return;
   }
 
-  const firebaseWebApiKey = getFirebaseWebApiKey();
-  if (!firebaseWebApiKey) {
-    console.error('Konfigurasi /api/ai-chat tidak lengkap: FIREBASE_WEB_API_KEY belum diset.');
-    res.status(500).json({
-      error: 'Konfigurasi server belum lengkap: set FIREBASE_WEB_API_KEY atau VITE_FIREBASE_API_KEY.'
-    });
-    return;
-  }
-
   const authHeader = String(req.headers.authorization || '');
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-  const verifiedUser = await verifyFirebaseIdToken(token, firebaseWebApiKey);
+  const verifiedUser = await verifyFirebaseIdToken(token);
   if (!verifiedUser) {
     res.status(401).json({ error: 'Silakan masuk ke akun Duta e-dukasi terlebih dahulu untuk menggunakan Asisten AI.' });
     return;
@@ -168,13 +135,17 @@ export default async function handler(req, res) {
     ...(envModel === 'gemini-2.5-flash-lite' ? ['gemini-2.5-flash-lite'] : [])
   ])];
   const catalogLines = matches.length
-    ? matches.map((m) =>
-      `- [${m.title}](${m.path}) | tipe=${m.type} | mapel=${m.subject} | level=${m.level || '-'} | topik=${m.topic || '-'}`
-    ).join('\n')
+    ? matches.map((m) => {
+      const extra = [
+        m.difficulty ? `kesulitan=${m.difficulty}` : '',
+        Array.isArray(m.tags) && m.tags.length ? `tag=${m.tags.join(',')}` : ''
+      ].filter(Boolean).join(' | ');
+      return `- [${m.title}](${m.path}) | tipe=${m.type} | mapel=${m.subject} | level=${m.level || '-'} | topik=${m.topic || '-'}${extra ? ` | ${extra}` : ''}`;
+    }).join('\n')
     : '(tidak ada katalog spesifik untuk pesan ini)';
 
   const systemInstruction = [
-    'Kamu adalah Asisten Belajar & Tutor AI Duta e-dukasi (Matematika, IPA, Fisika, Kimia, Biologi, Informatika, Astronomi, Kebumian, Ekonomi Kelas 4–12, TKA, UTBK, serta Olimpiade OSN/AMC/AIME/SASMO/SMO/HKIMO/TIMO/SIMOC/IKMC).',
+    'Kamu adalah Asisten Belajar & Tutor AI Duta e-dukasi (Matematika, IPA, Fisika, Kimia, Biologi, Informatika, Astronomi, Kebumian, Ekonomi Kelas 4–12, TKA, UTBK, serta Olimpiade OSN/AMC/AIME/SASMO/SMO/HKIMO/TIMO/SIMOC/IKMC/IPhO/IChO/IOAA/IOI/IEO).',
     `Statistik portal Duta e-dukasi saat ini: ${catalog.stats.totalPapers} Paket Soal terstruktur, ${catalog.stats.totalSchoolChapters} bab kurikulum sekolah, dan ${catalog.stats.totalAmcChapters} modul AMC.`,
     `Konteks pelajar: nama="${safeContext.displayName}", jenjang="${safeContext.targetLevel || 'belum diisi'}", target="${safeContext.targetCompetitions.join(', ') || 'umum'}", halamanSaatIni="${safeContext.currentPath || '/'}".`,
     'Aturan:',

@@ -56,8 +56,11 @@ describe('Pusat Olimpiade /olimpiade', () => {
   it('menampilkan semua kompetisi secara setara, AMC hanya salah satunya', () => {
     const html = renderAt('/olimpiade', React.createElement(OlimpiadeHubPage));
     expect(html).toContain('Olimpiade &amp; Kompetisi');
-    for (const label of ['OSN / OSK', 'SASMO', 'AMC 8 / 10 / 12', 'HKIMO', 'TIMO', 'SIMOC', 'Seri Pembinaan OSN']) {
+    for (const label of ['OSN / OSK', 'SASMO', 'AMC 8 / 10 / 12', 'HKIMO', 'TIMO', 'SIMOC', 'IPhO', 'IChO', 'IOAA', 'IOI', 'IEO', 'Seri Pembinaan OSN']) {
       expect(html, label).toContain(label);
+    }
+    for (const compSlug of ['ipho', 'icho', 'ioaa', 'ioi', 'ieo']) {
+      expect(html).toContain(`href="/olimpiade/${compSlug}"`);
     }
     expect(html).toContain('href="/olimpiade/amc-8"');
     expect(html).toContain('href="/olimpiade/amc-12"');

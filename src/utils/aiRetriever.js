@@ -124,7 +124,7 @@ const STOPWORDS = new Set([
   'soal', 'latihan', 'paket', 'paper', 'papers', 'worksheet', 'latih'
 ]);
 
-const ACADEMIC_OR_SITE_KEYWORD_RE = /\b(matematika|mtk|math|ipa|fisika|kimia|biologi|informatika|astronomi|kebumian|ekonomi|rumus|formula|bab|materi|paket|soal|latihan|osn|osk|osp|ksn|amc|aime|sasmo|smo|hkimo|timo|simoc|ikmc|kangaroo|ksm|kmnr|amo|asmopss|imso|cemc|tka|utbk|snbt|igcse|cambridge|aljabar|geometri|bilangan|peluang|trigonometri|kalkulus|kinematika|dinamika|termokimia|stoikiometri|genetika|ekosistem|sd|smp|sma|kelas)\b/i;
+const ACADEMIC_OR_SITE_KEYWORD_RE = /\b(matematika|mtk|math|ipa|fisika|kimia|biologi|informatika|astronomi|kebumian|ekonomi|rumus|formula|bab|materi|paket|soal|latihan|osn|osk|osp|ksn|amc|aime|sasmo|smo|hkimo|timo|simoc|ikmc|kangaroo|ksm|kmnr|amo|asmopss|imso|cemc|ipho|icho|ioaa|ioi|ieo|ibo|ieso|tka|utbk|snbt|igcse|cambridge|aljabar|geometri|bilangan|peluang|trigonometri|kalkulus|kinematika|dinamika|termokimia|stoikiometri|genetika|ekosistem|sd|smp|sma|kelas)\b/i;
 
 const PURE_GREETING_RE = /^(hi+|hai+|halo+|hello+|hey+|hei+|p|tes+|test+|pagi|siang|sore|malam|selamat\s+(pagi|siang|sore|malam)|apa\s+kabar|ok|oke|okay|siap|makasih|terima\s+kasih|thanks|thank\s+you|tq|thx|permisi|yo+)[!.,?\s]*$/i;
 
@@ -241,14 +241,16 @@ function fieldTexts(item) {
     item.level || '',
     item.grade !== undefined && item.grade !== null ? `kelas ${item.grade} ${item.grade}` : '',
     item.type || '',
-    item.lang || ''
+    item.lang || '',
+    item.difficulty || ''
   ].join(' ');
+  const tagText = Array.isArray(item.tags) ? item.tags.join(' ') : '';
   return {
     title: item.title || '',
     topic: item.topic || '',
     subject: item.subject || '',
     competition: item.competition || '',
-    keywords: item.keywords || '',
+    keywords: [item.keywords || '', tagText].filter(Boolean).join(' '),
     meta
   };
 }
@@ -363,7 +365,7 @@ function buildContext(query, userContext) {
     targetCompetitions,
     currentPath: typeof ctx.currentPath === 'string' ? ctx.currentPath.trim() : '',
     completedIds: new Set(Array.isArray(ctx.completedPaperIds) ? ctx.completedPaperIds : []),
-    wantsPapers: /\b(paket|soal|latihan|osn|amc|aime|sasmo|smo|hkimo|timo|simoc|ikmc|ksm|kmnr|utbk|snbt|try\s*out)\b/i.test(query),
+    wantsPapers: /\b(paket|soal|latihan|osn|amc|aime|sasmo|smo|hkimo|timo|simoc|ikmc|ksm|kmnr|ipho|icho|ioaa|ioi|ieo|utbk|snbt|try\s*out)\b/i.test(query),
     wantsMaterial: /\b(materi|bab|belajar|konsep|rumus|jelaskan)\b/i.test(query),
     asksRecommendation: /\b(rekomendasi|saran|mulai|jalur|rencana|paket|soal|materi|latihan)\b/i.test(query)
   };

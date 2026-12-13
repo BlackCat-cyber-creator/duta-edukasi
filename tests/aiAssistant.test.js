@@ -286,9 +286,32 @@ describe('Client AI chat: timeout, cooldown, dan flag fallback', () => {
 });
 
 describe('Server /api/ai-chat', () => {
-  it('mengembalikan 500 konfigurasi jika FIREBASE_WEB_API_KEY tidak diset', async () => {
+  it('memakai public Firebase web key fallback jika env tidak diset dan mengembalikan 401 (bukan 500) saat token ditolak', async () => {
     vi.stubEnv('FIREBASE_WEB_API_KEY', '');
     vi.stubEnv('VITE_FIREBASE_API_KEY', '');
+    let lookupUrl = '';
+    globalThis.fetch = vi.fn(async (url) => {
+      lookupUrl = String(url);
+      return jsonResponse({ error: { message: 'INVALID_ID_TOKEN' } }, 400);
+    });
+    const res = createMockRes();
+
+    await aiChatHandler(
+      { method: 'POST', headers: { authorization: 'Bearer bad-token' }, body: {} },
+      res
+    );
+
+    expect(res.statusCode).toBe(401);
+    expect(lookupUrl).toContain('identitytoolkit.googleapis.com/v1/accounts:lookup?key=');
+  });
+
+  it('memakai FIREBASE_WEB_API_KEY dari env jika dikonfigurasi', async () => {
+    vi.stubEnv('FIREBASE_WEB_API_KEY', 'custom-env-key');
+    let lookupUrl = '';
+    globalThis.fetch = vi.fn(async (url) => {
+      lookupUrl = String(url);
+      return jsonResponse({ error: { message: 'INVALID_ID_TOKEN' } }, 400);
+    });
     const res = createMockRes();
 
     await aiChatHandler(
@@ -296,8 +319,8 @@ describe('Server /api/ai-chat', () => {
       res
     );
 
-    expect(res.statusCode).toBe(500);
-    expect(res.body.error).toMatch(/FIREBASE_WEB_API_KEY/);
+    expect(res.statusCode).toBe(401);
+    expect(lookupUrl).toContain('key=custom-env-key');
   });
 
   it('menyisipkan konteks yang sudah tersanitasi ke system instruction Gemini', async () => {

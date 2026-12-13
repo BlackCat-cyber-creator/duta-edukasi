@@ -7058,7 +7058,12 @@ export const PAPER_MANIFEST = [
     "track": "olimpiade-sma",
     "accessTier": "free",
     "topic": "IOAA 2025 theory exam: astronomy and astrophysics problems on celestial mechanics, gravitational waves, extragalactic jets, Galactic rotation, accretion, black holes, atmospheric optics, cosmology and stellar structure.",
-    "relatedChapterIds": [],
+    "relatedChapterIds": [
+      "ipa10-bab3-gerak-parabola-dan-melingkar",
+      "ipa11-bab1-dinamika-gerak-dan-hukum-newton",
+      "ipa12-bab5-gelombang-elektromagnetik-dan-optika",
+      "ipa12-bab6-fisika-modern-radioaktivitas-dan-digital"
+    ],
     "lang": "en",
     "langDisplay": "EN",
     "competition": "IOAA",
@@ -7088,7 +7093,15 @@ export const PAPER_MANIFEST = [
     "track": "olimpiade-sma",
     "accessTier": "free",
     "topic": "IPhO 2019 theory: mekanika pegas zero-length dan slinky yang jatuh bebas (usaha-energi dan momentum), magnetron oven mikrogelombang serta pemanasan dielektrik air, dan mesin termoakustik pada tabung tertutup (termodinamika dan gelombang bunyi).",
-    "relatedChapterIds": [],
+    "relatedChapterIds": [
+      "ipa10-bab4-usaha-energi-dan-energi-terbarukan",
+      "ipa11-bab1-dinamika-gerak-dan-hukum-newton",
+      "ipa11-bab2-momentum-impuls-dan-tumbukan",
+      "ipa11-bab5-getaran-gelombang-dan-bunyi",
+      "ipa11-bab6-kalor-dan-termodinamika",
+      "ipa12-bab3-medan-magnet-dan-induksi-elektromagnetik",
+      "ipa12-bab5-gelombang-elektromagnetik-dan-optika"
+    ],
     "lang": "en",
     "langDisplay": "EN",
     "competition": "IPhO",
@@ -7109,7 +7122,7 @@ export const PAPER_MANIFEST = [
       "gelombang-optik",
       "termodinamika"
     ],
-    "difficulty": "menengah",
+    "difficulty": "olimpiade",
     "language": "en",
     "level": "SMA"
   },
@@ -7152,7 +7165,10 @@ export const PAPER_MANIFEST = [
     "track": "olimpiade-sma",
     "accessTier": "free",
     "topic": "IOI 2024 Day 1: minimum-cost pairing of artifacts under a boat-balance threshold (Nile), an interactive communication protocol in which 15 of 31 packet bits are adversarially controlled (Message), and a tree coefficient optimisation with subtree-sum bounds (Tree).",
-    "relatedChapterIds": [],
+    "relatedChapterIds": [
+      "sma10-bab2-barisan-deret",
+      "sma12-bab3-kaidah-pencacahan"
+    ],
     "lang": "en",
     "langDisplay": "EN",
     "competition": "IOI",
@@ -7183,7 +7199,14 @@ export const PAPER_MANIFEST = [
     "track": "olimpiade-sma",
     "accessTier": "free",
     "topic": "IChO 2023 theoretical exam: nuclear medicine and technetium chemistry, electrochemical CO2 reduction, artificial photosynthesis with cobalt catalysts, hypervalent fluorine compounds, hydrodesulfurization and isotope exchange, methane-to-methanol conversion over copper zeolites, enzyme kinetics, the Nazarov electrocyclization, organic electrosynthesis, and peptide drug synthesis.",
-    "relatedChapterIds": [],
+    "relatedChapterIds": [
+      "kimia10-bab1-hakikat-kimia-dan-struktur-atom",
+      "kimia10-bab3-ikatan-kimia-dan-bentuk-molekul",
+      "kimia11-bab3-laju-reaksi",
+      "kimia12-bab2-redoks-dan-elektrokimia",
+      "kimia12-bab3-kimia-unsur",
+      "kimia12-bab4-senyawa-karbon-dan-makromolekul"
+    ],
     "lang": "en",
     "langDisplay": "EN",
     "competition": "IChO",
@@ -7200,6 +7223,8 @@ export const PAPER_MANIFEST = [
     "round": null,
     "tags": [
       "struktur-ikatan",
+      "kesetimbangan",
+      "redoks-elektrokimia",
       "kimia-organik"
     ],
     "difficulty": "olimpiade",

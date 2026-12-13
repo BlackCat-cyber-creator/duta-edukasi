@@ -21,6 +21,7 @@ import {
   getProgress,
   getStudyState,
   updateStudentProfile,
+  updatePaperProgress,
   toggleBookmark,
   MAX_RECENT_ITEMS,
   PROGRESS_EVENT,
@@ -128,6 +129,14 @@ export function AccountPage() {
   const recentList = (studyState.recent || []).slice(0, MAX_RECENT_ITEMS);
 
   const findPaperMeta = (id) => PUBLISHED_PAPER_MANIFEST.find((p) => p.id === id);
+
+  const handleRemoveBookmark = (bm) => {
+    toggleBookmark(bm);
+    const matched = PUBLISHED_PAPER_MANIFEST.find((p) => paperPath(p) === bm.path);
+    if (matched) {
+      updatePaperProgress(matched.id, { bookmarked: false });
+    }
+  };
 
   if (isLoading) {
     return (
@@ -400,7 +409,7 @@ export function AccountPage() {
                         type="button"
                         className="btn btn-subtle"
                         style={{ fontSize: '0.76rem', padding: '0.3rem 0.55rem' }}
-                        onClick={() => toggleBookmark(bm)}
+                        onClick={() => handleRemoveBookmark(bm)}
                         title="Hapus bookmark"
                       >
                         <Trash2 size={13} />

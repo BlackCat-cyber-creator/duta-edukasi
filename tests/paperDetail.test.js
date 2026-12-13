@@ -10,6 +10,7 @@ import {
   summarizePaperProgress
 } from '../src/utils/paperStudy.js';
 import { PaperDetailPage } from '../src/components/PaperDetailPage.jsx';
+import { MathText } from '../src/components/MathRenderer.jsx';
 
 const clean = (html) => html.replace(/<!--[\s\S]*?-->/g, '');
 
@@ -349,5 +350,22 @@ describe('PaperDetailPage (SSR)', () => {
     } finally {
       errorSpy.mockRestore();
     }
+  });
+});
+
+describe('MathRenderer: blok kode dan kode sebaris', () => {
+  it('merender fenced code block sebagai <pre class="math-code-block"> dan inline code tanpa memicu KaTeX', () => {
+    const html = clean(renderToString(
+      React.createElement(MathText, {
+        text: 'Perhatikan pseudocode:\n```\nuntuk i = 1 sampai n:\n    a = a div 5\n```\nGunakan operator `mod` dan `send_packet`.'
+      })
+    ));
+
+    expect(html).toContain('<pre class="math-code-block"><code>');
+    expect(html).toContain('untuk i = 1 sampai n:');
+    expect(html).not.toContain('```');
+    expect(html).toContain('<code class="math-inline-code">mod</code>');
+    expect(html).toContain('<code class="math-inline-code">send_packet</code>');
+    expect(html).not.toContain('katex-error');
   });
 });

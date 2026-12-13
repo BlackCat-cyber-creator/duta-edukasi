@@ -23,6 +23,15 @@ export default {
   title: 'IPhO 2019 Theory Examination',
   topic:
     'IPhO 2019 theory: mekanika pegas zero-length dan slinky yang jatuh bebas (usaha-energi dan momentum), magnetron oven mikrogelombang serta pemanasan dielektrik air, dan mesin termoakustik pada tabung tertutup (termodinamika dan gelombang bunyi).',
+  relatedChapterIds: [
+    'ipa10-bab4-usaha-energi-dan-energi-terbarukan',
+    'ipa11-bab1-dinamika-gerak-dan-hukum-newton',
+    'ipa11-bab2-momentum-impuls-dan-tumbukan',
+    'ipa11-bab5-getaran-gelombang-dan-bunyi',
+    'ipa11-bab6-kalor-dan-termodinamika',
+    'ipa12-bab3-medan-magnet-dan-induksi-elektromagnetik',
+    'ipa12-bab5-gelombang-elektromagnetik-dan-optika'
+  ],
   totalMarks: 30,
   instructions: `Read each problem carefully. All data needed are given in the problem statement. Show your working; partial credit is available for correct reasoning. The total is 30 points (10 points per problem).
 

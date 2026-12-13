@@ -272,6 +272,7 @@ export const COMPETITION_FAMILIES = [
     label: 'IOAA',
     aliases: ['IOAA'],
     context: 'olimpiade',
+    path: '/olimpiade/ioaa',
     rounds: []
   },
   {
@@ -279,6 +280,7 @@ export const COMPETITION_FAMILIES = [
     label: 'IPhO',
     aliases: ['IPhO'],
     context: 'olimpiade',
+    path: '/olimpiade/ipho',
     rounds: []
   },
   {
@@ -286,6 +288,7 @@ export const COMPETITION_FAMILIES = [
     label: 'IEO',
     aliases: ['IEO'],
     context: 'olimpiade',
+    path: '/olimpiade/ieo',
     rounds: []
   },
   {
@@ -293,6 +296,7 @@ export const COMPETITION_FAMILIES = [
     label: 'IOI',
     aliases: ['IOI'],
     context: 'olimpiade',
+    path: '/olimpiade/ioi',
     rounds: []
   },
   {
@@ -300,6 +304,7 @@ export const COMPETITION_FAMILIES = [
     label: 'IChO',
     aliases: ['IChO'],
     context: 'olimpiade',
+    path: '/olimpiade/icho',
     rounds: []
   },
   {
@@ -797,7 +802,12 @@ function roundOfFamily(family, paper) {
   return null;
 }
 
-function difficultyOf(paper, context, level) {
+const INTERNATIONAL_OLYMPIAD_FAMILIES = new Set(['ipho', 'icho', 'ioaa', 'ioi', 'ieo']);
+
+function difficultyOf(paper, context, level, family) {
+  if (family && INTERNATIONAL_OLYMPIAD_FAMILIES.has(family.id)) {
+    return 'olimpiade';
+  }
   if (paper?.competition === 'Seri Pembinaan OSN') {
     const slug = String(paper?.slug || '');
     const tier = Object.keys(PEMBINAAN_TIER_DIFFICULTY).find((key) => slug.endsWith(key));
@@ -922,7 +932,7 @@ export function normalizePaperFacets(paper) {
   const tags = overrideTags.length > 0 ? overrideTags : derivedTags.length > 0 ? derivedTags : [fallbackTagFor(subjectGroup)];
 
   const language = LANGUAGE_IDS.has(override.language) ? override.language : languageOf(paper);
-  const difficulty = DIFFICULTY_IDS.has(override.difficulty) ? override.difficulty : difficultyOf(paper, context, level);
+  const difficulty = DIFFICULTY_IDS.has(override.difficulty) ? override.difficulty : difficultyOf(paper, context, level, family);
   const round = override.round !== undefined ? override.round : roundOfFamily(family, paper);
 
   return {

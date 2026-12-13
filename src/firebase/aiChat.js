@@ -226,7 +226,8 @@ export async function sendFirebaseAiChat({ messages, userContext = {}, displayNa
         warning = 'Server AI tidak dapat dihubungi. Jawaban disusun dari katalog lokal.';
       } else {
         const errorData = await response.json().catch(() => null);
-        warning = errorData?.error
+        const safeClientError = response.status >= 400 && response.status < 500 ? errorData?.error : '';
+        warning = safeClientError
           || `Server AI sedang bermasalah (kode ${response.status}). Jawaban disusun dari katalog lokal.`;
       }
     }

@@ -393,6 +393,106 @@ export const OLYMPIAD_COMPETITIONS = [
     ]
   },
   {
+    id: 'ipho',
+    label: 'IPhO',
+    path: '/olimpiade/ipho',
+    ogCategory: 'fisika',
+    competitions: ['IPhO'],
+    blurb: 'Naskah teori International Physics Olympiad (IPhO) berbahasa Inggris beserta penurunan lengkap dan rubrik poin resmi.',
+    seoTitle: 'Soal & Pembahasan IPhO (International Physics Olympiad)',
+    seoDescription: 'Arsip soal teori resmi International Physics Olympiad (IPhO) berbahasa Inggris lengkap penurunan konseptual, nilai ketetapan, dan rubrik penilaian.',
+    faqs: [
+      {
+        question: 'Apa format soal teori IPhO di Duta e-dukasi?',
+        answer: 'Setiap soal teori IPhO disusun sesuai naskah resmi dalam Bahasa Inggris dengan pembagian sub-bagian asli, alokasi poin desimal resmi, pembahasan langkah demi langkah, dan rubrik.'
+      },
+      {
+        question: 'Apakah seluruh bagian soal IPhO memiliki pembahasan?',
+        answer: 'Ya, setiap sub-bagian dilengkapi prinsip fisika utama, penurunan matematis lengkap, jawaban akhir, serta rincian rubrik B/M/A.'
+      }
+    ]
+  },
+  {
+    id: 'icho',
+    label: 'IChO',
+    path: '/olimpiade/icho',
+    ogCategory: 'kimia',
+    competitions: ['IChO'],
+    blurb: 'Naskah teori International Chemistry Olympiad (IChO) berbahasa Inggris mencakup kimia fisik, anorganik, organik, dan analitik.',
+    seoTitle: 'Soal & Pembahasan IChO (International Chemistry Olympiad)',
+    seoDescription: 'Latihan soal teori resmi International Chemistry Olympiad (IChO) berbahasa Inggris lengkap prinsip kimia, solusi terstruktur, dan rubrik poin resmi.',
+    faqs: [
+      {
+        question: 'Topik apa saja yang dibahas dalam paket teori IChO?',
+        answer: 'Soal teori IChO meliputi kimia inti dan koordinasi, elektrokimia, katalisis, termodinamika, kinetika enzim, sintesis organik, dan elusidasi struktur.'
+      },
+      {
+        question: 'Bagaimana sistem penilaian pada paket IChO?',
+        answer: 'Setiap bagian mempertahankan poin mentah resmi dari tabel penilaian IChO beserta rubrik B/M/A agar siswa dapat mengoreksi pekerjaannya secara mandiri.'
+      }
+    ]
+  },
+  {
+    id: 'ioaa',
+    label: 'IOAA',
+    path: '/olimpiade/ioaa',
+    ogCategory: 'olimpiade',
+    competitions: ['IOAA'],
+    blurb: 'Naskah teori International Olympiad on Astronomy and Astrophysics (IOAA) berbahasa Inggris lengkap konstanta dan pembahasan.',
+    seoTitle: 'Soal & Pembahasan IOAA (International Olympiad on Astronomy & Astrophysics)',
+    seoDescription: 'Paket soal teori resmi IOAA (Astronomi dan Astrofisika) berbahasa Inggris lengkap mekanika langit, astrofisika, kosmologi, dan rubrik penilaian.',
+    faqs: [
+      {
+        question: 'Materi apa yang diujikan di babak teori IOAA?',
+        answer: 'Babak teori IOAA mencakup mekanika benda langit, instrumentasi pengamatan, astrofisika bintang dan galaksi, relativitas, optika atmosfer, serta kosmologi.'
+      },
+      {
+        question: 'Apakah soal yang merujuk gambar dapat dikerjakan di halaman ini?',
+        answer: 'Ya, setiap bagian yang bergantung pada grafik atau diagram telah dilengkapi nilai numerik atau deskripsi geometri lengkap agar soal tetap utuh dikerjakan.'
+      }
+    ]
+  },
+  {
+    id: 'ioi',
+    label: 'IOI',
+    path: '/olimpiade/ioi',
+    ogCategory: 'olimpiade',
+    competitions: ['IOI'],
+    blurb: 'Soal algoritmik International Olympiad in Informatics (IOI) berbahasa Inggris dengan analisis subtugas, kompleksitas, dan pembuktian.',
+    seoTitle: 'Soal & Pembahasan IOI (International Olympiad in Informatics)',
+    seoDescription: 'Kumpulan tugas algoritmik International Olympiad in Informatics (IOI) berbahasa Inggris lengkap pemodelan subtugas, analisis kompleksitas, dan editorial.',
+    faqs: [
+      {
+        question: 'Bagaimana pembahasan soal IOI disusun di Duta e-dukasi?',
+        answer: 'Setiap subtugas resmi dibahas sebagai bagian tersendiri lengkap dengan ide inti algoritmik, bukti kebenaran, analisis kompleksitas waktu dan memori, serta rubrik.'
+      },
+      {
+        question: 'Apakah alokasi skor setiap subtugas IOI sesuai naskah resmi?',
+        answer: 'Ya, setiap subtugas mempertahankan bobot poin resmi hingga total 100 poin per tugas dan dilengkapi catatan pengali bila ada protokol interaktif.'
+      }
+    ]
+  },
+  {
+    id: 'ieo',
+    label: 'IEO',
+    path: '/olimpiade/ieo',
+    ogCategory: 'olimpiade',
+    competitions: ['IEO'],
+    blurb: 'Soal esai terbuka International Economics Olympiad (IEO) berbahasa Inggris mencakup mikroekonomi, makroekonomi, dan kebijakan publik.',
+    seoTitle: 'Soal & Pembahasan IEO (International Economics Olympiad)',
+    seoDescription: 'Latihan soal terbuka International Economics Olympiad (IEO) berbahasa Inggris lengkap kerangka analisis ekonomi mikro-makro, solusi, dan rubrik resmi.',
+    faqs: [
+      {
+        question: 'Apa fokus soal terbuka International Economics Olympiad (IEO)?',
+        answer: 'Soal terbuka IEO menguji pemodelan mikroekonomi, teori permainan, kebijakan moneter dan fiskal, perdagangan internasional, serta analisis ekonomi berbasis data.'
+      },
+      {
+        question: 'Apakah tersedia rubrik untuk menilai jawaban esai IEO?',
+        answer: 'Ya, setiap sub-pertanyaan memiliki rubrik B/M/A sesuai poin cetak resmi sehingga peserta dapat menilai ketepatan argumen dan perhitungannya secara mandiri.'
+      }
+    ]
+  },
+  {
     id: 'pembinaan',
     label: 'Seri Pembinaan OSN',
     path: '/olimpiade/pembinaan',

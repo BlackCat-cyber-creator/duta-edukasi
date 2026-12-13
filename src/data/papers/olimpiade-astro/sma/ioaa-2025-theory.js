@@ -20,6 +20,12 @@ export default {
   title: 'IOAA 2025 Theory Examination',
   topic:
     'IOAA 2025 theory exam: astronomy and astrophysics problems on celestial mechanics, gravitational waves, extragalactic jets, Galactic rotation, accretion, black holes, atmospheric optics, cosmology and stellar structure.',
+  relatedChapterIds: [
+    'ipa10-bab3-gerak-parabola-dan-melingkar',
+    'ipa11-bab1-dinamika-gerak-dan-hukum-newton',
+    'ipa12-bab5-gelombang-elektromagnetik-dan-optika',
+    'ipa12-bab6-fisika-modern-radioaktivitas-dan-digital'
+  ],
   totalMarks: 300,
   instructions: `Read each problem carefully. All data needed are given in the problem statement or in the tables provided. Show your working; marks are awarded for correct reasoning as well as for the final answer. The total is 300 marks.
 

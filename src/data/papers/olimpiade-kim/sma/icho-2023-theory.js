@@ -26,6 +26,14 @@ export default {
   title: 'IChO 2023 Theoretical Examination',
   topic:
     'IChO 2023 theoretical exam: nuclear medicine and technetium chemistry, electrochemical CO2 reduction, artificial photosynthesis with cobalt catalysts, hypervalent fluorine compounds, hydrodesulfurization and isotope exchange, methane-to-methanol conversion over copper zeolites, enzyme kinetics, the Nazarov electrocyclization, organic electrosynthesis, and peptide drug synthesis.',
+  relatedChapterIds: [
+    'kimia10-bab1-hakikat-kimia-dan-struktur-atom',
+    'kimia10-bab3-ikatan-kimia-dan-bentuk-molekul',
+    'kimia11-bab3-laju-reaksi',
+    'kimia12-bab2-redoks-dan-elektrokimia',
+    'kimia12-bab3-kimia-unsur',
+    'kimia12-bab4-senyawa-karbon-dan-makromolekul'
+  ],
   totalMarks: 317.5,
   instructions: `This paper contains all ten theoretical problems of the 55th International Chemistry Olympiad (Zurich, 2023), in the original order and with the original sub-part labels. The official examination lasted five hours and was worth 60 points after scaling; the literal marking points printed on the official paper are retained here and sum to 317.5.
 

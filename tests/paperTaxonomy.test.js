@@ -118,6 +118,14 @@ describe('Taksonomi paket soal (facet model)', () => {
     }
   });
 
+  it('olimpiade internasional (IPhO/IChO/IOAA/IOI/IEO) berstatus kesulitan olimpiade', () => {
+    for (const id of ['ipho-2019-theory', 'icho-2023-theory', 'ioaa-2025-theory', 'ioi-2024-day1', 'ieo-2026-open-questions']) {
+      const paper = PUBLISHED_PAPERS.find((p) => p.id === id);
+      expect(paper, id).toBeTruthy();
+      expect(facetOf(paper).difficulty, id).toBe('olimpiade');
+    }
+  });
+
   it('filterPapers mendukung satu dan beberapa facet sekaligus', () => {
     const math = filterPapers(PUBLISHED_PAPERS, { subjectGroup: 'matematika' });
     expect(math.length).toBeGreaterThan(0);

@@ -492,6 +492,10 @@ function PaperDetailInner({ subject, slug }) {
     : (Number.isInteger(manifestEntry.year) ? manifestEntry.year : null);
   const partIndex = buildPartIndex(paper, responses, checkedParts);
   const studyProgress = summarizePaperProgress(paper, responses, checkedParts);
+  const gradableTotal = studyProgress.total - studyProgress.essay;
+  const rubricPercent = paper.totalMarks > 0
+    ? Math.min(100, Math.round((earnedMarks / paper.totalMarks) * 100))
+    : 0;
   const nextPart = nextUnansweredPart(partIndex);
   const sharedTagPapers = relatedPapersBySharedTags(manifestEntry, PUBLISHED_PAPER_MANIFEST, 4);
   const showStudyIndex = partIndex.length > 6;
@@ -595,36 +599,58 @@ function PaperDetailInner({ subject, slug }) {
       </section>
 
       <div className="paper-study-toolbar no-print" role="region" aria-label="Progres belajar paket soal">
-        <div className="paper-study-stats">
-          <span>Terjawab <strong>{studyProgress.answered}/{studyProgress.total}</strong></span>
-          <span>Diperiksa <strong>{studyProgress.checked}</strong></span>
-          <span className="is-correct">Benar <strong>{studyProgress.correct}</strong></span>
-          {studyProgress.incorrect > 0 && (
-            <span className="is-incorrect">Salah <strong>{studyProgress.incorrect}</strong></span>
-          )}
-          {studyProgress.essay > 0 && <span>Esai <strong>{studyProgress.essay}</strong></span>}
-          <span>Rubrik <strong>{earnedMarks}/{paper.totalMarks}</strong></span>
-        </div>
-        <div
-          className="paper-study-progress"
-          role="progressbar"
-          aria-label="Progres menjawab soal"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={studyProgress.percent}
-          aria-valuetext={`${studyProgress.answered} dari ${studyProgress.total} bagian terjawab`}
-        >
-          <span className="paper-study-progress-fill" style={{ width: `${studyProgress.percent}%` }} />
-        </div>
-        <button
-          type="button"
-          className="btn btn-royal paper-study-next"
-          onClick={jumpToNextPart}
-          disabled={!nextPart}
-          title={nextPart ? `Lompat ke soal ${nextPart.questionNo}(${nextPart.label})` : 'Semua soal yang dapat dijawab sudah terisi'}
-        >
-          <ArrowRight size={14} aria-hidden="true" /> Berikutnya belum dijawab
-        </button>
+        {gradableTotal > 0 ? (
+          <>
+            <div className="paper-study-stats">
+              <span>Terjawab <strong>{studyProgress.answered}/{gradableTotal}</strong></span>
+              <span>Diperiksa <strong>{studyProgress.checked}</strong></span>
+              <span className="is-correct">Benar <strong>{studyProgress.correct}</strong></span>
+              {studyProgress.incorrect > 0 && (
+                <span className="is-incorrect">Salah <strong>{studyProgress.incorrect}</strong></span>
+              )}
+              {studyProgress.essay > 0 && <span>Esai <strong>{studyProgress.essay}</strong></span>}
+              <span>Rubrik <strong>{earnedMarks}/{paper.totalMarks}</strong></span>
+            </div>
+            <div
+              className="paper-study-progress"
+              role="progressbar"
+              aria-label="Progres menjawab soal"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={studyProgress.percent}
+              aria-valuetext={`${studyProgress.answered} dari ${gradableTotal} soal terjawab`}
+            >
+              <span className="paper-study-progress-fill" style={{ width: `${studyProgress.percent}%` }} />
+            </div>
+            <button
+              type="button"
+              className="btn btn-royal paper-study-next"
+              onClick={jumpToNextPart}
+              disabled={!nextPart}
+              title={nextPart ? `Lompat ke soal ${nextPart.questionNo}(${nextPart.label})` : 'Semua soal yang dapat dijawab sudah terisi'}
+            >
+              <ArrowRight size={14} aria-hidden="true" /> Berikutnya belum dijawab
+            </button>
+          </>
+        ) : (
+          <>
+            <div className="paper-study-stats">
+              <span>Esai <strong>{studyProgress.essay} bagian</strong></span>
+              <span>Rubrik <strong>{earnedMarks}/{paper.totalMarks}</strong></span>
+            </div>
+            <div
+              className="paper-study-progress"
+              role="progressbar"
+              aria-label="Progres rubrik mandiri"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={rubricPercent}
+              aria-valuetext={`Skor rubrik ${earnedMarks} dari ${paper.totalMarks}`}
+            >
+              <span className="paper-study-progress-fill" style={{ width: `${rubricPercent}%` }} />
+            </div>
+          </>
+        )}
       </div>
 
       {showStudyIndex && (
@@ -667,7 +693,7 @@ function PaperDetailInner({ subject, slug }) {
         </section>
       )}
 
-      {jumpTargets.length >= 6 && (
+      {!showStudyIndex && jumpTargets.length >= 6 && (
         <nav className="paper-jump-rail no-print" aria-label="Lompat ke nomor soal">
           <span className="paper-jump-label">Lompat ke soal:</span>
           <div className="paper-jump-list">

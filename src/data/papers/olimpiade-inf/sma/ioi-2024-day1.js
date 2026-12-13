@@ -27,6 +27,10 @@ export default {
   title: 'IOI 2024 Day 1 (Nile, Message, Tree)',
   topic:
     'IOI 2024 Day 1: minimum-cost pairing of artifacts under a boat-balance threshold (Nile), an interactive communication protocol in which 15 of 31 packet bits are adversarially controlled (Message), and a tree coefficient optimisation with subtree-sum bounds (Tree).',
+  relatedChapterIds: [
+    'sma10-bab2-barisan-deret',
+    'sma12-bab3-kaidah-pencacahan'
+  ],
   totalMarks: 300,
   instructions: `This paper reproduces the three tasks of IOI 2024 Day 1, in the original order: Nile (Question 1), Message (Question 2) and Tree (Question 3). Every official subtask is one part, labelled with its official number, and every part keeps the official points. Nile totals 6+13+17+11+20+15+18 = 100, Message totals 10+90 = 100, and Tree totals 10+13+18+7+11+22+19 = 100, so the paper totals 300 marks.
 

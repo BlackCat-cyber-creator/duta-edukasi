@@ -1,9 +1,5 @@
 import { DEFAULT_ICE_SERVERS, isLiveTeacherEmail } from '../src/utils/liveConfig.js';
-
-const DEFAULT_FIREBASE_WEB_API_KEY =
-  process.env.FIREBASE_WEB_API_KEY ||
-  process.env.VITE_FIREBASE_API_KEY ||
-  'AIzaSyAYoJsUL0x7dBAGNX69psNZpmquqaoTnjM';
+import { verifyFirebaseIdToken } from './_firebaseAuth.js';
 
 const DEFAULT_FIREBASE_PROJECT_ID =
   process.env.FIREBASE_PROJECT_ID ||
@@ -29,24 +25,6 @@ function checkRateLimit(uid) {
   bucket.push(now);
   rateBuckets.set(uid, bucket);
   return true;
-}
-
-async function verifyFirebaseIdToken(idToken, fetchImpl = fetch) {
-  if (!idToken) return null;
-  try {
-    const url = `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(DEFAULT_FIREBASE_WEB_API_KEY)}`;
-    const res = await fetchImpl(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ idToken })
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const u = data?.users?.[0];
-    return u?.localId ? { uid: u.localId, email: u.email || '', displayName: u.displayName || '' } : null;
-  } catch {
-    return null;
-  }
 }
 
 export async function verifyLiveRoomParticipant(

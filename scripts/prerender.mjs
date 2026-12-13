@@ -277,23 +277,54 @@ function renderMath(tex, displayMode) {
   }
 }
 
-function rich(text) {
-  const src = String(text ?? '');
-  const hasDelimiters = /\$/.test(src);
-  if (!hasDelimiters && /\\[a-zA-Z]+|\^\{?/.test(src)) return renderMath(src, false);
+function richProse(src) {
   return src
     .split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+?\$)/g)
     .map((part) => {
       if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4) return renderMath(part.slice(2, -2), true);
       if (part.startsWith('$') && part.endsWith('$') && part.length > 2) return renderMath(part.slice(1, -1), false);
       return escapeHtml(part)
-        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(\*\*[^*\n]+?\*\*|`[^`\n]+?`)/g, (m) => (
+          m.startsWith('`')
+            ? `<code class="math-inline-code">${m.slice(1, -1)}</code>`
+            : `<strong>${m.slice(2, -2)}</strong>`
+        ))
         .replace(/\n/g, '<br>');
     })
     .join('');
 }
 
-const paragraphs = (text) => String(text || '').split(/\n\s*\n/).map((p) => `<p>${rich(p)}</p>`).join('\n');
+function rich(text) {
+  const src = String(text ?? '');
+  const hasCodeBlock = /```[^\n`]*\n[\s\S]*?```/.test(src);
+  const hasDelimiters = /\$/.test(src);
+  if (!hasCodeBlock && !hasDelimiters && !src.includes('`') && /\\[a-zA-Z]+|\^\{?/.test(src)) {
+    return renderMath(src, false);
+  }
+  return src
+    .split(/(```[^\n`]*\n[\s\S]*?```)/g)
+    .map((segment) => {
+      if (segment.startsWith('```') && segment.endsWith('```')) {
+        const body = segment.replace(/^```[^\n]*\n?/, '').replace(/\n?```$/, '');
+        return `<pre class="math-code-block"><code>${escapeHtml(body)}</code></pre>`;
+      }
+      return richProse(segment);
+    })
+    .join('');
+}
+
+const paragraphs = (text) => String(text || '')
+  .split(/(```[^\n`]*\n[\s\S]*?```)/g)
+  .flatMap((segment) => {
+    if (!segment) return [];
+    if (segment.startsWith('```') && segment.endsWith('```')) return [rich(segment)];
+    return segment
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .filter(Boolean)
+      .map((p) => `<p>${richProse(p)}</p>`);
+  })
+  .join('\n');
 
 // ---------------------------------------------------------------------------
 // Kerangka halaman & Knowledge Graph JSON-LD (@graph + @id)

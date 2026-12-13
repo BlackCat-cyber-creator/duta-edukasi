@@ -93,6 +93,38 @@ describe('Interactive Paket Soal parser & grader', () => {
       ]
     };
     expect(parsePaperPart(multiPart).kind).toBe('essay');
+
+    const symbolicIpho = {
+      prompt: 'Express $H$ in terms of $L_0$ and $\\alpha$.',
+      answer: '$H = \\dfrac{L_0}{2}\\left(\\alpha + \\dfrac{1}{\\alpha}\\right)$.'
+    };
+    expect(parsePaperPart(symbolicIpho).kind).toBe('essay');
+
+    const multiComma = {
+      prompt: 'Find $\\alpha$, $\\beta$, and $\\delta$.',
+      answer: '$\\alpha=5$, $\\beta=-5$, $\\delta=11$.'
+    };
+    expect(parsePaperPart(multiComma).kind).toBe('essay');
+
+    const multiSub = {
+      prompt: 'Assign oxidation states.',
+      answer: '(a) $+\\mathrm{I}$; (b) $+\\mathrm{V}$; (c) $+\\mathrm{V}$; (d) $+\\mathrm{I}$.'
+    };
+    expect(parsePaperPart(multiSub).kind).toBe('essay');
+
+    const proseAns = {
+      prompt: 'Which species is the strongest oxidant?',
+      answer: '$[\\mathrm{MnO_4}]^-$ is the strongest oxidizing agent.'
+    };
+    expect(parsePaperPart(proseAns).kind).toBe('essay');
+
+    const chemNum = {
+      prompt: 'Hitung perubahan entalpi reaksi.',
+      answer: '$\\Delta H = -54{,}6\\ \\text{kJ/mol}$'
+    };
+    expect(parsePaperPart(chemNum).kind).toBe('short_answer');
+    expect(evaluatePaperPartAnswer(chemNum, '-54.6').isCorrect).toBe(true);
+    expect(evaluatePaperPartAnswer(chemNum, '-54,6').isCorrect).toBe(true);
   });
 
   it('merender tombol kartu /paket-soal dan header Asisten AI dengan kelas yang benar', () => {

@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { PUBLISHED_PAPERS, OLYMPIAD_COMPETITIONS, PAPER_SUBJECT_META, paperPath, extractPaperYear } from '../src/data/papers/index.js';
+import { normalizePaperFacets } from '../src/data/papers/meta.js';
 import { ALL_CHAPTERS_INDEX } from '../src/data/chapterIndex.js';
 import { ALL_IPA_CHAPTERS_INDEX } from '../src/data/ipa/chapterIndex.js';
 import { ALL_KIMIA_CHAPTERS_INDEX } from '../src/data/kimia/chapterIndex.js';
@@ -24,18 +25,24 @@ const items = [];
 for (const p of PUBLISHED_PAPERS) {
   const subjLabel = PAPER_SUBJECT_META[p.subject]?.label || p.subject;
   const itemCount = (p.questions || []).reduce((s, q) => s + (q.parts?.length || 1), 0);
+  const facets = normalizePaperFacets(p);
   items.push({
     type: 'paper',
     id: p.id,
     title: p.title,
     path: paperPath(p),
     subject: subjLabel,
+    subjectGroup: facets.subjectGroup,
+    context: facets.context,
+    difficulty: facets.difficulty,
+    tags: facets.tags,
     grade: p.grade,
     level: p.grade <= 6 ? 'SD' : p.grade <= 9 ? 'SMP' : 'SMA',
     competition: p.competition || '',
     year: extractPaperYear(p),
     lang: p.langDisplay || p.lang?.toUpperCase() || 'ID',
     topic: p.topic || '',
+    keywords: facets.tags.join(' ').toLowerCase(),
     count: itemCount
   });
 }
@@ -130,8 +137,8 @@ items.push(
     title: 'International & English Practice Papers (EN)',
     path: '/paket-soal/english',
     subject: 'English / Bilingual',
-    topic: 'AMC, SASMO, SMO, IKMC, Cambridge IGCSE Physics/Chemistry/Biology',
-    keywords: 'english internasional bilingual cambridge igcse sasmo smo amc'
+    topic: 'AMC, SASMO, SMO, IKMC, IPhO, IChO, IOAA, IOI, IEO, Cambridge IGCSE Physics/Chemistry/Biology',
+    keywords: 'english internasional bilingual cambridge igcse sasmo smo amc ipho icho ioaa ioi ieo'
   }
 );
 
