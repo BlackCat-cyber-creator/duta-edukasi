@@ -27,7 +27,7 @@ Setiap modul paket di `src/data/papers/<subject>/kelas<g>/<slug>.js` harus memen
 - `track`: `'kurikulum' | 'cambridge-style' | 'osn' | 'amc'`.
 - `lang`: `'en'` atau `'id'`.
 - `totalMarks`: jumlah skor seluruh soal (contoh: `50`), harus sama persis dengan jumlah `question.marks`.
-- `instructions`: instruksi umum pengerjaan (ketentuan satuan SI, nilai $g$ atau konstanta, ketelitian).
+- `instructions`: instruksi umum pengerjaan yang **hanya ditujukan bagi siswa** (1–2 kalimat ringkas: jumlah soal/bagian, format, total skor, dan ketentuan ujian/konstanta seperti nilai $g$ atau $R$). **Dilarang** memasukkan catatan audit internal, daftar nomor yang dilewati/hilang (`dilewati`, `skipped`, `omitted`), artefak OCR, atau nama berkas arsip ke `instructions` — simpan catatan sumber/ingesti di komentar header `/** ... */` paling atas (dijaga otomatis oleh aturan `paper-instructions` pada `npm run audit`).
 - `constants`: daftar konstanta numerik/trigonometri dalam LaTeX yang diberikan kepada peserta di awal paket.
 
 ### B. Badan Soal (`questions[]`) — Terstruktur Bertahap
@@ -59,4 +59,4 @@ Setiap bagian `(a)`–`(e)` wajib memuat:
 1. **Kelengkapan Skor:** $\sum \text{rubric} = \text{part.marks}$, $\sum \text{parts.marks} = \text{question.marks}$, $\sum \text{questions.marks} = \text{totalMarks}$.
 2. **Validasi Solver Independen (Model Berbeda):** Solver menerima *hanya* instruksi, konstanta, teks `stem` + `parts.prompt`, dan deskripsi gambar (tanpa kunci), lalu memastikan kecocokan 100% dengan `answerNumeric` dan `answer`.
 3. **Audit Hydrogen (`flash_lite`, 1 paket per panggilan):** Bebas dari artefak OCR (mis. `vy\n2`), satuan tidak konsisten, besaran diketahui yang hilang, atau ketidaksesuaian gambar–teks.
-4. **Render KaTeX & Aset:** Seluruh ekspresi KaTeX terurai tanpa error (`throwOnError: true`), dan semua file gambar `fig-*.webp` tersedia di `public/`.
+4. **Render KaTeX, Aset & Audit CLI:** Seluruh ekspresi KaTeX terurai tanpa error (`throwOnError: true`), semua file gambar tersedia di `public/`, dan `npm run audit` lulus dengan **`0` error** (termasuk aturan `paper-instructions`, `paper-marks`, dan `paper-figure`).

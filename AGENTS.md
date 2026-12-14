@@ -10,9 +10,10 @@ Full step-by-step commands, URLs, and hygiene checklists live in [`docs/SEO_INDE
 
 Before committing or pushing any change:
 1. **Run full verification:**
-   - `npm run build` (regenerates manifest, AI catalog, Vite bundle, 432+ prerendered HTML pages, `.md` twins, datasets, `llms*.txt`, `rss.xml`, and `sitemap.xml`)
+   - `npm run build` (regenerates manifest, AI catalog with `items` & `formulas`, Vite bundle, 432+ prerendered HTML pages, `.md` twins, datasets, `llms*.txt`, `rss.xml`, and `sitemap.xml`)
    - `npm run lint` (must exit `0` with `0` warnings and `0` errors)
-   - `npm test` (must pass 100%, including `tests/seoAudit.test.js` and `tests/deployConfig.test.js`)
+   - `npm run audit` (must exit `0` with `0` errors across `paper-instructions`, `paper-marks`, `paper-figure`, and all content schema checks)
+   - `npm test` (must pass 100%, including `tests/seoAudit.test.js`, `tests/deployConfig.test.js`, `tests/papers.test.js`, and `tests/aiAssistant.test.js`)
 2. **Keep OG cards accurate:** If published paper count changes significantly, regenerate `public/brand/og/*.png` via `python scripts/generate-og-images.py` before building.
 3. **Protect SEO invariants:**
    - Never break existing public URLs, chapter IDs, `/solution/...` QR routes, or `vercel.json` redirects (`/ipa/kelas-10..12` → `/fisika/kelas-10..12`, `/prestasi` → `/tentang#prestasi`).
@@ -63,3 +64,24 @@ After every content, route, or SEO release is confirmed live on `https://dutaedu
 
 ### E. Authentication / Login Handling
 - If Google Search Console or Bing Webmaster Tools requires login or 2FA during an agent browser session, **stop and ask the user** to sign in in the browser pane, then resume and complete the submission. Never silently skip indexing.
+
+---
+
+## 4. Content Hygiene & Paper Ingestion Rules (MANDATORY)
+
+1. **`instructions` is strictly student-facing:** Write 1–2 concise sentences stating only the question/part count, format, marks, and genuine exam or mathematical rules (such as physical constants like $g$, notation definitions like $\lfloor x \rfloor$, or calculator rules).
+2. **NEVER leak internal ingestion, OCR, skip, or archive notes into `instructions`:** Terms such as `dilewati`, `skipped`, `omitted`, `dropped`, missing PDF diagrams, OCR/transkrip notes, `scraped`, `naskah sumber`, `arsip PDF`, `terverifikasi`, `tanpa kunci bawaan`, `dinomori ulang`, or `rekonstruksi` must ALWAYS go into the paper file's top `/** ... */` JSDoc header comment. This is enforced automatically as an `ERROR` by the `paper-instructions` rule in [`scripts/audit-content.mjs`](scripts/audit-content.mjs).
+3. **Protect KaTeX & answer privacy:** Every LaTeX expression in `instructions`, `stem`, `prompt`, `solution`, and `principle` must parse under KaTeX with `throwOnError: true`, and figure `alt`/`caption` strings must never leak `answerNumeric` values.
+
+---
+
+## 5. AI Study Assistant & Google/Firebase Architecture Guardrails
+
+1. **Google + Firebase only:** Keep the AI Study Assistant strictly on Firebase Auth verification (`api/_firebaseAuth.js`) + Google Gemini API (`api/ai-chat.js`) unless explicitly requested otherwise. Never add unofficial consumer-account OAuth wrappers or client-unprotected API keys.
+2. **Model chain & Vercel env override awareness:** Default model chain is `gemini-4-hydrogen` (primary) → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite`. Whenever changing the default model in code, **verify `GEMINI_MODEL` in Vercel Production Environment Variables** so a stale override does not pin an older model in production.
+3. **Thinking-model & timeout safety:**
+   - Always send explicit `thinkingConfig` (`thinkingLevel: 'low'` for `gemini-4-*` because default `high` risks serverless timeouts; `'minimal'` for `gemini-3.*` Flash-Lite), keep `maxOutputTokens >= 2048` for `gemini-4-*`, filter out `part.thought === true` blocks when extracting replies, and retain the 1-time HTTP `400` retry without `thinkingConfig`.
+   - Maintain explicit `AbortController` timeouts on both Firebase ID token verification (`4s`) and Gemini upstream calls (`9s` primary / `5.5s` fallback) within a `17s` wall-clock budget, and keep `vercel.json` `functions["api/ai-chat.js"].maxDuration: 30`.
+4. **Widget UX & Socratic RAG hygiene:**
+   - Keep `AiAssistantPanel` mounted when the widget closes (`.ai-widget-drawer.is-hidden`) so collapsing or navigating never aborts in-flight requests or clears chat state; keep visible `fallbackReason` warnings and a `Coba lagi` button when falling back to catalog mode.
+   - Keep all `keyFormulas` indexed in `api/_catalog.json` & `public/ai-catalog.json` ([`scripts/generate-ai-catalog.mjs`](scripts/generate-ai-catalog.mjs)), pass active page/question context lazily via [`src/utils/aiPageContext.js`](src/utils/aiPageContext.js) (**NEVER** include `.answer`, `.solution`, or `.rubric` so Socratic tutoring stays intact), keep fuzzy matching disabled on `keywords`/`meta` (`token.length >= 6` elsewhere) to prevent cross-subject false positives, and suppress recommendation chips on pure concept/formula queries (`shouldShowRecommendations`).

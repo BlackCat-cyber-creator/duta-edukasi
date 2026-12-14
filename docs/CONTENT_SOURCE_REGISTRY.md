@@ -106,8 +106,7 @@ Before a paper is registered:
 2. Compare 5-word shingles (Jaccard ≥ 0.55 = review).
 3. Whitelist only intentional overlaps: AMC 10/12 same year, adjacent-grade SASMO/
    Gauss/Kangaroo sets, and shared boilerplate instructions.
-4. Any remaining match is either rewritten or dropped, with a note in the paper's
-   `instructions`.
+4. Any remaining match is either rewritten or dropped, with a note in the paper file's top `/** ... */` JSDoc header comment (**NEVER** in the student-facing `instructions` field).
 
 ## Attribution display
 
