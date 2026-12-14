@@ -30,7 +30,7 @@ export default {
   title: 'Singapore Math Kangaroo 2015 — Student (Grades 11-12)',
   totalMarks: 88,
   instructions:
-    'This set contains 21 multiple-choice problems from the 30-problem 2015 Singapore Math Kangaroo Contest (Student / Grades 11-12) paper (included: Q1-Q3, Q5, Q10-Q12, Q14-Q15, Q17-Q19, Q21, Q23-Q30; skipped: 9 problems requiring missing diagrams, namely Q4, Q6, Q7, Q8, Q9, Q13, Q16, Q20, and Q22). Original problem numbers and point tiers (3, 4, and 5 points) are preserved, giving 88 points total across the 21 included items. Calculators are not allowed.',
+    "Attempt all 21 multiple-choice questions (3, 4, and 5 marks per tier; total 88 marks; no calculators).",
   source: {
     org: 'SMKC (Singapore Math Kangaroo Contest / AKSF)',
     file: 'scraped_raw/singapore-math-kangaroo-2015-student.md',

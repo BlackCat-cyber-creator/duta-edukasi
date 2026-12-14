@@ -3,6 +3,7 @@
  * Sumber: soal-osn-ipa-sd-2025.pdf (penomoran sumber 1–100; 5 nomor tidak dimuat karena
  * tidak ada di naskah [88, 90], kehilangan gambar wajib [67, 89], atau duplikat rusak [85]).
  * Bahasa asli tiap butir dipertahankan (termasuk 4 butir berbahasa Inggris: 77, 79, 80, 98).
+ * Catatan arsip: Kerjakan seluruh 95 soal pilihan ganda berikut (masing-masing bernilai 1 poin; total 95 poin). Penomoran label mengikuti nomor asli naskah sumber (1–100) dengan lima nomor dilewati: nomor 88 dan 90 tidak terdapat pada naskah sumber, nomor 67 dan 89 kehilangan gambar/grafik wajib, serta nomor 85 merupakan duplikat rusak dari nomor 84. Pada soal nomor 99, nilai $R_1 = 2\ \Omega$ dipulihkan dari catatan pembahasan sumber agar soal dapat diselesaikan secara utuh, dan kunci/pembahasan pada soal 11, 44, 45, serta 87 diverifikasi secara ilmiah.
  */
 const OK = [{ code: 'A1', text: 'Jawaban benar sesuai pembahasan.' }];
 
@@ -26,7 +27,7 @@ export default {
   title: 'OSN-K IPA SD 2025',
   totalMarks: 95,
   instructions:
-    'Kerjakan seluruh 95 soal pilihan ganda berikut (masing-masing bernilai 1 poin; total 95 poin). Penomoran label mengikuti nomor asli naskah sumber (1–100) dengan lima nomor dilewati: nomor 88 dan 90 tidak terdapat pada naskah sumber, nomor 67 dan 89 kehilangan gambar/grafik wajib, serta nomor 85 merupakan duplikat rusak dari nomor 84. Pada soal nomor 99, nilai $R_1 = 2\\ \\Omega$ dipulihkan dari catatan pembahasan sumber agar soal dapat diselesaikan secara utuh, dan kunci/pembahasan pada soal 11, 44, 45, serta 87 diverifikasi secara ilmiah.',
+    "Kerjakan seluruh 95 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 95 poin).",
   source: {
     org: 'OSN-K',
     file: 'soal-osn-ipa-sd-2025.pdf',

@@ -18,12 +18,15 @@ export async function verifyFirebaseIdToken(idToken, fetchImpl = fetch, env = pr
   if (!idToken) return null;
   const apiKey = getFirebaseWebApiKey(env);
   if (!apiKey) return null;
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 4000) : null;
   try {
     const url = `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`;
     const res = await fetchImpl(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ idToken })
+      body: JSON.stringify({ idToken }),
+      ...(controller ? { signal: controller.signal } : {})
     });
     if (!res.ok) return null;
     const data = await res.json();
@@ -31,5 +34,7 @@ export async function verifyFirebaseIdToken(idToken, fetchImpl = fetch, env = pr
     return u?.localId ? { uid: u.localId, email: u.email || '', displayName: u.displayName || '' } : null;
   } catch {
     return null;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }

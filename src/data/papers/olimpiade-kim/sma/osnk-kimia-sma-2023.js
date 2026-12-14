@@ -33,7 +33,7 @@ export default {
   title: 'OSN-K Kimia SMA 2023',
   totalMarks: 30,
   instructions:
-    'Kerjakan seluruh 30 soal pilihan ganda berikut (masing-masing bernilai 1 poin). Dari 50 soal asli OSN-K Kimia SMA 2023, dimuat 30 soal teks-lengkap terverifikasi (nomor asli: 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 21, 22, 23, 24, 25, 27, 28, 29, 31, 32, 33, 34, 43, 44, 47, 48) dan dilewati 20 soal: 14 soal yang bergantung pada gambar/tabel gambar/kurva/struktur/skema (nomor 5, 6, 19, 20, 37, 38, 39, 40, 41, 42, 45, 46, 49, 50) serta 6 soal yang datanya tidak lengkap atau tidak konsisten pada naskah hasil arsip (nomor 13, 18, 26, 30, 35, 36).',
+    "Kerjakan seluruh 30 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 30 poin).",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-kimia-sma-2023.md',

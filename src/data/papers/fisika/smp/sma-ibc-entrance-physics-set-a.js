@@ -23,7 +23,7 @@ export default {
   title: 'SMA IBC Entrance Test — Physics (Set A)',
   totalMarks: 31,
   instructions:
-    'Answer all 3 structured questions (10 subparts total) clearly with complete step-by-step working and appropriate SI units. Use $g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$ where specified. Note: in Question 2, the source paper labels both the school bus illustration and the speed-time grid as Fig. 2.2; in Question 3, the source paper prints nested labels (a) and (b) under part (b), presented here as b(i) and b(ii).',
+    "Answer all 3 structured questions (11 subparts total, 31 marks) clearly with complete step-by-step working and appropriate SI units. Use $g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$ unless stated otherwise.",
   source: {
     org: 'SMA Kristen Immanuel Bilingual Class (SMA IBC)',
     file: '1. soal PMB SMA IBC set A.pdf (pages 8-10, 2020-2021)',

@@ -27,7 +27,7 @@ export default {
   title: 'OSN-K Biologi SMA 2023',
   totalMarks: 24,
   instructions:
-    'Kerjakan seluruh 6 skenario (masing-masing terdiri atas 4 butir pernyataan Benar/Salah, total 24 butir bernilai 1 poin per butir). Dari 50 soal pada naskah arsip OSN-K Biologi SMA 2023, dimuat 6 skenario yang 100% utuh secara teks dan terverifikasi (nomor sumber: 3, 31, 32, 36, 38, dan 42) dan dilewati 44 soal: sebanyak 42 soal bergantung pada gambar, diagram, grafik, kurva, skema, atau tabel yang tidak termuat pada arsip teks (nomor sumber: 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 34, 35, 37, 39, 40, 43, 44, 45, 46, 47, 48, 49, dan 50) serta 2 soal teks dengan kunci jawaban arsip yang tidak konsisten secara biologis (nomor sumber: 33 dan 41).',
+    "Kerjakan seluruh 6 skenario (masing-masing 4 pernyataan Benar/Salah; total 24 butir bernilai 1 poin per butir, skor maksimum 24). Analisis setiap pernyataan berdasarkan konsep biologi dan penalaran kuantitatif.",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-biologi-sma-2023.md',

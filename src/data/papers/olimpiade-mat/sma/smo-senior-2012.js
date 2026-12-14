@@ -29,7 +29,7 @@ export default {
   title: 'SMO Senior — 2012 (First Round)',
   totalMarks: 28,
   instructions:
-    'This practice set includes 28 of the 35 problems from the SMO 2012 Senior Section (First Round), preserving original problem numbers: 8 Multiple Choice Questions (Q1-Q4, Q6-Q8, Q10) and 20 Short Questions (Q11-Q18, Q20-Q25, Q27, Q29-Q33), each worth 1 mark (28 marks total). Seven problems from the archive are skipped due to missing diagrams or unreadable/missing OCR formulas: Q5 (unreadable OCR options), Q9 (missing option D and diagram fragment), Q19 (corrupted OCR equations), Q26 (missing diagram; point $E$ is undefined in text), Q28 (unreadable OCR magnitude and angle), Q34 (missing target expression in OCR), and Q35 (missing target series in OCR). Throughout this paper, $\\lfloor x \\rfloor$ denotes the greatest integer less than or equal to $x$, and calculators are not allowed.',
+    "Attempt all 28 problems: 8 multiple-choice questions and 20 short-answer questions (1 mark each, total 28 marks; no calculators). Throughout this paper, $\\lfloor x \\rfloor$ denotes the greatest integer less than or equal to $x$.",
   source: {
     org: 'Singapore Mathematical Society — SMO Senior',
     file: 'scraped_raw/smo-senior-2012.md',

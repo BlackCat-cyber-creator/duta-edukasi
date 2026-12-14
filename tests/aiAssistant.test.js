@@ -3,6 +3,8 @@ import fs from 'fs';
 import path from 'path';
 import {
   retrieveCatalogContext,
+  retrieveFormulaContext,
+  shouldShowRecommendations,
   buildFallbackReply,
   isGreetingOrSmallTalk,
   sanitizePromptValue,
@@ -368,16 +370,151 @@ describe('Server /api/ai-chat', () => {
     expect(pathValue.length).toBeLessThanOrEqual(120);
   });
 
-  it('buildAiSystemInstruction menyertakan pagar Socratic (petunjuk bertahap sebelum jawaban akhir)', () => {
+  it('buildAiSystemInstruction menyertakan pagar Socratic, halaman aktif, dan rumus relevan', () => {
+    const formulaMatches = retrieveFormulaContext('rumus energi kinetik', catalog, 4);
     const instr = buildAiSystemInstruction({
       catalog,
       matches: [],
-      userContext: { targetLevel: 'SMP', currentPath: '/paket-soal' },
+      formulaMatches,
+      userContext: {
+        targetLevel: 'SMP',
+        currentPath: '/paket-soal/olimpiade-eko/ieo-2026-open-questions',
+        pageTitle: 'IEO 2026 Economics & Finance Open Questions\nExtra',
+        pageTopic: 'Mikroekonomi dan keuangan',
+        pageExcerpt: 'Country B inverse demand is P = 100 - Q.'
+      },
       displayName: 'Budi'
     });
     expect(instr).toContain('nama="Budi"');
     expect(instr).toContain('jenjang="SMP"');
     expect(instr).toContain('JANGAN langsung memberi jawaban akhir');
     expect(instr).toContain('Socratic');
+    expect(instr).toContain('HALAMAN AKTIF PELAJAR:');
+    expect(instr).toContain('Country B inverse demand is P = 100 - Q.');
+    expect(instr).toContain('RUMUS RELEVAN DI PORTAL:');
+    expect(instr).toMatch(/E_k/);
+  });
+
+  it('mencegah false positive fuzzy "inverse" -> Biologi serta menemukan rumus langsung & memfilter rekomendasi', () => {
+    const invMatches = retrieveCatalogContext(
+      'Inverse demand tu apa',
+      catalog,
+      { currentPath: '/paket-soal/olimpiade-eko/ieo-2026-open-questions' },
+      8
+    );
+    expect(invMatches.some((m) => /mendel|biologi/i.test(`${m.title} ${m.path}`))).toBe(false);
+    expect(shouldShowRecommendations('Inverse demand tu apa', invMatches)).toBe(false);
+
+    const kineticFormulas = retrieveFormulaContext('rumus energi kinetik', catalog, 5);
+    expect(kineticFormulas.length).toBeGreaterThan(0);
+    expect(kineticFormulas.some((f) => /E_k/.test(f.formula))).toBe(true);
+    expect(shouldShowRecommendations('rumus energi kinetik', retrieveCatalogContext('rumus energi kinetik', catalog, {}, 8))).toBe(false);
+
+    const pythFormulas = retrieveFormulaContext('rumus phytagoras', catalog, 5);
+    expect(pythFormulas.length).toBeGreaterThan(0);
+    expect(pythFormulas.some((f) => /a\^2 \+ b\^2/.test(f.formula))).toBe(true);
+
+    const osnMatches = retrieveCatalogContext('OSN fisika SMP', catalog, { targetLevel: 'SMP' }, 8);
+    expect(shouldShowRecommendations('OSN fisika SMP', osnMatches)).toBe(true);
+
+    const fallbackFormula = buildFallbackReply('rumus energi kinetik', osnMatches, {}, kineticFormulas);
+    expect(fallbackFormula).toContain('Berikut rumus relevan dari bank materi Duta e-dukasi:');
+    expect(fallbackFormula).toContain('$E_k');
+  });
+
+  it('memakai gemini-4-hydrogen sebagai model utama, mengirim thinkingConfig low, dan menyaring part thought', async () => {
+    vi.stubEnv('FIREBASE_WEB_API_KEY', 'test-key');
+    vi.stubEnv('GEMINI_API_KEY', 'gemini-key');
+    let calledUrl = '';
+    let calledBody = null;
+
+    globalThis.fetch = vi.fn(async (url, options = {}) => {
+      const target = String(url);
+      if (target.includes('identitytoolkit')) {
+        return jsonResponse({ users: [{ localId: 'uid-hydrogen', displayName: 'Tester' }] });
+      }
+      if (target.includes('generativelanguage')) {
+        calledUrl = target;
+        calledBody = JSON.parse(options.body);
+        return jsonResponse({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  { thought: true, text: 'Internal thinking...' },
+                  { text: 'Fungsi inverse demand menulis $P = a - bQ$.' }
+                ]
+              }
+            }
+          ]
+        });
+      }
+      throw new Error(`Unexpected fetch: ${target}`);
+    });
+
+    const res = createMockRes();
+    await aiChatHandler(
+      {
+        method: 'POST',
+        headers: { authorization: 'Bearer token' },
+        body: {
+          messages: [{ role: 'user', text: 'Inverse demand tu apa' }],
+          userContext: {
+            currentPath: '/paket-soal/olimpiade-eko/ieo-2026-open-questions',
+            pageTitle: 'IEO 2026 Economics & Finance Open Questions',
+            pageExcerpt: 'Country B inverse demand is P = 100 - Q.'
+          }
+        }
+      },
+      res
+    );
+
+    expect(res.statusCode).toBe(200);
+    expect(calledUrl).toContain('/models/gemini-4-hydrogen:generateContent');
+    expect(calledBody.generationConfig.thinkingConfig).toEqual({ thinkingLevel: 'low' });
+    expect(res.body.mode).toBe('gemini');
+    expect(res.body.model).toBe('gemini-4-hydrogen');
+    expect(res.body.reply).toBe('Fungsi inverse demand menulis $P = a - bQ$.');
+    expect(res.body.recommendations).toEqual([]);
+  });
+
+  it('fallback otomatis ke gemini-3.5-flash-lite ketika gemini-4-hydrogen terkena 429', async () => {
+    vi.stubEnv('FIREBASE_WEB_API_KEY', 'test-key');
+    vi.stubEnv('GEMINI_API_KEY', 'gemini-key');
+    const calledModels = [];
+
+    globalThis.fetch = vi.fn(async (url) => {
+      const target = String(url);
+      if (target.includes('identitytoolkit')) {
+        return jsonResponse({ users: [{ localId: 'uid-fb', displayName: 'Tester' }] });
+      }
+      if (target.includes('generativelanguage')) {
+        const model = target.match(/\/models\/([^:]+):generateContent/)?.[1] || '';
+        calledModels.push(model);
+        if (model === 'gemini-4-hydrogen') {
+          return jsonResponse({ error: { message: 'Resource exhausted' } }, 429);
+        }
+        return jsonResponse({
+          candidates: [{ content: { parts: [{ text: 'Jawaban dari cadangan.' }] } }]
+        });
+      }
+      throw new Error(`Unexpected fetch: ${target}`);
+    });
+
+    const res = createMockRes();
+    await aiChatHandler(
+      {
+        method: 'POST',
+        headers: { authorization: 'Bearer token' },
+        body: { messages: [{ role: 'user', text: 'Carikan latihan OSN Fisika SMP' }] }
+      },
+      res
+    );
+
+    expect(res.statusCode).toBe(200);
+    expect(calledModels).toEqual(['gemini-4-hydrogen', 'gemini-3.5-flash-lite']);
+    expect(res.body.mode).toBe('gemini');
+    expect(res.body.model).toBe('gemini-3.5-flash-lite');
+    expect(res.body.recommendations.length).toBeGreaterThan(0);
   });
 });

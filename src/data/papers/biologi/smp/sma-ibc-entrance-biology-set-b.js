@@ -3,6 +3,7 @@
  * Source: 2. soal PMB SMA IBC set B.pdf (pages 1-5, 2020-2021).
  * Original English language preserved as in the source document.
  * 3 structured sections/questions (10 parts: 5 MCQs in Section I + 4 food-web parts in Section II Q1 + 1 dichotomous-key table in Section II Q2); total 20 marks.
+ * Catatan arsip: Answer all questions in Section I (5 multiple-choice questions, assigned 1 mark each since individual MCQ marks are not printed on the source sheet) and Section II (Essay Question 1 with 10 marks across parts a–d, and Essay Question 2 worth 5 marks for completing Table 1.1; total 20 marks). Write your biological explanations, food chains, and classifications clearly. Original English wording from the source paper is preserved with minor OCR spacing cleanup.
  */
 export default {
   id: 'bio9-ibc-entrance-biology-set-b',
@@ -24,7 +25,7 @@ export default {
   title: 'SMA IBC Entrance Test — Biology (Set B)',
   totalMarks: 20,
   instructions:
-    'Answer all questions in Section I (5 multiple-choice questions, assigned 1 mark each since individual MCQ marks are not printed on the source sheet) and Section II (Essay Question 1 with 10 marks across parts a–d, and Essay Question 2 worth 5 marks for completing Table 1.1; total 20 marks). Write your biological explanations, food chains, and classifications clearly. Original English wording from the source paper is preserved with minor OCR spacing cleanup.',
+    "Answer all questions clearly: Section I has 5 multiple-choice questions (1 mark each, 5 marks total) and Section II has 2 structured essay questions (15 marks total). Write your biological explanations, food chains, and classifications in clear steps.",
   source: {
     org: 'SMA Kristen Immanuel Bilingual Class (SMA IBC)',
     file: '2. soal PMB SMA IBC set B.pdf (pages 1-5, 2020-2021)',

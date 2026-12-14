@@ -23,7 +23,7 @@ export default {
   title: 'SMA IBC Entrance Test — Biology (2025–2026)',
   totalMarks: 20,
   instructions:
-    'Answer all questions clearly. Section I consists of 5 multiple-choice questions (total 5 marks printed for the section, i.e., 1 mark each). Section II consists of 3 structured essay questions (15 marks total across printed marks). Note: in Section II Question 2, the source paper prints nested sub-questions a–d under 2b, presented here as b(i)–b(iv).',
+    "Answer all questions clearly. Section I consists of 5 multiple-choice questions (1 mark each, 5 marks total), and Section II consists of 3 structured essay questions (15 marks total across all parts).",
   source: {
     org: 'SMA Kristen Immanuel Bilingual Class (SMA IBC)',
     file: '3. Biology.pdf (pages 1-4, 2025-2026)',

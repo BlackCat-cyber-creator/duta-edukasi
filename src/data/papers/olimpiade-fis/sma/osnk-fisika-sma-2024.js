@@ -31,7 +31,7 @@ export default {
   title: 'OSN-K Fisika SMA 2024',
   totalMarks: 29,
   instructions:
-    'Paket ini memuat 29 soal isian numerik dari total 40 soal asli OSN-K Fisika SMA 2024 (termasuk soal nomor 20 dan 22 yang dipulihkan bersama nomor 25 dan 27 dengan ilustrasi diagram SVG). Sebanyak 11 soal dilewati karena memerlukan gambar asli yang belum lengkap pada berkas arsip (nomor 2, 5, 13, 26, 32, 34, 36, 37, 38, 39, dan 40). Pada soal nomor 14, penyebutan sudut kedua pada naskah asli tertulis $60^\\circ$ dan telah dikoreksi menjadi $30^\\circ$ sesuai naskah pembahasan. Gunakan percepatan gravitasi $g = 9.8\\ \\text{m/s}^2$ kecuali dinyatakan lain pada soal. Tuliskan jawaban numerik dalam satu angka di belakang koma. Setiap jawaban benar bernilai 1 poin (total 29 poin).',
+    "Kerjakan seluruh 29 soal isian numerik berikut (masing-masing 1 poin, total 29 poin). Gunakan percepatan gravitasi $g = 9{,}8\\ \\text{m/s}^2$ kecuali dinyatakan lain, dan tuliskan jawaban numerik dalam satu angka di belakang koma.",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-fisika-sma-2024.md',

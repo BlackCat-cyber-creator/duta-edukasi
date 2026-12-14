@@ -2,6 +2,7 @@
  * Paket Soal Terstruktur: OSN-K Matematika SD 2026 (rekonstruksi soal latihan, isian singkat)
  * Sumber: osnk_mat_sd_2026.pdf. Bahasa dipertahankan sesuai naskah (soal 9 berbahasa Inggris).
  * Soal 28 (angka tidak konsisten) dan 29 (asumsi jam per hari tidak diketahui) tidak dimuat.
+ * Catatan arsip: Kerjakan seluruh 27 soal isian singkat. Setiap jawaban benar bernilai 1 poin. Naskah ini merupakan rekonstruksi soal latihan bergaya OSN-K SD; satu soal (nomor 9) tetap berbahasa Inggris sesuai naskah.
  */
 const OK = [{ code: 'A1', text: 'Jawaban benar sesuai pembahasan.' }];
 
@@ -20,7 +21,7 @@ export default {
   title: 'OSN-K Matematika SD 2026',
   totalMarks: 27,
   instructions:
-    'Kerjakan seluruh 27 soal isian singkat. Setiap jawaban benar bernilai 1 poin. Naskah ini merupakan rekonstruksi soal latihan bergaya OSN-K SD; satu soal (nomor 9) tetap berbahasa Inggris sesuai naskah.',
+    "Kerjakan seluruh 27 soal isian singkat berikut. Setiap jawaban benar bernilai 1 poin (total 27 poin).",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'osnk_mat_sd_2026.pdf',

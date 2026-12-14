@@ -30,7 +30,7 @@ export default {
   title: 'KMNR XI Penyisihan — Kelas 9 (2016)',
   totalMarks: 20,
   instructions:
-    'Naskah asli KMNR XI Babak Penyisihan Kelas 9 (2016) terdiri atas 25 soal pilihan ganda. Dari 25 soal tersebut, 20 soal mandiri disertakan pada paket ini (nomor asli 1–4, 6–15, 17, dan 21–25, dengan nomor soal asli dipertahankan) dan 5 soal dilewati (nomor asli 5, 16, 18, 19, dan 20) karena membutuhkan gambar pada naskah soal yang tidak tersedia dalam arsip. Kerjakan seluruh 20 soal tanpa kalkulator; setiap jawaban benar bernilai 1 poin (total 20 poin).',
+    "Kerjakan seluruh 20 soal pilihan ganda berikut tanpa kalkulator. Setiap jawaban benar bernilai 1 poin (total 20 poin).",
   source: {
     org: 'Klinik Pendidikan MIPA (KPM) — KMNR',
     file: 'scraped_raw/kmnr-kelas-9-2016.md',

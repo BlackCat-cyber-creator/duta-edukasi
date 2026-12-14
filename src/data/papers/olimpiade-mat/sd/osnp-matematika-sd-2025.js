@@ -7,6 +7,7 @@
  *   (sehingga 2/5 x 55.760 = 22.304 dan rata-rata bulat 11.406); angka tabel dinormalisasi menjadi 55.760.
  * - Pada soal 15, PDF salah cetak pangkat pada "f - 32" (dan menurunkan angka 2 pada 4^2, 2^2, 3^2), sedangkan
  *   pembahasan resmi memakai f - 9 = f - 3^2; soal dituliskan konsisten dengan 4^2, 2^2, 3^2, 3^2.
+ * Catatan arsip: Kerjakan seluruh 20 soal uraian singkat berikut. Naskah sumber tidak mencantumkan bobot nilai per nomor, sehingga pada paket latihan ini setiap soal bernilai 2 poin (1 poin langkah penyelesaian dan 1 poin jawaban akhir; total 40 poin).
  */
 export default {
   id: 'osnp-mat-sd-2025',
@@ -35,7 +36,7 @@ export default {
   title: 'OSN-P Matematika SD 2025',
   totalMarks: 40,
   instructions:
-    'Kerjakan seluruh 20 soal uraian singkat berikut. Naskah sumber tidak mencantumkan bobot nilai per nomor, sehingga pada paket latihan ini setiap soal bernilai 2 poin (1 poin langkah penyelesaian dan 1 poin jawaban akhir; total 40 poin).',
+    "Kerjakan seluruh 20 soal uraian singkat berikut (masing-masing 2 poin: 1 poin langkah penyelesaian dan 1 poin jawaban akhir; total 40 poin).",
   source: {
     org: 'OSN-P',
     file: 'osn_mat_sd_prov_2025.pdf',

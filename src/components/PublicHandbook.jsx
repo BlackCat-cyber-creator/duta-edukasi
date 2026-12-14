@@ -31,6 +31,7 @@ import {
   ChevronLeft
 } from 'lucide-react';
 import { getProgress, PROGRESS_EVENT, recordRecentActivity } from '../utils/progress';
+import { setActiveAiPageContext, clearActiveAiPageContext } from '../utils/aiPageContext';
 import { getCp2025Note } from '../data/cp2025Mapping';
 import { handbookPath, parseHandbookPath, gradePath, chapterPath, amcLevelPath, amcChapterPath } from '../utils/seoRoutes';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -263,20 +264,41 @@ export function PublicHandbook({ onLaunchPractice, onPrintQuest }) {
 
   useEffect(() => {
     if (isAmcMode && activeAmcChapter?.id) {
+      const path = handbookPath({ mode: 'amc', level: selectedAmcLevel, chapter: activeAmcChapter.id });
       recordRecentActivity({
-        path: handbookPath({ mode: 'amc', level: selectedAmcLevel, chapter: activeAmcChapter.id }),
+        path,
         title: activeAmcChapter.title,
         type: 'amc',
         meta: `Olimpiade AMC ${selectedAmcLevel}`
       });
+      setActiveAiPageContext({
+        path,
+        kind: 'chapter',
+        title: activeAmcChapter.title,
+        subject: `AMC ${selectedAmcLevel}`,
+        topic: (activeAmcChapter.concepts || []).slice(0, 4).join(', '),
+        getExcerpt: () => activeAmcChapter.summary?.overview || ''
+      });
+      return () => clearActiveAiPageContext(path);
     } else if (!isAmcMode && currentChapter?.id) {
+      const path = handbookPath({ mode: 'school', subject: displaySubject, grade: selectedGrade, chapter: currentChapter.id });
       recordRecentActivity({
-        path: handbookPath({ mode: 'school', subject: displaySubject, grade: selectedGrade, chapter: currentChapter.id }),
+        path,
         title: currentChapter.title,
         type: 'chapter',
         meta: `${SUBJECT_LABELS[displaySubject] || 'Materi'} Kelas ${selectedGrade}`
       });
+      setActiveAiPageContext({
+        path,
+        kind: 'chapter',
+        title: currentChapter.title,
+        subject: SUBJECT_LABELS[displaySubject] || displaySubject,
+        topic: (currentChapter.coreConcepts || currentChapter.concepts || []).slice(0, 4).join(', '),
+        getExcerpt: () => currentChapter.summary?.overview || ''
+      });
+      return () => clearActiveAiPageContext(path);
     }
+    return undefined;
   }, [isAmcMode, activeAmcChapter, currentChapter, selectedAmcLevel, selectedGrade, displaySubject]);
 
   // ----------------------------------------------------

@@ -24,7 +24,7 @@ export default {
   title: 'SMA IBC Entrance Test — Mathematics (2026–2027)',
   totalMarks: 21,
   instructions:
-    'Answer all 4 structured questions (8 parts in total, 21 marks) clearly and show full working. Printed mark allocations in square brackets are preserved for every part. Dollar amounts from the source paper are written with USD notation for mathematical clarity.',
+    "Answer all 4 structured questions (8 parts, 21 marks total) clearly and show your full working.",
   source: {
     org: 'SMA Kristen Immanuel Bilingual Class (SMA IBC)',
     file: '4b. Mathematics.pdf (pages 1-2, 2026-2027)',

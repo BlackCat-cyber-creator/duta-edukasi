@@ -33,7 +33,7 @@ export default {
   title: 'OSN-K Matematika SMP 2019',
   totalMarks: 20,
   instructions:
-    'Naskah asli OSN-K Matematika SMP 2019 terdiri atas 25 soal pilihan ganda. Paket ini memuat 20 soal yang utuh secara teks (nomor asli 1-7, 9-12, 15-17, 19-23, dan 25; dinomori ulang 1-20). Sebanyak 5 soal dilewati (nomor asli 8, 13, 14, 18, dan 24) karena mutlak memerlukan gambar atau diagram yang tidak tersedia pada arsip sumber. Setiap jawaban benar bernilai 1 poin (total 20 poin).',
+    "Kerjakan seluruh 20 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 20 poin).",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-matematika-smp-2019.md',

@@ -31,7 +31,7 @@ export default {
   title: 'OSN-K Kimia SMA 2024',
   totalMarks: 30,
   instructions:
-    'Kerjakan seluruh 30 soal pilihan ganda berikut (masing-masing bernilai 1 poin). Dari 50 soal asli OSN-K Kimia SMA 2024, dimuat 30 soal teks-lengkap terverifikasi (nomor asli: 1, 3, 4, 5, 6, 7, 9, 10, 14, 15, 19, 20, 22, 23, 24, 26, 27, 29, 30, 32, 34, 35, 36, 37, 38, 39, 47, 48, 49, 50) dan dilewati 20 soal: 15 soal yang bergantung pada gambar/kurva/spektrum/struktur (nomor 11, 13, 16, 17, 18, 21, 25, 31, 40, 41, 42, 43, 44, 45, 46) serta 5 soal yang datanya tidak lengkap atau tidak konsisten pada naskah hasil arsip (nomor 2, 8, 12, 28, 33).',
+    "Kerjakan seluruh 30 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 30 poin).",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-kimia-sma-2024.md',

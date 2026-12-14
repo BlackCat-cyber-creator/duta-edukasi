@@ -29,7 +29,7 @@ export default {
   title: 'OSN-K Matematika SMA 2025',
   totalMarks: 32,
   instructions:
-    'Naskah asli OSN-K Matematika SMA 2025 bagian Kemampuan Dasar terdiri atas 10 soal isian singkat (jawaban benar bernilai 4 poin, salah -1 poin, dan kosong 0 poin). Dari 10 soal tersebut, 8 soal dimuat pada paket ini (nomor asli 1-6, 9, dan 10, dinomori ulang 1-8) dan 2 soal dilewati (nomor 7 dan 8) karena memerlukan gambar asli yang tidak tersedia. Setiap soal pada paket latihan ini bernilai 4 poin (total 32 poin) tanpa pengurangan nilai.',
+    "Kerjakan seluruh 8 soal isian singkat Kemampuan Dasar berikut (masing-masing bernilai 4 poin tanpa pengurangan nilai, total 32 poin).",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-matematika-sma-2025-dasar.md',

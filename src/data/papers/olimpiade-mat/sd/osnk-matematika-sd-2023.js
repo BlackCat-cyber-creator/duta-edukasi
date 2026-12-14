@@ -7,6 +7,7 @@
  * - Pada soal 15, naskah asli tertulis "area of region A is 2,5 cm^2, then the area of region B is ...";
  *   berdasarkan gambar berpetak, B adalah persegi satuan (1 satuan) dan A seluas 9,5 satuan sehingga
  *   9,5 x 2,5 = 23,75 cm^2 sesuai opsi B. Label A dan B pada soal dinormalisasi agar konsisten dengan gambar dan opsi.
+ * Catatan arsip: Kerjakan seluruh 30 soal pilihan ganda OSN-K Matematika SD 2023 berikut. Setiap jawaban benar bernilai 1 poin (total 30 poin). Penomoran label soal mengikuti naskah asli, soal nomor 2 dan 15 dipertahankan dalam bahasa Inggris sesuai aslinya, kesalahan ketik OCR pecahan pada soal nomor 10 telah diperbaiki menjadi 1/5 dan 1/10, serta kesalahan ketik label daerah A dan B yang tertukar pada soal nomor 15 telah dinormalisasi agar sesuai dengan gambar dan pilihan jawaban.
  */
 const OK = [{ code: 'A1', text: 'Jawaban benar sesuai pembahasan.' }];
 
@@ -35,7 +36,7 @@ export default {
   title: 'OSN-K Matematika SD 2023',
   totalMarks: 30,
   instructions:
-    'Kerjakan seluruh 30 soal pilihan ganda OSN-K Matematika SD 2023 berikut. Setiap jawaban benar bernilai 1 poin (total 30 poin). Penomoran label soal mengikuti naskah asli, soal nomor 2 dan 15 dipertahankan dalam bahasa Inggris sesuai aslinya, kesalahan ketik OCR pecahan pada soal nomor 10 telah diperbaiki menjadi 1/5 dan 1/10, serta kesalahan ketik label daerah A dan B yang tertukar pada soal nomor 15 telah dinormalisasi agar sesuai dengan gambar dan pilihan jawaban.',
+    "Kerjakan seluruh 30 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 30 poin).",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-matematika-sd-2023.md',

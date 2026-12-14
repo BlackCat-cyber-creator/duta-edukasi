@@ -3,6 +3,7 @@
  * Sumber: 2026 AMC 8 Problems - AoPS Wiki.pdf (Problem 4 restored from the official 2026 AMC 8 contest).
  * Bahasa dipertahankan sesuai naskah sumber (Inggris). Sebelas soal bergambar (2, 6, 11, 12, 13, 15, 17, 19, 21, 23, 25)
  * dilengkapi gambar WebP bersih dari berkas sumber PDF.
+ * Catatan arsip: Attempt all 25 multiple-choice questions (1 mark each; total 25 marks; original contest time: 40 minutes; no calculators allowed). Only one of the five choices A, B, C, D, or E is correct for each question. Question 4, omitted in the AoPS Wiki PDF export, is restored from the official 2026 AMC 8 problem set.
  */
 export default {
   id: 'amc-8-2026',
@@ -24,7 +25,7 @@ export default {
   title: 'AMC 8 \u2014 2026',
   totalMarks: 25,
   instructions:
-    'Attempt all 25 multiple-choice questions (1 mark each; total 25 marks; original contest time: 40 minutes; no calculators allowed). Only one of the five choices A, B, C, D, or E is correct for each question. Question 4, omitted in the AoPS Wiki PDF export, is restored from the official 2026 AMC 8 problem set.',
+    "Attempt all 25 multiple-choice questions (1 mark each, total 25 marks; time: 40 minutes; no calculators). Choose the single best answer from A, B, C, D, or E.",
   source: {
     org: 'AMC 8',
     file: '2026 AMC 8 Problems - AoPS Wiki.pdf',

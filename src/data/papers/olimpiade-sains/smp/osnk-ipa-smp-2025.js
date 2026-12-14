@@ -33,7 +33,7 @@ export default {
   title: 'OSN-K IPA SMP 2025',
   totalMarks: 40,
   instructions:
-    'Kerjakan seluruh 40 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 40 poin). Paket ini memuat 40 butir soal teks lengkap dari total 50 soal pada naskah sumber OSN-K IPA SMP 2025; sebanyak 10 butir dilewati, terdiri atas 8 butir yang bergantung pada gambar/tabel yang tidak tersedia (nomor sumber: 8, 9, 10, 12, 13, 14, 38, dan 47) serta 2 butir dengan data/pilihan yang tidak konsisten secara ilmiah pada naskah sumber (nomor sumber: 23 dan 40). Butir yang disertakan berasal dari nomor sumber 1, 2, 3, 4, 5, 6, 7, 11, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 39, 41, 42, 43, 44, 45, 46, 48, 49, dan 50.',
+    "Kerjakan seluruh 40 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 40 poin).",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-ipa-smp-2025.md',

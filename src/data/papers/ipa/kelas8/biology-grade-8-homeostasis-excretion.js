@@ -21,7 +21,7 @@ export default {
   title: 'Biology Grade 8 – Homeostasis & Excretion Practice',
   totalMarks: 36,
   instructions:
-    'Answer all included questions (8 questions, 27 parts, total 36 marks out of 43 in the source paper). Show clear biological reasoning and working where required. Note: items whose kidney and nephron diagrams are not included are skipped—specifically Q3(a)(i–iv) and Q3(b)(i–iii).',
+    "Answer all 8 structured questions (27 parts total, 36 marks). Show clear biological reasoning and step-by-step working where required.",
   source: {
     org: 'Duta e-dukasi',
     file: "Biology Grade 8 \u2013 Homeostasis & Excretion Practice.pdf",

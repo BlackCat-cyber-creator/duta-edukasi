@@ -12,8 +12,11 @@ import { ALL_IPA_CHAPTERS_INDEX } from '../src/data/ipa/chapterIndex.js';
 import { ALL_KIMIA_CHAPTERS_INDEX } from '../src/data/kimia/chapterIndex.js';
 import { ALL_BIOLOGI_CHAPTERS_INDEX } from '../src/data/biologi/chapterIndex.js';
 import { ALL_AMC_CHAPTERS_INDEX } from '../src/data/amc/amcMetadata.js';
+import { getGradeData } from '../src/data/curriculumData.js';
+import { getAmcModuleData } from '../src/data/amc/amcData.js';
 import { TKA_TESTS, TKA_PACKETS, tkaPath } from '../src/data/tka.js';
-import { chapterPath, amcChapterPath } from '../src/utils/seoRoutes.js';
+import { chapterPath, amcChapterPath, SUBJECT_GRADES } from '../src/utils/seoRoutes.js';
+import { subjectDisplayName, levelLabel } from '../src/utils/seoMeta.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -142,6 +145,49 @@ items.push(
   }
 );
 
+// Kumpulkan seluruh rumus kunci (keyFormulas) dari setiap bab sekolah & AMC secara deterministik.
+const formulas = [];
+for (const [subj, grades] of Object.entries(SUBJECT_GRADES)) {
+  for (const grade of [...grades].sort((a, b) => a - b)) {
+    const data = await getGradeData(grade, subj);
+    const subjLabel = subjectDisplayName(subj, grade);
+    const lvlLabel = levelLabel(grade);
+    for (const ch of data?.chapters || []) {
+      const chPath = chapterPath(grade, ch.id);
+      for (const f of ch.summary?.keyFormulas || []) {
+        if (!f?.label || !f?.formula) continue;
+        formulas.push({
+          label: f.label,
+          formula: f.formula,
+          subject: subjLabel,
+          level: lvlLabel,
+          chapterTitle: ch.title,
+          path: chPath
+        });
+      }
+    }
+  }
+}
+
+for (const lvl of [8, 10, 12]) {
+  const data = await getAmcModuleData(lvl);
+  const lvlLabel = lvl === 8 ? 'SMP' : 'SMA';
+  for (const ch of data?.chapters || []) {
+    const chPath = amcChapterPath(lvl, ch.id);
+    for (const f of ch.summary?.keyFormulas || []) {
+      if (!f?.label || !f?.formula) continue;
+      formulas.push({
+        label: f.label,
+        formula: f.formula,
+        subject: `AMC ${lvl}`,
+        level: lvlLabel,
+        chapterTitle: ch.title,
+        path: chPath
+      });
+    }
+  }
+}
+
 // Tanpa timestamp agar output deterministik: build berulang tidak mengubah file
 // ketika isi katalog tidak berubah (menghindari diff/churn di git).
 const catalog = {
@@ -149,13 +195,15 @@ const catalog = {
     totalPapers: PUBLISHED_PAPERS.length,
     totalSchoolChapters: ALL_CHAPTERS_INDEX.length + ALL_IPA_CHAPTERS_INDEX.length + ALL_KIMIA_CHAPTERS_INDEX.length + ALL_BIOLOGI_CHAPTERS_INDEX.length,
     totalAmcChapters: ALL_AMC_CHAPTERS_INDEX.length,
+    totalFormulas: formulas.length,
     competitions: OLYMPIAD_COMPETITIONS.map((c) => c.label)
   },
-  items
+  items,
+  formulas
 };
 
 fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
 fs.writeFileSync(OUT_PATH, JSON.stringify(catalog));
 fs.mkdirSync(path.dirname(OUT_PUBLIC_PATH), { recursive: true });
 fs.writeFileSync(OUT_PUBLIC_PATH, JSON.stringify(catalog));
-console.log(`Generated AI catalog: ${items.length} items -> api/_catalog.json & public/ai-catalog.json`);
+console.log(`Generated AI catalog: ${items.length} items, ${formulas.length} formulas -> api/_catalog.json & public/ai-catalog.json`);

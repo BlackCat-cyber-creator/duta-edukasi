@@ -27,7 +27,7 @@ export default {
   title: 'AMC 10B — 2024',
   totalMarks: 21,
   instructions:
-    'This set contains 21 multiple-choice problems from the 25-problem 2024 AMC 10B paper (included: Q1-Q10, Q12-Q18, Q20, Q22-Q24; skipped: 4 problems requiring missing diagrams or tables, namely Q11, Q19, Q21, and Q25). Original problem numbers are preserved. In the official AMC 10 contest, a correct answer scores 6 points, an unanswered problem scores 1.5 points, and an incorrect answer scores 0 points; in this practice set, each included problem is worth 1 point (21 points total). Calculators are not allowed.',
+    "Attempt all 21 multiple-choice questions (1 point each, total 21 points; no calculators). Choose the single best answer from A, B, C, D, or E for each problem.",
   source: {
     org: 'MAA (Mathematical Association of America) — AMC 10B',
     file: 'scraped_raw/amc-10b-2024.md',

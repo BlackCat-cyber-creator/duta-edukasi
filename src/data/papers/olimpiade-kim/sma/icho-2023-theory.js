@@ -9,6 +9,7 @@
  *
  * The official exam prints raw marking points that sum to 317.5 and then scales the theoretical
  * score to 60; the literal printed points are retained here, as required by the conversion brief.
+ * Catatan arsip: This paper contains all ten theoretical problems of the 55th International Chemistry Olympiad (Zurich, 2023), in the original order and with the original sub-part labels. The official examination lasted five hours and was worth 60 points after scaling; the literal marking points printed on the official paper are retained here and sum to 317.5. Show all working. Numerical answers should be given with the significant figures used in the official solutions. Physical constants and equations are those printed in the official exam booklet. All structural formulae may be drawn as condensed formulae, skeletal formulae, or described unequivocally in words; drawing tasks that referred to a printed figure are restated in full in the prompt. No part has been omitted: every figure-dependent part is described completely in the text.
  */
 const r = (code, text) => ({ code, text });
 
@@ -35,9 +36,7 @@ export default {
     'kimia12-bab4-senyawa-karbon-dan-makromolekul'
   ],
   totalMarks: 317.5,
-  instructions: `This paper contains all ten theoretical problems of the 55th International Chemistry Olympiad (Zurich, 2023), in the original order and with the original sub-part labels. The official examination lasted five hours and was worth 60 points after scaling; the literal marking points printed on the official paper are retained here and sum to 317.5.
-
-Show all working. Numerical answers should be given with the significant figures used in the official solutions. Physical constants and equations are those printed in the official exam booklet. All structural formulae may be drawn as condensed formulae, skeletal formulae, or described unequivocally in words; drawing tasks that referred to a printed figure are restated in full in the prompt. No part has been omitted: every figure-dependent part is described completely in the text.`,
+  instructions: "Attempt all 10 theoretical problems (75 subparts total, 317.5 raw marks). Show complete working and give numerical answers to appropriate significant figures; structural formulae may be written as condensed, skeletal, or IUPAC descriptions.",
   source: {
     org: 'IChO (International Chemistry Olympiad)',
     file: 'IChO 2023 theoretical problems and solutions (Vol. 5)',

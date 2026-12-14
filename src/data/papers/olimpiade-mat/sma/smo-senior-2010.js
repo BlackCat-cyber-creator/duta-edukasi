@@ -30,7 +30,7 @@ export default {
   title: 'SMO Senior — 2010 (First Round)',
   totalMarks: 25,
   instructions:
-    'This practice set contains 25 self-contained problems from the 35-problem SMO 2010 Senior Section (First Round): 7 Multiple Choice Questions (Q1-Q3, Q6-Q9) and 18 Short Questions (Q11-Q15, Q17, Q19-Q21, Q23-Q26, Q29-Q32, Q34), preserving original problem numbers (1 mark each, 25 marks total). Skipped 10 problems from the source archive: Q4 and Q16 (incomplete/garbled OCR formulas in the source text) as well as Q5, Q10, Q18, Q22, Q27, Q28, Q33, and Q35 (diagram-dependent geometry/grid problems whose figures are not included). Calculators are not allowed.',
+    "Attempt all 25 problems: 7 multiple-choice questions and 18 short-answer questions (1 mark each, total 25 marks; no calculators).",
   source: {
     org: 'Singapore Mathematical Society — SMO Senior',
     file: 'scraped_raw/smo-senior-2010.md',

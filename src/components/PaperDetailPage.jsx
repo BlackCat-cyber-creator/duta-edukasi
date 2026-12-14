@@ -60,6 +60,7 @@ import {
   relatedPapersBySharedTags,
   summarizePaperProgress
 } from '../utils/paperStudy';
+import { setActiveAiPageContext, clearActiveAiPageContext } from '../utils/aiPageContext';
 
 const TOPIC_TAG_LABELS = Object.fromEntries(
   Object.values(TOPIC_TAGS).flat().map((tag) => [tag.id, tag.label])
@@ -245,6 +246,49 @@ function PaperDetailInner({ subject, slug }) {
     window.addEventListener('afterprint', onAfterPrint);
     return () => window.removeEventListener('afterprint', onAfterPrint);
   }, []);
+
+  const currentLoadedPaper = loadedState.key === routeKey ? loadedState.paper : null;
+  useEffect(() => {
+    if (!currentLoadedPaper) return undefined;
+    const path = paperPath(currentLoadedPaper);
+    setActiveAiPageContext({
+      path,
+      kind: 'paper',
+      title: currentLoadedPaper.title,
+      subject: currentLoadedPaper.subject,
+      topic: currentLoadedPaper.topic || '',
+      getExcerpt: () => {
+        const questions = currentLoadedPaper.questions || [];
+        if (!questions.length) return '';
+        let targetQ = questions[0];
+        if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+          const cards = [...document.querySelectorAll('[data-ai-question]')];
+          let bestCard = null;
+          let bestDist = Infinity;
+          for (const el of cards) {
+            const rect = el.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
+            const dist = Math.abs(rect.top - 96);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestCard = el;
+            }
+          }
+          const qNo = bestCard?.getAttribute('data-ai-question');
+          if (qNo) {
+            const found = questions.find((item) => String(item.no) === String(qNo));
+            if (found) targetQ = found;
+          }
+        }
+        const prompts = (targetQ.parts || [])
+          .slice(0, 2)
+          .map((pt) => (pt?.label ? `(${pt.label}) ${pt.prompt || ''}` : pt?.prompt || ''))
+          .join(' ');
+        return `Soal ${targetQ.no}${targetQ.title ? ` (${targetQ.title})` : ''}: ${targetQ.stem || ''} ${prompts}`;
+      }
+    });
+    return () => clearActiveAiPageContext(path);
+  }, [currentLoadedPaper]);
 
   if (!manifestEntry) {
     return (
@@ -718,7 +762,7 @@ function PaperDetailInner({ subject, slug }) {
       )}
 
       {paper.questions.map((q) => (
-        <article key={q.no} className="paper-question-card" id={`soal-${q.no}`}>
+        <article key={q.no} className="paper-question-card" id={`soal-${q.no}`} data-ai-question={q.no}>
           <div className="paper-question-head">
             <h2 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--brand-navy)' }}>
               {q.no}. {q.title}

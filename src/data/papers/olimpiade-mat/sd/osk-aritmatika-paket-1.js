@@ -3,6 +3,7 @@
  * Sumber: 2 ARITMATIKA PAKET 1.pdf (15 soal isian/uraian singkat).
  * Soal nomor 4 dan 9 dipertahankan dalam bahasa Inggris sesuai naskah asli;
  * gambar konfigurasi meja segienam pada soal nomor 1 direkonstruksi sebagai SVG.
+ * Catatan arsip: Kerjakan seluruh 15 soal isian/uraian singkat berikut. Naskah sumber tidak mencantumkan bobot nilai per nomor, sehingga pada paket latihan ini setiap soal bernilai 2 poin (1 poin langkah penyelesaian dan 1 poin jawaban akhir; total 30 poin). Soal nomor 4 dan 9 dipertahankan dalam bahasa Inggris sesuai naskah asli, dan ilustrasi meja segienam pada soal nomor 1 disertakan dalam bentuk diagram.
  */
 export default {
   id: 'osk-mat-sd-aritmatika-p1',
@@ -27,7 +28,7 @@ export default {
   title: 'OSN-K Matematika SD — Aritmatika Paket 1',
   totalMarks: 30,
   instructions:
-    'Kerjakan seluruh 15 soal isian/uraian singkat berikut. Naskah sumber tidak mencantumkan bobot nilai per nomor, sehingga pada paket latihan ini setiap soal bernilai 2 poin (1 poin langkah penyelesaian dan 1 poin jawaban akhir; total 30 poin). Soal nomor 4 dan 9 dipertahankan dalam bahasa Inggris sesuai naskah asli, dan ilustrasi meja segienam pada soal nomor 1 disertakan dalam bentuk diagram.',
+    "Kerjakan seluruh 15 soal isian/uraian singkat berikut (masing-masing 2 poin: 1 poin langkah penyelesaian dan 1 poin jawaban akhir; total 30 poin).",
   source: {
     org: 'OSN-K',
     file: '2 ARITMATIKA PAKET 1.pdf',

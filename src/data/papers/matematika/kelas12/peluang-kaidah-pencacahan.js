@@ -5,6 +5,7 @@
  * Catatan verifikasi visual: Seluruh rumus pecahan, faktorial, dan notasi permutasi
  * pada Paket 1 (Q1–Q10) dan Paket 2 (Q11–Q19) diverifikasi langsung dari
  * mat12-peluang-1_p1.png dan mat12-peluang-2_p1.png.
+ * Catatan arsip: Kerjakan seluruh 19 soal uraian terstruktur berikut yang menggabungkan Paket 1 (Soal 1–10: aturan penjumlahan, aturan perkalian, dan pengisian tempat) serta Paket 2 (Soal 11–19, bernomor asli 1–9 pada lembar kedua: faktorial dan permutasi), dengan total 84 poin. Tidak ada soal yang dilewati. Catatan redaksi sumber: pada Soal 1 tertulis "Salam" yang dimaksudkan sebagai "Salma", pada Soal 7 tertulis "percampuran" yang bermakna "perempuan", dan pada Soal 13a tertulis $n(n-1)(n-1)$ yang diselesaikan sesuai teks asli disertai catatan kemungkinan salah cetak dari $n(n-1)(n-2)$.
  */
 export default {
   id: 'mat12-peluang-kaidah-pencacahan',
@@ -21,7 +22,7 @@ export default {
   relatedChapterIds: ['sma12-bab3-kaidah-pencacahan', 'sma12-bab4-peluang'],
   totalMarks: 84,
   instructions:
-    'Kerjakan seluruh 19 soal uraian terstruktur berikut yang menggabungkan Paket 1 (Soal 1–10: aturan penjumlahan, aturan perkalian, dan pengisian tempat) serta Paket 2 (Soal 11–19, bernomor asli 1–9 pada lembar kedua: faktorial dan permutasi), dengan total 84 poin. Tidak ada soal yang dilewati. Catatan redaksi sumber: pada Soal 1 tertulis "Salam" yang dimaksudkan sebagai "Salma", pada Soal 7 tertulis "percampuran" yang bermakna "perempuan", dan pada Soal 13a tertulis $n(n-1)(n-1)$ yang diselesaikan sesuai teks asli disertai catatan kemungkinan salah cetak dari $n(n-1)(n-2)$.',
+    "Kerjakan seluruh 19 soal uraian terstruktur (48 bagian, total 84 poin) tentang kaidah pencacahan, aturan perkalian, permutasi, dan faktorial. Tuliskan langkah penyelesaian secara runtut dan jelas.",
   source: {
     org: 'Duta e-dukasi',
     file: '10 LATIHAN SOAL 1 & 2 PELUANG.pdf',

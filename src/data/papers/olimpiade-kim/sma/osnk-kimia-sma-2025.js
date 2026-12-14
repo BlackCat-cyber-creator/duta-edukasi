@@ -32,7 +32,7 @@ export default {
   title: 'OSN-K Kimia SMA 2025',
   totalMarks: 30,
   instructions:
-    'Kerjakan seluruh 30 soal pilihan ganda berikut (masing-masing bernilai 1 poin). Dari 51 item arsip OSN-K Kimia SMA 2025 (50 soal unik dan 1 duplikat), dimuat 30 soal pilihan ganda teks-lengkap yang terverifikasi lengkap (Ksp-1, Ksp-2, Ksp-4, Ksp-5; Spektroskopi-2, Spektroskopi-4, Spektroskopi-5; Organik-4; Redoks-1, Redoks-2, Redoks-4; Termokimia-1 s.d. Termokimia-5; Laju-4; Asam-Basa-1, Asam-Basa-4; Koligatif-1 s.d. Koligatif-4; Gas-1 s.d. Gas-3; Kesetimbangan-1, Kesetimbangan-2; Orbital Molekul-1; Stoikiometri-1) dan dilewati 21 item: 13 soal unik yang bergantung pada gambar/grafik/spektrum/struktur (Ksp-6, Ksp-7, Spektroskopi-1, Organik-1, Organik-2, Organik-3, Redoks-3, Termokimia-6, Laju-1, Laju-3, Struktur Atom-1, Koordinasi-1, Lewis-1), 1 item duplikat bergambar (Redoks-5), serta 7 soal yang datanya inkonsisten, salah cetak satuan OCR, atau opsinya ambigu pada naskah arsip (Ksp-3, Spektroskopi-3, Spektroskopi-6, Laju-2, Asam-Basa-2, Asam-Basa-3, Kristal-1).',
+    "Kerjakan seluruh 30 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 30 poin).",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-kimia-sma-2025.md',

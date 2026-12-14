@@ -25,7 +25,7 @@ export default {
   title: 'IMSO Mathematics \u2014 Short Answer Simulation 1',
   totalMarks: 25,
   instructions:
-    'Attempt all 25 short-answer questions (1 mark each, total 25 marks; no calculators). Write each final answer in simplest form and include units where requested. Questions 5, 13, 22, and 23 include diagrams from the original paper.',
+    "Attempt all 25 short-answer questions (1 mark each, total 25 marks; no calculators). Write each final answer in simplest form and include units where requested.",
   source: {
     org: 'IMSO',
     file: '08. [KARon-IMSO23] - Simulasi 1 Short Answer_Student.pdf',

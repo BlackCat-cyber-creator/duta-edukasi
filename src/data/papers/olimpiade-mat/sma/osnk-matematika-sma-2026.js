@@ -34,7 +34,7 @@ export default {
   title: 'OSN-K Matematika SMA 2026',
   totalMarks: 54,
   instructions:
-    'Naskah sumber OSN-K Matematika SMA 2026 terdiri atas 20 soal isian singkat (10 soal Bagian I: Kemampuan Dasar bernilai masing-masing 2 poin dan 10 soal Bagian II: Kemampuan Lanjut bernilai masing-masing 4 poin) tanpa kunci bawaan. Dari 20 soal tersebut, 18 soal dimuat (9 soal Kemampuan Dasar dan 9 soal Kemampuan Lanjut, total 54 poin) dan 2 soal dilewati karena informasi kunci tidak tersedia pada arsip sumber: Bagian I No. 9 (memerlukan gambar konfigurasi lingkaran dan persegi yang tidak tersedia) serta Bagian II No. 7 (nilai luas atau ukuran segitiga $ABC$ tidak tercantum sehingga luas segitiga $ADN$ tidak dapat ditentukan secara numerik). Asumsi standar: pada Bagian I No. 2 koin diasumsikan seimbang, pada Bagian I No. 3 diasumsikan $c \\ne 0$, pada Bagian II No. 1 pecahan $\\frac{a}{b}$ berada dalam bentuk paling sederhana, pada Bagian II No. 3 diasumsikan $x, y > 0$, dan pada Bagian II No. 8 koefisien binomial mensyaratkan $m \\ge k$ dan $n \\ge k + 1$.',
+    "Kerjakan seluruh 18 soal isian singkat berikut: Bagian I Kemampuan Dasar (9 soal @ 2 poin) dan Bagian II Kemampuan Lanjut (9 soal @ 4 poin; total 54 poin). Asumsi standar: koin pada Bagian I No. 2 seimbang, $c \\ne 0$ pada Bagian I No. 3, pecahan $\\frac{a}{b}$ pada Bagian II No. 1 paling sederhana, $x, y > 0$ pada Bagian II No. 3, serta $m \\ge k$ dan $n \\ge k + 1$ pada Bagian II No. 8.",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/folderosn-osnk-mat-sma-2026.md',

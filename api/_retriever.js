@@ -4,6 +4,8 @@
 export {
   tokenizeQuery,
   retrieveCatalogContext,
+  retrieveFormulaContext,
+  shouldShowRecommendations,
   buildAiSystemInstruction,
   buildFallbackReply,
   isGreetingOrSmallTalk,

@@ -1,6 +1,7 @@
 /**
  * Paket Soal Terstruktur: OSN-K Biologi SMA 2024 (14 skenario x 4 pernyataan Benar/Salah = 56 butir)
  * Sumber: scraped_raw/osnk-biologi-sma-2024.md (50 skenario). Hanya 14 skenario yang 100% dapat dijawab dari teks tanpa gambar/grafik/tabel yang hilang yang dimuat.
+ * Catatan arsip: Paket soal ini memuat 14 skenario terpilih (56 butir pernyataan Benar/Salah, masing-masing bernilai 1 poin; total 56 poin) dari 50 skenario naskah asli OSN-K Biologi SMA 2024. Skenario yang dimuat adalah nomor asli 2, 7, 9, 10, 19, 31, 36, 38, 39, 40, 42, 44, 46, dan 50 karena seluruh pernyataannya dapat dijawab tuntas secara teoretis dan kuantitatif dari teks. Sebanyak 36 skenario lain dilewati (nomor asli 1, 3, 4, 5, 6, 8, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 37, 41, 43, 45, 47, 48, dan 49) karena bergantung pada gambar, grafik, foto mikroskopi/anatomi, tabel, atau pohon filogenetik yang tidak terlampir pada arsip teks.
  */
 const OK = [{ code: 'A1', text: 'Jawaban benar sesuai pembahasan.' }];
 
@@ -27,7 +28,7 @@ export default {
   title: 'OSN-K Biologi SMA 2024',
   totalMarks: 56,
   instructions:
-    'Paket soal ini memuat 14 skenario terpilih (56 butir pernyataan Benar/Salah, masing-masing bernilai 1 poin; total 56 poin) dari 50 skenario naskah asli OSN-K Biologi SMA 2024. Skenario yang dimuat adalah nomor asli 2, 7, 9, 10, 19, 31, 36, 38, 39, 40, 42, 44, 46, dan 50 karena seluruh pernyataannya dapat dijawab tuntas secara teoretis dan kuantitatif dari teks. Sebanyak 36 skenario lain dilewati (nomor asli 1, 3, 4, 5, 6, 8, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 37, 41, 43, 45, 47, 48, dan 49) karena bergantung pada gambar, grafik, foto mikroskopi/anatomi, tabel, atau pohon filogenetik yang tidak terlampir pada arsip teks.',
+    "Kerjakan seluruh 14 skenario (masing-masing 4 pernyataan Benar/Salah; total 56 butir bernilai 1 poin per butir, skor maksimum 56). Evaluasi setiap pernyataan secara cermat menggunakan prinsip biologi dan perhitungan yang tepat.",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-biologi-sma-2024.md',

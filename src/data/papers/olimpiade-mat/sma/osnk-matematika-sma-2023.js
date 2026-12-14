@@ -22,7 +22,7 @@ export default {
   title: 'OSN-K Matematika SMA 2023',
   totalMarks: 40,
   instructions:
-    'Paket ini memuat seluruh 10 soal isian singkat bagian Kemampuan Dasar OSN-K Matematika SMA 2023 (10 soal dimuat, 0 soal dilewati). Setiap soal dijawab dengan bilangan bulat. Pada naskah asli, jawaban benar bernilai 4 poin, jawaban salah bernilai -1 poin, dan tidak dijawab bernilai 0 poin; pada paket latihan ini setiap jawaban benar bernilai 4 poin (skor total 40).',
+    "Kerjakan seluruh 10 soal isian singkat Kemampuan Dasar berikut (masing-masing bernilai 4 poin, total 40 poin). Setiap jawaban akhir berupa bilangan bulat.",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-matematika-sma-2023-dasar.md',

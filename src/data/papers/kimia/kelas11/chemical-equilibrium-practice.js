@@ -17,7 +17,7 @@ export default {
   title: 'Chemistry Grade 11 – Chemical Equilibrium Practice',
   totalMarks: 61,
   instructions:
-    'Answer all 12 structured questions (covering Parts I–III of the source worksheet) with clear step-by-step derivations and appropriate units. Use the ideal gas constant $R = 0.082\\ \\text{L}\\cdot\\text{atm}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$ unless stated otherwise. Note: degree symbols from PDF extraction ($27^\\circ\\text{C}$, $127^\\circ\\text{C}$, $35^\\circ\\text{C}$) have been restored, and source equation/sign notes are explicitly addressed in Questions 9 and 10.',
+    "Answer all 12 structured questions (30 parts, 61 marks total) with clear step-by-step derivations and appropriate units. Use the ideal gas constant $R = 0.082\\ \\text{L}\\cdot\\text{atm}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$ unless stated otherwise.",
   source: {
     org: 'Duta e-dukasi',
     file: 'chem_equilibrium_ch5.pdf',

@@ -22,7 +22,7 @@ export default {
   title: 'SMA IBC Entrance Test — Chemistry (2024–2025)',
   totalMarks: 14,
   instructions:
-    'Answer all 4 structured questions (14 marks total across all subparts). Calculators are not allowed, and clear reasoning should be shown in every answer. Note on marks: the printed sub-item marks in this Chemistry section sum to 14 marks (including 1 mark assigned to the unlabelled multiple-choice item 4c), although the original cover header displayed a score box out of 24.',
+    "Answer all 4 structured questions (14 marks total across all subparts). Calculators are not allowed, and clear reasoning should be shown in every answer.",
   source: {
     org: 'SMA Kristen Immanuel Bilingual Class (SMA IBC)',
     file: '5b. Chemistry.pdf (pages 1-3, 2024-2025)',

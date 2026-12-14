@@ -32,7 +32,7 @@ export default {
   title: 'OSN-P Matematika SMP 2019',
   totalMarks: 32,
   instructions:
-    'Naskah asli OSN-P Matematika SMP 2019 terdiri atas 18 soal (15 soal Isian Singkat nomor 1-15 dan 3 soal Uraian nomor 16-18). Paket ini memuat 14 soal: 11 soal Isian Singkat pada Bagian A (nomor asli 1-7, 10-12, dan 15; dinomori ulang 1-11, masing-masing 1 poin) serta seluruh 3 soal Uraian pada Bagian B (nomor asli 16-18; dinomori ulang 1-3, masing-masing 7 poin). Sebanyak 4 soal Isian Singkat dilewati (nomor asli 8, 9, 13, dan 14) karena mutlak memerlukan gambar/diagram yang tidak tersedia pada arsip sumber. Total skor maksimum adalah 32 poin.',
+    "Kerjakan seluruh 14 soal berikut: Bagian A (11 soal isian singkat @ 1 poin) dan Bagian B (3 soal uraian @ 7 poin; total 32 poin).",
   source: {
     org: 'OSN-P (Olimpiade Sains Nasional tingkat Provinsi)',
     file: 'scraped_raw/osnp-matematika-smp-2019.md',

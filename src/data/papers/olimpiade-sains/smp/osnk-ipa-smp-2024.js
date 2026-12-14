@@ -32,7 +32,7 @@ export default {
   title: 'OSN-K IPA SMP 2024',
   totalMarks: 35,
   instructions:
-    'Kerjakan seluruh 35 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 35 poin). Paket ini memuat 35 butir soal teks lengkap dari total 40 soal pada naskah sumber OSN-K IPA SMP 2024; sebanyak 5 butir dilewati, terdiri atas 3 butir yang bergantung pada gambar/tabel yang tidak tersedia (nomor sumber: 1, 12, dan 15), 1 butir tanpa kunci jawaban pada naskah sumber (nomor sumber: 8), serta 1 butir dengan data yang tidak konsisten secara ilmiah pada naskah sumber (nomor sumber: 11, karena titik uap $8^\\circ\\text{C}$ membuat zat berwujud gas pada suhu ruang sehingga pilihan A dan D sama-sama benar). Butir yang disertakan berasal dari nomor sumber 2, 3, 4, 5, 6, 7, 9, 10, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, dan 40.',
+    "Kerjakan seluruh 35 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 35 poin).",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-ipa-smp-2024.md',

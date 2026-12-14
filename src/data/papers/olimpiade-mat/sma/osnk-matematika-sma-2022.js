@@ -23,7 +23,7 @@ export default {
   title: 'OSN-K Matematika SMA 2022',
   totalMarks: 36,
   instructions:
-    'Paket ini memuat 9 soal isian singkat (nomor 1–6 dan 8–10) dari 10 soal bagian Kemampuan Dasar OSN-K Matematika SMA 2022; 1 soal (nomor 7) dilewati karena membutuhkan gambar yang tidak tersedia pada arsip sumber. Setiap jawaban akhir berupa bilangan bulat. Pada naskah asli, jawaban benar bernilai 4 poin, jawaban salah bernilai -1 poin, dan tidak dijawab bernilai 0 poin; pada paket latihan ini setiap soal bernilai 4 poin (total 36 poin).',
+    "Kerjakan seluruh 9 soal isian singkat Kemampuan Dasar berikut (masing-masing bernilai 4 poin, total 36 poin). Setiap jawaban akhir berupa bilangan bulat.",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-matematika-sma-2022-dasar.md',

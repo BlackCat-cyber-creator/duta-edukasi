@@ -28,7 +28,7 @@ export default {
   title: 'SMO Open — 2012 (First Round)',
   totalMarks: 21,
   instructions:
-    'This set contains 21 short-answer problems from the 25-problem 2012 Singapore Mathematical Olympiad (SMO) Open Section, First Round (included: Q1-Q5, Q7-Q10, Q12-Q13, Q15-Q22, Q24-Q25; skipped: 4 items, namely Q6 and Q14 due to missing/ambiguous OCR formulas in the source archive, Q11 due to a missing diagram, and Q23 because $x_1 = 1$ yields $x_3 = 2 + \\sqrt{3}$ and causes division by zero in $x_4$). Original problem numbering is preserved, and each included problem is worth 1 mark (21 marks total). Calculators are not allowed.',
+    "Attempt all 21 short-answer problems (1 mark each, total 21 marks; no calculators).",
   source: {
     org: 'Singapore Mathematical Society — SMO Open',
     file: 'scraped_raw/smo-open-2012.md',

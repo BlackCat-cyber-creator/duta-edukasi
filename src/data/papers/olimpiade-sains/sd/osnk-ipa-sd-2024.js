@@ -24,7 +24,7 @@ export default {
   title: 'OSN-K IPA SD 2024',
   totalMarks: 20,
   instructions:
-    'Kerjakan seluruh 20 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 20 poin). Paket ini memuat 20 butir soal teks lengkap dari total 30 soal pada naskah sumber OSN-K IPA SD 2024; sebanyak 10 butir yang bergantung pada gambar dilewati (nomor sumber: 1, 4, 5, 14, 18, 19, 20, 21, 24, dan 25). Butir yang disertakan berasal dari nomor sumber 2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 22, 23, 26, 27, 28, 29, dan 30.',
+    "Kerjakan seluruh 20 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 20 poin).",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-ipa-sd-2024.md',

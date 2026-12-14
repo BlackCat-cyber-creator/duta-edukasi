@@ -4,6 +4,7 @@
  * Seluruh 15 nomor soal dimuat lengkap: soal bergambar (nomor 3–15) dilengkapi diagram SVG vektor
  * yang direkonstruksi persis dari naskah PDF. Soal nomor 11 dan 13 dipertahankan dalam bahasa Inggris
  * sesuai teks asli pada PDF.
+ * Catatan arsip: Kerjakan seluruh 15 soal geometri berikut (Bagian A nomor 1–14 masing-masing bernilai 2 poin, dan Bagian B nomor 15a–15b masing-masing bernilai 2 poin; total 32 poin: 1 poin langkah dan 1 poin jawaban akhir). Seluruh 15 soal pada naskah sumber dimuat lengkap beserta diagram SVG rekonstruksi untuk nomor 3–15. Soal nomor 11 dan 13 dipertahankan dalam bahasa Inggris sesuai naskah aslinya.
  */
 export default {
   id: 'osk-mat-sd-geometri-p1',
@@ -29,7 +30,7 @@ export default {
   title: 'OSN-K Matematika SD — Geometri Paket 1',
   totalMarks: 32,
   instructions:
-    'Kerjakan seluruh 15 soal geometri berikut (Bagian A nomor 1–14 masing-masing bernilai 2 poin, dan Bagian B nomor 15a–15b masing-masing bernilai 2 poin; total 32 poin: 1 poin langkah dan 1 poin jawaban akhir). Seluruh 15 soal pada naskah sumber dimuat lengkap beserta diagram SVG rekonstruksi untuk nomor 3–15. Soal nomor 11 dan 13 dipertahankan dalam bahasa Inggris sesuai naskah aslinya.',
+    "Kerjakan seluruh 15 soal geometri berikut (Bagian A nomor 1–14 dan Bagian B nomor 15a–15b, masing-masing 2 poin: 1 poin langkah dan 1 poin jawaban akhir; total 32 poin).",
   source: {
     org: 'OSN-K',
     file: '3 GEOMETRI PAKET 1.pdf',

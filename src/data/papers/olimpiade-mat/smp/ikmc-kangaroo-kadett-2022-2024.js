@@ -24,7 +24,7 @@ export default {
   title: 'IKMC / Math Kangaroo Kadett — 2022–2024 (Grades 7–8)',
   totalMarks: 48,
   instructions:
-    'Attempt all 13 multiple-choice problems (no calculators). This compilation includes all 13 text-complete problems (0 skipped from the scraped source) from the 2022–2024 IKMC / Math Kangaroo Kadett papers (Grades 7–8), while diagram-dependent problems from those contests are omitted in the source archive. Problems are grouped by official point weight: 6 problems worth 3 marks each (2022 Q1, 2022 Q5, 2023 Q2, 2023 Q4, 2024 Q6, 2024 Q8), 5 problems worth 4 marks each (2022 Q15, 2023 Q15, 2023 Q20, 2024 Q13, 2024 Q20), and 2 problems worth 5 marks each (2022 Q30, 2023 Q22), for a total of 48 marks. Note: In 2023 Q4, a translation typo in the scraped text ("head" instead of "tail" in the final sentence) has been corrected so the question is mathematically consistent with the official key.',
+    "Attempt all 13 multiple-choice problems (no calculators): 6 problems worth 3 marks each, 5 worth 4 marks each, and 2 worth 5 marks each (total 48 marks).",
   source: {
     org: 'IKMC / Association Kangourou sans Frontières (M3Kang)',
     file: 'scraped_raw/ikmc-kangaroo-2022-2024-kadett.md',

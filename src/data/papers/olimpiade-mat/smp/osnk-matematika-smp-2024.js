@@ -30,7 +30,7 @@ export default {
   title: 'OSN-K Matematika SMP 2024',
   totalMarks: 23,
   instructions:
-    'Naskah asli OSN-K Matematika SMP 2024 terdiri atas 25 soal pilihan ganda. Dari 25 soal tersebut, 23 soal dimuat pada paket ini (nomor asli 1-4, 6, dan 8-25, dinomori ulang 1-23) dan 2 soal dilewati (nomor asli 5 dan 7) karena mutlak membutuhkan gambar asli yang tidak tersedia pada arsip sumber. Setiap jawaban benar bernilai 1 poin (total 23 poin).',
+    "Kerjakan seluruh 23 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 23 poin).",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-matematika-smp-2024-kenji.md',

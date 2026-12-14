@@ -27,7 +27,7 @@ export default {
   title: 'OSN-K Fisika SMA 2023',
   totalMarks: 104,
   instructions:
-    'Paket ini memuat 26 soal isian singkat OSN-K Fisika SMA 2023 dari total 33 soal pada arsip sumber (26 soal dimuat: nomor 1–8, 12, 14–18, 20–25, dan 28–33; 7 soal dilewati: nomor 9, 10, 11, 13, 26, dan 27 karena memerlukan gambar yang tidak tersedia pada arsip, serta nomor 19 karena teks sumber tidak lengkap dan tidak disertai pembahasan). Setiap soal bernilai 4 poin (skor total 104). Gunakan percepatan gravitasi $g = 10\\text{ m/s}^2$ kecuali pada butir yang memerlukan $g = 9{,}8\\text{ m/s}^2$.',
+    "Kerjakan seluruh 26 soal isian singkat berikut (masing-masing 4 poin, total 104 poin). Gunakan percepatan gravitasi $g = 10\\ \\text{m/s}^2$ kecuali pada butir yang menetapkan $g = 9{,}8\\ \\text{m/s}^2$.",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-fisika-sma-2023.md',

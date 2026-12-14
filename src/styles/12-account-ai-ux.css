@@ -525,6 +525,9 @@
   overflow: hidden;
   display: flex;
 }
+.ai-widget-drawer.is-hidden {
+  display: none;
+}
 .ai-panel {
   display: flex;
   flex-direction: column;
@@ -674,6 +677,24 @@
   font-size: 0.78rem;
   color: #991B1B;
   background: #FEF2F2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.ai-retry-btn {
+  flex-shrink: 0;
+  border: 1px solid #FCA5A5;
+  background: #FFFFFF;
+  color: #991B1B;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ai-retry-btn:hover {
+  background: #FEE2E2;
 }
 .ai-input-row {
   display: flex;

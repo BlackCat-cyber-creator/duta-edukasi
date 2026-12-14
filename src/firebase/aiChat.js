@@ -1,12 +1,27 @@
-import { retrieveCatalogContext, buildAiSystemInstruction, buildFallbackReply, isGreetingOrSmallTalk } from '../utils/aiRetriever';
+import {
+  retrieveCatalogContext,
+  retrieveFormulaContext,
+  shouldShowRecommendations,
+  buildAiSystemInstruction,
+  buildFallbackReply,
+  isGreetingOrSmallTalk
+} from '../utils/aiRetriever';
 
-const MODEL_NAME = 'gemini-3.5-flash-lite';
+const MODEL_NAME = 'gemini-4-hydrogen';
 const RATE_LIMIT_KEY = 'duta_ai_rate_v1';
 const RATE_LIMIT_MAX = 25;
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 
 export const AI_CHAT_TIMEOUT_MS = 20 * 1000;
-export const SERVER_COOLDOWN_MS = 60 * 1000;
+export const SERVER_COOLDOWN_MS = 20 * 1000;
+
+const FALLBACK_REASON_WARNINGS = {
+  'missing-key': 'Layanan Gemini belum aktif di server. Jawaban sementara disusun dari katalog & rumus lokal.',
+  'auth-error': 'Kunci API Gemini server bermasalah. Jawaban sementara disusun dari katalog lokal.',
+  'rate-limit': 'Kuota Gemini sedang padat. Tunggu sebentar lalu coba lagi — jawaban sementara dari katalog lokal.',
+  timeout: 'Respons Gemini sedang lambat. Jawaban sementara disusun dari katalog lokal.',
+  'upstream-error': 'Layanan Gemini sedang sibuk. Jawaban sementara disusun dari katalog lokal.'
+};
 
 let cachedCatalog = null;
 // Cooldown singkat (bukan latch permanen) agar jalur server dicoba lagi setelah 60 detik.
@@ -157,6 +172,7 @@ export async function sendFirebaseAiChat({ messages, userContext = {}, displayNa
 
   const isGreeting = isGreetingOrSmallTalk(latestUserMsg);
   let warning = '';
+  let fallbackReason = '';
 
   if (idToken && !isServerCooldownActive()) {
     const { response, timedOut, aborted } = await fetchWithTimeout(
@@ -189,6 +205,10 @@ export async function sendFirebaseAiChat({ messages, userContext = {}, displayNa
       }
       if (data?.mode === 'catalog-fallback') {
         startServerCooldown();
+        fallbackReason = data.fallbackReason || 'upstream-error';
+        if (data.fallbackReason && FALLBACK_REASON_WARNINGS[data.fallbackReason]) {
+          warning = FALLBACK_REASON_WARNINGS[data.fallbackReason];
+        }
       } else {
         startServerCooldown();
         warning = 'Respons server AI tidak dikenali. Jawaban disusun dari katalog lokal.';
@@ -196,6 +216,7 @@ export async function sendFirebaseAiChat({ messages, userContext = {}, displayNa
     } else {
       startServerCooldown();
       if (timedOut) {
+        fallbackReason = 'timeout';
         warning = `Permintaan ke server AI melebihi ${AI_CHAT_TIMEOUT_MS / 1000} detik. Jawaban disusun dari katalog lokal.`;
       } else if (!response) {
         warning = 'Server AI tidak dapat dihubungi. Jawaban disusun dari katalog lokal.';
@@ -214,17 +235,17 @@ export async function sendFirebaseAiChat({ messages, userContext = {}, displayNa
   if (signal?.aborted) return cancelledResult();
 
   const matches = isGreeting ? [] : retrieveCatalogContext(latestUserMsg, catalog, userContext, 12);
-  const recommendations = isGreeting
-    ? []
-    : matches.slice(0, 5).map(({ id, type, title, path, subject, level, count }) => ({
-      id,
-      type,
-      title,
-      path,
-      subject,
-      level,
-      count
-    }));
+  const formulaMatches = isGreeting ? [] : retrieveFormulaContext(latestUserMsg, catalog, 6);
+  const showRecs = shouldShowRecommendations(latestUserMsg, matches);
+  const mapRecs = (items) => items.slice(0, 5).map(({ id, type, title, path, subject, level, count }) => ({
+    id,
+    type,
+    title,
+    path,
+    subject,
+    level,
+    count
+  }));
 
   // Fallback Firebase AI Logic hanya aktif jika flag kuota/App Check diizinkan.
   if (isClientAiFallbackEnabled()) {
@@ -236,15 +257,21 @@ export async function sendFirebaseAiChat({ messages, userContext = {}, displayNa
       const ai = getAI(app, { backend: new GoogleAIBackend() });
       const model = getGenerativeModel(ai, {
         model: MODEL_NAME,
-        systemInstruction: buildAiSystemInstruction({ catalog, matches, userContext, displayName }),
-        generationConfig: { temperature: 0.4, maxOutputTokens: 650 }
+        systemInstruction: buildAiSystemInstruction({ catalog, matches, formulaMatches, userContext, displayName }),
+        generationConfig: { temperature: 0.4, maxOutputTokens: 2048 }
       });
       const result = await model.generateContent({ contents });
       const reply = result?.response?.text?.()?.trim();
       if (reply) {
         if (signal?.aborted) return cancelledResult();
         recordRateTimestamp();
-        return { ok: true, reply, recommendations, mode: 'firebase-ai', model: MODEL_NAME };
+        return {
+          ok: true,
+          reply,
+          recommendations: showRecs ? mapRecs(matches) : [],
+          mode: 'firebase-ai',
+          model: MODEL_NAME
+        };
       }
     } catch (err) {
       console.warn('Firebase AI Logic unavailable:', err?.message || err);
@@ -253,11 +280,13 @@ export async function sendFirebaseAiChat({ messages, userContext = {}, displayNa
 
   if (signal?.aborted) return cancelledResult();
 
+  const fallbackRecommendations = (!isGreeting && (showRecs || !formulaMatches.length)) ? mapRecs(matches) : [];
   return {
     ok: true,
-    reply: buildFallbackReply(latestUserMsg, matches, userContext),
-    recommendations,
+    reply: buildFallbackReply(latestUserMsg, matches, userContext, formulaMatches),
+    recommendations: fallbackRecommendations,
     mode: 'catalog-fallback',
+    ...(fallbackReason ? { fallbackReason } : {}),
     ...(warning ? { warning } : {})
   };
 }

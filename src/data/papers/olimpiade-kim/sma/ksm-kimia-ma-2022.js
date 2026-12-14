@@ -26,7 +26,7 @@ export default {
   title: 'KSM-K Kimia Terintegrasi MA 2022',
   totalMarks: 3,
   instructions:
-    'Kerjakan seluruh 3 soal pilihan ganda berikut (masing-masing bernilai 1 poin; total 3 poin). Dari 16 soal yang terarsip pada naskah KSM-K Kimia Terintegrasi MA 2022 (nomor asli: 1, 4, 5, 8, 11, 12, 13, 14, 16, 17, 18, 19, 20, 22, 23, dan 27), dimuat 3 soal teks-lengkap terverifikasi (nomor asli: 11, 23, dan 27; pada nomor 23 rumus struktur asli terwakili secara lengkap oleh nama senyawa gliseril stearopalmitooleat). Sebanyak 13 soal dilewati: 12 soal berbahasa Indonesia karena bergantung pada gambar struktur, diagram sel/distilasi, grafik, atau tabel data yang tidak tersedia pada arsip teks (nomor 1, 4, 5, 8, 12, 13, 14, 16, 17, 18, 19, dan 20) serta 1 soal berbahasa Inggris yang juga bergantung pada skema gambar (nomor 22).',
+    "Kerjakan seluruh 3 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 3 poin).",
   source: {
     org: 'Kementerian Agama RI — Kompetisi Sains Madrasah (KSM)',
     file: 'scraped_raw/ksm-kimia-ma-2022.md',

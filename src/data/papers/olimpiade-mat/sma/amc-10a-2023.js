@@ -31,7 +31,7 @@ export default {
   title: 'AMC 10A — 2023',
   totalMarks: 23,
   instructions:
-    'This set contains 23 multiple-choice problems from the 25-problem 2023 AMC 10A paper (included: Q1-Q10, Q12-Q23, and Q25; skipped: 2 problems requiring missing diagrams, namely Q11 and Q24). Original problem numbers are preserved. In the official AMC 10 contest, a correct answer scores 6 points, an unanswered problem scores 1.5 points, and an incorrect answer scores 0 points; in this practice set, each included problem is worth 1 point (23 points total). Calculators are not allowed.',
+    "Attempt all 23 multiple-choice questions (1 point each, total 23 points; no calculators). Choose the single best answer from A, B, C, D, or E for each problem.",
   source: {
     org: 'MAA (Mathematical Association of America) — AMC 10A',
     file: 'scraped_raw/amc-10a-2023.md',

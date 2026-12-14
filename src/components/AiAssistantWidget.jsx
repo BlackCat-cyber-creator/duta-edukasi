@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Sparkles, X, Send, ArrowRight, Lock, Loader2 } from 'lucide-react';
+import { Sparkles, X, Send, ArrowRight, Lock, Loader2, RotateCcw } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { getStudyState } from '../utils/progress';
+import { getActiveAiPageContext } from '../utils/aiPageContext';
 import { MathText } from './MathRenderer';
 
 function renderInlineMarkdown(text, onNavigate) {
@@ -132,17 +133,14 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
     setError('Permintaan dibatalkan.');
   };
 
-  const sendMessage = async (textToSend) => {
-    const clean = String(textToSend || '').trim();
-    if (!clean || busy) return;
+  const sendHistory = async (nextHistory, { clearInput = false, forceRetry = false } = {}) => {
     const requestId = requestIdRef.current + 1;
     requestIdRef.current = requestId;
     const controller = new AbortController();
     abortRef.current = controller;
     setError('');
-    const nextHistory = [...messages, { role: 'user', text: clean }];
     setMessages(nextHistory);
-    setInput('');
+    if (clearInput) setInput('');
     setBusy(true);
 
     try {
@@ -151,15 +149,18 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
       const completedPaperIds = Object.entries(study.papers || {})
         .filter(([, v]) => v?.completed)
         .map(([id]) => id);
+      const pageContext = getActiveAiPageContext(location.pathname);
 
-      const { sendFirebaseAiChat } = await import('../firebase/aiChat');
+      const { sendFirebaseAiChat, resetServerCooldown } = await import('../firebase/aiChat');
+      if (forceRetry) resetServerCooldown();
       const data = await sendFirebaseAiChat({
         messages: nextHistory.map((m) => ({ role: m.role, text: m.text })),
         userContext: {
           currentPath: location.pathname,
           targetLevel: study.profile?.targetLevel || '',
           targetCompetitions: study.profile?.targetCompetitions || [],
-          completedPaperIds
+          completedPaperIds,
+          ...pageContext
         },
         displayName,
         idToken: token || '',
@@ -179,7 +180,8 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
             role: 'assistant',
             text: data.reply || 'Silakan jelajahi materi di portal.',
             recommendations: data.recommendations || [],
-            mode: data.mode || 'gemini'
+            mode: data.mode || 'gemini',
+            model: data.model || ''
           }
         ]);
       }
@@ -194,6 +196,27 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
     }
   };
 
+  const sendMessage = (textToSend) => {
+    const clean = String(textToSend || '').trim();
+    if (!clean || busy) return;
+    const nextHistory = [...messages, { role: 'user', text: clean }];
+    sendHistory(nextHistory, { clearInput: true });
+  };
+
+  const retryLastMessage = () => {
+    if (busy) return;
+    const lastUserIdx = [...messages].map((m) => m.role).lastIndexOf('user');
+    if (lastUserIdx === -1) return;
+    const retryHistory = messages.slice(0, lastUserIdx + 1);
+    sendHistory(retryHistory, { forceRetry: true });
+  };
+
+  const resetChat = () => {
+    if (busy) cancelRequest();
+    setError('');
+    setMessages((prev) => prev.slice(0, 1));
+  };
+
   const starters = starterPromptsFor(location.pathname);
 
   return (
@@ -203,11 +226,18 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
           <Sparkles size={16} />
           <strong>Asisten Belajar AI</strong>
         </div>
-        {onClose && (
-          <button type="button" className="btn btn-ghost" onClick={onClose} aria-label="Tutup asisten AI">
-            <X size={16} />
-          </button>
-        )}
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+          {messages.length > 1 && (
+            <button type="button" className="btn btn-ghost" onClick={resetChat} aria-label="Mulai obrolan baru" title="Obrolan baru">
+              <RotateCcw size={14} />
+            </button>
+          )}
+          {onClose && (
+            <button type="button" className="btn btn-ghost" onClick={onClose} aria-label="Tutup asisten AI">
+              <X size={16} />
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="ai-messages" ref={listRef}>
@@ -241,7 +271,7 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
           <div className="ai-bubble is-bot">
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                <Loader2 size={14} className="spinner" /> Menyiapkan rekomendasi...
+                <Loader2 size={14} className="spinner" /> Sedang menyiapkan jawaban...
               </span>
               <button
                 type="button"
@@ -271,7 +301,16 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
         </div>
       )}
 
-      {error && <p className="ai-error">{error}</p>}
+      {error && (
+        <div className="ai-error">
+          <span>{error}</span>
+          {!busy && messages.some((m) => m.role === 'user') && (
+            <button type="button" className="ai-retry-btn" onClick={retryLastMessage}>
+              Coba lagi
+            </button>
+          )}
+        </div>
+      )}
 
       <form
         className="ai-input-row"
@@ -298,17 +337,22 @@ export function AiAssistantPanel({ embedded = false, onClose }) {
 
 export function AiAssistantWidget() {
   const [open, setOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const { ensureAuthReady } = useAuth();
 
   const handleOpen = () => {
     ensureAuthReady();
-    setOpen((prev) => !prev);
+    setOpen((prev) => {
+      const next = !prev;
+      if (next) setHasOpened(true);
+      return next;
+    });
   };
 
   return (
     <div className="ai-widget-root no-print">
-      {open && (
-        <div className="ai-widget-drawer">
+      {hasOpened && (
+        <div className={`ai-widget-drawer${open ? '' : ' is-hidden'}`} aria-hidden={!open}>
           <AiAssistantPanel onClose={() => setOpen(false)} />
         </div>
       )}

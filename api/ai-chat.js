@@ -3,6 +3,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import {
   retrieveCatalogContext,
+  retrieveFormulaContext,
+  shouldShowRecommendations,
   buildAiSystemInstruction,
   buildFallbackReply,
   isGreetingOrSmallTalk,
@@ -36,6 +38,49 @@ function checkRateLimit(uid) {
   bucket.push(now);
   rateBuckets.set(uid, bucket);
   return true;
+}
+
+const TOTAL_GEMINI_BUDGET_MS = 17000;
+
+function buildGenerationConfig(model, includeThinking = true) {
+  if (/^gemini-4/i.test(model)) {
+    return {
+      temperature: 0.4,
+      maxOutputTokens: 2048,
+      ...(includeThinking ? { thinkingConfig: { thinkingLevel: 'low' } } : {})
+    };
+  }
+  if (/^gemini-3\./i.test(model)) {
+    return {
+      temperature: 0.4,
+      maxOutputTokens: 1200,
+      ...(includeThinking ? { thinkingConfig: { thinkingLevel: 'minimal' } } : {})
+    };
+  }
+  return { temperature: 0.4, maxOutputTokens: 1200 };
+}
+
+function extractVisibleReply(payload) {
+  const parts = payload?.candidates?.[0]?.content?.parts;
+  if (!Array.isArray(parts)) return '';
+  return parts
+    .filter((p) => !p?.thought && typeof p?.text === 'string')
+    .map((p) => p.text)
+    .join('')
+    .trim();
+}
+
+async function fetchGeminiWithTimeout(url, options, timeoutMs) {
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    return await fetch(url, {
+      ...options,
+      ...(controller ? { signal: controller.signal } : {})
+    });
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 export default async function handler(req, res) {
@@ -109,18 +154,21 @@ export default async function handler(req, res) {
   const isGreeting = isGreetingOrSmallTalk(latestUserMsg);
   const catalog = getCatalog();
   const matches = isGreeting ? [] : retrieveCatalogContext(latestUserMsg, catalog, safeContext, 12);
-  const recommendations = isGreeting
-    ? []
-    : matches.slice(0, 5).map(({ id, type, title, path: p, subject, level, count }) => ({
-      id, type, title, path: p, subject, level, count
-    }));
+  const formulaMatches = isGreeting ? [] : retrieveFormulaContext(latestUserMsg, catalog, 6);
+  const showRecs = shouldShowRecommendations(latestUserMsg, matches);
+  const mapRecs = (items) => items.slice(0, 5).map(({ id, type, title, path: p, subject, level, count }) => ({
+    id, type, title, path: p, subject, level, count
+  }));
+  const geminiRecommendations = showRecs ? mapRecs(matches) : [];
+  const fallbackRecommendations = (!isGreeting && (showRecs || !formulaMatches.length)) ? mapRecs(matches) : [];
 
   const geminiKey = process.env.GEMINI_API_KEY;
   if (!geminiKey) {
     res.status(200).json({
-      reply: buildFallbackReply(latestUserMsg, matches, safeContext),
-      recommendations,
-      mode: 'catalog-fallback'
+      reply: buildFallbackReply(latestUserMsg, matches, safeContext, formulaMatches),
+      recommendations: fallbackRecommendations,
+      mode: 'catalog-fallback',
+      fallbackReason: 'missing-key'
     });
     return;
   }
@@ -130,60 +178,89 @@ export default async function handler(req, res) {
   const candidateModels = [...new Set([
     ...(cachedWorkingModel ? [cachedWorkingModel] : []),
     ...preferred,
+    'gemini-4-hydrogen',
     'gemini-3.5-flash-lite',
-    'gemini-3.8-flash',
-    'gemini-3.1-flash-lite',
-    ...(envModel === 'gemini-2.5-flash-lite' ? ['gemini-2.5-flash-lite'] : [])
+    'gemini-3.1-flash-lite'
   ])];
   const systemInstruction = buildAiSystemInstruction({
     catalog,
     matches,
+    formulaMatches,
     userContext: safeContext,
     displayName: safeContext.displayName
   });
 
+  const deadline = Date.now() + TOTAL_GEMINI_BUDGET_MS;
+  let lastFailureReason = 'upstream-error';
+  let abortAll = false;
+
   for (const model of candidateModels) {
-    try {
-      const geminiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': geminiKey
+    if (abortAll) break;
+    const remainingMs = deadline - Date.now();
+    if (remainingMs < 1200) break;
+
+    const perModelCap = model.startsWith('gemini-4') ? 9000 : 5500;
+    const timeoutMs = Math.min(perModelCap, remainingMs);
+
+    for (const includeThinking of [true, false]) {
+      try {
+        const geminiRes = await fetchGeminiWithTimeout(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': geminiKey
+            },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
+              generationConfig: buildGenerationConfig(model, includeThinking)
+            })
           },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemInstruction }] },
-            contents: messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
-            generationConfig: { temperature: 0.4, maxOutputTokens: 650 }
-          })
+          timeoutMs
+        );
+
+        if (!geminiRes.ok) {
+          const errData = await geminiRes.json().catch(() => null);
+          const errMsg = errData?.error?.message || '';
+          console.warn('Gemini API error:', model, geminiRes.status, errMsg);
+          if (cachedWorkingModel === model) cachedWorkingModel = null;
+          if (geminiRes.status === 400 && includeThinking) {
+            continue;
+          }
+          if (geminiRes.status === 401 || geminiRes.status === 403) {
+            lastFailureReason = 'auth-error';
+            abortAll = true;
+          } else if (geminiRes.status === 429) {
+            lastFailureReason = 'rate-limit';
+          } else {
+            lastFailureReason = 'upstream-error';
+          }
+          break;
         }
-      );
 
-      if (!geminiRes.ok) {
-        const errData = await geminiRes.json().catch(() => null);
-        const errMsg = errData?.error?.message || '';
-        console.warn('Gemini API error:', model, geminiRes.status, errMsg);
-        if (cachedWorkingModel === model) cachedWorkingModel = null;
-        if (geminiRes.status === 401 || geminiRes.status === 403) break;
-        continue;
+        const payload = await geminiRes.json();
+        const reply = extractVisibleReply(payload);
+        if (reply) {
+          cachedWorkingModel = model;
+          res.status(200).json({ reply, recommendations: geminiRecommendations, mode: 'gemini', model });
+          return;
+        }
+        break;
+      } catch (err) {
+        const isTimeout = err?.name === 'AbortError' || err?.name === 'TimeoutError';
+        lastFailureReason = isTimeout ? 'timeout' : 'upstream-error';
+        console.warn('Gemini API fetch failed:', model, err?.message || err);
+        break;
       }
-
-      const payload = await geminiRes.json();
-      const reply = payload?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim();
-      if (reply) {
-        cachedWorkingModel = model;
-        res.status(200).json({ reply, recommendations, mode: 'gemini', model });
-        return;
-      }
-    } catch (err) {
-      console.warn('Gemini API fetch failed:', model, err?.message || err);
     }
   }
 
   res.status(200).json({
-    reply: buildFallbackReply(latestUserMsg, matches, safeContext),
-    recommendations,
-    mode: 'catalog-fallback'
+    reply: buildFallbackReply(latestUserMsg, matches, safeContext, formulaMatches),
+    recommendations: fallbackRecommendations,
+    mode: 'catalog-fallback',
+    fallbackReason: lastFailureReason
   });
 }

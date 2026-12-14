@@ -32,13 +32,7 @@ export default {
     'sma12-bab3-kaidah-pencacahan'
   ],
   totalMarks: 300,
-  instructions: `This paper reproduces the three tasks of IOI 2024 Day 1, in the original order: Nile (Question 1), Message (Question 2) and Tree (Question 3). Every official subtask is one part, labelled with its official number, and every part keeps the official points. Nile totals 6+13+17+11+20+15+18 = 100, Message totals 10+90 = 100, and Tree totals 10+13+18+7+11+22+19 = 100, so the paper totals 300 marks.
-
-The official statements contain no solutions. All answers, principles, editorials and rubrics in this paper were written independently for Duta e-dukasi. The subtask points of Message are multiplied by the official factor $X$: $X=1$ when the maximum number of packets is at most 66, and $X=0.95^{Q-66}$ when it is between 67 and 100. The base points printed in the official table are 10 and 90, and those are the marks used here.
-
-Message is interactive. The protocol is explained in words in Question 2: Aisha's procedure may call \`send_packet\` at most 100 times per call, each call sends 31 bits and returns the tainted packet, Aisha sees every tainted packet, and Basma's procedure receives all tainted packets in order and must return the original message. The two procedures run in separate programs, so they may not share variables; the strategy must be public.
-
-No part depends on a figure. The original statement contains only two illustrations: the six-vertex example tree (described vertex by vertex in Question 3) and the table of coefficients for the sample calls (the coefficients are listed in the text). Every numerical answer is an exact integer unless a part says otherwise; integer overflow matters, so costs should be accumulated in 64-bit integers.`,
+  instructions: "Solve all three tasks of IOI 2024 Day 1: Nile (Question 1), Message (Question 2), and Tree (Question 3). Each official subtask appears as one part totaling 300 marks (100 per task); for Message, base subtask points are scaled by $X = 1$ for at most 66 packets and $X = 0.95^{Q-66}$ for $67 \\le Q \\le 100$. In Message, Aisha calls `send_packet` (31 bits, at most 100 calls) without sharing state with Basma. Use 64-bit integers to avoid overflow.",
   source: {
     org: 'IOI (International Olympiad in Informatics)',
     file: 'IOI 2024 Day 1 statements',

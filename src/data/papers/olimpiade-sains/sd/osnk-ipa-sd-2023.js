@@ -28,7 +28,7 @@ export default {
   title: 'OSN-K IPA SD 2023',
   totalMarks: 29,
   instructions:
-    'Kerjakan seluruh 29 soal pilihan ganda teks-lengkap berikut (masing-masing bernilai 1 poin; pada kompetisi asli berlaku skor $+4$ benar, $-1$ salah, $0$ kosong). Dari 60 soal pada naskah sumber, sebanyak 29 soal dimuat dengan nomor label asli dan 31 soal yang bergantung pada gambar atau diagram (nomor 3, 5, 19, 21, 22, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 45, 46, 47, 48, 49, 50, 54, 56, 57, 58, dan 59) dilewati.',
+    "Kerjakan seluruh 29 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 29 poin).",
   source: {
     org: 'OSN-K (Olimpiade Sains Nasional tingkat Kabupaten/Kota)',
     file: 'scraped_raw/osnk-ipa-sd-2023.md',

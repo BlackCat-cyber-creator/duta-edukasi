@@ -29,7 +29,7 @@ export default {
   title: 'SMO Junior — 2012 (First Round)',
   totalMarks: 29,
   instructions:
-    'Attempt all 29 included questions (1 mark each; total 29 marks; no calculators allowed). Throughout this paper, $\\lfloor x \\rfloor$ denotes the greatest integer less than or equal to $x$. From the original 35-question paper (Q1–Q10 Multiple Choice, Q11–Q35 Short Questions), 29 questions are kept (Q1–Q3, Q10, and Q11–Q35) and 6 questions are skipped: Q5 and Q6 depend on missing diagrams, Q4 and Q7 have unreadable/missing MCQ options in the source scan, and Q8 and Q9 have missing or unreadable formulas even with the printed solution. For Q26, the inscribed rectangle configuration from the original figure is stated in words.',
+    "Attempt all 29 problems (1 mark each, total 29 marks; no calculators). Throughout this paper, $\\lfloor x \\rfloor$ denotes the greatest integer less than or equal to $x$.",
   source: {
     org: 'Singapore Mathematical Society — SMO Junior',
     file: 'scraped_raw/smo-junior-2012.md',

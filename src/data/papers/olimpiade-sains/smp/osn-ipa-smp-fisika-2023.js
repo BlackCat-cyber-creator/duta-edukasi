@@ -1,6 +1,7 @@
 /**
  * Paket Soal Terstruktur: Latihan OSN IPA SMP (Fisika) 2023 (30 soal lengkap)
  * Sumber: osn_fis_smp_2023.pdf (30 soal sumber Paket A Fisika; seluruh 5 soal bergambar/grafik pada nomor 1, 2, 16, 21, dan 28 telah dipulihkan).
+ * Catatan arsip: Kerjakan seluruh 30 butir soal Fisika berikut sesuai nomor asli naskah sumber (`osn_fis_smp_2023.pdf`, Paket A Fisika, nomor 1–30). Penilaian: Bagian I (Pilihan Ganda, 10 soal: nomor 1–10), Bagian II (Pilihan 1234, 10 soal: nomor 11–20), dan Bagian III (Sebab-Akibat, 5 soal: nomor 21–25) masing-masing bernilai 1 poin (total 25 poin); Bagian IV (Isian Singkat, 5 soal: nomor 26–30) masing-masing bernilai 2 poin (total 10 poin), sehingga skor maksimum 35 poin.
  */
 const OK = [{ code: 'A1', text: 'Jawaban benar sesuai pembahasan.' }];
 
@@ -29,7 +30,7 @@ export default {
   title: 'Latihan OSN IPA SMP (Fisika) 2023',
   totalMarks: 35,
   instructions:
-    'Kerjakan seluruh 30 butir soal Fisika berikut sesuai nomor asli naskah sumber (`osn_fis_smp_2023.pdf`, Paket A Fisika, nomor 1–30). Penilaian: Bagian I (Pilihan Ganda, 10 soal: nomor 1–10), Bagian II (Pilihan 1234, 10 soal: nomor 11–20), dan Bagian III (Sebab-Akibat, 5 soal: nomor 21–25) masing-masing bernilai 1 poin (total 25 poin); Bagian IV (Isian Singkat, 5 soal: nomor 26–30) masing-masing bernilai 2 poin (total 10 poin), sehingga skor maksimum 35 poin.',
+    "Kerjakan seluruh 30 butir soal Fisika berikut: Bagian I (10 pilihan ganda @ 1 poin), Bagian II (10 pilihan 1234 @ 1 poin), Bagian III (5 sebab-akibat @ 1 poin), dan Bagian IV (5 isian singkat @ 2 poin; total 35 poin).",
   source: {
     org: 'OSN-K',
     file: 'osn_fis_smp_2023.pdf',

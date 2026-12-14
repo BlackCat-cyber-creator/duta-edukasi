@@ -33,7 +33,7 @@ export default {
   title: 'OSN-P IPA SMP 2024',
   totalMarks: 32,
   instructions:
-    'Kerjakan seluruh 32 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 32 poin). Paket ini memuat 32 butir soal teks lengkap dari total 50 butir pada naskah sumber OSN-P IPA SMP 2024; sebanyak 18 butir dilewati, terdiri atas 10 butir yang bergantung pada gambar atau grafik (nomor sumber: 1, 7, 12, 13, 14, 16, 25, 27, 36, dan 41), 1 butir duplikat (nomor sumber: 47), serta 7 butir dengan ketidaksesuaian opsi kunci atau redaksi pada naskah sumber (nomor sumber: 15, 18, 19, 28, 30, 35, dan 44). Butir yang disertakan berasal dari nomor sumber 2, 3, 4, 5, 6, 8, 9, 10, 11, 17, 20, 21, 22, 23, 24, 26, 29, 31, 32, 33, 34, 37, 38, 39, 40, 42, 43, 45, 46, 48, 49, dan 50.',
+    "Kerjakan seluruh 32 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 32 poin).",
   source: {
     org: 'OSN-P (Olimpiade Sains Nasional tingkat Provinsi)',
     file: 'scraped_raw/osnp-ipa-smp-2024.md',

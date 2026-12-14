@@ -2,6 +2,7 @@
  * Paket Soal Terstruktur: HKIMO Secondary 2 Preparation, Practice 1-5
  * Sumber: HKIMO Secondary 2 preparation material (hkimo_sec2_prep.pdf), Practice 1 to 5.
  * Bahasa dipertahankan sesuai naskah sumber untuk tiap butir soal.
+ * Catatan arsip: Work through the five practice sets (Logical Thinking, Algebra, Number Theory, Geometry, Combinatorics in each; 6 items per section, 150 items total). Every item is worth 1 mark and has a single final answer. Clarifying notes are added where the source printout omitted a standard assumption or contained a typographical slip. One item is kept in Indonesian as in the source.
  */
 export default {
   id: 'hkimo-sec2-prep',
@@ -18,7 +19,7 @@ export default {
   title: 'HKIMO Secondary 2 Preparation: Practice 1 to 5',
   totalMarks: 150,
   instructions:
-    'Work through the five practice sets (Logical Thinking, Algebra, Number Theory, Geometry, Combinatorics in each; 6 items per section, 150 items total). Every item is worth 1 mark and has a single final answer. Clarifying notes are added where the source printout omitted a standard assumption or contained a typographical slip. One item is kept in Indonesian as in the source.',
+    "Work through all five practice sets covering Logical Thinking, Algebra, Number Theory, Geometry, and Combinatorics (150 items total, 1 mark each). Write a single final answer for each item.",
   source: {
     org: 'HKIMO',
     file: 'hkimo_sec2_prep.pdf',

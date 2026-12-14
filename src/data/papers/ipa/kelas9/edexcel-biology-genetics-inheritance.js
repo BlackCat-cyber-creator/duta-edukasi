@@ -19,7 +19,7 @@ export default {
   title: 'Biology Grade 9 – Genetics & Inheritance (IGCSE Practice)',
   totalMarks: 92,
   instructions:
-    'Answer all 28 questions: Section A (Short Answer Questions 1–10, 2 marks each) and Section B (Essay & Structured Questions 1–17 and 20, 4 marks each). Show complete genetic working, Punnett squares, gamete separation, and clear biological reasoning where required. Note: Section B Essays 18 and 19 are omitted because they depend on Figure 5.1 (Pedigree Charts: Family Tree I & Family Tree II), whose visual pedigree diagrams are missing from the extracted source.',
+    "Answer all 28 questions: Section A (Short Answer Questions 1–10, 2 marks each) and Section B (18 Structured Essay Questions, 4 marks each; total 92 marks). Show complete genetic working, Punnett squares, and clear biological reasoning.",
   source: {
     org: 'Duta e-dukasi',
     file: 'edexcel_bio_genetics.pdf',

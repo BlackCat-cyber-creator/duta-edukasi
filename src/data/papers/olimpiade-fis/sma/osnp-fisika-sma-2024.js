@@ -24,7 +24,7 @@ export default {
   title: 'OSN-P Fisika SMA 2024',
   totalMarks: 75,
   instructions:
-    'Paket ini memuat 6 dari 7 nomor soal uraian asli OSN-P Fisika SMA 2024 (total 17 sub-soal yang disertakan: nomor 1(a–b), 2(b), 3(a–c), 4(a, b(i), c, d, e), 5(a–d), dan 7(a–b); total 75 poin). Soal nomor 6 seluruhnya (6(a–d)), sub-soal 2(a), dan sub-soal 4(b)(ii) dilewati karena memerlukan gambar atau diagram yang tidak tersedia pada arsip. Kerjakan setiap soal dengan penurunan matematis dan fisis yang lengkap serta satuan SI yang tepat.',
+    "Kerjakan seluruh 6 soal uraian berikut (17 sub-soal, total 75 poin) dengan penurunan matematis dan fisis yang lengkap serta satuan SI yang tepat.",
   source: {
     org: 'OSN-P (Olimpiade Sains Nasional tingkat Provinsi)',
     file: 'scraped_raw/osnp-fisika-sma-2024.md',

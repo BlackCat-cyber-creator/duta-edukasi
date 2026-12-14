@@ -28,7 +28,7 @@ export default {
   title: 'KSM-K Matematika Terintegrasi MA 2018',
   totalMarks: 18,
   instructions:
-    'Kerjakan seluruh 18 soal pilihan ganda berikut (masing-masing bernilai 1 poin; total 18 poin). Dari 25 soal pada arsip mentah KSM-K Matematika Terintegrasi MA 2018, sebanyak 18 soal disertakan dengan verifikasi penuh dan 7 soal dilewati: No. 16 (membutuhkan grafik turunan yang hilang), No. 3, 9, dan 25 (redaksi arsip memiliki galat ketik/matematis sehingga jawaban eksak tidak ada pada opsi), serta No. 14, 17, dan 21 (data kontekstual pada arsip tidak konsisten/kurang terdefinisi).',
+    "Kerjakan seluruh 18 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 18 poin).",
   source: {
     org: 'Kementerian Agama RI — Kompetisi Sains Madrasah (KSM)',
     file: 'scraped_raw/ksm-matematika-2018.md',

@@ -27,7 +27,7 @@ export default {
   title: 'AMC 8 — 2023',
   totalMarks: 15,
   instructions:
-    'Attempt all 15 included multiple-choice questions (1 mark each, total 15 marks; no calculators). From the original 25-problem AMC 8 (2023) paper, 15 self-contained problems are included (Q1, Q3, Q5, Q7, Q10, Q11, Q13, Q14, Q15, Q18, Q19, Q20, Q21, Q22, and Q25) and 10 problems that require missing diagrams, grids, graphs, or visual figures are skipped (Q2, Q4, Q6, Q8, Q9, Q12, Q16, Q17, Q23, and Q24).',
+    "Attempt all 15 multiple-choice questions (1 mark each, total 15 marks; no calculators). Choose the single best answer from A, B, C, D, or E.",
   source: {
     org: 'MAA (Mathematical Association of America) — AMC 8',
     file: 'scraped_raw/amc-8-2023.md',

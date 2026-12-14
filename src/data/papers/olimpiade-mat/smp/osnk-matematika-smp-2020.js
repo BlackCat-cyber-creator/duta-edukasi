@@ -31,7 +31,7 @@ export default {
   title: 'OSN-K Matematika SMP 2020',
   totalMarks: 24,
   instructions:
-    'Naskah asli KSN-K / OSN-K Matematika SMP 2020 terdiri atas 25 soal pilihan ganda. Dari 25 soal tersebut, 24 soal dimuat pada paket ini (nomor asli 1-6 dan 8-25, dinomori ulang 1-24) dan 1 soal dilewati (nomor asli 7) karena mutlak membutuhkan gambar asli yang tidak tersedia pada arsip sumber. Setiap jawaban benar bernilai 1 poin (total 24 poin).',
+    "Kerjakan seluruh 24 soal pilihan ganda berikut. Setiap jawaban benar bernilai 1 poin (total 24 poin).",
   source: {
     org: 'OSN-K / KSN-K Matematika SMP',
     file: 'scraped_raw/osnk-matematika-smp-2020.md',

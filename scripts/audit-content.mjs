@@ -61,6 +61,7 @@ const CATEGORY_ORDER = [
   'paper-mcq-unparsed',
   'paper-figure',
   'paper-source',
+  'paper-instructions',
   'paper-competition',
   'paper-facets',
   'manifest-sync',
@@ -82,6 +83,8 @@ const VALID_DIFFICULTIES = new Set(DIFFICULTY_BANDS.map((band) => band.id));
 const VALID_LANGUAGES = new Set(LANGUAGES.map((language) => language.id));
 const VALID_LEVELS = new Set(['SD', 'SMP', 'SMA']);
 const VALID_TAGS = new Set(Object.values(TOPIC_TAGS).flatMap((tags) => tags.map((tag) => tag.id)));
+const INTERNAL_NOTE_LEAK_RE =
+  /dilewati|\bskip(?:s|ped)?\b|omitted|dropped|excluded|gambar hilang|tidak tersedia pada arsip|arsip pdf|arsip mentah|arsip sumber|naskah sumber|naskah asli .{0,80}terdiri atas|teks rumus rusak|kontradiktif|tanpa kunci bawaan|terverifikasi|scraped|written independently|figure-dependent|marking points printed|notasi pangkat terdatarkan|\bocr\b|transkrip|dinomori ulang|missing diagram|missing grid|missing figure|from the \d+-problem|from the original|out of \d+ in the source|source sheet|source paper|source worksheet|pdf extraction|original cover header|dipulihkan bersama|curated svg|rekonstruksi|1 duplikat|item arsip|text-complete|teks-lengkap|teks lengkap|self-contained problems|soal mandiri disertakan/i;
 
 const COMPETITION_BY_ALIAS = new Map();
 for (const family of COMPETITION_FAMILIES) {
@@ -462,6 +465,15 @@ function runPaperChecks() {
       if (typeof value !== 'string' || !value.trim()) {
         addFinding('ERROR', 'paper-source', `${id}: source.${field} kosong`);
       }
+    }
+
+    const instrLeakMatch = String(paper?.instructions ?? '').match(INTERNAL_NOTE_LEAK_RE);
+    if (instrLeakMatch) {
+      addFinding(
+        'ERROR',
+        'paper-instructions',
+        `${id}: instructions memuat catatan internal/ingesti ("${instrLeakMatch[0]}")`
+      );
     }
 
     for (const question of questions) {

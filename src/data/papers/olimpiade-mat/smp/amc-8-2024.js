@@ -30,7 +30,7 @@ export default {
   title: 'AMC 8 — 2024',
   totalMarks: 23,
   instructions:
-    'The original AMC 8 (2024) paper consists of 25 multiple-choice questions (1 point each). This set includes 23 self-contained questions using their original numbering (Questions 1-5, 7-13, and 15-25, with Q3 restored alongside Q11, Q18, and Q20 illustrated by vector SVG diagrams) and skips 2 questions (Questions 6 and 14) whose source diagrams are not uniquely specified in text. No calculators are allowed.',
+    "Attempt all 23 multiple-choice questions (1 mark each, total 23 marks; no calculators). Choose the single best answer from A, B, C, D, or E.",
   source: {
     org: 'MAA (Mathematical Association of America) — AMC 8',
     file: 'scraped_raw/amc-8-2024.md',

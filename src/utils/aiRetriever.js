@@ -110,7 +110,21 @@ const SYNONYM_MAP = {
   forces: 'gaya',
   energy: 'energi',
   pressure: 'tekanan',
-  temperature: 'suhu'
+  temperature: 'suhu',
+  phytagoras: 'pythagoras',
+  pitagoras: 'pythagoras',
+  pytagoras: 'pythagoras',
+  demand: 'permintaan',
+  supply: 'penawaran',
+  elasticity: 'elastisitas',
+  monopoly: 'monopoli',
+  welfare: 'kesejahteraan',
+  profit: 'laba',
+  marginal: 'marjinal',
+  kinetic: 'kinetik',
+  potential: 'potensial',
+  velocity: 'kecepatan',
+  acceleration: 'percepatan'
 };
 
 const STOPWORDS = new Set([
@@ -194,7 +208,10 @@ export function sanitizeUserContext(userContext = {}, displayName = '') {
       .slice(0, 8)
       .map((competition) => sanitizePromptValue(competition, 40))
       .filter(Boolean),
-    currentPath: sanitizePromptValue(ctx.currentPath, 120)
+    currentPath: sanitizePromptValue(ctx.currentPath, 120),
+    pageTitle: sanitizePromptValue(ctx.pageTitle, 140),
+    pageTopic: sanitizePromptValue(ctx.pageTopic, 240),
+    pageExcerpt: sanitizePromptValue(ctx.pageExcerpt, 800)
   };
 }
 
@@ -328,7 +345,7 @@ function isOneEditAway(a, b) {
  * Skor satu token pada satu field. Prefix/fuzzy memakai IDF kata katalog yang
  * benar-benar cocok, bukan IDF token typo (yang df-nya 0).
  */
-function matchFieldScore(words, token, index) {
+function matchFieldScore(words, token, index, allowFuzzy = true) {
   if (words.has(token)) return idfFor(index, token);
 
   if (token.length >= 4) {
@@ -341,7 +358,7 @@ function matchFieldScore(words, token, index) {
     if (bestPrefix > 0) return bestPrefix * 0.65;
   }
 
-  if (token.length >= 5) {
+  if (allowFuzzy && token.length >= 6) {
     let bestFuzzy = 0;
     for (const word of words) {
       if (Math.abs(word.length - token.length) <= 1 && isOneEditAway(token, word)) {
@@ -413,7 +430,8 @@ export function retrieveCatalogContext(query, catalog, userContext = {}, limit =
 
       for (const token of tokens) {
         for (const [field, weight] of FIELD_WEIGHTS) {
-          const fieldScore = matchFieldScore(doc.fields[field], token, index);
+          const allowFuzzy = field !== 'keywords' && field !== 'meta';
+          const fieldScore = matchFieldScore(doc.fields[field], token, index, allowFuzzy);
           if (fieldScore > 0) score += fieldScore * weight;
         }
       }
@@ -460,7 +478,102 @@ export function retrieveCatalogContext(query, catalog, userContext = {}, limit =
   return [];
 }
 
-export function buildAiSystemInstruction({ catalog, matches = [], userContext = {}, displayName = '' }) {
+const EXPLICIT_NAVIGATION_RE =
+  /\b(paket|soal|latihan|rekomendasi|saran|jalur|rencana|carikan|cari|dimana|di\s+mana|halaman|tautan|link|kumpulan|daftar|osn|amc|aime|sasmo|smo|hkimo|timo|simoc|ikmc|ksm|kmnr|ipho|icho|ioaa|ioi|ieo|tka|utbk|snbt|english|cambridge|igcse)\b/i;
+
+const PURE_CONCEPT_OR_FORMULA_RE =
+  /\b(apa\s+itu|tu\s+apa|itu\s+apa|artinya|pengertian|definisi|jelaskan|kenapa|mengapa|bagaimana\s+cara|gimana|rumus|formula|what\s+is|explain|how\s+to|why\s+does|turunkan|buktikan)\b/i;
+
+/**
+ * Tentukan apakah balasan perlu menyertakan chip rekomendasi tautan portal.
+ * Pertanyaan konsep/rumus murni ("Inverse demand tu apa", "rumus energi kinetik")
+ * dijawab langsung tanpa memaksa daftar rekomendasi di bawah jawaban.
+ */
+export function shouldShowRecommendations(query, matches = []) {
+  if (!Array.isArray(matches) || matches.length === 0 || isGreetingOrSmallTalk(query)) {
+    return false;
+  }
+  const clean = String(query || '').trim();
+  if (PURE_CONCEPT_OR_FORMULA_RE.test(clean) && !EXPLICIT_NAVIGATION_RE.test(clean)) {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Cari rumus kunci individual (`catalog.formulas`) yang cocok dengan pertanyaan pelajar
+ * agar AI dapat menampilkan rumus persis tanpa mengarahkan ke tautan umum saja.
+ */
+export function retrieveFormulaContext(query, catalog, limit = 6) {
+  const formulas = Array.isArray(catalog?.formulas) ? catalog.formulas : [];
+  if (!formulas.length || isGreetingOrSmallTalk(query)) return [];
+
+  const allTokens = tokenizeQuery(query);
+  const specificTokens = allTokens.filter((token) => token !== 'rumus');
+  if (!specificTokens.length) return [];
+
+  const maxResults = Math.max(1, Math.min(20, Number(limit) || 6));
+  const scored = [];
+  const phrase = specificTokens.join(' ');
+
+  for (const entry of formulas) {
+    if (!entry?.label || !entry?.formula || !entry?.path) continue;
+    const labelNorm = normalizeText(entry.label);
+    const chapterNorm = normalizeText(entry.chapterTitle || '');
+    const subjectNorm = normalizeText(entry.subject || '');
+    const labelTokens = new Set(labelNorm.split(' ').filter(Boolean).map(canonicalToken));
+    const chapterTokens = new Set(chapterNorm.split(' ').filter(Boolean).map(canonicalToken));
+    const subjectTokens = new Set(subjectNorm.split(' ').filter(Boolean).map(canonicalToken));
+
+    let score = 0;
+    let matchedTokens = 0;
+
+    for (const token of specificTokens) {
+      let tokenHit = false;
+      if (labelTokens.has(token)) {
+        score += 8;
+        tokenHit = true;
+      } else if (token.length >= 4 && [...labelTokens].some((w) => w.startsWith(token) || (token.length >= 6 && isOneEditAway(token, w)))) {
+        score += 5;
+        tokenHit = true;
+      }
+
+      if (chapterTokens.has(token)) {
+        score += 3;
+        tokenHit = true;
+      } else if (token.length >= 4 && [...chapterTokens].some((w) => w.startsWith(token))) {
+        score += 1.5;
+        tokenHit = true;
+      }
+
+      if (subjectTokens.has(token)) {
+        score += 1.5;
+        tokenHit = true;
+      }
+
+      if (tokenHit) matchedTokens += 1;
+    }
+
+    if (matchedTokens === 0) continue;
+    if (specificTokens.length >= 2) {
+      if (` ${labelNorm} `.includes(` ${phrase} `)) score += 10;
+      else if (` ${chapterNorm} `.includes(` ${phrase} `)) score += 4;
+    }
+    score += matchedTokens * 2;
+    scored.push({ entry, score });
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, maxResults).map((s) => s.entry);
+}
+
+export function buildAiSystemInstruction({
+  catalog,
+  matches = [],
+  formulaMatches = [],
+  userContext = {},
+  displayName = ''
+}) {
   const stats = catalog?.stats || {};
   const safeContext = sanitizeUserContext(userContext, displayName || userContext?.displayName || '');
   const catalogLines = matches.length
@@ -473,23 +586,44 @@ export function buildAiSystemInstruction({ catalog, matches = [], userContext = 
     }).join('\n')
     : '(tidak ada katalog spesifik untuk pesan ini)';
 
+  const formulaLines = Array.isArray(formulaMatches) && formulaMatches.length
+    ? formulaMatches.map((f) =>
+      `- ${f.label}: $${f.formula}$ (${f.subject} ${f.level || ''} · [${f.chapterTitle}](${f.path}))`
+    ).join('\n')
+    : '';
+
+  const pageContextBlock = [];
+  if (safeContext.pageTitle || safeContext.pageTopic || safeContext.pageExcerpt) {
+    pageContextBlock.push('');
+    pageContextBlock.push('HALAMAN AKTIF PELAJAR:');
+    if (safeContext.pageTitle) pageContextBlock.push(`- Judul: ${safeContext.pageTitle}`);
+    if (safeContext.pageTopic) pageContextBlock.push(`- Topik: ${safeContext.pageTopic}`);
+    if (safeContext.pageExcerpt) pageContextBlock.push(`- Cuplikan konten/soal di layar: ${safeContext.pageExcerpt}`);
+  }
+
+  const formulaBlock = formulaLines
+    ? ['', 'RUMUS RELEVAN DI PORTAL:', formulaLines]
+    : [];
+
   return [
     'Kamu adalah Asisten Belajar & Tutor AI Duta e-dukasi (Matematika, IPA, Fisika, Kimia, Biologi, Informatika, Astronomi, Kebumian, Ekonomi Kelas 4–12, TKA, UTBK, serta Olimpiade OSN/AMC/AIME/SASMO/SMO/HKIMO/TIMO/SIMOC/IKMC/IPhO/IChO/IOAA/IOI/IEO).',
-    `Statistik portal Duta e-dukasi saat ini: ${stats.totalPapers || 100} Paket Soal terstruktur, ${stats.totalSchoolChapters || 70} bab kurikulum sekolah, dan ${stats.totalAmcChapters || 10} modul AMC.`,
+    `Statistik portal Duta e-dukasi saat ini: ${stats.totalPapers || 100} Paket Soal terstruktur, ${stats.totalSchoolChapters || 70} bab kurikulum sekolah, ${stats.totalAmcChapters || 10} modul AMC, dan ${stats.totalFormulas || 600}+ rumus kunci.`,
     `Konteks pelajar: nama="${safeContext.displayName}", jenjang="${safeContext.targetLevel || 'belum diisi'}", target="${safeContext.targetCompetitions.join(', ') || 'umum'}", halamanSaatIni="${safeContext.currentPath || '/'}".`,
     'Aturan:',
     '1. Jawab ringkas, ramah pelajar, dan akurat dalam Bahasa Indonesia (atau Bahasa Inggris jika pengguna bertanya dalam Bahasa Inggris).',
     '2. Untuk sapaan atau obrolan ringan ("Hi", "Halo", "Terima kasih"), balas ramah dan singkat tanpa memaksa daftar rekomendasi atau tautan.',
-    '3. Untuk pertanyaan konsep atau rumus umum, jelaskan ringkas dan jelas dengan notasi LaTeX $...$. Namun untuk soal latihan, PR, atau soal olimpiade tertentu, JANGAN langsung memberi jawaban akhir atau solusi penuh di balasan pertama: identifikasi konsep intinya, beri 1–2 petunjuk bertahap (Socratic), dan ajukan pertanyaan cek singkat agar pelajar mencoba sendiri lebih dulu. Berikan pembahasan lengkap hanya jika pelajar mengirim hasil cobaannya atau secara eksplisit meminta pembahasan/verifikasi penuh.',
-    '4. Jika merekomendasikan materi atau paket soal di Duta e-dukasi, HANYA gunakan URL/path yang ada dalam daftar KATALOG RELEVAN di bawah dengan format Markdown [Judul](path). JANGAN mengarang URL atau paket yang tidak ada di daftar.',
+    '3. Untuk pertanyaan konsep atau rumus umum, JELASKAN KONSEP DAN TULISKAN RUMUSNYA SECARA LANGSUNG dengan notasi LaTeX $...$ (JANGAN hanya melempar ke tautan `/rumus` atau merekomendasikan halaman). Jika ada `HALAMAN AKTIF PELAJAR`, kaitkan penjelasanmu dengan konten/soal yang sedang dibuka. Namun untuk soal latihan, PR, atau soal olimpiade tertentu, JANGAN langsung memberi jawaban akhir atau solusi penuh di balasan pertama: identifikasi konsep intinya, beri 1–2 petunjuk bertahap (Socratic), dan ajukan pertanyaan cek singkat agar pelajar mencoba sendiri lebih dulu. Berikan pembahasan lengkap hanya jika pelajar mengirim hasil cobaannya atau secara eksplisit meminta pembahasan/verifikasi penuh.',
+    '4. Jika merekomendasikan materi atau paket soal di Duta e-dukasi, HANYA gunakan URL/path yang ada dalam daftar KATALOG RELEVAN atau RUMUS RELEVAN di bawah dengan format Markdown [Judul](path). JANGAN mengarang URL atau memaksa tautan pada pertanyaan konsep/rumus murni kecuali diminta.',
     '5. Jika pelajar meminta rencana belajar atau latihan berikutnya, susun urutan 2–4 tautan dari mudah ke menantang.',
+    ...pageContextBlock,
+    ...formulaBlock,
     '',
     'KATALOG RELEVAN:',
     catalogLines
   ].join('\n');
 }
 
-export function buildFallbackReply(query, matches = [], userContext = {}) {
+export function buildFallbackReply(query, matches = [], userContext = {}, formulaMatches = []) {
   const safeLevel = sanitizePromptValue(userContext?.targetLevel, 20);
   const levelNote = safeLevel ? ` untuk jenjang **${safeLevel}**` : '';
   if (isGreetingOrSmallTalk(query)) {
@@ -497,6 +631,19 @@ export function buildFallbackReply(query, matches = [], userContext = {}) {
       return 'Sama-sama! Kalau ada materi, rumus, atau paket soal yang ingin dicari, langsung tanyakan saja ya.';
     }
     return 'Halo! Saya Asisten Belajar **Duta e-dukasi**. Kamu bisa tanya materi pelajaran (Matematika, IPA, Fisika, Kimia, Biologi), rumus, atau cari latihan soal OSN, AMC, SASMO, dan TKA. Mau belajar topik apa hari ini?';
+  }
+  const asksFormula = /\b(rumus|formula)\b/i.test(String(query || ''));
+  if (Array.isArray(formulaMatches) && formulaMatches.length > 0 && (asksFormula || !matches.length)) {
+    const fLines = formulaMatches.slice(0, 5).map((f) =>
+      `- **${f.label}:** $${f.formula}$ — [${f.chapterTitle}](${f.path})`
+    );
+    return [
+      'Berikut rumus relevan dari bank materi Duta e-dukasi:',
+      '',
+      ...fLines,
+      '',
+      '_Catatan: layanan percakapan Gemini sedang tidak tersedia, sehingga ditampilkan rumus dari katalog lokal._'
+    ].join('\n');
   }
   if (!matches.length) {
     return 'Saya belum menemukan paket spesifik untuk topik tersebut di katalog cepat. Kamu bisa langsung menjelajahi [Materi per Kelas](/), [Pusat Olimpiade](/olimpiade), [Paket Soal](/paket-soal), atau [Kumpulan Rumus](/rumus) — atau coba tulis topik lebih spesifik (mis. "OSN Fisika", "Termokimia", atau "AMC 8").';

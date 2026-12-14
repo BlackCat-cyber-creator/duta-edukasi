@@ -30,7 +30,7 @@ export default {
   title: 'AMC 12B — 2024',
   totalMarks: 23,
   instructions:
-    'This set contains 23 multiple-choice problems from the 25-problem 2024 AMC 12B paper (included: Q1-Q6, Q8-Q18, Q20-Q25; skipped: 2 problems requiring missing diagrams, namely Q7 and Q19). Original problem numbers are preserved. In the official AMC 12 contest, a correct answer scores 6 points, an unanswered problem scores 1.5 points, and an incorrect answer scores 0 points; in this practice set, each included problem is worth 1 point (23 points total). Calculators are not allowed.',
+    "Attempt all 23 multiple-choice questions (1 point each, total 23 points; no calculators). Choose the single best answer from A, B, C, D, or E for each problem.",
   source: {
     org: 'MAA (Mathematical Association of America) — AMC 12B',
     file: 'scraped_raw/amc-12b-2024.md',
