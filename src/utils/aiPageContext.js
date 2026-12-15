@@ -30,13 +30,14 @@ export function getActiveAiPageContext(currentPath = '') {
   let pageExcerpt = '';
   if (activePageContext.getExcerpt) {
     try {
-      pageExcerpt = String(activePageContext.getExcerpt() || '').replace(/\s+/g, ' ').trim().slice(0, 780);
+      pageExcerpt = String(activePageContext.getExcerpt() || '').replace(/\s+/g, ' ').trim().slice(0, 1100);
     } catch {
       pageExcerpt = '';
     }
   }
   return {
     ...(activePageContext.title ? { pageTitle: activePageContext.title } : {}),
+    ...(activePageContext.subject ? { pageSubject: activePageContext.subject } : {}),
     ...(activePageContext.topic ? { pageTopic: activePageContext.topic } : {}),
     ...(pageExcerpt ? { pageExcerpt } : {})
   };

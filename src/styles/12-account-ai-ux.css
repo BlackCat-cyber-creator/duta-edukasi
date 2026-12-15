@@ -616,6 +616,11 @@
 .ai-msg-line:last-child {
   margin-bottom: 0;
 }
+.ai-msg-heading {
+  margin-top: 0.35rem;
+  font-size: 0.86rem;
+  color: var(--brand-navy);
+}
 .ai-msg-bullet {
   display: flex;
   gap: 0.4rem;

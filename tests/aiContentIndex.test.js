@@ -2,7 +2,13 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import { retrieveContentContext } from '../src/utils/aiContentRetriever.js';
-import { buildAiSystemInstruction, buildFallbackReply } from '../api/_retriever.js';
+import {
+  buildAiSystemInstruction,
+  buildFallbackReply,
+  detectReplyLanguage,
+  retrieveCatalogContext,
+  shouldShowRecommendations
+} from '../api/_retriever.js';
 import aiChatHandler from '../api/ai-chat.js';
 
 const CONTENT_INDEX_PATH = path.resolve(__dirname, '../api/_content-index.json');
@@ -214,6 +220,72 @@ describe('Server /api/ai-chat memakai retriever materi', () => {
     expect(instruction).toContain('MATERI RUJUKAN DARI PORTAL');
     expect(instruction).toMatch(/\/fisika\/kelas-11\/bab1-dinamika|\/ipa\/kelas-7\/bab4-gerak-dan-gaya/);
     expect(instruction).not.toMatch(/\*\*(Jawaban|Answer|Rubrik):\*\*/);
+  });
+});
+
+describe('Bahasa balasan & relevansi rekomendasi', () => {
+  it('mendeteksi bahasa Inggris vs Indonesia', () => {
+    expect(detectReplyLanguage('What is the answer to question 1(a)?')).toBe('en');
+    expect(detectReplyLanguage('Explain the difference between speed and velocity')).toBe('en');
+    expect(detectReplyLanguage('Jelaskan hukum Newton')).toBe('id');
+    expect(detectReplyLanguage('Aku coba 32,5 + 15 = 47,5. Betul?')).toBe('id');
+  });
+
+  it('system instruction memaksa seluruh balasan dalam Bahasa Inggris', () => {
+    const instruction = buildAiSystemInstruction({
+      catalog,
+      matches: [],
+      userMessage: 'What is the answer to question 1(a)?'
+    });
+    expect(instruction).toContain('Bahasa balasan: English');
+    expect(instruction).toContain('WAJIB dalam Bahasa Inggris');
+  });
+
+  it('follow-up angka tanpa kata akademik tidak memunculkan chip', () => {
+    const query = 'Aku coba 32,5 + 15 = 47,5. Betul?';
+    const matches = retrieveCatalogContext(query, catalog, {}, 5);
+    expect(shouldShowRecommendations(query, matches)).toBe(false);
+  });
+
+  it('kueri berisi angka saja tidak menghasilkan rekomendasi', () => {
+    expect(retrieveCatalogContext('15 47 5', catalog, {}, 5)).toEqual([]);
+  });
+
+  it('handler membatasi chip rekomendasi ke mapel halaman', async () => {
+    vi.stubEnv('FIREBASE_WEB_API_KEY', 'test-key');
+    vi.stubEnv('GEMINI_API_KEY', 'gemini-key');
+
+    globalThis.fetch = vi.fn(async (url) => {
+      const target = String(url);
+      if (target.includes('identitytoolkit')) {
+        return jsonResponse({ users: [{ localId: 'uid-chip' }] });
+      }
+      if (target.includes('generativelanguage')) {
+        return jsonResponse({ candidates: [{ content: { parts: [{ text: 'Baik.' }] } }] });
+      }
+      throw new Error(`Unexpected fetch: ${target}`);
+    });
+
+    const res = createMockRes();
+    await aiChatHandler(
+      {
+        method: 'POST',
+        headers: { authorization: 'Bearer token' },
+        body: {
+          messages: [{ role: 'user', text: 'Di halaman ini jelaskan resultan gaya' }],
+          userContext: {
+            currentPath: '/paket-soal/fisika/kinematika-1-lanjutan',
+            pageSubject: 'fisika'
+          }
+        }
+      },
+      res
+    );
+
+    expect(res.statusCode).toBe(200);
+    const recs = res.body.recommendations || [];
+    expect(recs.length).toBeGreaterThan(0);
+    expect(recs.every((rec) => /fisika/i.test(String(rec.subject)))).toBe(true);
   });
 });
 

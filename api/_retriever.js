@@ -9,6 +9,7 @@ export {
   buildAiSystemInstruction,
   buildFallbackReply,
   isGreetingOrSmallTalk,
+  detectReplyLanguage,
   sanitizePromptValue,
   sanitizeUserContext
 } from '../src/utils/aiRetriever.js';

@@ -7,7 +7,7 @@ import { getActiveAiPageContext } from '../utils/aiPageContext';
 import { MathText } from './MathRenderer';
 
 function renderInlineMarkdown(text, onNavigate) {
-  const parts = String(text || '').split(/(\[[^\]]+\]\(\/[^)\s]+\)|\*\*[^*]+\*\*)/g);
+  const parts = String(text || '').split(/(\[[^\]]+\]\(\/[^)\s]+\)|\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
   return parts.map((part, idx) => {
     const linkMatch = part.match(/^\[([^\]]+)\]\((\/[^)\s]+)\)$/);
     if (linkMatch) {
@@ -21,6 +21,10 @@ function renderInlineMarkdown(text, onNavigate) {
     if (boldMatch) {
       return <strong key={idx}><MathText text={boldMatch[1]} /></strong>;
     }
+    const italicMatch = part.match(/^\*([^*\n]+)\*$/);
+    if (italicMatch) {
+      return <em key={idx}><MathText text={italicMatch[1]} /></em>;
+    }
     return <MathText key={idx} text={part} />;
   });
 }
@@ -32,6 +36,14 @@ function FormattedAiMessage({ text, onNavigate }) {
       {lines.map((line, i) => {
         const trimmed = line.trim();
         if (!trimmed) return <div key={i} style={{ height: '0.35rem' }} />;
+        const headingMatch = trimmed.match(/^#{1,6}\s+(.*)$/);
+        if (headingMatch) {
+          return (
+            <p key={i} className="ai-msg-line ai-msg-heading">
+              <strong>{renderInlineMarkdown(headingMatch[1], onNavigate)}</strong>
+            </p>
+          );
+        }
         if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
           return (
             <div key={i} className="ai-msg-bullet">

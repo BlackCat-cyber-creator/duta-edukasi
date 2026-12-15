@@ -228,7 +228,8 @@ function buildPaperChunks() {
         .map((pt) => `(${pt.label}) ${cleanText(pt.prompt || '')}`)
         .filter((line) => line.length > 4)
         .join(' ');
-      const text = [q.stem, partPrompts].filter(Boolean).join(' ');
+      // Batasi stem agar prompt bagian (a–f) tidak pernah terpotong oleh cap 1.400 karakter.
+      const text = [capText(q.stem, 700), partPrompts].filter(Boolean).join(' ');
       if (!text) continue;
       pushChunk({
         ...base,

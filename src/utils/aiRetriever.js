@@ -178,6 +178,22 @@ export function isGreetingOrSmallTalk(text) {
   return PURE_GREETING_RE.test(clean);
 }
 
+const ENGLISH_HINT_RE = /\b(the|what|why|how|which|where|who|explain|answer|question|please|give|show|find|help|solve|calculate|difference|between|is|are|was|were|does|do|can|could|would|should|my|your|this|that|with|from|about|just|value|step|steps)\b/gi;
+const INDONESIAN_HINT_RE = /\b(apa|apakah|itu|jelaskan|bagaimana|gimana|kenapa|mengapa|tolong|soal|jawaban|carikan|bantu|saya|aku|kamu|yang|dan|atau|dengan|untuk|dari|ini|tersebut|hitung|tentukan|berikan|betul|benar|maksudnya)\b/gi;
+
+/**
+ * Tebak bahasa balasan dari pesan terakhir pelajar.
+ * Dipakai agar paket soal berbahasa Inggris dijawab dalam Bahasa Inggris,
+ * tanpa mengubah bahasa default portal (Indonesia).
+ */
+export function detectReplyLanguage(text) {
+  const clean = String(text || '');
+  if (!clean.trim()) return 'id';
+  const englishHits = (clean.match(ENGLISH_HINT_RE) || []).length;
+  const indonesianHits = (clean.match(INDONESIAN_HINT_RE) || []).length;
+  return englishHits > indonesianHits ? 'en' : 'id';
+}
+
 /**
  * Sanitasi nilai yang akan diinterpolasi ke system instruction:
  * buang karakter kontrol/newline, rapatkan spasi, dan batasi panjang.
@@ -210,8 +226,9 @@ export function sanitizeUserContext(userContext = {}, displayName = '') {
       .filter(Boolean),
     currentPath: sanitizePromptValue(ctx.currentPath, 120),
     pageTitle: sanitizePromptValue(ctx.pageTitle, 140),
+    pageSubject: sanitizePromptValue(ctx.pageSubject, 40),
     pageTopic: sanitizePromptValue(ctx.pageTopic, 240),
-    pageExcerpt: sanitizePromptValue(ctx.pageExcerpt, 800)
+    pageExcerpt: sanitizePromptValue(ctx.pageExcerpt, 1150)
   };
 }
 
@@ -427,16 +444,22 @@ export function retrieveCatalogContext(query, catalog, userContext = {}, limit =
 
     for (const doc of index.docs) {
       let score = 0;
+      // Angka saja (mis. "32,5" atau "1(b)") jangan menjadi dasar rekomendasi:
+      // tanpa kata bermakna, chip bisa menunjuk AIME/IOI hanya karena angka cocok.
+      let hasMeaningfulHit = false;
 
       for (const token of tokens) {
         for (const [field, weight] of FIELD_WEIGHTS) {
           const allowFuzzy = field !== 'keywords' && field !== 'meta';
           const fieldScore = matchFieldScore(doc.fields[field], token, index, allowFuzzy);
-          if (fieldScore > 0) score += fieldScore * weight;
+          if (fieldScore > 0) {
+            score += fieldScore * weight;
+            if (!/^\d+$/.test(token)) hasMeaningfulHit = true;
+          }
         }
       }
 
-      if (score <= 0) continue;
+      if (score <= 0 || !hasMeaningfulHit) continue;
 
       if (tokens.length >= 2) {
         for (const [field, bonus] of PHRASE_BONUSES) {
@@ -495,6 +518,11 @@ export function shouldShowRecommendations(query, matches = []) {
   }
   const clean = String(query || '').trim();
   if (PURE_CONCEPT_OR_FORMULA_RE.test(clean) && !EXPLICIT_NAVIGATION_RE.test(clean)) {
+    return false;
+  }
+  // Follow-up pendek tanpa kata mapel/akademik ("Aku coba 47,5. Betul?") tidak
+  // perlu chip rekomendasi; chip justru sering melenceng ke mapel lain.
+  if (!ACADEMIC_OR_SITE_KEYWORD_RE.test(clean) && !EXPLICIT_NAVIGATION_RE.test(clean)) {
     return false;
   }
   return true;
@@ -573,10 +601,15 @@ export function buildAiSystemInstruction({
   formulaMatches = [],
   contentChunks = [],
   userContext = {},
+  userMessage = '',
   displayName = ''
 }) {
   const stats = catalog?.stats || {};
   const safeContext = sanitizeUserContext(userContext, displayName || userContext?.displayName || '');
+  const replyLanguage = detectReplyLanguage(userMessage);
+  const languageLine = replyLanguage === 'en'
+    ? 'Bahasa balasan: English. Pengguna menulis dalam Bahasa Inggris, jadi SELURUH balasan, petunjuk, pertanyaan cek, dan kesimpulan WAJIB dalam Bahasa Inggris.'
+    : 'Bahasa balasan: Bahasa Indonesia.';
   const catalogLines = matches.length
     ? matches.map((m) => {
       const extra = [
@@ -629,8 +662,9 @@ export function buildAiSystemInstruction({
     'Kamu adalah Asisten Belajar & Tutor AI Duta e-dukasi (Matematika, IPA, Fisika, Kimia, Biologi, Informatika, Astronomi, Kebumian, Ekonomi Kelas 4–12, TKA, UTBK, serta Olimpiade OSN/AMC/AIME/SASMO/SMO/HKIMO/TIMO/SIMOC/IKMC/IPhO/IChO/IOAA/IOI/IEO).',
     `Statistik portal Duta e-dukasi saat ini: ${stats.totalPapers || 100} Paket Soal terstruktur, ${stats.totalSchoolChapters || 70} bab kurikulum sekolah, ${stats.totalAmcChapters || 10} modul AMC, dan ${stats.totalFormulas || 600} rumus kunci.`,
     `Konteks pelajar: nama="${safeContext.displayName}", jenjang="${safeContext.targetLevel || 'belum diisi'}", target="${safeContext.targetCompetitions.join(', ') || 'umum'}", halamanSaatIni="${safeContext.currentPath || '/'}".`,
+    languageLine,
     'Aturan:',
-    '1. Jawab ringkas, ramah pelajar, dan akurat dalam Bahasa Indonesia (atau Bahasa Inggris jika pengguna bertanya dalam Bahasa Inggris).',
+    '1. Jawab ringkas, ramah pelajar, dan akurat. Ikuti baris "Bahasa balasan" di atas; jangan berganti bahasa di tengah balasan meskipun materi atau soal di layar berbahasa lain.',
     '2. Untuk sapaan atau obrolan ringan ("Hi", "Halo", "Terima kasih"), balas ramah dan singkat tanpa memaksa daftar rekomendasi atau tautan.',
     '3. Untuk pertanyaan konsep atau rumus umum, JELASKAN KONSEP DAN TULISKAN RUMUSNYA SECARA LANGSUNG dengan notasi LaTeX $...$ (JANGAN hanya melempar ke tautan `/rumus` atau merekomendasikan halaman). Jika ada `HALAMAN AKTIF PELAJAR`, kaitkan penjelasanmu dengan konten/soal yang sedang dibuka. Namun untuk soal latihan, PR, atau soal olimpiade tertentu, JANGAN langsung memberi jawaban akhir atau solusi penuh di balasan pertama: identifikasi konsep intinya, beri 1–2 petunjuk bertahap (Socratic), dan ajukan pertanyaan cek singkat agar pelajar mencoba sendiri lebih dulu. Berikan pembahasan lengkap hanya jika pelajar mengirim hasil cobaannya atau secara eksplisit meminta pembahasan/verifikasi penuh.',
     '4. Jika merekomendasikan materi atau paket soal di Duta e-dukasi, HANYA gunakan URL/path yang ada dalam daftar KATALOG RELEVAN atau RUMUS RELEVAN di bawah dengan format Markdown [Judul](path). JANGAN mengarang URL atau memaksa tautan pada pertanyaan konsep/rumus murni kecuali diminta.',

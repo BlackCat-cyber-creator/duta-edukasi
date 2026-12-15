@@ -280,11 +280,16 @@ function PaperDetailInner({ subject, slug }) {
             if (found) targetQ = found;
           }
         }
+        // Stem bisa >800 karakter; cuplikan 780 karakter akan memotong SEMUA prompt
+        // bagian (a–d) sehingga tutor tidak tahu apa yang ditanyakan. Ringkas stem
+        // lebih dulu agar prompt bagian selalu ikut terkirim.
+        const stem = String(targetQ.stem || '').replace(/\s+/g, ' ').trim();
+        const shortStem = stem.length > 320 ? `${stem.slice(0, 300).trimEnd()}…` : stem;
         const prompts = (targetQ.parts || [])
-          .slice(0, 2)
+          .slice(0, 4)
           .map((pt) => (pt?.label ? `(${pt.label}) ${pt.prompt || ''}` : pt?.prompt || ''))
           .join(' ');
-        return `Soal ${targetQ.no}${targetQ.title ? ` (${targetQ.title})` : ''}: ${targetQ.stem || ''} ${prompts}`;
+        return `Soal ${targetQ.no}${targetQ.title ? ` (${targetQ.title})` : ''}: ${shortStem} ${prompts}`;
       }
     });
     return () => clearActiveAiPageContext(path);

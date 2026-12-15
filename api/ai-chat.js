@@ -42,6 +42,20 @@ function getContentIndex() {
   return cachedContentIndex;
 }
 
+const FILTERABLE_SCHOOL_SUBJECTS = new Set(['matematika', 'ipa', 'fisika', 'kimia', 'biologi']);
+
+/** Samakan label mapel dari halaman ("fisika", "Fisika", "IPA / Fisika") untuk filter chip. */
+function subjectKey(value) {
+  const s = String(value || '').toLowerCase();
+  if (s.includes('matematika') || s.includes('math')) return 'matematika';
+  if (s.includes('kimia')) return 'kimia';
+  if (s.includes('biologi')) return 'biologi';
+  // Cek "ipa" lebih dulu: label katalog TKA "IPA / Fisika" harus tetap dianggap IPA.
+  if (s.includes('ipa')) return 'ipa';
+  if (s.includes('fisika') || s.includes('fis')) return 'fisika';
+  return s;
+}
+
 const RATE_LIMIT_MAX = 25;
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 // Rate limit in-memory bersifat per instance Vercel dan reset saat cold start.
@@ -179,8 +193,15 @@ export default async function handler(req, res) {
   const mapRecs = (items) => items.slice(0, 5).map(({ id, type, title, path: p, subject, level, count }) => ({
     id, type, title, path: p, subject, level, count
   }));
-  const geminiRecommendations = showRecs ? mapRecs(matches) : [];
-  const fallbackRecommendations = (!isGreeting && (showRecs || !formulaMatches.length)) ? mapRecs(matches) : [];
+  // Saat pelajar sedang di bab/paket mapel sekolah, chip rekomendasi dibatasi ke
+  // mapel yang sama agar "Resultan Gaya" tidak memunculkan Ikatan Kimia/AIME.
+  const pageKey = subjectKey(safeContext.pageSubject);
+  const sameSubjectMatches = FILTERABLE_SCHOOL_SUBJECTS.has(pageKey)
+    ? matches.filter((m) => subjectKey(m.subject) === pageKey)
+    : matches;
+  const chipMatches = sameSubjectMatches.length ? sameSubjectMatches : matches;
+  const geminiRecommendations = showRecs ? mapRecs(chipMatches) : [];
+  const fallbackRecommendations = (!isGreeting && (showRecs || !formulaMatches.length)) ? mapRecs(chipMatches) : [];
 
   const geminiKey = process.env.GEMINI_API_KEY;
   if (!geminiKey) {
@@ -208,6 +229,7 @@ export default async function handler(req, res) {
     formulaMatches,
     contentChunks,
     userContext: safeContext,
+    userMessage: latestUserMsg,
     displayName: safeContext.displayName
   });
 
