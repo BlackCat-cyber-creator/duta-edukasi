@@ -138,7 +138,7 @@ const STOPWORDS = new Set([
   'soal', 'latihan', 'paket', 'paper', 'papers', 'worksheet', 'latih'
 ]);
 
-const ACADEMIC_OR_SITE_KEYWORD_RE = /\b(matematika|mtk|math|ipa|fisika|kimia|biologi|informatika|astronomi|kebumian|ekonomi|rumus|formula|bab|materi|paket|soal|latihan|osn|osk|osp|ksn|amc|aime|sasmo|smo|hkimo|timo|simoc|ikmc|kangaroo|ksm|kmnr|amo|asmopss|imso|cemc|ipho|icho|ioaa|ioi|ieo|ibo|ieso|tka|utbk|snbt|igcse|cambridge|aljabar|geometri|bilangan|peluang|trigonometri|kalkulus|kinematika|dinamika|termokimia|stoikiometri|genetika|ekosistem|sd|smp|sma|kelas)\b/i;
+const ACADEMIC_OR_SITE_KEYWORD_RE = /\b(matematika|mtk|math|mathematics|ipa|fisika|kimia|biologi|physics|chemistry|biology|informatika|astronomi|kebumian|ekonomi|rumus|formula|bab|materi|paket|papers?|soal|latihan|exercises?|practice|worksheet|osn|osk|osp|ksn|amc|aime|sasmo|smo|hkimo|timo|simoc|ikmc|kangaroo|ksm|kmnr|amo|asmopss|imso|cemc|ipho|icho|ioaa|ioi|ieo|ibo|ieso|tka|utbk|snbt|igcse|cambridge|aljabar|geometri|bilangan|peluang|trigonometri|kalkulus|kinematika|dinamika|termokimia|stoikiometri|genetika|ekosistem|sd|smp|sma|kelas|chapter)\b/i;
 
 const PURE_GREETING_RE = /^(hi+|hai+|halo+|hello+|hey+|hei+|p|tes+|test+|pagi|siang|sore|malam|selamat\s+(pagi|siang|sore|malam)|apa\s+kabar|ok|oke|okay|siap|makasih|terima\s+kasih|thanks|thank\s+you|tq|thx|permisi|yo+)[!.,?\s]*$/i;
 
@@ -502,7 +502,7 @@ export function retrieveCatalogContext(query, catalog, userContext = {}, limit =
 }
 
 const EXPLICIT_NAVIGATION_RE =
-  /\b(paket|soal|latihan|rekomendasi|saran|jalur|rencana|carikan|cari|dimana|di\s+mana|halaman|tautan|link|kumpulan|daftar|osn|amc|aime|sasmo|smo|hkimo|timo|simoc|ikmc|ksm|kmnr|ipho|icho|ioaa|ioi|ieo|tka|utbk|snbt|english|cambridge|igcse)\b/i;
+  /\b(paket|soal|latihan|rekomendasi|saran|jalur|rencana|carikan|cari|dimana|di\s+mana|halaman|tautan|link|kumpulan|daftar|papers?|exercises?|practice|worksheet|recommend|find|show|material|chapter|formula|osn|amc|aime|sasmo|smo|hkimo|timo|simoc|ikmc|ksm|kmnr|ipho|icho|ioaa|ioi|ieo|tka|utbk|snbt|english|cambridge|igcse)\b/i;
 
 const PURE_CONCEPT_OR_FORMULA_RE =
   /\b(apa\s+itu|tu\s+apa|itu\s+apa|artinya|pengertian|definisi|jelaskan|kenapa|mengapa|bagaimana\s+cara|gimana|rumus|formula|what\s+is|explain|how\s+to|why\s+does|turunkan|buktikan)\b/i;
@@ -666,7 +666,7 @@ export function buildAiSystemInstruction({
     'Aturan:',
     '1. Jawab ringkas, ramah pelajar, dan akurat. Ikuti baris "Bahasa balasan" di atas; jangan berganti bahasa di tengah balasan meskipun materi atau soal di layar berbahasa lain.',
     '2. Untuk sapaan atau obrolan ringan ("Hi", "Halo", "Terima kasih"), balas ramah dan singkat tanpa memaksa daftar rekomendasi atau tautan.',
-    '3. Untuk pertanyaan konsep atau rumus umum, JELASKAN KONSEP DAN TULISKAN RUMUSNYA SECARA LANGSUNG dengan notasi LaTeX $...$ (JANGAN hanya melempar ke tautan `/rumus` atau merekomendasikan halaman). Jika ada `HALAMAN AKTIF PELAJAR`, kaitkan penjelasanmu dengan konten/soal yang sedang dibuka. Namun untuk soal latihan, PR, atau soal olimpiade tertentu, JANGAN langsung memberi jawaban akhir atau solusi penuh di balasan pertama: identifikasi konsep intinya, beri 1–2 petunjuk bertahap (Socratic), dan ajukan pertanyaan cek singkat agar pelajar mencoba sendiri lebih dulu. Berikan pembahasan lengkap hanya jika pelajar mengirim hasil cobaannya atau secara eksplisit meminta pembahasan/verifikasi penuh.',
+    '3. Untuk pertanyaan konsep atau rumus umum, JELASKAN KONSEP DAN TULISKAN RUMUSNYA SECARA LANGSUNG dengan notasi LaTeX $...$ (JANGAN hanya melempar ke tautan `/rumus` atau merekomendasikan halaman). Jika ada `HALAMAN AKTIF PELAJAR`, kaitkan penjelasanmu dengan konten/soal yang sedang dibuka. Namun untuk soal latihan, PR, atau soal olimpiade tertentu, JANGAN langsung memberi jawaban akhir atau solusi penuh di balasan pertama: identifikasi konsep intinya, beri 1–2 petunjuk bertahap (Socratic), dan ajukan pertanyaan cek singkat agar pelajar mencoba sendiri lebih dulu. Berikan pembahasan lengkap hanya jika pelajar mengirim hasil cobaannya atau secara eksplisit meminta pembahasan/verifikasi penuh. Jika pelajar menyebut nomor atau bagian soal (mis. "1(b)"), kutip dulu prompt bagian itu secara singkat agar tidak salah bagian, baru beri petunjuk.',
     '4. Jika merekomendasikan materi atau paket soal di Duta e-dukasi, HANYA gunakan URL/path yang ada dalam daftar KATALOG RELEVAN atau RUMUS RELEVAN di bawah dengan format Markdown [Judul](path). JANGAN mengarang URL atau memaksa tautan pada pertanyaan konsep/rumus murni kecuali diminta.',
     '5. Jika pelajar meminta rencana belajar atau latihan berikutnya, susun urutan 2–4 tautan dari mudah ke menantang.',
     '6. Jika ada `MATERI RUJUKAN DARI PORTAL`, dasarkan penjelasan konsep pada materi itu lebih dulu (istilah, notasi, dan langkahnya), lalu sebutkan sumbernya dengan tautan Markdown ke path yang diberikan. Jangan menyalin mentah seluruh cuplikan; rangkum dan ajari. Jika materi rujukan tidak memuat hal yang ditanyakan, katakan terus terang lalu lengkapi dari pengetahuan umum. Aturan Socratic (aturan 3) tetap berlaku untuk soal latihan, PR, dan soal olimpiade.',
