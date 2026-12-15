@@ -57,7 +57,8 @@ function subjectKey(value) {
 }
 
 const PRIMARY_MODEL = 'gemini-4-hydrogen';
-const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+const LITE_MODEL = 'gemini-3.5-flash-lite';
+const FALLBACK_MODELS = [LITE_MODEL, 'gemini-3.1-flash-lite'];
 
 /**
  * Cooldown per model: setelah model gagal, model itu dilewati sementara agar
@@ -69,7 +70,9 @@ const modelCooldownUntil = new Map();
 function cooldownMsForStatus(status) {
   if (status === 404 || status === 401 || status === 403) return 30 * 60 * 1000;
   if (status === 429) return 2 * 60 * 1000;
-  if (status >= 500) return 60 * 1000;
+  // 503 "high demand" biasanya pulih dalam hitungan menit; beri jeda lebih panjang
+  // agar request berikutnya tidak ikut menunggu timeout model yang sedang penuh.
+  if (status >= 500) return 2 * 60 * 1000;
   return 5 * 60 * 1000;
 }
 
@@ -239,7 +242,15 @@ export default async function handler(req, res) {
 
   const envModel = String(process.env.GEMINI_MODEL || '').trim();
   const preferred = envModel && envModel !== 'gemini-2.5-flash-lite' ? [envModel] : [];
-  const primaryChain = [...new Set([...preferred, PRIMARY_MODEL])];
+
+  // Routing dua tingkat: pertanyaan bagian soal butuh penalaran model utama;
+  // pertanyaan konsep/rekomendasi cukup Lite (lebih cepat & tidak ikut antre 503).
+  const isPaperPath = /^\/paket-soal\//.test(safeContext.currentPath);
+  const mentionsPart = /\b\d+\s*\([a-f]\)|\b(part|bagian)\s*\(?[a-f]\)?\b/i.test(latestUserMsg);
+  const prefersPrimary = isPaperPath || mentionsPart;
+  const tierChain = prefersPrimary ? [PRIMARY_MODEL, LITE_MODEL] : [LITE_MODEL, PRIMARY_MODEL];
+
+  const primaryChain = [...new Set([...preferred, ...tierChain])];
   const secondaryChain = [...new Set([
     ...(cachedWorkingModel ? [cachedWorkingModel] : []),
     ...FALLBACK_MODELS

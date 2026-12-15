@@ -506,7 +506,10 @@ describe('Server /api/ai-chat', () => {
       {
         method: 'POST',
         headers: { authorization: 'Bearer token' },
-        body: { messages: [{ role: 'user', text: 'Carikan latihan OSN Fisika SMP' }] }
+        body: {
+          messages: [{ role: 'user', text: 'Carikan latihan OSN Fisika SMP' }],
+          userContext: { currentPath: '/paket-soal/fisika/kinematika-1-lanjutan' }
+        }
       },
       res
     );
@@ -546,7 +549,10 @@ describe('Server /api/ai-chat', () => {
         {
           method: 'POST',
           headers: { authorization: 'Bearer token' },
-          body: { messages: [{ role: 'user', text: 'Carikan latihan OSN Fisika SMP' }] }
+          body: {
+            messages: [{ role: 'user', text: 'Carikan latihan OSN Fisika SMP' }],
+            userContext: { currentPath: '/paket-soal/fisika/kinematika-1-lanjutan' }
+          }
         },
         res
       );
@@ -559,5 +565,43 @@ describe('Server /api/ai-chat', () => {
     calledModels.length = 0;
     expect(await run()).toBe('gemini-3.5-flash-lite');
     expect(calledModels).toEqual(['gemini-3.5-flash-lite']);
+  });
+
+  it('merutekan pertanyaan konsep ke Lite dan soal paket ke Hydrogen', async () => {
+    __resetAiModelState();
+    vi.stubEnv('FIREBASE_WEB_API_KEY', 'test-key');
+    vi.stubEnv('GEMINI_API_KEY', 'gemini-key');
+    const calledModels = [];
+
+    globalThis.fetch = vi.fn(async (url) => {
+      const target = String(url);
+      if (target.includes('identitytoolkit')) {
+        return jsonResponse({ users: [{ localId: 'uid-route' }] });
+      }
+      if (target.includes('generativelanguage')) {
+        const model = target.match(/\/models\/([^:]+):generateContent/)?.[1] || '';
+        calledModels.push(model);
+        return jsonResponse({ candidates: [{ content: { parts: [{ text: 'Jawaban.' }] } }] });
+      }
+      throw new Error(`Unexpected fetch: ${target}`);
+    });
+
+    const run = async (body) => {
+      const res = createMockRes();
+      await aiChatHandler(
+        { method: 'POST', headers: { authorization: 'Bearer token' }, body },
+        res
+      );
+      return res.body.model;
+    };
+
+    expect(await run({ messages: [{ role: 'user', text: 'Apa itu energi kinetik?' }] }))
+      .toBe('gemini-3.5-flash-lite');
+    calledModels.length = 0;
+    expect(await run({
+      messages: [{ role: 'user', text: 'Jelaskan langkah 1(b) soal ini' }],
+      userContext: { currentPath: '/paket-soal/fisika/kinematika-1-lanjutan' }
+    })).toBe('gemini-4-hydrogen');
+    expect(calledModels).toEqual(['gemini-4-hydrogen']);
   });
 });
