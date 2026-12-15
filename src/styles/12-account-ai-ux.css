@@ -621,6 +621,13 @@
   font-size: 0.86rem;
   color: var(--brand-navy);
 }
+.ai-msg-quote {
+  margin: 0.3rem 0 0.4rem;
+  padding-left: 0.55rem;
+  border-left: 3px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-style: italic;
+}
 .ai-msg-bullet {
   display: flex;
   gap: 0.4rem;

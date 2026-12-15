@@ -36,6 +36,13 @@ function FormattedAiMessage({ text, onNavigate }) {
       {lines.map((line, i) => {
         const trimmed = line.trim();
         if (!trimmed) return <div key={i} style={{ height: '0.35rem' }} />;
+        if (trimmed.startsWith('> ')) {
+          return (
+            <blockquote key={i} className="ai-msg-quote">
+              {renderInlineMarkdown(trimmed.slice(2), onNavigate)}
+            </blockquote>
+          );
+        }
         const headingMatch = trimmed.match(/^#{1,6}\s+(.*)$/);
         if (headingMatch) {
           return (
