@@ -56,6 +56,29 @@ function subjectKey(value) {
   return s;
 }
 
+const PRIMARY_MODEL = 'gemini-4-hydrogen';
+const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+
+/**
+ * Cooldown per model: setelah model gagal, model itu dilewati sementara agar
+ * request berikutnya tidak membayar timeout yang sama, TAPI model utama tetap
+ * dicoba lagi setelah cooldown (tidak "terpaku" ke fallback selamanya).
+ */
+const modelCooldownUntil = new Map();
+
+function cooldownMsForStatus(status) {
+  if (status === 404 || status === 401 || status === 403) return 30 * 60 * 1000;
+  if (status === 429) return 2 * 60 * 1000;
+  if (status >= 500) return 60 * 1000;
+  return 5 * 60 * 1000;
+}
+
+/** Hanya untuk tes: bersihkan state model antar-skenario. */
+export function __resetAiModelState() {
+  modelCooldownUntil.clear();
+  cachedWorkingModel = null;
+}
+
 const RATE_LIMIT_MAX = 25;
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 // Rate limit in-memory bersifat per instance Vercel dan reset saat cold start.
@@ -216,13 +239,15 @@ export default async function handler(req, res) {
 
   const envModel = String(process.env.GEMINI_MODEL || '').trim();
   const preferred = envModel && envModel !== 'gemini-2.5-flash-lite' ? [envModel] : [];
-  const candidateModels = [...new Set([
+  const primaryChain = [...new Set([...preferred, PRIMARY_MODEL])];
+  const secondaryChain = [...new Set([
     ...(cachedWorkingModel ? [cachedWorkingModel] : []),
-    ...preferred,
-    'gemini-4-hydrogen',
-    'gemini-3.5-flash-lite',
-    'gemini-3.1-flash-lite'
+    ...FALLBACK_MODELS
   ])];
+  const now = Date.now();
+  const fullChain = [...new Set([...primaryChain, ...secondaryChain])];
+  let candidateModels = fullChain.filter((model) => !(modelCooldownUntil.get(model) > now));
+  if (!candidateModels.length) candidateModels = fullChain;
   const systemInstruction = buildAiSystemInstruction({
     catalog,
     matches,
@@ -272,6 +297,9 @@ export default async function handler(req, res) {
           if (geminiRes.status === 400 && includeThinking) {
             continue;
           }
+          const cooldownMs = cooldownMsForStatus(geminiRes.status);
+          modelCooldownUntil.set(model, Date.now() + cooldownMs);
+          console.warn('Gemini model cooldown:', model, geminiRes.status, `${Math.round(cooldownMs / 1000)}s`);
           if (geminiRes.status === 401 || geminiRes.status === 403) {
             lastFailureReason = 'auth-error';
             abortAll = true;
@@ -286,6 +314,7 @@ export default async function handler(req, res) {
         const payload = await geminiRes.json();
         const reply = extractVisibleReply(payload);
         if (reply) {
+          modelCooldownUntil.delete(model);
           cachedWorkingModel = model;
           res.status(200).json({ reply, recommendations: geminiRecommendations, mode: 'gemini', model });
           return;
@@ -294,6 +323,7 @@ export default async function handler(req, res) {
       } catch (err) {
         const isTimeout = err?.name === 'AbortError' || err?.name === 'TimeoutError';
         lastFailureReason = isTimeout ? 'timeout' : 'upstream-error';
+        modelCooldownUntil.set(model, Date.now() + 60 * 1000);
         console.warn('Gemini API fetch failed:', model, err?.message || err);
         break;
       }

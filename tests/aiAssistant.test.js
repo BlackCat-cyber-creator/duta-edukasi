@@ -13,7 +13,7 @@ import {
 } from '../api/_retriever.js';
 import * as clientRetriever from '../src/utils/aiRetriever.js';
 import { sendFirebaseAiChat, resetServerCooldown } from '../src/firebase/aiChat.js';
-import aiChatHandler from '../api/ai-chat.js';
+import aiChatHandler, { __resetAiModelState } from '../api/ai-chat.js';
 
 const firebaseAiMocks = vi.hoisted(() => ({
   getAI: vi.fn(),
@@ -516,5 +516,48 @@ describe('Server /api/ai-chat', () => {
     expect(res.body.mode).toBe('gemini');
     expect(res.body.model).toBe('gemini-3.5-flash-lite');
     expect(res.body.recommendations.length).toBeGreaterThan(0);
+  });
+
+  it('melewati model yang gagal selama cooldown lalu memakai cadangan', async () => {
+    __resetAiModelState();
+    vi.stubEnv('FIREBASE_WEB_API_KEY', 'test-key');
+    vi.stubEnv('GEMINI_API_KEY', 'gemini-key');
+    const calledModels = [];
+
+    globalThis.fetch = vi.fn(async (url) => {
+      const target = String(url);
+      if (target.includes('identitytoolkit')) {
+        return jsonResponse({ users: [{ localId: 'uid-cooldown' }] });
+      }
+      if (target.includes('generativelanguage')) {
+        const model = target.match(/\/models\/([^:]+):generateContent/)?.[1] || '';
+        calledModels.push(model);
+        if (model === 'gemini-4-hydrogen') {
+          return jsonResponse({ error: { message: 'Resource exhausted' } }, 429);
+        }
+        return jsonResponse({ candidates: [{ content: { parts: [{ text: 'Jawaban cadangan.' }] } }] });
+      }
+      throw new Error(`Unexpected fetch: ${target}`);
+    });
+
+    const run = async () => {
+      const res = createMockRes();
+      await aiChatHandler(
+        {
+          method: 'POST',
+          headers: { authorization: 'Bearer token' },
+          body: { messages: [{ role: 'user', text: 'Carikan latihan OSN Fisika SMP' }] }
+        },
+        res
+      );
+      return res.body.model;
+    };
+
+    expect(await run()).toBe('gemini-3.5-flash-lite');
+    expect(calledModels).toEqual(['gemini-4-hydrogen', 'gemini-3.5-flash-lite']);
+
+    calledModels.length = 0;
+    expect(await run()).toBe('gemini-3.5-flash-lite');
+    expect(calledModels).toEqual(['gemini-3.5-flash-lite']);
   });
 });
