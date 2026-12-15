@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import {
   retrieveCatalogContext,
   retrieveFormulaContext,
+  retrieveContentContext,
   shouldShowRecommendations,
   buildAiSystemInstruction,
   buildFallbackReply,
@@ -14,7 +15,9 @@ import { verifyFirebaseIdToken } from './_firebaseAuth.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = path.join(__dirname, '_catalog.json');
+const CONTENT_INDEX_PATH = path.join(__dirname, '_content-index.json');
 let cachedCatalog = null;
+let cachedContentIndex = null;
 let cachedWorkingModel = null;
 
 function getCatalog() {
@@ -23,6 +26,20 @@ function getCatalog() {
     cachedCatalog = JSON.parse(raw);
   }
   return cachedCatalog;
+}
+
+function getContentIndex() {
+  if (!cachedContentIndex) {
+    try {
+      const raw = fs.readFileSync(CONTENT_INDEX_PATH, 'utf8');
+      cachedContentIndex = JSON.parse(raw);
+    } catch (err) {
+      // Indeks materi bersifat pelengkap: tutor tetap jalan dari katalog + rumus.
+      console.warn('Content index unavailable:', err?.message || err);
+      cachedContentIndex = { chunks: [] };
+    }
+  }
+  return cachedContentIndex;
 }
 
 const RATE_LIMIT_MAX = 25;
@@ -155,6 +172,9 @@ export default async function handler(req, res) {
   const catalog = getCatalog();
   const matches = isGreeting ? [] : retrieveCatalogContext(latestUserMsg, catalog, safeContext, 12);
   const formulaMatches = isGreeting ? [] : retrieveFormulaContext(latestUserMsg, catalog, 6);
+  const contentChunks = isGreeting
+    ? []
+    : retrieveContentContext(latestUserMsg, getContentIndex(), safeContext, 5);
   const showRecs = shouldShowRecommendations(latestUserMsg, matches);
   const mapRecs = (items) => items.slice(0, 5).map(({ id, type, title, path: p, subject, level, count }) => ({
     id, type, title, path: p, subject, level, count
@@ -165,7 +185,7 @@ export default async function handler(req, res) {
   const geminiKey = process.env.GEMINI_API_KEY;
   if (!geminiKey) {
     res.status(200).json({
-      reply: buildFallbackReply(latestUserMsg, matches, safeContext, formulaMatches),
+      reply: buildFallbackReply(latestUserMsg, matches, safeContext, formulaMatches, contentChunks),
       recommendations: fallbackRecommendations,
       mode: 'catalog-fallback',
       fallbackReason: 'missing-key'
@@ -186,6 +206,7 @@ export default async function handler(req, res) {
     catalog,
     matches,
     formulaMatches,
+    contentChunks,
     userContext: safeContext,
     displayName: safeContext.displayName
   });
@@ -258,7 +279,7 @@ export default async function handler(req, res) {
   }
 
   res.status(200).json({
-    reply: buildFallbackReply(latestUserMsg, matches, safeContext, formulaMatches),
+    reply: buildFallbackReply(latestUserMsg, matches, safeContext, formulaMatches, contentChunks),
     recommendations: fallbackRecommendations,
     mode: 'catalog-fallback',
     fallbackReason: lastFailureReason

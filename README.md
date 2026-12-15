@@ -60,7 +60,7 @@ npm run build    # manifest + katalog AI & rumus + vite build + scripts/prerende
 npm run indexnow # kirim daftar URL dist/sitemap.xml ke IndexNow (pasca-deploy)
 ```
 
-`npm run build` juga membuat HTML statis untuk setiap bab dan kompetisi, `sitemap.xml`, `rss.xml`, `llms.txt`, `llms-olimpiade.txt`, `llms-kurikulum.txt`, dan `llms-full.txt`. Untuk mengaktifkan Asisten Belajar AI penuh di `/api/ai-chat`, atur environment variable `GEMINI_API_KEY` (dan opsional `GEMINI_MODEL=gemini-4-hydrogen` — pastikan tidak ada nilai model lama yang menimpa di Vercel) di Vercel.
+`npm run build` juga membuat HTML statis untuk setiap bab dan kompetisi, `sitemap.xml`, `rss.xml`, `llms.txt`, `llms-olimpiade.txt`, `llms-kurikulum.txt`, dan `llms-full.txt`. Untuk Asisten Belajar AI, build juga membangkitkan `api/_catalog.json` (judul & rumus) dan `api/_content-index.json` (chunk isi materi untuk RAG, tanpa kunci jawaban/rubrik). Untuk mengaktifkan Asisten Belajar AI penuh di `/api/ai-chat`, atur environment variable `GEMINI_API_KEY` (dan opsional `GEMINI_MODEL=gemini-4-hydrogen` — pastikan tidak ada nilai model lama yang menimpa di Vercel) di Vercel.
 
 ## Struktur folder
 

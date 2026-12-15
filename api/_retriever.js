@@ -1,5 +1,5 @@
 /**
- * Re-export retriever katalog agar Vercel Serverless & client/Vitest berbagi satu implementasi.
+ * Re-export retriever katalog & materi agar Vercel Serverless & client/Vitest berbagi satu implementasi.
  */
 export {
   tokenizeQuery,
@@ -12,3 +12,5 @@ export {
   sanitizePromptValue,
   sanitizeUserContext
 } from '../src/utils/aiRetriever.js';
+
+export { retrieveContentContext } from '../src/utils/aiContentRetriever.js';

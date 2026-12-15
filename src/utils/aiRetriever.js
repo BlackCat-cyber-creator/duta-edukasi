@@ -215,7 +215,7 @@ export function sanitizeUserContext(userContext = {}, displayName = '') {
   };
 }
 
-function normalizeText(text) {
+export function normalizeText(text) {
   return String(text ?? '')
     .normalize('NFD')
     .replace(/[\u0300-\u036F]/g, '')
@@ -232,7 +232,7 @@ function stemToken(token) {
   return token;
 }
 
-function canonicalToken(raw) {
+export function canonicalToken(raw) {
   const direct = SYNONYM_MAP[raw];
   if (direct) return direct;
   const stemmed = stemToken(raw);
@@ -571,6 +571,7 @@ export function buildAiSystemInstruction({
   catalog,
   matches = [],
   formulaMatches = [],
+  contentChunks = [],
   userContext = {},
   displayName = ''
 }) {
@@ -605,9 +606,28 @@ export function buildAiSystemInstruction({
     ? ['', 'RUMUS RELEVAN DI PORTAL:', formulaLines]
     : [];
 
+  // Cuplikan isi materi (bukan sekadar judul) dari indeks chunk `api/_content-index.json`.
+  const contentLines = (Array.isArray(contentChunks) ? contentChunks : [])
+    .map((chunk) => {
+      if (!chunk || typeof chunk.path !== 'string') return '';
+      if (!/^\/[A-Za-z0-9\-_/.]+$/.test(chunk.path) || chunk.path.includes('..')) return '';
+      const text = sanitizePromptValue(chunk.text, 900);
+      if (!text) return '';
+      const title = sanitizePromptValue(chunk.title, 120) || 'Materi';
+      const heading = sanitizePromptValue(chunk.heading, 100);
+      const anchor = typeof chunk.anchor === 'string' && /^#[A-Za-z0-9_-]+$/.test(chunk.anchor) ? chunk.anchor : '';
+      const meta = [chunk.subject, chunk.level].map((v) => sanitizePromptValue(v, 30)).filter(Boolean).join(' ');
+      return `- [${title}${heading ? ` › ${heading}` : ''}](${chunk.path}${anchor})${meta ? ` (${meta})` : ''}: ${text}`;
+    })
+    .filter(Boolean);
+
+  const contentBlock = contentLines.length
+    ? ['', 'MATERI RUJUKAN DARI PORTAL (sumber utama untuk pertanyaan ini):', ...contentLines]
+    : [];
+
   return [
     'Kamu adalah Asisten Belajar & Tutor AI Duta e-dukasi (Matematika, IPA, Fisika, Kimia, Biologi, Informatika, Astronomi, Kebumian, Ekonomi Kelas 4–12, TKA, UTBK, serta Olimpiade OSN/AMC/AIME/SASMO/SMO/HKIMO/TIMO/SIMOC/IKMC/IPhO/IChO/IOAA/IOI/IEO).',
-    `Statistik portal Duta e-dukasi saat ini: ${stats.totalPapers || 100} Paket Soal terstruktur, ${stats.totalSchoolChapters || 70} bab kurikulum sekolah, ${stats.totalAmcChapters || 10} modul AMC, dan ${stats.totalFormulas || 600}+ rumus kunci.`,
+    `Statistik portal Duta e-dukasi saat ini: ${stats.totalPapers || 100} Paket Soal terstruktur, ${stats.totalSchoolChapters || 70} bab kurikulum sekolah, ${stats.totalAmcChapters || 10} modul AMC, dan ${stats.totalFormulas || 600} rumus kunci.`,
     `Konteks pelajar: nama="${safeContext.displayName}", jenjang="${safeContext.targetLevel || 'belum diisi'}", target="${safeContext.targetCompetitions.join(', ') || 'umum'}", halamanSaatIni="${safeContext.currentPath || '/'}".`,
     'Aturan:',
     '1. Jawab ringkas, ramah pelajar, dan akurat dalam Bahasa Indonesia (atau Bahasa Inggris jika pengguna bertanya dalam Bahasa Inggris).',
@@ -615,15 +635,17 @@ export function buildAiSystemInstruction({
     '3. Untuk pertanyaan konsep atau rumus umum, JELASKAN KONSEP DAN TULISKAN RUMUSNYA SECARA LANGSUNG dengan notasi LaTeX $...$ (JANGAN hanya melempar ke tautan `/rumus` atau merekomendasikan halaman). Jika ada `HALAMAN AKTIF PELAJAR`, kaitkan penjelasanmu dengan konten/soal yang sedang dibuka. Namun untuk soal latihan, PR, atau soal olimpiade tertentu, JANGAN langsung memberi jawaban akhir atau solusi penuh di balasan pertama: identifikasi konsep intinya, beri 1–2 petunjuk bertahap (Socratic), dan ajukan pertanyaan cek singkat agar pelajar mencoba sendiri lebih dulu. Berikan pembahasan lengkap hanya jika pelajar mengirim hasil cobaannya atau secara eksplisit meminta pembahasan/verifikasi penuh.',
     '4. Jika merekomendasikan materi atau paket soal di Duta e-dukasi, HANYA gunakan URL/path yang ada dalam daftar KATALOG RELEVAN atau RUMUS RELEVAN di bawah dengan format Markdown [Judul](path). JANGAN mengarang URL atau memaksa tautan pada pertanyaan konsep/rumus murni kecuali diminta.',
     '5. Jika pelajar meminta rencana belajar atau latihan berikutnya, susun urutan 2–4 tautan dari mudah ke menantang.',
+    '6. Jika ada `MATERI RUJUKAN DARI PORTAL`, dasarkan penjelasan konsep pada materi itu lebih dulu (istilah, notasi, dan langkahnya), lalu sebutkan sumbernya dengan tautan Markdown ke path yang diberikan. Jangan menyalin mentah seluruh cuplikan; rangkum dan ajari. Jika materi rujukan tidak memuat hal yang ditanyakan, katakan terus terang lalu lengkapi dari pengetahuan umum. Aturan Socratic (aturan 3) tetap berlaku untuk soal latihan, PR, dan soal olimpiade.',
     ...pageContextBlock,
     ...formulaBlock,
+    ...contentBlock,
     '',
     'KATALOG RELEVAN:',
     catalogLines
   ].join('\n');
 }
 
-export function buildFallbackReply(query, matches = [], userContext = {}, formulaMatches = []) {
+export function buildFallbackReply(query, matches = [], userContext = {}, formulaMatches = [], contentChunks = []) {
   const safeLevel = sanitizePromptValue(userContext?.targetLevel, 20);
   const levelNote = safeLevel ? ` untuk jenjang **${safeLevel}**` : '';
   if (isGreetingOrSmallTalk(query)) {
@@ -646,6 +668,23 @@ export function buildFallbackReply(query, matches = [], userContext = {}, formul
     ].join('\n');
   }
   if (!matches.length) {
+    const contentLines = (Array.isArray(contentChunks) ? contentChunks : [])
+      .slice(0, 3)
+      .filter((chunk) => chunk && typeof chunk.path === 'string' && /^\/[A-Za-z0-9\-_/.]+$/.test(chunk.path) && !chunk.path.includes('..'))
+      .map((chunk) => {
+        const title = sanitizePromptValue(chunk.title, 120) || 'Materi';
+        const heading = sanitizePromptValue(chunk.heading, 100);
+        return `- [${title}${heading ? ` › ${heading}` : ''}](${chunk.path})`;
+      });
+    if (contentLines.length) {
+      return [
+        'Berikut materi dari bank materi Duta e-dukasi yang paling cocok dengan pertanyaanmu:',
+        '',
+        ...contentLines,
+        '',
+        '_Catatan: berjalan di mode pencarian materi lokal (layanan percakapan Gemini belum aktif)._'
+      ].join('\n');
+    }
     return 'Saya belum menemukan paket spesifik untuk topik tersebut di katalog cepat. Kamu bisa langsung menjelajahi [Materi per Kelas](/), [Pusat Olimpiade](/olimpiade), [Paket Soal](/paket-soal), atau [Kumpulan Rumus](/rumus) — atau coba tulis topik lebih spesifik (mis. "OSN Fisika", "Termokimia", atau "AMC 8").';
   }
   const lines = matches.slice(0, 5).map((m) => {

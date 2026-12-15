@@ -147,7 +147,11 @@ items.push(
 
 // Kumpulkan seluruh rumus kunci (keyFormulas) dari setiap bab sekolah & AMC secara deterministik.
 const formulas = [];
-for (const [subj, grades] of Object.entries(SUBJECT_GRADES)) {
+// Mapel `fisika` tidak punya loader di getGradeData (akan jatuh ke data Matematika),
+// sedangkan Fisika SMA 10-12 sudah tercakup lewat `ipa` + subjectDisplayName('ipa', 10..12).
+const FORMULA_SUBJECT_KEYS = ['matematika', 'ipa', 'kimia', 'biologi'];
+for (const subj of FORMULA_SUBJECT_KEYS) {
+  const grades = SUBJECT_GRADES[subj] || [];
   for (const grade of [...grades].sort((a, b) => a - b)) {
     const data = await getGradeData(grade, subj);
     const subjLabel = subjectDisplayName(subj, grade);
