@@ -567,6 +567,40 @@ describe('Server /api/ai-chat', () => {
     expect(calledModels).toEqual(['gemini-3.5-flash-lite']);
   });
 
+  it('GEMINI_MODEL=gemini-4-hydrogen tidak mematikan routing sederhana', async () => {
+    __resetAiModelState();
+    vi.stubEnv('FIREBASE_WEB_API_KEY', 'test-key');
+    vi.stubEnv('GEMINI_API_KEY', 'gemini-key');
+    vi.stubEnv('GEMINI_MODEL', 'gemini-4-hydrogen');
+    const calledModels = [];
+
+    globalThis.fetch = vi.fn(async (url) => {
+      const target = String(url);
+      if (target.includes('identitytoolkit')) {
+        return jsonResponse({ users: [{ localId: 'uid-env' }] });
+      }
+      if (target.includes('generativelanguage')) {
+        const model = target.match(/\/models\/([^:]+):generateContent/)?.[1] || '';
+        calledModels.push(model);
+        return jsonResponse({ candidates: [{ content: { parts: [{ text: 'Jawaban.' }] } }] });
+      }
+      throw new Error(`Unexpected fetch: ${target}`);
+    });
+
+    const res = createMockRes();
+    await aiChatHandler(
+      {
+        method: 'POST',
+        headers: { authorization: 'Bearer token' },
+        body: { messages: [{ role: 'user', text: 'Apa itu energi kinetik?' }] }
+      },
+      res
+    );
+
+    expect(res.body.model).toBe('gemini-3.5-flash-lite');
+    expect(calledModels).toEqual(['gemini-3.5-flash-lite']);
+  });
+
   it('merutekan pertanyaan konsep ke Lite dan soal paket ke Hydrogen', async () => {
     __resetAiModelState();
     vi.stubEnv('FIREBASE_WEB_API_KEY', 'test-key');

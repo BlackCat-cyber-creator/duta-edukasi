@@ -241,7 +241,10 @@ export default async function handler(req, res) {
   }
 
   const envModel = String(process.env.GEMINI_MODEL || '').trim();
-  const preferred = envModel && envModel !== 'gemini-2.5-flash-lite' ? [envModel] : [];
+  // `GEMINI_MODEL` adalah override manual. Jika isinya sama dengan model utama
+  // bawaan, anggap tidak diisi agar routing dua tingkat tetap berjalan.
+  const envOverridesDefault = envModel && envModel !== PRIMARY_MODEL && envModel !== 'gemini-2.5-flash-lite';
+  const preferred = envOverridesDefault ? [envModel] : [];
 
   // Routing dua tingkat: pertanyaan bagian soal butuh penalaran model utama;
   // pertanyaan konsep/rekomendasi cukup Lite (lebih cepat & tidak ikut antre 503).
