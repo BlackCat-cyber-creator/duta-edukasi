@@ -30,7 +30,7 @@ export function getActiveAiPageContext(currentPath = '') {
   let pageExcerpt = '';
   if (activePageContext.getExcerpt) {
     try {
-      pageExcerpt = String(activePageContext.getExcerpt() || '').replace(/\s+/g, ' ').trim().slice(0, 1100);
+      pageExcerpt = String(activePageContext.getExcerpt() || '').replace(/\s+/g, ' ').trim().slice(0, 1600);
     } catch {
       pageExcerpt = '';
     }

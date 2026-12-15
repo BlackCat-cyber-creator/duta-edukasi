@@ -222,22 +222,36 @@ function buildPaperChunks() {
     ].filter(Boolean).join(' ');
     pushChunk({ ...base, id: `paper:${paper.id}:info`, heading: 'Petunjuk Paket', text: header });
 
-    // Per soal: hanya stem + prompt bagian (jangan pernah answer/principle/solution/rubric).
+    // Per soal: stem dan prompt bagian dipisah agar tidak ada data yang terpotong
+    // (stem panjang sering menyimpan angka penting di kalimat terakhir).
+    // Hanya stem + prompt: tidak pernah answer/principle/solution/rubric.
     for (const q of paper.questions || []) {
+      const anchor = `#soal-${q.no}`;
+      const heading = capLabel(`Soal ${q.no}${q.title ? `: ${q.title}` : ''}`);
+      const stem = cleanText(q.stem || '');
+      if (stem) {
+        pushChunk({
+          ...base,
+          id: `paper:${paper.id}:q${q.no}:stem`,
+          heading,
+          text: stem,
+          anchor
+        });
+      }
+
       const partPrompts = (q.parts || [])
         .map((pt) => `(${pt.label}) ${cleanText(pt.prompt || '')}`)
         .filter((line) => line.length > 4)
         .join(' ');
-      // Batasi stem agar prompt bagian (a–f) tidak pernah terpotong oleh cap 1.400 karakter.
-      const text = [capText(q.stem, 700), partPrompts].filter(Boolean).join(' ');
-      if (!text) continue;
-      pushChunk({
-        ...base,
-        id: `paper:${paper.id}:q${q.no}`,
-        heading: capLabel(`Soal ${q.no}${q.title ? `: ${q.title}` : ''}`),
-        text,
-        anchor: `#soal-${q.no}`
-      });
+      if (partPrompts) {
+        pushChunk({
+          ...base,
+          id: `paper:${paper.id}:q${q.no}:parts`,
+          heading: capLabel(`${heading} — pertanyaan`),
+          text: partPrompts,
+          anchor
+        });
+      }
     }
   }
 }

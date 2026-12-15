@@ -228,7 +228,7 @@ export function sanitizeUserContext(userContext = {}, displayName = '') {
     pageTitle: sanitizePromptValue(ctx.pageTitle, 140),
     pageSubject: sanitizePromptValue(ctx.pageSubject, 40),
     pageTopic: sanitizePromptValue(ctx.pageTopic, 240),
-    pageExcerpt: sanitizePromptValue(ctx.pageExcerpt, 1150)
+    pageExcerpt: sanitizePromptValue(ctx.pageExcerpt, 1650)
   };
 }
 
@@ -520,6 +520,11 @@ export function shouldShowRecommendations(query, matches = []) {
   if (PURE_CONCEPT_OR_FORMULA_RE.test(clean) && !EXPLICIT_NAVIGATION_RE.test(clean)) {
     return false;
   }
+  // Pertanyaan yang menunjuk bagian soal ("1(b)", "part c") dibahas di halaman
+  // yang sedang dibuka; chip rekomendasi hanya mengalihkan perhatian.
+  if (/\b\d+\s*\([a-f]\)|\b(part|bagian)\s*\(?[a-f]\)?\b/i.test(clean)) {
+    return false;
+  }
   // Follow-up pendek tanpa kata mapel/akademik ("Aku coba 47,5. Betul?") tidak
   // perlu chip rekomendasi; chip justru sering melenceng ke mapel lain.
   if (!ACADEMIC_OR_SITE_KEYWORD_RE.test(clean) && !EXPLICIT_NAVIGATION_RE.test(clean)) {
@@ -670,6 +675,7 @@ export function buildAiSystemInstruction({
     '4. Jika merekomendasikan materi atau paket soal di Duta e-dukasi, HANYA gunakan URL/path yang ada dalam daftar KATALOG RELEVAN atau RUMUS RELEVAN di bawah dengan format Markdown [Judul](path). JANGAN mengarang URL atau memaksa tautan pada pertanyaan konsep/rumus murni kecuali diminta.',
     '5. Jika pelajar meminta rencana belajar atau latihan berikutnya, susun urutan 2–4 tautan dari mudah ke menantang.',
     '6. Jika ada `MATERI RUJUKAN DARI PORTAL`, dasarkan penjelasan konsep pada materi itu lebih dulu (istilah, notasi, dan langkahnya), lalu sebutkan sumbernya dengan tautan Markdown ke path yang diberikan. Jangan menyalin mentah seluruh cuplikan; rangkum dan ajari. Jika materi rujukan tidak memuat hal yang ditanyakan, katakan terus terang lalu lengkapi dari pengetahuan umum. Aturan Socratic (aturan 3) tetap berlaku untuk soal latihan, PR, dan soal olimpiade.',
+    '7. Angka yang disebut pelajar dalam hasil cobaannya BUKAN data soal. Selalu ambil data dari stem/prompt. Jika pelajar memakai angka yang tidak ada di stem (mis. menjumlahkan dua besaran yang seharusnya dikurangkan), tegaskan itu kesalahan membaca/menghitung, jangan jadikan angka itu sebagai data baru.',
     ...pageContextBlock,
     ...formulaBlock,
     ...contentBlock,

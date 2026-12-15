@@ -84,6 +84,15 @@ describe('Indeks chunk materi', () => {
     }
   });
 
+  it('soal paket panjang menyimpan data akhir stem dan semua prompt bagian', () => {
+    const stem = contentIndex.chunks.find((c) => c.id === 'paper:fis10-kinematika1-adv:q1:stem');
+    const parts = contentIndex.chunks.find((c) => c.id === 'paper:fis10-kinematika1-adv:q1:parts');
+    expect(stem.text).toMatch(/final speed of \$32\.5/);
+    expect(parts.text).toContain('(b)');
+    expect(parts.text).toContain('speed difference');
+    expect(parts.text).toContain('(c)');
+  });
+
   it('setiap bait soal paket punya anchor yang bisa dirujuk', () => {
     const questionChunks = contentIndex.chunks.filter((c) => c.kind === 'paper' && c.id.includes(':q'));
     expect(questionChunks.length).toBeGreaterThan(500);
@@ -249,6 +258,13 @@ describe('Bahasa balasan & relevansi rekomendasi', () => {
 
   it('kueri berisi angka saja tidak menghasilkan rekomendasi', () => {
     expect(retrieveCatalogContext('15 47 5', catalog, {}, 5)).toEqual([]);
+  });
+
+  it('pertanyaan yang menunjuk bagian soal tidak menampilkan chip', () => {
+    const query = 'Show me the steps for 1(c)';
+    const matches = retrieveCatalogContext(query, catalog, {}, 5);
+    expect(shouldShowRecommendations(query, matches)).toBe(false);
+    expect(shouldShowRecommendations('Bagian (b) maksudnya apa?', [{ subject: 'Fisika' }])).toBe(false);
   });
 
   it('handler membatasi chip rekomendasi ke mapel halaman', async () => {

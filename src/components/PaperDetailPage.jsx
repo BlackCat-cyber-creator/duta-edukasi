@@ -280,11 +280,13 @@ function PaperDetailInner({ subject, slug }) {
             if (found) targetQ = found;
           }
         }
-        // Stem bisa >800 karakter; cuplikan 780 karakter akan memotong SEMUA prompt
-        // bagian (a–d) sehingga tutor tidak tahu apa yang ditanyakan. Ringkas stem
-        // lebih dulu agar prompt bagian selalu ikut terkirim.
+        // Stem panjang sering menyimpan data penting di kalimat terakhir ("final speed
+        // 32.5"). Ambil awal + akhir stem, lalu prompt bagian, agar tutor tidak salah
+        // membaca angka hasil hitungan murid sebagai data soal.
         const stem = String(targetQ.stem || '').replace(/\s+/g, ' ').trim();
-        const shortStem = stem.length > 320 ? `${stem.slice(0, 300).trimEnd()}…` : stem;
+        const shortStem = stem.length > 900
+          ? `${stem.slice(0, 600).trimEnd()} … ${stem.slice(-300).trimStart()}`
+          : stem;
         const prompts = (targetQ.parts || [])
           .slice(0, 4)
           .map((pt) => (pt?.label ? `(${pt.label}) ${pt.prompt || ''}` : pt?.prompt || ''))
