@@ -112,6 +112,7 @@ Setelah menambah atau mengganti judul bab, jalankan `node pipeline/build_chapter
 
 - Aturan wajib SEO & indexing pasca-deploy: [`AGENTS.md`](AGENTS.md)
 - Panduan lengkap indexing GSC, Bing Webmaster & IndexNow: [`docs/SEO_INDEXING_RUNBOOK.md`](docs/SEO_INDEXING_RUNBOOK.md)
+- MCP server publik (read-only, student-safe): [`docs/MCP_SERVER.md`](docs/MCP_SERVER.md)
 - Rencana pengembangan: [`docs/ROADMAP.md`](docs/ROADMAP.md)
 - Capaian Pembelajaran per mapel: [`docs/kurikulum/`](docs/kurikulum/README.md)
 - Standar kualitas paket soal: [`docs/reference/QUALITY_BAR.md`](docs/reference/QUALITY_BAR.md)

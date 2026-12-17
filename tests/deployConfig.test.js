@@ -73,6 +73,18 @@ describe('Konfigurasi deploy Vercel', () => {
     }
   });
 
+  it('MCP server publik tersedia di /mcp, punya budget durasi, dan tidak diindeks', () => {
+    expect(vercel.functions['api/mcp.js']?.maxDuration).toBeGreaterThanOrEqual(30);
+    const map = Object.fromEntries(vercel.rewrites.map((r) => [r.source, r.destination]));
+    expect(map['/mcp']).toBe('/api/mcp');
+    const mcpIndex = vercel.rewrites.findIndex((r) => r.source === '/mcp');
+    const fallbackIndex = vercel.rewrites.findIndex((r) => r.source === '/(.*)');
+    expect(mcpIndex).toBeGreaterThanOrEqual(0);
+    expect(mcpIndex).toBeLessThan(fallbackIndex);
+    const headerMap = Object.fromEntries((vercel.headers || []).map((h) => [h.source, h.headers]));
+    expect(headerMap['/mcp']?.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex, nofollow')).toBe(true);
+  });
+
   it('robots.txt dan vercel headers membuka akses publik, memblokir /app.html, dan memasang noindex + cache headers', () => {
     const robots = fs.readFileSync(path.resolve(__dirname, '../public/robots.txt'), 'utf8');
     for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
