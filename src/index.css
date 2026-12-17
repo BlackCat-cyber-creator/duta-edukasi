@@ -15,3 +15,4 @@
 @import './styles/10-polish.css'; /* Penyempurnaan kartu, logotipe, dan ponsel */
 @import './styles/11-about-footer-mobile.css'; /* Footer berkolom, halaman Tentang, penyesuaian ponsel */
 @import './styles/12-account-ai-ux.css'; /* Pencarian terpadu, filter paket, akun pelajar, dan Asisten AI */
+@import './styles/14-ai-guide.css'; /* Halaman /untuk-ai: panduan MCP, OpenAPI, llms.txt, dan aturan kutipan */

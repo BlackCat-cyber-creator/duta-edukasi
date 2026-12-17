@@ -7,6 +7,9 @@
     },
     "api/mcp.js": {
       "maxDuration": 30
+    },
+    "api/ai/*.js": {
+      "maxDuration": 30
     }
   },
   "redirects": [
@@ -89,6 +92,14 @@
       "source": "/ai-catalog.json",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/(openapi\\.json|\\.well-known/mcp/server-card\\.json)",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
       ]
     },
     {
@@ -257,6 +268,10 @@
       "destination": "/kontak.html"
     },
     {
+      "source": "/untuk-ai",
+      "destination": "/untuk-ai.html"
+    },
+    {
       "source": "/daftar-isi",
       "destination": "/daftar-isi.html"
     },
@@ -275,6 +290,10 @@
     {
       "source": "/api/(.*)",
       "destination": "/api/$1"
+    },
+    {
+      "source": "/api/ai/(.*)",
+      "destination": "/api/ai/$1"
     },
     {
       "source": "/mcp",

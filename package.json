@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-paper-manifest.mjs && node scripts/generate-ai-catalog.mjs && node scripts/generate-ai-content-index.mjs && vite build && node scripts/prerender.mjs",
+    "build": "node scripts/generate-paper-manifest.mjs && node scripts/generate-ai-catalog.mjs && node scripts/generate-ai-content-index.mjs && node scripts/generate-mcp-discovery.mjs && vite build && node scripts/prerender.mjs",
+    "mcp:discovery": "node scripts/generate-mcp-discovery.mjs",
     "lint": "oxlint",
     "audit": "node scripts/audit-content.mjs",
     "test": "vitest run",

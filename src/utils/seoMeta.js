@@ -215,6 +215,15 @@ export const CONTACT_META = {
   path: '/kontak'
 };
 
+export const AI_GUIDE_META = {
+  title: 'Untuk AI & Developer — MCP, OpenAPI, llms.txt | Duta e-dukasi',
+  description: truncate(
+    'Panduan resmi Duta e-dukasi untuk AI dan developer: MCP publik, OpenAPI, llms.txt, dataset terbuka, aturan sitasi CC BY 4.0, dan mode student-safe.',
+    155
+  ),
+  path: '/untuk-ai'
+};
+
 export function englishPapersHubMeta(count = 0) {
   return {
     title: `International & English Math/Science Papers | ${SITE_NAME}`,

@@ -41,6 +41,7 @@ Menu atas hanya berisi tujuan belajar: **Materi · Olimpiade · Paket Soal · TK
 | `/pendiri`, `/program`, `/kontak` | Profil pendiri, program bimbel, kontak & lokasi |
 | `/quest/:id`, `/worksheet/:id`, `/solution/…` | PR murid, LKPD cetak ber-QR, pembahasan dari QR |
 | `/akun` | Akun belajar (Masuk/Daftar Google & Email), sinkronisasi progres, bookmark & Asisten Belajar AI |
+| `/untuk-ai` | Panduan publik AI & developer: MCP `/mcp`, OpenAPI `/openapi.json`, `llms.txt`, dataset & aturan kutipan |
 
 Alamat lama tetap berfungsi: `/prestasi` → `/tentang#prestasi` (pengalihan permanen di `vercel.json`), dan tautan `/?questId=…` / `/?pembahasan=1&grade=…` dari QR lama diarahkan oleh `QueryRedirectHandler` di `src/App.jsx`.
 

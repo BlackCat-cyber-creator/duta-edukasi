@@ -1,0 +1,1057 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Duta e-dukasi AI Content API",
+    "version": "1.0.0",
+    "summary": "Read-only, student-safe curriculum, formula, paper metadata, and practice-stem API for AI agents.",
+    "description": "Public REST surface for Duta e-dukasi. Mirrors the read-only MCP tools at /mcp without answer keys, options, rubrics, solutions, or private routes. All responses include citation URLs and CC BY 4.0 license metadata. Practice stems are available through /api/ai/practice-items in student-safe form.",
+    "license": {
+      "name": "CC BY 4.0",
+      "identifier": "CC-BY-4.0"
+    },
+    "x-citation": "Duta e-dukasi (https://dutaedukasi.vercel.app)"
+  },
+  "servers": [
+    {
+      "url": "https://dutaedukasi.vercel.app",
+      "description": "Production"
+    }
+  ],
+  "security": [],
+  "externalDocs": {
+    "description": "Panduan AI & Developer (MCP, OpenAPI, llms.txt, aturan kutipan)",
+    "url": "https://dutaedukasi.vercel.app/untuk-ai"
+  },
+  "x-mcp-endpoint": "https://dutaedukasi.vercel.app/mcp",
+  "x-mcp-server-card": "https://dutaedukasi.vercel.app/.well-known/mcp/server-card.json",
+  "x-agent-guide": "https://dutaedukasi.vercel.app/untuk-ai",
+  "tags": [
+    {
+      "name": "Kurikulum",
+      "description": "Materi, bab, dan rumus publik."
+    },
+    {
+      "name": "Paket Soal",
+      "description": "Metadata paket soal dan stem latihan student-safe."
+    }
+  ],
+  "paths": {
+    "/api/ai/search": {
+      "get": {
+        "tags": [
+          "Kurikulum"
+        ],
+        "operationId": "searchCurriculum",
+        "summary": "Cari materi kurikulum, rumus, dan paket soal",
+        "description": "Mencari bab, cuplikan materi student-safe, rumus, dan item katalog. Setara MCP tool search_curriculum.",
+        "x-mcp-tool": "search_curriculum",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "description": "Topik atau pertanyaan. Alias: q.",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "subject",
+            "in": "query",
+            "required": false,
+            "description": "Filter mapel, mis. Matematika, IPA, Fisika, Kimia, Biologi, AMC 8, Olimpiade.",
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          {
+            "name": "grade",
+            "in": "query",
+            "required": false,
+            "description": "Filter kelas 1–12.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "required": false,
+            "description": "Filter jenjang.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SD",
+                "SMP",
+                "SMA"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Jumlah hasil.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Hasil pencarian student-safe.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parameter tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan internal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/chapter": {
+      "get": {
+        "tags": [
+          "Kurikulum"
+        ],
+        "operationId": "getChapter",
+        "summary": "Ambil satu bab atau modul AMC",
+        "description": "Mengembalikan section publik lengkap sebuah bab/modul AMC. Setara MCP tool get_chapter.",
+        "x-mcp-tool": "get_chapter",
+        "parameters": [
+          {
+            "name": "chapter",
+            "in": "query",
+            "required": true,
+            "description": "ID bab (mis. sd4-bab2-pecahan) atau path publik (mis. /matematika/kelas-4/bab2-pecahan). Alias: path, id.",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 240
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bab publik beserta section-nya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChapterResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parameter atau path tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bab tidak ditemukan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan internal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/formula": {
+      "get": {
+        "tags": [
+          "Kurikulum"
+        ],
+        "operationId": "getFormula",
+        "summary": "Cari rumus kunci LaTeX",
+        "description": "Mencari rumus kunci dari Ensiklopedia Rumus. query opsional bila memakai filter subject/level. Setara MCP tool get_formula.",
+        "x-mcp-tool": "get_formula",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Topik rumus, mis. energi kinetik. Alias: q.",
+            "schema": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "subject",
+            "in": "query",
+            "required": false,
+            "description": "Filter mapel.",
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "required": false,
+            "description": "Filter jenjang.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SD",
+                "SMP",
+                "SMA"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Jumlah rumus.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 6
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rumus kunci dalam LaTeX + atribusi.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormulaResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parameter tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan internal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/curriculum": {
+      "get": {
+        "tags": [
+          "Kurikulum"
+        ],
+        "operationId": "listCurriculum",
+        "summary": "Daftar bab dan modul AMC",
+        "description": "Memetakan cakupan bab kurikulum dan modul AMC. Setara MCP tool list_curriculum.",
+        "x-mcp-tool": "list_curriculum",
+        "parameters": [
+          {
+            "name": "subject",
+            "in": "query",
+            "required": false,
+            "description": "Filter mapel.",
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          {
+            "name": "grade",
+            "in": "query",
+            "required": false,
+            "description": "Filter kelas 1–12.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "required": false,
+            "description": "Filter jenjang.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SD",
+                "SMP",
+                "SMA"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Jumlah item.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar bab dan modul AMC.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurriculumResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parameter tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan internal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/papers": {
+      "get": {
+        "tags": [
+          "Paket Soal"
+        ],
+        "operationId": "listPapers",
+        "summary": "Daftar metadata paket soal",
+        "description": "Metadata paket soal publik; tidak memuat soal atau kunci jawaban. Setara MCP tool list_papers.",
+        "x-mcp-tool": "list_papers",
+        "parameters": [
+          {
+            "name": "subject",
+            "in": "query",
+            "required": false,
+            "description": "Filter mapel.",
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          {
+            "name": "grade",
+            "in": "query",
+            "required": false,
+            "description": "Filter kelas 1–12.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "required": false,
+            "description": "Filter jenjang.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SD",
+                "SMP",
+                "SMA"
+              ]
+            }
+          },
+          {
+            "name": "competition",
+            "in": "query",
+            "required": false,
+            "description": "Filter kompetisi, mis. OSN, AMC, SASMO, UTBK.",
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "description": "Filter bahasa: ID, EN, atau bilingual.",
+            "schema": {
+              "type": "string",
+              "maxLength": 20
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Jumlah paket.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Offset paginasi.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Halaman metadata paket soal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PapersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parameter tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan internal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/practice-items": {
+      "get": {
+        "tags": [
+          "Paket Soal"
+        ],
+        "operationId": "getPracticeItems",
+        "summary": "Ambil stem latihan tanpa kunci",
+        "description": "Mengembalikan stem dan prompt bagian dari satu paket soal publik. Tanpa pilihan, kunci, pembahasan, prinsip, atau rubrik. Setara MCP tool get_practice_items.",
+        "x-mcp-tool": "get_practice_items",
+        "parameters": [
+          {
+            "name": "paperId",
+            "in": "query",
+            "required": true,
+            "description": "ID paket soal, mis. fis10-kinematika2-p1. Alias: paper_id.",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 120
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Jumlah soal.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stem dan prompt bagian student-safe.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PracticeItemsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parameter tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Paket soal tidak ditemukan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan internal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Source": {
+        "type": "object",
+        "required": [
+          "name",
+          "url",
+          "license",
+          "licenseUrl",
+          "citation"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license": {
+            "type": "string"
+          },
+          "licenseUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "citation": {
+            "type": "string"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "code"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          }
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "heading": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "grade": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "topic": {
+            "type": "string"
+          },
+          "snippet": {
+            "type": "string"
+          },
+          "competition": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "itemCount": {
+            "type": "integer"
+          },
+          "citation": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      },
+      "SearchResponse": {
+        "type": "object",
+        "required": [
+          "query",
+          "filters",
+          "count",
+          "results",
+          "source"
+        ],
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "filters": {
+            "type": "object"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchResult"
+            }
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          }
+        }
+      },
+      "ChapterResponse": {
+        "type": "object",
+        "required": [
+          "chapter",
+          "sectionCount",
+          "sections",
+          "source"
+        ],
+        "properties": {
+          "chapter": {
+            "type": "object"
+          },
+          "sectionCount": {
+            "type": "integer"
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "heading": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "anchor": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          }
+        }
+      },
+      "FormulaItem": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "latex": {
+            "type": "string"
+          },
+          "chapterTitle": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "citation": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      },
+      "FormulaResponse": {
+        "type": "object",
+        "required": [
+          "query",
+          "filters",
+          "totalMatches",
+          "count",
+          "results",
+          "source"
+        ],
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "filters": {
+            "type": "object"
+          },
+          "totalMatches": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FormulaItem"
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          }
+        }
+      },
+      "CurriculumResponse": {
+        "type": "object",
+        "required": [
+          "filters",
+          "total",
+          "count",
+          "truncated",
+          "results",
+          "source"
+        ],
+        "properties": {
+          "filters": {
+            "type": "object"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          }
+        }
+      },
+      "PaperSummary": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "grade": {
+            "type": "integer"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "competition": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "itemCount": {
+            "type": "integer"
+          },
+          "citation": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      },
+      "PapersResponse": {
+        "type": "object",
+        "required": [
+          "filters",
+          "offset",
+          "limit",
+          "total",
+          "count",
+          "hasMore",
+          "results",
+          "source"
+        ],
+        "properties": {
+          "filters": {
+            "type": "object"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaperSummary"
+            }
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          }
+        }
+      },
+      "PracticeItem": {
+        "type": "object",
+        "properties": {
+          "no": {
+            "type": "integer"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "stem": {
+            "type": "string"
+          },
+          "prompts": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      },
+      "PracticeItemsResponse": {
+        "type": "object",
+        "required": [
+          "paper",
+          "overview",
+          "totalQuestions",
+          "count",
+          "hasMore",
+          "items",
+          "source"
+        ],
+        "properties": {
+          "paper": {
+            "type": "object"
+          },
+          "overview": {
+            "type": "string"
+          },
+          "totalQuestions": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PracticeItem"
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          }
+        }
+      }
+    }
+  }
+}

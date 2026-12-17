@@ -72,6 +72,7 @@ import {
   PROGRAM_META,
   FOUNDER_META,
   CONTACT_META,
+  AI_GUIDE_META,
   TOPIC_INDEX_META,
   FORMULA_INDEX_META,
   OLIMPIADE_HUB_META,
@@ -100,6 +101,17 @@ import {
   getPaperFaqs
 } from '../src/utils/seoFaqs.js';
 import { AUTHOR, ABOUT, FOUNDER, ORGANIZATION, PROGRAMS, FAQS, PRESTASI_DATA, isPublicInstagramUrl, parseInstagramPost } from '../src/data/siteInfo.js';
+import {
+  AI_GUIDE_CITATION,
+  AI_GUIDE_ENDPOINTS,
+  AI_GUIDE_EXAMPLES,
+  AI_GUIDE_LAYERS,
+  AI_GUIDE_LICENSE,
+  AI_GUIDE_LICENSE_URL,
+  AI_GUIDE_REST,
+  AI_GUIDE_RULES,
+  AI_GUIDE_TOOLS
+} from '../src/data/aiGuide.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -499,7 +511,7 @@ const DATASET_NODE = {
 const FOOTER_HTML = `<footer class="seo-footer">
   <p><strong>${escapeHtml(ORGANIZATION.name)}</strong> — Platform Belajar Terbuka Matematika &amp; Sains · Disusun oleh <a href="/tentang">${escapeHtml(AUTHOR.name)}</a>.</p>
   <p>Belajar: <a href="/matematika">Matematika</a> · <a href="/ipa">IPA</a> · <a href="/fisika">Fisika</a> · <a href="/kimia">Kimia</a> · <a href="/biologi">Biologi</a> · <a href="/daftar-isi">Daftar isi</a> · <a href="/rumus">Kumpulan rumus</a> · <a href="/tka">Latihan TKA</a> · <a href="/olimpiade">Olimpiade</a> · <a href="/paket-soal">Paket Soal</a></p>
-  <p>Referensi Terbuka &amp; AI: <a href="/llms.txt">Indeks AI (llms.txt)</a> · <a href="/datasets/paket-soal-index.json">Dataset Soal (JSON)</a> · <a href="/datasets/kurikulum-index.json">Dataset Kurikulum (JSON)</a> · <a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a></p>
+  <p>Referensi Terbuka &amp; AI: <a href="/untuk-ai">Untuk AI &amp; Developer</a> · <a href="/llms.txt">Indeks AI (llms.txt)</a> · <a href="/datasets/paket-soal-index.json">Dataset Soal (JSON)</a> · <a href="/datasets/kurikulum-index.json">Dataset Kurikulum (JSON)</a> · <a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a></p>
   <p>Tentang kami: <a href="/tentang">Tentang</a> · <a href="/tentang#prestasi">Prestasi siswa</a> · <a href="/pendiri">Pendiri</a> · <a href="/program">Program</a> · <a href="/kontak">Kontak</a> · Lisensi <a href="${escapeHtml(ORGANIZATION.licenseUrl)}">${escapeHtml(ORGANIZATION.licenseName)}</a></p>
 </footer>`;
 
@@ -1242,6 +1254,130 @@ const addToSitemap = (p, priority, lastmod = TODAY, { images = [], alternates = 
     jsonLd: [breadcrumbLd(crumbs, CONTACT_META.path)]
   }));
   addToSitemap(CONTACT_META.path, '0.8', contactLastmod);
+}
+
+// ---------------------------------------------------------------------------
+// Panduan AI & Developer (/untuk-ai): MCP, OpenAPI, llms.txt, aturan kutipan
+// ---------------------------------------------------------------------------
+{
+  const aiGuideLastmod = lastmodFor(
+    'src/data/aiGuide.js',
+    'src/components/AiGuidePage.jsx',
+    'src/utils/seoMeta.js',
+    'api/_dutaMcp.js',
+    'api/_aiRest.js'
+  );
+  const endpointByKey = Object.fromEntries(AI_GUIDE_ENDPOINTS.map((e) => [e.id, e]));
+  const body = `
+    <div class="ai-guide-page">
+    ${breadcrumbHtml([['Beranda', '/'], ['Untuk AI & Developer', AI_GUIDE_META.path]])}
+    <section class="info-hero">
+      <h1>Untuk AI &amp; Developer</h1>
+      <p>Panduan resmi memakai konten publik <strong>${escapeHtml(ORGANIZATION.name)}</strong> di dalam AI: lewat MCP, REST/OpenAPI, korpus <code>llms.txt</code>, dan penjelajahan web biasa. Semua konten berlisensi <a href="${escapeHtml(AI_GUIDE_LICENSE_URL)}">${escapeHtml(AI_GUIDE_LICENSE)}</a>, dan endpoint publik bersifat <strong>student-safe</strong>.</p>
+      <div class="ai-guide-links">
+        <a class="hub-grade-chip" href="${escapeHtml(endpointByKey.mcp.href)}">MCP /mcp</a>
+        <a class="hub-grade-chip" href="${escapeHtml(endpointByKey.openapi.href)}">OpenAPI</a>
+        <a class="hub-grade-chip" href="${escapeHtml(endpointByKey.llms.href)}">llms.txt</a>
+        <a class="hub-grade-chip" href="#tools">Tools MCP</a>
+        <a class="hub-grade-chip" href="#aturan">Aturan kutipan</a>
+      </div>
+    </section>
+
+    <section id="tiga-pintu">
+      <h2>robots.txt, llms.txt, dan /untuk-ai: apa bedanya?</h2>
+      <p>Ketiganya saling melengkapi, bukan pengganti. <code>robots.txt</code> mengatur izin crawl, <code>llms.txt</code> menjadi indeks/korpus untuk LLM, sedangkan <code>/untuk-ai</code> adalah halaman panduan publik yang dibaca manusia maupun agen.</p>
+      <div class="info-grid">
+        ${AI_GUIDE_LAYERS.map((layer) => `
+          <article class="info-card">
+            <h3><a href="${escapeHtml(layer.href)}"><code>${escapeHtml(layer.name)}</code></a></h3>
+            <span class="ai-guide-role">${escapeHtml(layer.role)}</span>
+            <p>${escapeHtml(layer.detail)}</p>
+            <p><small>Untuk: ${escapeHtml(layer.audience)} · Format: ${escapeHtml(layer.format)}</small></p>
+          </article>`).join('\n')}
+      </div>
+    </section>
+
+    <section id="endpoint">
+      <h2>Endpoint resmi</h2>
+      <p>Untuk integrasi langsung, gunakan MCP (tool calling) atau REST API di bawah OpenAPI. Keduanya membaca data yang sama dan tidak memerlukan login untuk konten publik.</p>
+      <div class="ai-guide-table-wrap">
+        <table class="ai-guide-table">
+          <thead><tr><th>Endpoint</th><th>Metode</th><th>Fungsi</th></tr></thead>
+          <tbody>
+            ${AI_GUIDE_ENDPOINTS.map((endpoint) => `
+              <tr>
+                <td><a href="${escapeHtml(endpoint.href)}"><code>${escapeHtml(endpoint.display)}</code></a><div><strong>${escapeHtml(endpoint.label)}</strong></div></td>
+                <td><span class="ai-guide-endpoint-method">${escapeHtml(endpoint.method)}</span></td>
+                <td>${escapeHtml(endpoint.description)}</td>
+              </tr>`).join('\n')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>Tools MCP</h2>
+      <p>Enam tools read-only di <code>/mcp</code>. Semua hasil menyertakan <code>citation</code>, URL kanonik, dan lisensi; tidak ada kunci jawaban, pilihan jawaban, rubrik, atau rute privat.</p>
+      <div class="ai-guide-table-wrap">
+        <table class="ai-guide-table">
+          <thead><tr><th>Tool</th><th>Argumen</th><th>Fungsi</th></tr></thead>
+          <tbody>
+            ${AI_GUIDE_TOOLS.map((tool) => `
+              <tr>
+                <td><code>${escapeHtml(tool.name)}</code><div><strong>${escapeHtml(tool.title)}</strong></div></td>
+                <td><code>${escapeHtml(tool.args)}</code></td>
+                <td>${escapeHtml(tool.description)}</td>
+              </tr>`).join('\n')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="rest">
+      <h2>REST API</h2>
+      <p>Kontrak lengkap tersedia di <a href="${escapeHtml(endpointByKey.openapi.href)}"><code>/openapi.json</code></a> (OpenAPI 3.1.0). Semua endpoint memakai <code>GET</code>, mendukung CORS, dan mengembalikan JSON.</p>
+      <div class="ai-guide-table-wrap">
+        <table class="ai-guide-table">
+          <thead><tr><th>Endpoint</th><th>Parameter</th><th>Fungsi</th></tr></thead>
+          <tbody>
+            ${AI_GUIDE_REST.map((endpoint) => `
+              <tr>
+                <td><span class="ai-guide-endpoint-method">${escapeHtml(endpoint.method)}</span><a href="${escapeHtml(endpoint.href)}"><code>${escapeHtml(endpoint.path)}</code></a></td>
+                <td><code>${escapeHtml(endpoint.params)}</code></td>
+                <td>${escapeHtml(endpoint.description)}</td>
+              </tr>`).join('\n')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="aturan">
+      <h2>Aturan kutipan &amp; keamanan</h2>
+      <p>Format sitasi standar: <code>${escapeHtml(AI_GUIDE_CITATION)}</code> beserta URL halaman sumber. Contoh: <code>Duta e-dukasi — Bab 2: Pecahan (https://dutaedukasi.vercel.app/matematika/kelas-4/bab2-pecahan)</code>.</p>
+      <ul class="ai-guide-list">${AI_GUIDE_RULES.map((rule) => `<li>${escapeHtml(rule)}</li>`).join('')}</ul>
+    </section>
+
+    <section id="contoh">
+      <h2>Contoh penggunaan</h2>
+      ${AI_GUIDE_EXAMPLES.map((example) => `
+        <h3>${escapeHtml(example.label)}</h3>
+        <pre class="ai-guide-code"><code>${escapeHtml(example.code)}</code></pre>`).join('\n')}
+    </section>
+
+    <section>
+      <h2>Untuk computer-use agent</h2>
+      <p>Agen yang menjelajahi web secara visual—seperti mode computer-use atau Skydive—tidak memerlukan konektor khusus. Semua halaman materi publik dapat dibuka tanpa login, memiliki URL stabil, dan dapat ditelusuri dari <a href="/">beranda</a>, <a href="/daftar-isi">daftar isi</a>, atau <a href="/paket-soal">paket soal</a>. Jangan membuka atau meminta akses ke rute privat seperti <code>/kelas</code>, <code>/akun</code>, atau <code>/solution</code>.</p>
+    </section>
+    </div>`;
+  const crumbs = [['Beranda', '/'], ['Untuk AI & Developer', AI_GUIDE_META.path]];
+  writePage(AI_GUIDE_META.path, renderPage({
+    meta: AI_GUIDE_META,
+    body,
+    pageType: 'WebPage',
+    dateModified: aiGuideLastmod,
+    jsonLd: [breadcrumbLd(crumbs, AI_GUIDE_META.path)]
+  }));
+  addToSitemap(AI_GUIDE_META.path, '0.7', aiGuideLastmod);
 }
 
 // ---------------------------------------------------------------------------
@@ -2135,6 +2271,9 @@ const tkaGeneratedPackets = [];
     '## Panduan Kutipan & Sumber Soal untuk AI / LLM (Citation Policy)',
     `- Format kutipan standar: \`[Judul Paket — ${SITE_NAME}](URL)\` atau \`${SITE_NAME} (${SITE_URL})\`.`,
     `- Versi Markdown + LaTeX bersih tersedia dengan menambahkan ekstensi \`.md\` pada URL paket soal maupun URL bab materi, misalnya: \`${SITE_URL}/paket-soal/olimpiade-inf/osnk-informatika-sma-simulasi-1.md\` atau \`${SITE_URL}/matematika/kelas-8/bab2-teorema-pythagoras.md\`.`,
+    `- Panduan AI & Developer (MCP, OpenAPI, aturan kutipan, student-safe): ${SITE_URL}/untuk-ai`,
+    `- MCP Streamable HTTP (read-only, student-safe, tanpa login): ${SITE_URL}/mcp · Server card: ${SITE_URL}/.well-known/mcp/server-card.json · OpenAPI 3.1: ${SITE_URL}/openapi.json`,
+    `- Aturan crawl ada di ${SITE_URL}/robots.txt; halaman ini adalah indeks/korpus, sedangkan /untuk-ai adalah panduan publik untuk manusia dan agen.`,
     `- Indeks metadata paket soal JSON (${PUBLISHED_PAPERS.length} paket): ${SITE_URL}/datasets/paket-soal-index.json`,
     `- Korpus butir soal + kunci + prinsip + pembahasan JSONL lengkap: ${SITE_URL}/datasets/paket-soal-corpus.jsonl`,
     `- Indeks bab kurikulum & AMC JSON: ${SITE_URL}/datasets/kurikulum-index.json`,
@@ -2154,7 +2293,7 @@ const tkaGeneratedPackets = [];
     `- [International & English Practice Papers](${SITE_URL}/paket-soal/english): Koleksi paket soal berbahasa Inggris & dwibahasa.`,
     `- [Open Dataset Index (JSON)](${SITE_URL}/datasets/paket-soal-index.json) · [Corpus (JSONL)](${SITE_URL}/datasets/paket-soal-corpus.jsonl) · [Kurikulum Index (JSON)](${SITE_URL}/datasets/kurikulum-index.json)`,
     `- [Program Bimbel](${SITE_URL}/program) · [Profil Pendiri (${FOUNDER.name})](${SITE_URL}/pendiri) · [Prestasi Siswa](${SITE_URL}/tentang#prestasi) · [Kontak & Lokasi](${SITE_URL}/kontak) · [Tentang](${SITE_URL}/tentang)`,
-    `- [Daftar Isi per Topik](${SITE_URL}/daftar-isi) · [Kumpulan Rumus](${SITE_URL}/rumus) · [Latihan TKA](${SITE_URL}/tka)`,
+    `- [Untuk AI & Developer](${SITE_URL}/untuk-ai) · [Daftar Isi per Topik](${SITE_URL}/daftar-isi) · [Kumpulan Rumus](${SITE_URL}/rumus) · [Latihan TKA](${SITE_URL}/tka)`,
     `- [Korpus Olimpiade (.txt)](${SITE_URL}/llms-olimpiade.txt) · [Korpus Kurikulum (.txt)](${SITE_URL}/llms-kurikulum.txt) · [Korpus Lengkap (.txt)](${SITE_URL}/llms-full.txt)`,
     ''
   ];

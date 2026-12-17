@@ -44,6 +44,7 @@ describe('Konfigurasi deploy Vercel', () => {
     expect(map['/pendiri']).toBe('/pendiri.html');
     expect(map['/prestasi']).toBeUndefined();
     expect(map['/kontak']).toBe('/kontak.html');
+    expect(map['/untuk-ai']).toBe('/untuk-ai.html');
     expect(map['/daftar-isi']).toBe('/daftar-isi.html');
     expect(map['/rumus']).toBe('/rumus.html');
     expect(map['/tka']).toBe('/tka.html');
@@ -83,6 +84,21 @@ describe('Konfigurasi deploy Vercel', () => {
     expect(mcpIndex).toBeLessThan(fallbackIndex);
     const headerMap = Object.fromEntries((vercel.headers || []).map((h) => [h.source, h.headers]));
     expect(headerMap['/mcp']?.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex, nofollow')).toBe(true);
+  });
+
+  it('REST AI (/api/ai/*), /untuk-ai, dan artefak discovery (OpenAPI/server card) terkonfigurasi', () => {
+    expect(vercel.functions['api/ai/*.js']?.maxDuration).toBeGreaterThanOrEqual(30);
+    const map = Object.fromEntries(vercel.rewrites.map((r) => [r.source, r.destination]));
+    expect(map['/untuk-ai']).toBe('/untuk-ai.html');
+    expect(map['/api/ai/(.*)']).toBe('/api/ai/$1');
+    const aiIndex = vercel.rewrites.findIndex((r) => r.source === '/api/ai/(.*)');
+    const fallbackIndex = vercel.rewrites.findIndex((r) => r.source === '/(.*)');
+    expect(aiIndex).toBeGreaterThanOrEqual(0);
+    expect(aiIndex).toBeLessThan(fallbackIndex);
+    const headerMap = Object.fromEntries((vercel.headers || []).map((h) => [h.source, h.headers]));
+    const discovery = headerMap['/(openapi\\.json|\\.well-known/mcp/server-card\\.json)'];
+    expect(discovery?.some((h) => h.key === 'Access-Control-Allow-Origin' && h.value === '*')).toBe(true);
+    expect(discovery?.some((h) => h.key === 'Content-Type' && h.value.includes('application/json'))).toBe(true);
   });
 
   it('robots.txt dan vercel headers membuka akses publik, memblokir /app.html, dan memasang noindex + cache headers', () => {

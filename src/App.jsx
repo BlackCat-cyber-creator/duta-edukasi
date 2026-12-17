@@ -25,6 +25,7 @@ const PapersHubPage = lazy(() => import('./components/PapersHubPage').then((m) =
 const PaperDetailPage = lazy(() => import('./components/PaperDetailPage').then((m) => ({ default: m.PaperDetailPage })));
 const TopicIndexPage = lazy(() => import('./components/TopicIndexPage').then((m) => ({ default: m.TopicIndexPage })));
 const FormulaIndexPage = lazy(() => import('./components/FormulaIndexPage').then((m) => ({ default: m.FormulaIndexPage })));
+const AiGuidePage = lazy(() => import('./components/AiGuidePage').then((m) => ({ default: m.AiGuidePage })));
 const TkaPage = lazy(() => import('./components/TkaPage').then((m) => ({ default: m.TkaPage })));
 const AccountPage = lazy(() => import('./components/AccountPage').then((m) => ({ default: m.AccountPage })));
 const LiveClassroomLobby = lazy(() => import('./components/live/LiveClassroomLobby').then((m) => ({ default: m.LiveClassroomLobby })));
@@ -374,6 +375,7 @@ export function App() {
             <Route path="/pendiri" element={<FounderPage />} />
             <Route path="/prestasi" element={<Navigate to="/tentang#prestasi" replace />} />
             <Route path="/kontak" element={<ContactPage />} />
+            <Route path="/untuk-ai" element={<AiGuidePage />} />
             <Route path="/paket-soal" element={<PapersHubPage />} />
             <Route path="/paket-soal/:subject" element={<PapersHubPage />} />
             <Route path="/paket-soal/:subject/:slug" element={<PaperDetailPage />} />
@@ -448,6 +450,7 @@ export function App() {
               <Link to="/pendiri">Pendiri</Link>
               <Link to="/program">Program bimbel</Link>
               <Link to="/kontak">Kontak &amp; lokasi</Link>
+              <Link to="/untuk-ai">Untuk AI &amp; developer</Link>
               <Link to="/akun">Akun belajar</Link>
             </nav>
             <div className="site-footer-group">

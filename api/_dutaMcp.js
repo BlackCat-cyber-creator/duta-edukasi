@@ -621,6 +621,48 @@ export function getPracticeItems({ paperId, limit = 10 } = {}) {
   };
 }
 
+/**
+ * Shared Zod input shapes for MCP tools and the REST wrapper (api/_aiRest.js).
+ * Keeping one source prevents MCP and OpenAPI-backed REST validation from drifting.
+ */
+export const MCP_TOOL_SCHEMAS = Object.freeze({
+  search_curriculum: {
+    query: z.string().trim().min(2).max(200).describe('Topik atau pertanyaan, mis. "hukum newton" atau "pecahan kelas 4"'),
+    subject: z.string().trim().max(60).optional().describe('Filter mapel, mis. Matematika, IPA, Fisika, Kimia, Biologi, AMC 8, Olimpiade'),
+    grade: z.number().int().min(1).max(12).optional().describe('Filter kelas 1–12'),
+    level: z.enum(['SD', 'SMP', 'SMA']).optional().describe('Filter jenjang'),
+    limit: z.number().int().min(1).max(10).optional().describe('Jumlah hasil (default 5)')
+  },
+  get_chapter: {
+    chapter: z.string().trim().min(2).max(240).describe('ID bab atau path publik, mis. "ipa7-bab4-gerak-dan-gaya"')
+  },
+  get_formula: {
+    query: z.string().trim().max(160).optional().describe('Topik rumus, mis. "energi kinetik" atau "teorema pythagoras"'),
+    subject: z.string().trim().max(60).optional().describe('Filter mapel, mis. Matematika, Fisika, Kimia, Biologi, AMC 8'),
+    level: z.enum(['SD', 'SMP', 'SMA']).optional().describe('Filter jenjang'),
+    limit: z.number().int().min(1).max(20).optional().describe('Jumlah rumus (default 6)')
+  },
+  list_curriculum: {
+    subject: z.string().trim().max(60).optional(),
+    grade: z.number().int().min(1).max(12).optional(),
+    level: z.enum(['SD', 'SMP', 'SMA']).optional(),
+    limit: z.number().int().min(1).max(200).optional().describe('Jumlah item (default 100)')
+  },
+  list_papers: {
+    subject: z.string().trim().max(60).optional(),
+    grade: z.number().int().min(1).max(12).optional(),
+    level: z.enum(['SD', 'SMP', 'SMA']).optional(),
+    competition: z.string().trim().max(80).optional().describe('Filter kompetisi, mis. OSN, AMC, SASMO, UTBK'),
+    language: z.string().trim().max(20).optional().describe('Filter bahasa: ID, EN, atau bilingual'),
+    limit: z.number().int().min(1).max(50).optional().describe('Jumlah paket (default 20)'),
+    offset: z.number().int().min(0).max(10000).optional().describe('Offset paginasi (default 0)')
+  },
+  get_practice_items: {
+    paperId: z.string().trim().min(2).max(120).describe('ID paket soal dari list_papers/search_curriculum, mis. "fis10-kinematika2-p1"'),
+    limit: z.number().int().min(1).max(20).optional().describe('Jumlah soal (default 10)')
+  }
+});
+
 function registerReadTool(server, name, title, description, inputSchema, fn) {
   server.registerTool(
     name,
@@ -648,13 +690,7 @@ export function createDutaMcpServer() {
     'search_curriculum',
     'Cari materi kurikulum Duta e-dukasi',
     'Cari materi kurikulum, bab, rumus, dan paket soal publik Duta e-dukasi (Matematika, IPA, Fisika, Kimia, Biologi, AMC, TKA, olimpiade). Mengembalikan cuplikan student-safe tanpa kunci jawaban, rubrik, atau pembahasan latihan. Filter opsional: subject, grade, level, limit (1–10).',
-    {
-      query: z.string().trim().min(2).max(200).describe('Topik atau pertanyaan, mis. "hukum newton" atau "pecahan kelas 4"'),
-      subject: z.string().trim().max(60).optional().describe('Filter mapel, mis. Matematika, IPA, Fisika, Kimia, Biologi, AMC 8, Olimpiade'),
-      grade: z.number().int().min(1).max(12).optional().describe('Filter kelas 1–12'),
-      level: z.enum(['SD', 'SMP', 'SMA']).optional().describe('Filter jenjang'),
-      limit: z.number().int().min(1).max(10).optional().describe('Jumlah hasil (default 5)')
-    },
+    MCP_TOOL_SCHEMAS.search_curriculum,
     searchCurriculum
   );
 
@@ -663,9 +699,7 @@ export function createDutaMcpServer() {
     'get_chapter',
     'Ambil materi satu bab',
     'Ambil materi publik satu bab atau modul AMC Duta e-dukasi berdasarkan chapterId (mis. "sd4-bab2-pecahan") atau path publik (mis. "/matematika/kelas-4/bab2-pecahan"). Berisi pengantar, subbab, rumus, contoh ajar, kesalahan umum, tips, dan batang latihan; tanpa kunci jawaban latihan.',
-    {
-      chapter: z.string().trim().min(2).max(240).describe('ID bab atau path publik, mis. "ipa7-bab4-gerak-dan-gaya"')
-    },
+    MCP_TOOL_SCHEMAS.get_chapter,
     getChapter
   );
 
@@ -674,12 +708,7 @@ export function createDutaMcpServer() {
     'get_formula',
     'Cari rumus kunci',
     'Cari rumus kunci (LaTeX) dari Ensiklopedia Rumus Duta e-dukasi. query opsional jika memakai filter subject/level; limit 1–20.',
-    {
-      query: z.string().trim().max(160).optional().describe('Topik rumus, mis. "energi kinetik" atau "teorema pythagoras"'),
-      subject: z.string().trim().max(60).optional().describe('Filter mapel, mis. Matematika, Fisika, Kimia, Biologi, AMC 8'),
-      level: z.enum(['SD', 'SMP', 'SMA']).optional().describe('Filter jenjang'),
-      limit: z.number().int().min(1).max(20).optional().describe('Jumlah rumus (default 6)')
-    },
+    MCP_TOOL_SCHEMAS.get_formula,
     getFormula
   );
 
@@ -688,12 +717,7 @@ export function createDutaMcpServer() {
     'list_curriculum',
     'Daftar bab & modul kurikulum',
     'Daftar bab kurikulum dan modul AMC publik Duta e-dukasi, dengan filter subject, grade, level, dan limit 1–200. Berguna untuk memetakan cakupan materi.',
-    {
-      subject: z.string().trim().max(60).optional(),
-      grade: z.number().int().min(1).max(12).optional(),
-      level: z.enum(['SD', 'SMP', 'SMA']).optional(),
-      limit: z.number().int().min(1).max(200).optional().describe('Jumlah item (default 100)')
-    },
+    MCP_TOOL_SCHEMAS.list_curriculum,
     listCurriculum
   );
 
@@ -702,15 +726,7 @@ export function createDutaMcpServer() {
     'list_papers',
     'Daftar paket soal publik',
     'Daftar metadata paket soal publik Duta e-dukasi (Matematika, IPA, Fisika, Kimia, Biologi, TKA, UTBK/SNBT, Cambridge IGCSE, olimpiade). Hanya metadata; tidak memuat soal atau kunci jawaban. Filter: subject, grade, level, competition, language, limit 1–50, offset.',
-    {
-      subject: z.string().trim().max(60).optional(),
-      grade: z.number().int().min(1).max(12).optional(),
-      level: z.enum(['SD', 'SMP', 'SMA']).optional(),
-      competition: z.string().trim().max(80).optional().describe('Filter kompetisi, mis. OSN, AMC, SASMO, UTBK'),
-      language: z.string().trim().max(20).optional().describe('Filter bahasa: ID, EN, atau bilingual'),
-      limit: z.number().int().min(1).max(50).optional().describe('Jumlah paket (default 20)'),
-      offset: z.number().int().min(0).max(10000).optional().describe('Offset paginasi (default 0)')
-    },
+    MCP_TOOL_SCHEMAS.list_papers,
     listPapers
   );
 
@@ -719,10 +735,7 @@ export function createDutaMcpServer() {
     'get_practice_items',
     'Ambil stem soal latihan (tanpa kunci)',
     'Ambil stem dan prompt bagian dari satu paket soal publik berdasarkan paperId. Hanya stem dan prompt: tanpa pilihan jawaban, kunci, pembahasan, prinsip, atau rubrik.',
-    {
-      paperId: z.string().trim().min(2).max(120).describe('ID paket soal dari list_papers/search_curriculum, mis. "fis10-kinematika2-p1"'),
-      limit: z.number().int().min(1).max(20).optional().describe('Jumlah soal (default 10)')
-    },
+    MCP_TOOL_SCHEMAS.get_practice_items,
     getPracticeItems
   );
 
