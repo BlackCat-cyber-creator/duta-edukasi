@@ -1,5 +1,7 @@
 # Duta e-dukasi MCP Server & AI Discovery
 
+> Untuk ringkasan lengkap sesi implementasi, status live, indexing, dan guardrail agen berikutnya, lihat [`AI_DISCOVERY_HANDOFF.md`](AI_DISCOVERY_HANDOFF.md).
+
 Server MCP publik, **read-only**, dan **student-safe** untuk konten Duta e-dukasi. Dibangun dengan pola *stateless Streamable HTTP* seperti MCP di API Studio (`products/x402-agent-hub/src/remote-mcp.ts`), tetapi tanpa pembayaran dan tanpa sesi.
 
 Tahap 1 (MCP) dan Tahap 2 (discovery: OpenAPI, server card, `/untuk-ai`, REST `/api/ai/*`) sudah diterapkan.
