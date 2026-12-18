@@ -115,6 +115,7 @@ Setelah menambah atau mengganti judul bab, jalankan `node pipeline/build_chapter
 - Panduan lengkap indexing GSC, Bing Webmaster & IndexNow: [`docs/SEO_INDEXING_RUNBOOK.md`](docs/SEO_INDEXING_RUNBOOK.md)
 - MCP server publik (read-only, student-safe): [`docs/MCP_SERVER.md`](docs/MCP_SERVER.md)
 - Handoff sesi AI discovery & MCP (untuk agen berikutnya): [`docs/AI_DISCOVERY_HANDOFF.md`](docs/AI_DISCOVERY_HANDOFF.md)
+- Handoff & audit sesi reset kuis + pembahasan 2.225 soal: [`docs/AI_HANDOFF_QUIZ_PEMBAHASAN.md`](docs/AI_HANDOFF_QUIZ_PEMBAHASAN.md)
 - Rencana pengembangan: [`docs/ROADMAP.md`](docs/ROADMAP.md)
 - Capaian Pembelajaran per mapel: [`docs/kurikulum/`](docs/kurikulum/README.md)
 - Standar kualitas paket soal: [`docs/reference/QUALITY_BAR.md`](docs/reference/QUALITY_BAR.md)

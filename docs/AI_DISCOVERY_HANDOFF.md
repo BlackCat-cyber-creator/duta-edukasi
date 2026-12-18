@@ -247,3 +247,16 @@ curl -s -X POST https://dutaedukasi.vercel.app/mcp \
 - `AGENTS.md` — mandatory SEO/deploy/indexing/hygiene rules; still applies.
 - `docs/DUTA_LIVE_ARCHITECTURE_AND_DECISIONS.md` — unrelated live-classroom invariants; do not touch.
 - API Studio reference (outside this repo): `C:\Users\USER\Downloads\API Studio\products\x402-agent-hub\src\remote-mcp.ts` — pattern source for stateless MCP; do not copy secrets/payments into Duta.
+
+## 11. Sesi lanjutan 2026-12-18 (setelah MCP): reset kuis & pembahasan semua mapel
+
+Setelah sesi MCP di atas, pengguna melaporkan dua hal dan meminta perbaikannya: (1) hasil evaluasi latihan dari bab/paket sebelumnya terbawa otomatis ke bab/paket berikutnya sebelum tombol periksa ditekan, dan (2) pembahasan soal kurang jelas/terstruktur (contoh `sma11-b3-17` hanya `1. ŷ = 44 2. e = 41 − 44 = −3`). Pengguna lalu meminta format pembahasan baru diterapkan ke seluruh mapel & kelas.
+
+**Commit terkait:** `6735845` (reset kuis + pembahasan Matematika Kelas 11 + tes regresi + devDependency `react-test-renderer`) dan `e84fcd6` (2.105 pembahasan tersisa + baris baru `Jawaban` Biologi di `src/data/biologi/author.js`). `e84fcd6` sudah live di Vercel dan IndexNow 444 URL → `200 OK`; GSC/Bing belum disubmit (butuh login owner).
+
+**Ringkasan perubahan:**
+- `ChapterQuiz.jsx` mereset jawaban/skor/status diperiksa saat `chapterId` berubah; `PublicHandbook.jsx` memberi `key={currentChapter.id}` pada `ChapterQuiz` dan `key={activeAmcChapter.id}` pada `AmcChapterView`; `AmcChapterView.jsx` ikut reset state AMC. Tes regresi: `tests/chapterQuizReset.test.js` (pindah bab dan paket TKA).
+- Seluruh **2.225 soal** (Matematika 4–12: 1.100; IPA 4–9: 480; Fisika 10–12: 255; Kimia 10–12: 195; Biologi 10–12: 195) memakai format baku `**Diketahui:**` → `**Ditanya:**` → `**Langkah Penyelesaian:**` → `**Jawaban:**` / `**Konsep:**` → `**Analisis:**` → `**Jawaban:**`; untuk IPA/Fisika/Kimia/Biologi diakhiri baris `Jawaban: **X**.`. Tidak ada perubahan pada soal, opsi, kunci, petunjuk, atau ID.
+- Verifikasi akhir: `npm run lint` lolos, `npm run audit` 0 error (108 warning lama), `npm test` 42 file / 520 tes lulus, `npm run build` lolos (444 halaman), validasi mandiri 2.225 pembahasan (struktur, kunci, KaTeX) lolos, halaman live contoh di semua mapel sudah memuat pembahasan baru.
+
+**Detail lengkap + daftar periksa audit untuk AI dengan reasoning lebih kuat:** lihat [`docs/AI_HANDOFF_QUIZ_PEMBAHASAN.md`](AI_HANDOFF_QUIZ_PEMBAHASAN.md).
