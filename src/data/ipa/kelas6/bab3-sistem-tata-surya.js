@@ -52,7 +52,7 @@ export default bab({
       options: ['Matahari', 'Bumi', 'Jupiter', 'Bulan'],
       answer: 'A',
       hint: 'Benda langit yang memancarkan cahaya sendiri disebut bintang.',
-      solution: '**Matahari** adalah bintang di pusat tata surya yang memancarkan cahaya dan panas sendiri, sedangkan planet dan satelit hanya memantulkan cahayanya. Jawaban: **A**.'
+      solution: '**Konsep:** Tata surya tersusun dari Matahari sebagai pusat dan benda-benda langit lain seperti planet, satelit, asteroid, meteoroid, dan komet yang mengelilinginya.\n\n**Analisis:** Benda langit yang mampu memancarkan cahaya sendiri disebut bintang. Matahari adalah bintang yang menjadi pusat tata surya dan memancarkan cahaya serta panas melalui reaksi fusi nuklir di dalamnya. Bumi, Jupiter, dan planet lain tidak memancarkan cahaya sendiri, melainkan hanya memantulkan cahaya Matahari. Bulan juga hanya memantulkan cahaya Matahari dan mengelilingi Bumi sebagai satelit alami.\n\n**Kesimpulan:** Benda langit yang menjadi pusat tata surya dan memancarkan cahaya sendiri adalah Matahari.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -65,7 +65,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Keempat planet ini berada di sebelah dalam sabuk asteroid.',
-      solution: 'Urutan empat **planet dalam** dari Matahari adalah **Merkurius, Venus, Bumi, Mars**. Jawaban: **D**.'
+      solution: '**Konsep:** Planet dalam adalah empat planet yang berada di bagian dalam sabuk asteroid. Keempatnya berukuran relatif kecil dan tersusun atas batuan padat.\n\n**Analisis:** Urutan planet dari yang terdekat dengan Matahari adalah Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, dan Neptunus. Empat planet pertama yang berada di dalam sabuk asteroid adalah planet dalam, yaitu Merkurius, Venus, Bumi, dan Mars. Kelompok Jupiter, Saturnus, Uranus, dan Neptunus adalah planet luar yang berukuran raksasa dan tersusun atas gas atau es, sedangkan urutan Venus, Merkurius, Mars, Bumi tidak sesuai dengan jaraknya dari Matahari.\n\n**Kesimpulan:** Kelompok planet dalam dari yang terdekat dengan Matahari adalah Merkurius, Venus, Bumi, Mars.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -78,7 +78,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Sabuk ini menjadi pembatas antara kelompok planet dalam dan planet luar.',
-      solution: 'Sabuk asteroid terletak di antara orbit planet keempat (**Mars**) dan planet kelima (**Jupiter**). Jawaban: **B**.'
+      solution: '**Konsep:** Sabuk asteroid adalah kumpulan benda langit berbatu yang mengorbit Matahari dan menjadi pembatas antara kelompok planet dalam dan planet luar.\n\n**Analisis:** Sabuk asteroid terletak di antara orbit Mars dan Jupiter. Mars adalah planet keempat dan planet terakhir dari kelompok planet dalam, sedangkan Jupiter adalah planet kelima dan planet pertama dari kelompok planet luar. Oleh karena itu, sabuk asteroid tidak berada di antara Bumi dan Mars, Venus dan Bumi, atau Jupiter dan Saturnus, karena planet-planet tersebut berada pada posisi yang berbeda dalam urutan tata surya.\n\n**Kesimpulan:** Sabuk asteroid berada di antara orbit planet Mars dan Jupiter.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -86,7 +86,7 @@ export default bab({
       options: ['Saturnus', 'Uranus', 'Jupiter', 'Neptunus'],
       answer: 'C',
       hint: 'Planet ini berada tepat setelah sabuk asteroid.',
-      solution: '**Jupiter** adalah planet kelima sekaligus planet terbesar di tata surya dengan badai raksasa yang dikenal sebagai Bintik Merah Raksasa. Jawaban: **C**.'
+      solution: '**Konsep:** Planet luar terdiri atas Jupiter, Saturnus, Uranus, dan Neptunus yang berukuran raksasa dan tersusun sebagian besar dari gas atau es.\n\n**Analisis:** Jupiter adalah planet kelima dari Matahari dan planet terbesar dalam tata surya. Sebagian besar massanya tersusun atas gas hidrogen dan helium, serta memiliki badai raksasa berwarna kemerahan yang disebut Bintik Merah Raksasa. Saturnus terkenal karena cincinnya yang lebar, Uranus berwarna biru kehijauan dengan kemiringan sumbu ekstrem, dan Neptunus berwarna biru dengan angin yang sangat kencang, sehingga ketiganya tidak sesuai dengan ciri planet terbesar dan pemilik Bintik Merah Raksasa.\n\n**Kesimpulan:** Planet terbesar yang tersusun sebagian besar dari gas dan memiliki Bintik Merah Raksasa adalah Jupiter.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -94,7 +94,7 @@ export default bab({
       options: ['meteor', 'komet', 'asteroid', 'satelit'],
       answer: 'A',
       hint: 'Gesekan dengan udara di atmosfer membuat batuan kecil ini berpijar terang.',
-      solution: 'Batuan kecil dari angkasa yang terbakar dan berpijar di atmosfer bumi disebut **meteor**. Jawaban: **A**.'
+      solution: '**Konsep:** Benda langit kecil yang masuk ke atmosfer Bumi akan terbakar akibat gesekan dengan udara dan tampak berpijar seperti bintang jatuh.\n\n**Analisis:** Pecahan batu angkasa yang terbakar dan berpijar terang saat memasuki atmosfer Bumi disebut meteor. Komet adalah benda langit yang tersusun atas es, debu, dan gas beku yang memiliki ekor ketika mendekati Matahari. Asteroid adalah benda langit berbatu yang mengorbit Matahari dalam sabuk asteroid, sedangkan satelit adalah benda langit yang mengelilingi planet. Ketiganya bukan penyebab garis cahaya yang disebut bintang jatuh.\n\n**Kesimpulan:** Pecahan batu angkasa yang terbakar saat memasuki atmosfer Bumi disebut meteor.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -107,7 +107,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Matahari memiliki massa jauh paling besar dibandingkan benda lain di tata surya.',
-      solution: 'Perpaduan antara gerak maju planet dan **gaya tarik gravitasi Matahari** menjaga planet tetap bergerak pada lintasan orbitnya mengelilingi Matahari. Jawaban: **D**.'
+      solution: '**Konsep:** Planet tetap mengorbit Matahari karena perpaduan antara kecenderungan bergerak lurus (inersia) dan gaya gravitasi Matahari yang selalu mengarah ke pusat orbit.\n\n**Analisis:** Matahari memiliki massa yang jauh paling besar di tata surya sehingga gaya gravitasinya sangat kuat. Gaya tarik gravitasi Matahari membelokkan arah gerak planet sehingga lintasannya melengkung membentuk orbit dan planet tidak terlempar lurus ke ruang angkasa. Tiupan angin atmosfer Bumi, gaya magnet cincin Saturnus, dan rotasi Bulan tidak bekerja pada planet-planet sehingga tidak dapat menjelaskan mengapa planet tetap terikat pada orbitnya.\n\n**Kesimpulan:** Planet-planet tetap bergerak pada orbitnya karena adanya gaya tarik gravitasi Matahari yang mengikat gerak mereka.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -120,7 +120,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bandingkan ukuran dan bahan penyusun Bumi/Mars dengan Jupiter/Uranus.',
-      solution: 'Empat **planet dalam berukuran relatif kecil dan permukaannya berbatu padat**, sedangkan empat **planet luar berukuran raksasa dan tersusun atas gas (Jupiter, Saturnus) atau es (Uranus, Neptunus)**. Jawaban: **C**.'
+      solution: '**Konsep:** Planet dalam dan planet luar dipisahkan oleh sabuk asteroid dan memiliki ciri fisik yang berbeda.\n\n**Analisis:** Planet dalam (Merkurius, Venus, Bumi, dan Mars) berukuran relatif kecil, memiliki permukaan berbatu padat, dan kepadatan yang tinggi. Planet luar (Jupiter, Saturnus, Uranus, dan Neptunus) berukuran raksasa, tersusun atas gas (Jupiter dan Saturnus) atau es (Uranus dan Neptunus), serta kepadatannya lebih rendah. Semua planet memiliki gravitasi dan hanya memantulkan cahaya Matahari, sehingga pernyataan tentang gravitasi atau cahaya sendiri tidak tepat. Tidak semua planet dalam memiliki cincin tebal.\n\n**Kesimpulan:** Perbedaan utamanya adalah planet dalam berukuran kecil dan berbatu padat, sedangkan planet luar berukuran raksasa dan tersusun atas gas atau es.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -133,7 +133,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Ingat fungsi selimut gas yang menahan panas agar tidak keluar kembali ke angkasa.',
-      solution: 'Atmosfer **Venus sangat tebal dan kaya karbon dioksida** sehingga menimbulkan efek rumah kaca ekstrem yang memerangkap panas matahari, sedangkan Merkurius hampir tidak memiliki atmosfer. Jawaban: **B**.'
+      solution: '**Konsep:** Suhu permukaan planet dipengaruhi oleh jarak dari Matahari dan komposisi atmosfernya.\n\n**Analisis:** Meskipun Venus berada lebih jauh dari Matahari daripada Merkurius, Venus memiliki atmosfer yang sangat tebal dan didominasi karbon dioksida. Gas karbon dioksida ini memerangkap panas Matahari melalui efek rumah kaca ekstrem sehingga panas sulit lepas kembali ke angkasa dan suhu permukaan Venus dapat mencapai sekitar $470^\\circ\\text{C}$. Merkurius yang lebih dekat ke Matahari hampir tidak memiliki atmosfer sehingga panasnya cepat lepas kembali ke angkasa. Venus bukan bintang yang memancarkan panas dari reaksi nuklir, dan orbitnya justru lebih jauh daripada orbit Merkurius.\n\n**Kesimpulan:** Venus lebih panas daripada Merkurius karena atmosfer karbon dioksidanya yang sangat tebal memerangkap panas melalui efek rumah kaca.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -146,7 +146,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Panas matahari menguapkan es komet dan angin surya mendorong gasnya.',
-      solution: 'Saat mendekati Matahari, panas menguapkan es komet membentuk selubung gas (koma) dan **ekor yang didorong angin surya sehingga selalu menjauhi Matahari**. Jawaban: **A**.'
+      solution: '**Konsep:** Komet tersusun atas es, debu, dan gas beku. Ketika mendekati Matahari, panas Matahari menguapkan es tersebut dan angin surya mendorong gas serta debunya.\n\n**Analisis:** Saat komet melintas mendekati Matahari, es pada inti komet menyublim menjadi gas dan membentuk selubung kabut di sekitar inti yang disebut koma. Gas dan debu yang terdorong oleh radiasi dan angin surya membentuk ekor bercahaya yang selalu menjauhi Matahari, bukan menunjuk ke arah Matahari. Komet tidak berubah menjadi planet berbatu, tidak membeku lebih keras saat mendekati Matahari, dan arah ekornya ditentukan oleh dorongan angin surya, bukan oleh arah gerak komet.\n\n**Kesimpulan:** Ciri khas komet ketika mendekati Matahari adalah esnya menguap membentuk koma dan ekor bercahaya yang selalu menjauhi Matahari.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -159,7 +159,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Akhiran "-it" menandakan benda padat yang sudah sampai di tanah (seperti batu/mineral).',
-      solution: 'Di ruang angkasa disebut **meteoroid**, saat berpijar terbakar di atmosfer disebut **meteor**, dan sisa yang jatuh ke permukaan bumi disebut **meteorit**. Jawaban: **D**.'
+      solution: '**Konsep:** Batu angkasa memiliki nama berbeda sesuai dengan posisinya: di luar angkasa, saat terbakar di atmosfer, dan setelah jatuh ke permukaan Bumi.\n\n**Analisis:** Batu angkasa yang masih melayang di luar angkasa disebut meteoroid. Ketika memasuki atmosfer Bumi dan terbakar akibat gesekan dengan udara sehingga tampak berpijar, benda tersebut disebut meteor. Sisa batu angkasa yang tidak habis terbakar dan jatuh hingga mencapai permukaan Bumi disebut meteorit. Dengan demikian, urutan yang benar adalah meteoroid, lalu meteor, lalu meteorit. Urutan lain seperti meteorit lebih dahulu atau asteroid dan komet tidak sesuai dengan pengertian masing-masing istilah.\n\n**Kesimpulan:** Urutan penamaan yang benar adalah meteoroid, meteor, lalu meteorit.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -172,7 +172,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Makin dekat suatu planet ke Matahari, makin pendek lintasannya dan makin cepat geraknya.',
-      solution: 'Makin dekat planet ke Matahari, waktu orbitnya makin singkat. Mengurutkan dari periode tersingkat (88 hari → 225 hari → 365 hari → 12 tahun) menghasilkan urutan jarak terdekat ke terjauh: **P (Merkurius), Q (Venus), R (Bumi), lalu S (Jupiter)**. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Planet P: periode orbit 88 hari\n- Planet Q: periode orbit 225 hari\n- Planet R: periode orbit 365 hari\n- Planet S: periode orbit 12 tahun\n\n**Ditanya:** Kesimpulan tentang urutan jarak planet dari Matahari.\n\n**Langkah Penyelesaian:**\n1. Ingat hukum Kepler: semakin dekat planet ke Matahari, lintasan orbitnya semakin pendek dan geraknya semakin cepat sehingga periode orbitnya semakin singkat.\n2. Bandingkan periode keempat planet. Planet S perlu diubah satuannya agar setara, yaitu $12\\ \\text{tahun} \\approx 12 \\times 365 = 4380\\ \\text{hari}$. Urutan periode dari yang tersingkat adalah P (88 hari), Q (225 hari), R (365 hari), lalu S (sekitar 4380 hari).\n3. Karena periode makin panjang seiring jarak yang makin jauh, urutan jarak dari yang terdekat ke Matahari adalah P, Q, R, lalu S. Planet P setara Merkurius, Q setara Venus, R setara Bumi, dan S setara Jupiter.\n\n**Kesimpulan:** Urutan planet dari yang terdekat ke Matahari adalah P, Q, R, lalu S.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -185,7 +185,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Bandingkan sumber cahaya bintang dengan cara kita melihat bulan dan satelit planet lain.',
-      solution: 'Bulan dan Titan tidak memiliki reaksi fusi penghasil cahaya seperti bintang; keduanya **hanya memantulkan cahaya Matahari** dan bergerak **mengelilingi planet induknya sebagai satelit alami**. Jawaban: **B**.'
+      solution: '**Konsep:** Bintang dan satelit alami dibedakan berdasarkan sumber cahayanya dan objek yang dikelilinginya.\n\n**Analisis:** Bintang memancarkan cahaya sendiri karena adanya reaksi fusi nuklir di intinya. Bulan dan Titan bukan bintang, melainkan satelit alami karena tidak memancarkan cahaya sendiri dan bergerak mengelilingi planet induknya. Cahaya terang yang terlihat dari Bumi merupakan pantulan cahaya Matahari oleh permukaan keduanya. Keduanya tidak tersusun atas gas pijar seperti Matahari, tidak diam di tempat, dan tidak memancarkan cahaya dingin sebagai sumber cahaya sendiri.\n\n**Kesimpulan:** Bulan dan Titan digolongkan satelit alami karena tidak memancarkan cahaya sendiri, melainkan memantulkan cahaya Matahari dan mengorbit planet induknya.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -193,7 +193,7 @@ export default bab({
       options: ['Jupiter', 'Saturnus', 'Neptunus', 'Uranus'],
       answer: 'D',
       hint: 'Planet ketujuh dari Matahari ini terkenal dengan kemiringan sumbu rotasinya yang ekstrem.',
-      solution: '**Uranus** adalah planet ketujuh yang tergolong raksasa es, tampak biru kehijauan akibat metana, dan memiliki **kemiringan sumbu rotasi sangat ekstrem** sehingga tampak seperti menggelinding mengelilingi Matahari. Jawaban: **D**.'
+      solution: '**Konsep:** Uranus dan Neptunus termasuk raksasa es yang tersusun atas air, amonia, dan metana, sedangkan Jupiter dan Saturnus termasuk raksasa gas.\n\n**Analisis:** Uranus adalah planet ketujuh dari Matahari dan tergolong raksasa es. Warna biru kehijauan pucatnya berasal dari gas metana di atmosfernya yang menyerap cahaya merah. Uranus juga memiliki kemiringan sumbu rotasi yang sangat ekstrem, sekitar $98^\\circ$, sehingga tampak seperti menggelinding pada orbitnya. Jupiter adalah planet terbesar dengan Bintik Merah Raksasa, Saturnus terkenal karena cincin tebalnya, dan Neptunus berwarna biru tua dengan kemiringan sumbu yang tidak seekstrem Uranus.\n\n**Kesimpulan:** Planet yang dimaksud adalah Uranus.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -206,7 +206,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Ingat dua unsur yang membentuk orbit melengkung: gerak maju planet dan tarikan ke pusat.',
-      solution: 'Tanpa gaya tarik gravitasi Matahari yang membelokkan arah geraknya, planet akan mempertahankan gerak majunya dan **bergerak lurus terlepas meninggalkan lintasan orbitnya**. Jawaban: **A**.'
+      solution: '**Konsep:** Orbit planet terbentuk karena perpaduan gerak maju planet dan gaya tarik gravitasi Matahari yang berfungsi sebagai gaya sentripetal pembelok arah gerak.\n\n**Analisis:** Jika gaya gravitasi Matahari tiba-tiba hilang, tidak ada lagi gaya yang membelokkan arah gerak planet. Menurut sifat kelembaman benda, planet akan mempertahankan arah gerak lurus yang sedang ditempuhnya sehingga terlepas dari orbitnya dan melesat lurus ke ruang angkasa. Planet tidak akan langsung berhenti karena masih memiliki kecepatan, tidak akan berbalik mengelilingi Bumi, dan tidak akan jatuh menabrak Matahari karena tanpa gravitasi tidak ada tarikan yang menariknya ke Matahari.\n\n**Kesimpulan:** Tanpa gravitasi Matahari, planet-planet akan bergerak lurus terlepas meninggalkan orbitnya ke ruang angkasa.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -219,7 +219,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Penentu arah ekor komet bukanlah arah gerak komet, melainkan dorongan angin surya dari Matahari.',
-      solution: 'Angin surya dan radiasi Matahari selalu mendorong gas dan debu komet ke arah luar dari Matahari. Jadi ketika komet sedang bergerak menjauhi Matahari, **ekornya tetap menjauhi Matahari dan mengarah di depan kepala komet**. Jawaban: **C**.'
+      solution: '**Konsep:** Arah ekor komet tidak ditentukan oleh arah gerak komet, melainkan oleh dorongan angin surya dan radiasi Matahari yang selalu mengarah keluar dari Matahari.\n\n**Analisis:** Baik ketika komet mendekati maupun menjauhi Matahari, gas dan debu pada koma komet selalu terdorong menjauhi Matahari. Ketika komet sudah melintas dekat Matahari dan bergerak menjauhi Matahari, dorongan angin surya tetap mengarah keluar dari Matahari. Karena komet bergerak menjauhi Matahari, arah ekor yang juga menjauhi Matahari berarti berada di depan kepala komet. Ekor komet tidak tertinggal mengarah ke Matahari, tidak menghilang sebelum berbalik, dan tidak melingkari kepala seperti cincin.\n\n**Kesimpulan:** Saat komet bergerak menjauhi Matahari, ekornya tetap mengarah menjauhi Matahari sehingga berada di depan arah gerak komet.\n\nJawaban: **C**.'
     })
   ]
 });

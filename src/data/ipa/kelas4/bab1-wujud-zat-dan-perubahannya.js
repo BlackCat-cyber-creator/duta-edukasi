@@ -57,7 +57,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Penghapus termasuk benda padat. Ingat sifat utama zat padat.',
-      solution: 'Penghapus berwujud padat. Zat padat memiliki **bentuk dan volume yang tetap** walaupun dipindahkan ke tempat berbeda. Jawaban: **C**.'
+      solution: '**Konsep:** Zat padat memiliki bentuk dan volume yang tetap karena partikel-partikelnya tersusun rapat dan tidak mudah berpindah tempat.\n\n**Analisis:** Penghapus karet termasuk zat padat. Memindahkannya dari kotak pensil ke atas meja hanya mengubah letak benda, bukan bentuk atau isinya. Bentuknya tidak mengikuti wadah seperti zat cair, volumenya tidak bertambah, dan penghapus tidak mengalir memenuhi meja.\n\n**Kesimpulan:** Bentuk dan volume penghapus tetap.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -70,7 +70,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Sirup adalah zat cair. Perhatikan bagaimana bentuk air atau sirup saat dipindah wadah.',
-      solution: 'Sirup termasuk zat cair. Zat cair memiliki **bentuk yang berubah mengikuti wadahnya**, tetapi **volumenya tetap**. Jawaban: **A**.'
+      solution: '**Konsep:** Zat cair memiliki bentuk yang berubah mengikuti wadahnya, tetapi volumenya tetap.\n\n**Analisis:** Sirup adalah zat cair. Saat dituang dari botol ke gelas, sirup menyesuaikan bentuk gelas karena partikelnya dapat bergerak, namun jumlah zatnya tidak berubah sehingga volumenya tetap. Pilihan lain keliru karena zat cair tidak memenuhi seluruh ruangan seperti gas dan volumenya tidak berkurang hanya karena wadahnya lebih lebar.\n\n**Kesimpulan:** Bentuk sirup berubah mengikuti gelas, sedangkan volumenya tetap.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -83,7 +83,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Balon mengembang merata ke segala sisi saat udara masuk.',
-      solution: 'Udara adalah zat gas yang sifatnya mengisi ruang yang ada dan **menekan ke segala arah**, sehingga dinding balon mengembang merata. Jawaban: **D**.'
+      solution: '**Konsep:** Zat gas menempati seluruh ruang yang tersedia dan menekan ke segala arah.\n\n**Analisis:** Udara yang ditiupkan ke dalam balon masuk dan memenuhi ruang di dalam karet. Tekanan udara mendorong dinding balon dari dalam ke semua sisi sehingga balon mengembang merata. Gas juga memiliki massa, sehingga pilihan yang menyatakan gas tidak bermassa atau hanya menekan ke bawah tidak tepat.\n\n**Kesimpulan:** Gas menempati ruang dan menekan ke segala arah.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -91,7 +91,7 @@ export default bab({
       options: ['membeku', 'mencair', 'mengembun', 'menyublim'],
       answer: 'B',
       hint: 'Padat berubah menjadi cair karena menerima panas.',
-      solution: 'Mentega yang awalnya padat berubah menjadi cair karena dipanaskan. Perubahan wujud dari padat menjadi cair disebut **mencair**. Jawaban: **B**.'
+      solution: '**Konsep:** Perubahan wujud dari padat menjadi cair disebut mencair dan terjadi ketika zat menerima kalor.\n\n**Analisis:** Mentega awalnya berbentuk padat. Karena wajan panas memberi kalor, mentega menyerap panas dan berubah menjadi cairan kuning. Membeku adalah cair menjadi padat, mengembun adalah gas menjadi cair, dan menyublim adalah padat menjadi gas, sehingga ketiganya tidak sesuai dengan peristiwa ini.\n\n**Kesimpulan:** Mentega mengalami mencair.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -99,7 +99,7 @@ export default bab({
       options: ['timbangan atau neraca', 'gelas ukur', 'penggaris plastik', 'termometer'],
       answer: 'A',
       hint: 'Massa dinyatakan dalam gram atau kilogram.',
-      solution: 'Massa benda diukur menggunakan **timbangan atau neraca** (satuannya gram atau kilogram). Gelas ukur untuk volume, penggaris untuk panjang, dan termometer untuk suhu. Jawaban: **A**.'
+      solution: '**Konsep:** Setiap besaran memiliki alat ukur yang sesuai, yaitu massa diukur dengan timbangan atau neraca.\n\n**Analisis:** Andi ingin mengetahui massa tepung terigu secara tepat. Massa dinyatakan dalam satuan gram atau kilogram dan diukur menggunakan timbangan atau neraca. Gelas ukur dipakai untuk volume zat cair, penggaris untuk panjang, dan termometer untuk suhu, sehingga ketiganya tidak mengukur massa.\n\n**Kesimpulan:** Alat ukur yang paling sesuai adalah timbangan atau neraca.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -107,7 +107,7 @@ export default bab({
       options: ['25 °C', '40 °C', '50 °C', '100 °C'],
       answer: 'C',
       hint: 'Kurangkan suhu Gelas B dengan suhu Gelas A.',
-      solution: 'Selisih suhu = $75 - 25 = 50\\ ^\\circ\\text{C}$. Jadi suhu Gelas B lebih tinggi **50 °C** daripada Gelas A. Jawaban: **C**.',
+      solution: '**Diketahui:** Suhu air Gelas B = $75^\\circ\\text{C}$ dan suhu air Gelas A = $25^\\circ\\text{C}$.\n\n**Ditanya:** Selisih suhu antara Gelas B dan Gelas A.\n\n**Langkah Penyelesaian:**\n1. Selisih suhu dihitung dengan mengurangkan suhu yang lebih tinggi dengan suhu yang lebih rendah:\n$$\\Delta T = T_B - T_A$$\n2. Substitusikan nilai suhu kedua gelas:\n$$\\Delta T = 75^\\circ\\text{C} - 25^\\circ\\text{C} = 50^\\circ\\text{C}$$\n\n**Kesimpulan:** Suhu Gelas B lebih tinggi $50^\\circ\\text{C}$ daripada suhu Gelas A.\n\nJawaban: **C**.',
       visual: {
         type: 'thermometer',
         props: {
@@ -131,7 +131,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Gas berubah menjadi cair ketika bertemu permukaan yang dingin.',
-      solution: 'Uap air (gas) di udara yang menyentuh permukaan dingin akan melepaskan kalor dan berubah wujud menjadi titik-titik air (cair). Proses ini disebut **mengembun**. Jawaban: **D**.'
+      solution: '**Konsep:** Mengembun adalah perubahan wujud dari gas menjadi cair ketika zat melepaskan kalor.\n\n**Analisis:** Pada pagi hari yang sejuk, uap air di udara bersentuhan dengan permukaan kaca atau daun yang dingin. Uap air melepaskan kalor, mendingin, lalu berubah menjadi titik-titik air yang menempel di permukaan tersebut. Peristiwa ini bukan hujan yang merembes, bukan es yang berubah menjadi padat, dan bukan kaca yang mencair.\n\n**Kesimpulan:** Titik-titik air terbentuk karena uap air mengembun setelah mendingin.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -144,7 +144,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Zat padat langsung berubah menjadi gas tanpa menjadi cair dulu.',
-      solution: 'Kapur barus berwujud padat lalu langsung berubah menjadi gas yang berbau harum tanpa mencair terlebih dahulu. Peristiwa ini disebut **menyublim**. Jawaban: **B**.'
+      solution: '**Konsep:** Menyublim adalah perubahan wujud dari padat langsung menjadi gas tanpa melalui fase cair.\n\n**Analisis:** Kapur barus berwujud padat. Di dalam lemari, kapur barus makin mengecil dan habis serta menimbulkan bau harum, tetapi tidak meninggalkan cairan. Artinya, partikel kapur barus berubah langsung dari padat menjadi gas. Menguap berlangsung dari cair ke gas, mengkristal dari gas ke padat, dan mencair dari padat ke cair.\n\n**Kesimpulan:** Kapur barus mengalami menyublim.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -152,7 +152,7 @@ export default bab({
       options: ['40 mL', '150 mL', '190 mL', '340 mL'],
       answer: 'A',
       hint: 'Volume benda = volume akhir dikurangi volume awal.',
-      solution: 'Volume kelereng = $190 - 150 = 40\\ \\text{mL}$. Kelereng mendesak air naik sesuai besar volumenya. Jawaban: **A**.'
+      solution: '**Diketahui:** Volume air awal = $150\\ \\text{mL}$ dan volume air setelah kelereng dimasukkan = $190\\ \\text{mL}$.\n\n**Ditanya:** Volume kelereng.\n\n**Langkah Penyelesaian:**\n1. Kelereng yang tenggelam mendesak air sehingga kenaikan volume air sama dengan volume kelereng:\n$$V_{\\text{kelereng}} = V_{\\text{akhir}} - V_{\\text{awal}}$$\n2. Substitusikan nilai volume:\n$$V_{\\text{kelereng}} = 190\\ \\text{mL} - 150\\ \\text{mL} = 40\\ \\text{mL}$$\n\n**Kesimpulan:** Volume kelereng tersebut adalah $40\\ \\text{mL}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -165,7 +165,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Saat didinginkan, wujud zat berubah dari gas ke cair atau cair ke padat.',
-      solution: '**Membeku** (cair ke padat) dan **mengembun** (gas ke cair) terjadi saat zat didinginkan dan melepaskan panas. Sebaliknya, mencair, menguap, dan menyublim membutuhkan panas. Jawaban: **D**.'
+      solution: '**Konsep:** Perubahan wujud yang melepaskan kalor terjadi ketika zat didinginkan, yaitu dari cair ke padat atau dari gas ke cair.\n\n**Analisis:** Membeku adalah perubahan dari cair menjadi padat, sedangkan mengembun adalah perubahan dari gas menjadi cair. Keduanya melepaskan panas saat zat didinginkan. Sebaliknya, mencair, menguap, dan menyublim memerlukan kalor atau pemanasan karena wujudnya berubah ke arah yang lebih bebas.\n\n**Kesimpulan:** Pasangan perubahan wujud karena melepaskan panas adalah membeku dan mengembun.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -178,7 +178,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Pada suhu 100 °C, air mencapai titik didihnya.',
-      solution: 'Pada suhu **100 °C**, air mendidih dan cepat berubah wujud dari cair menjadi gas (**menguap menjadi uap air**) karena terus menerima kalor. Jawaban: **B**.',
+      solution: '**Konsep:** Pada suhu $100^\\circ\\text{C}$, air mencapai titik didihnya dan berubah wujud dari cair menjadi gas.\n\n**Analisis:** Keadaan 3 menunjukkan suhu air $100^\\circ\\text{C}$. Jika air pada keadaan ini terus dipanaskan, air menerima kalor dan mendidih. Gelembung uap terbentuk di seluruh bagian air lalu naik ke permukaan, sehingga air berubah cepat menjadi uap air. Membeku dan mengkristal terjadi saat pendinginan, sedangkan mengembun adalah gas menjadi cair.\n\n**Kesimpulan:** Perubahan wujud yang berlangsung cepat adalah menguap menjadi uap air.\n\nJawaban: **B**.',
       visual: {
         type: 'thermometer',
         props: {
@@ -198,7 +198,7 @@ export default bab({
       options: ['mengembun', 'membeku', 'mengkristal', 'menyublim'],
       answer: 'C',
       hint: 'Gas langsung berubah menjadi zat padat.',
-      solution: 'Perubahan wujud dari gas (uap air) langsung menjadi padat (bunga es) tanpa melalui fase cair disebut **mengkristal** (deposisi). Jawaban: **C**.'
+      solution: '**Konsep:** Mengkristal atau deposisi adalah perubahan wujud dari gas langsung menjadi padat tanpa melalui fase cair.\n\n**Analisis:** Di dalam freezer yang sangat dingin, uap air di udara melepaskan kalor dan langsung berubah menjadi lapisan bunga es yang berwujud padat. Karena tidak terbentuk cairan terlebih dahulu, peristiwa ini bukan mengembun atau membeku. Menyublim adalah kebalikannya, yaitu padat langsung menjadi gas.\n\n**Kesimpulan:** Uap air yang langsung menjadi bunga es mengalami mengkristal.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -211,7 +211,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Sisi yang turun pada timbangan menunjukkan sisi yang lebih berat.',
-      solution: 'Ujung kayu di sisi balon yang ditiup turun lebih rendah karena bertambah massa dari udara di dalamnya. Hal ini membuktikan bahwa **udara atau gas memiliki massa**. Jawaban: **A**.'
+      solution: '**Konsep:** Setiap zat, termasuk gas, memiliki massa sehingga dapat menambah berat suatu wadah.\n\n**Analisis:** Kayu seimbang ketika kedua balon sama-sama kempes. Setelah satu balon ditiup, sisi balon tersebut turun lebih rendah. Timbangan miring ke sisi yang lebih berat, sehingga udara yang dimasukkan ke balon menambah massa pada sisi tersebut. Udara tidak menekan hanya ke atas dan karet balon tidak berubah menjadi zat padat.\n\n**Kesimpulan:** Udara atau gas memiliki massa.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -224,7 +224,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Pakaian kering karena air di dalamnya menguap.',
-      solution: 'Air di handuk mengering karena mengalami **penguapan** (cair menjadi gas). Membentangkan handuk memperluas permukaan dan sinar matahari menambah panas, sehingga **penguapan berlangsung lebih cepat**. Jawaban: **C**.'
+      solution: '**Konsep:** Penguapan adalah perubahan wujud dari cair menjadi gas, dan kecepatannya dipengaruhi oleh luas permukaan serta suhu.\n\n**Analisis:** Air pada handuk mengering karena menguap. Handuk pertama dibentangkan sehingga luas permukaan air yang bersentuhan dengan udara lebih besar, dan diletakkan di bawah sinar matahari sehingga suhunya lebih hangat. Kedua faktor ini mempercepat penguapan. Handuk kedua dilipat dan berada di tempat teduh sehingga penguapannya lebih lambat.\n\n**Kesimpulan:** Permukaan yang luas dan suhu hangat mempercepat penguapan.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -237,7 +237,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Es (padat) → air (cair) → uap air (gas).',
-      solution: 'Es batu berubah dari padat menjadi cair (**mencair**), kemudian air yang terus dipanaskan berubah dari cair menjadi gas (**menguap**). Jadi urutannya adalah **mencair lalu menguap**. Jawaban: **D**.'
+      solution: '**Konsep:** Pemanasan dapat mengubah wujud zat dari padat menjadi cair, lalu dari cair menjadi gas.\n\n**Analisis:** Es batu berwujud padat. Setelah dipanaskan, es menyerap kalor dan berubah menjadi air, peristiwa yang disebut mencair. Air yang terus dipanaskan hingga mendidih akan berubah menjadi uap air, peristiwa yang disebut menguap. Membeku, mengembun, dan menyublim tidak sesuai dengan urutan peristiwa pada soal.\n\n**Kesimpulan:** Urutan perubahan wujudnya adalah mencair lalu menguap.\n\nJawaban: **D**.'
     })
   ]
 });

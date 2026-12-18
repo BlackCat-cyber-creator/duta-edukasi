@@ -60,7 +60,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Pikirkan urutan logis dari merumuskan masalah atau pertanyaan penelitian, membuat dugaan awal, hingga mengujinya dengan percobaan sebelum menyimpulkan.',
-      solution: 'Metode ilmiah dimulai dari **merumuskan masalah** (pertanyaan), lalu **menyusun hipotesis** (dugaan jawaban), kemudian **menguji dengan percobaan**, dan terakhir **menarik kesimpulan** dari data. Jawaban: **A**.'
+      solution: '**Konsep:** Metode ilmiah adalah langkah sistematis yang digunakan ilmuwan untuk menjawab pertanyaan tentang alam melalui pengujian bukti.\n\n**Analisis:** Urutan yang logis dimulai dari merumuskan masalah atau pertanyaan penelitian. Setelah itu disusun hipotesis, yaitu dugaan sementara yang dapat diuji. Hipotesis kemudian diuji melalui percobaan atau pengamatan dengan mengumpulkan data, lalu data dianalisis untuk menarik kesimpulan. Pilihan lain menempatkan percobaan atau kesimpulan sebelum masalah dirumuskan, sehingga tidak sesuai dengan alur berpikir ilmiah.\n\n**Kesimpulan:** Urutan yang benar adalah merumuskan masalah, menyusun hipotesis, melakukan percobaan, lalu menarik kesimpulan.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -68,7 +68,7 @@ export default bab({
       options: ['mudah terbakar', 'beracun', 'korosif', 'mudah meledak'],
       answer: 'C',
       hint: 'Cari simbol untuk bahan yang "memakan" kulit dan logam.',
-      solution: 'Bahan yang merusak jaringan hidup (kulit) dan logam disebut **korosif**. Simbolnya berupa cairan yang menetes ke tangan dan ke logam. Jawaban: **C**.'
+      solution: '**Konsep:** Simbol bahaya pada label bahan kimia menunjukkan jenis risiko yang perlu diwaspadai saat menangani bahan tersebut.\n\n**Analisis:** Asam sulfat pekat dapat merusak kulit, jaringan tubuh, dan melubangi logam. Sifat yang mampu merusak bahan lain melalui reaksi kimia seperti ini disebut korosif. Simbol korosif digambarkan sebagai tetesan cairan yang merusak permukaan dan tangan. Simbol mudah terbakar, beracun, dan mudah meledak berkaitan dengan risiko yang berbeda, bukan kerusakan jaringan dan logam akibat sifat pengikisan.\n\n**Kesimpulan:** Asam sulfat pekat harus diberi simbol korosif.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -76,7 +76,7 @@ export default bab({
       options: ['panjang, luas, volume', 'massa, berat, gaya', 'kecepatan, waktu, suhu', 'panjang, massa, suhu'],
       answer: 'D',
       hint: 'Ingat 7 besaran pokok SI. Luas, berat, gaya, dan kecepatan diturunkan dari besaran lain.',
-      solution: 'Panjang (m), massa (kg), dan suhu (K) termasuk 7 besaran pokok SI. Luas, volume, berat, gaya, dan kecepatan adalah besaran turunan. Jawaban: **D**.'
+      solution: '**Konsep:** Besaran pokok adalah besaran yang tidak diturunkan dari besaran lain dan menjadi dasar bagi besaran turunan. Dalam Sistem Internasional terdapat tujuh besaran pokok, antara lain panjang (meter), massa (kilogram), waktu (sekon), suhu (kelvin), dan kuat arus listrik (ampere).\n\n**Analisis:** Pasangan panjang, massa, dan suhu semuanya merupakan besaran pokok. Sebaliknya, luas dan volume diturunkan dari panjang; berat dan gaya diturunkan dari massa, panjang, dan waktu; sedangkan kecepatan diturunkan dari panjang dan waktu. Dengan demikian kelompok lain masih memuat besaran turunan.\n\n**Kesimpulan:** Kelompok yang seluruhnya besaran pokok adalah panjang, massa, dan suhu.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -84,7 +84,7 @@ export default bab({
       options: ['ampere', 'volt', 'ohm', 'watt'],
       answer: 'A',
       hint: 'Kuat arus listrik adalah salah satu besaran pokok.',
-      solution: 'Kuat arus listrik adalah besaran pokok dengan satuan SI **ampere (A)**. Volt adalah satuan tegangan, ohm satuan hambatan, dan watt satuan daya. Jawaban: **A**.'
+      solution: '**Konsep:** Sistem Internasional (SI) menetapkan satuan baku untuk setiap besaran pokok dan besaran turunan. Kuat arus listrik termasuk besaran pokok.\n\n**Analisis:** Satuan SI untuk kuat arus listrik adalah ampere (A). Satuan volt adalah satuan tegangan listrik, ohm adalah satuan hambatan listrik, dan watt adalah satuan daya. Ketiganya merupakan satuan besaran turunan yang berkaitan dengan listrik, bukan satuan kuat arus.\n\n**Kesimpulan:** Satuan SI kuat arus listrik adalah ampere.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -97,7 +97,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Prinsip keselamatan: jangan menghirup langsung.',
-      solution: 'Uap zat kimia bisa beracun atau iritan. Cara aman adalah **mengibaskan uap ke arah hidung** dari jarak aman, bukan menghirup langsung. Mencicipi zat di laboratorium dilarang. Jawaban: **B**.'
+      solution: '**Konsep:** Keselamatan kerja di laboratorium mewajibkan siswa menghindari kontak langsung dengan bahan kimia berbahaya, termasuk menghirup uapnya secara langsung.\n\n**Analisis:** Uap zat kimia dapat bersifat iritan atau beracun bagi saluran pernapasan. Cara yang benar adalah mengarahkan uap ke arah hidung dengan mengibaskan tangan dari jarak aman (teknik wafting), sehingga hanya sedikit uap yang tercium. Mendekatkan hidung ke mulut tabung, mencicipi zat, dan menghirup uap hasil pemanasan dalam-dalam dapat membahayakan kesehatan.\n\n**Kesimpulan:** Mencium bau zat kimia dengan aman dilakukan dengan mengibaskan uap menggunakan tangan ke arah hidung.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -105,7 +105,7 @@ export default bab({
       options: ['jumlah pupuk', 'jenis tanah', 'tinggi tanaman cabai', 'banyak air'],
       answer: 'C',
       hint: 'Variabel terikat adalah hasil yang diukur.',
-      solution: 'Yang diubah-ubah adalah jumlah pupuk (variabel bebas). Yang diukur sebagai hasil adalah **tinggi tanaman cabai** (variabel terikat). Jenis tanah, air, dan cahaya dibuat sama (variabel kontrol). Jawaban: **C**.'
+      solution: '**Konsep:** Dalam percobaan, variabel bebas adalah faktor yang sengaja diubah, variabel terikat adalah faktor yang diukur sebagai hasil, dan variabel kontrol adalah faktor yang dijaga tetap agar percobaan adil.\n\n**Analisis:** Doni sengaja mengubah jumlah pupuk menjadi 5 g, 10 g, dan 15 g, sehingga jumlah pupuk adalah variabel bebas. Faktor yang diamati dan diukur sebagai hasil adalah tinggi tanaman cabai, sehingga tinggi tanaman merupakan variabel terikat. Jenis tanah, jumlah air, dan cahaya dijaga sama sebagai variabel kontrol.\n\n**Kesimpulan:** Variabel terikat pada percobaan tersebut adalah tinggi tanaman cabai.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -113,7 +113,7 @@ export default bab({
       options: ['25 m', '250 m', '25.000 m', '2.500 m'],
       answer: 'D',
       hint: '1 km = 1.000 m.',
-      solution: '2,5 km = 2,5 × 1.000 m = **2.500 m**. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Jarak rumah Sinta ke sekolah = $2{,}5\\ \\text{km}$\n- $1\\ \\text{km} = 1.000\\ \\text{m}$\n\n**Ditanya:** Jarak dalam satuan meter.\n\n**Langkah Penyelesaian:**\n1. Gunakan faktor konversi dari kilometer ke meter:\n$$1\\ \\text{km} = 1.000\\ \\text{m}$$\n2. Kalikan nilai jarak dengan faktor konversi:\n$$2{,}5\\ \\text{km} = 2{,}5 \\times 1.000\\ \\text{m} = 2.500\\ \\text{m}$$\n\n**Kesimpulan:** Jarak rumah Sinta ke sekolah sama dengan 2.500 m.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -121,7 +121,7 @@ export default bab({
       options: ['20 m/s', '7,2 m/s', '72 m/s', '200 m/s'],
       answer: 'A',
       hint: 'Satuan SI kecepatan adalah m/s. Ubah km ke m dan jam ke sekon.',
-      solution: '72 km/jam = 72 × 1.000 m : 3.600 s = 72.000 : 3.600 = **20 m/s**. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Kecepatan motor = $72\\ \\text{km/jam}$\n- $1\\ \\text{km} = 1.000\\ \\text{m}$ dan $1\\ \\text{jam} = 3.600\\ \\text{s}$\n\n**Ditanya:** Kecepatan dalam satuan SI (m/s).\n\n**Langkah Penyelesaian:**\n1. Ubah satuan kilometer menjadi meter dan jam menjadi sekon:\n$$72\\ \\text{km/jam} = \\frac{72 \\times 1.000\\ \\text{m}}{3.600\\ \\text{s}}$$\n2. Hitung hasil pembagiannya:\n$$v = \\frac{72.000}{3.600}\\ \\text{m/s} = 20\\ \\text{m/s}$$\n\n**Kesimpulan:** Kecepatan 72 km/jam setara dengan 20 m/s, yang merupakan satuan SI kecepatan.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -129,7 +129,7 @@ export default bab({
       options: ['mistar', 'jangka sorong', 'meteran kain', 'neraca'],
       answer: 'B',
       hint: 'Alat ini punya rahang atas yang dapat masuk ke dalam lubang.',
-      solution: '**Jangka sorong** memiliki rahang dalam (rahang atas) untuk mengukur diameter dalam benda berlubang, dengan ketelitian 0,1 mm. Mistar tidak bisa masuk ke dalam tabung dengan tepat. Jawaban: **B**.'
+      solution: '**Konsep:** Setiap alat ukur memiliki kegunaan dan ketelitian berbeda. Diameter dalam tabung reaksi merupakan jarak antara dua dinding bagian dalam lubang tabung.\n\n**Analisis:** Jangka sorong memiliki rahang dalam (rahang atas) yang dapat dimasukkan ke dalam lubang tabung untuk mengukur diameter dalam, dengan ketelitian 0,1 mm. Mistar hanya cocok untuk mengukur panjang atau diameter luar secara kasar, meteran kain untuk benda besar seperti lingkar tubuh, dan neraca untuk mengukur massa. Ketiganya tidak dapat mengukur diameter dalam tabung reaksi dengan tepat.\n\n**Kesimpulan:** Alat ukur yang paling tepat adalah jangka sorong.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -142,7 +142,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Hipotesis adalah dugaan jawaban yang bisa diuji dengan percobaan.',
-      solution: 'Hipotesis adalah dugaan sementara yang menjawab rumusan masalah dan dapat diuji: **"Es yang ditaburi garam akan mencair lebih cepat."** Pilihan lain berupa fakta, rencana alat, atau data. Jawaban: **C**.'
+      solution: '**Konsep:** Hipotesis adalah dugaan sementara yang menjawab rumusan masalah dan dapat diuji melalui percobaan. Hipotesis harus berupa pernyataan yang dapat dibuktikan benar atau salah dengan data.\n\n**Analisis:** Pertanyaan penelitiannya adalah apakah garam mempercepat es mencair. Pernyataan bahwa es yang ditaburi garam akan mencair lebih cepat daripada es tanpa garam merupakan dugaan jawaban yang dapat diuji dengan membandingkan waktu mencair kedua es. Pernyataan tentang es sebagai air yang membeku hanya fakta, rencana memakai dua gelas es adalah rancangan percobaan, dan es mencair dalam 10 menit adalah data hasil pengamatan.\n\n**Kesimpulan:** Pernyataan yang tepat sebagai hipotesis adalah es yang ditaburi garam akan mencair lebih cepat daripada es tanpa garam.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -150,7 +150,7 @@ export default bab({
       options: ['2,36 cm', '2,30 cm', '2,9 cm', '2,306 cm'],
       answer: 'A',
       hint: 'Hasil = skala utama + n × 0,01 cm.',
-      solution: 'Hasil = 2,3 cm + 6 × 0,01 cm = 2,3 cm + 0,06 cm = **2,36 cm**. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Skala utama jangka sorong = $2{,}3\\ \\text{cm}$\n- Garis nonius ke-6 berimpit\n- Ketelitian jangka sorong = $0{,}01\\ \\text{cm}$\n\n**Ditanya:** Diameter kelereng.\n\n**Langkah Penyelesaian:**\n1. Tuliskan rumus hasil pengukuran jangka sorong:\n$$\\text{Hasil} = \\text{skala utama} + \\text{skala nonius}$$\n2. Hitung nilai skala nonius dengan mengalikan nomor garis yang berimpit dengan ketelitian:\n$$\\text{Skala nonius} = 6 \\times 0{,}01\\ \\text{cm} = 0{,}06\\ \\text{cm}$$\n3. Jumlahkan skala utama dan skala nonius:\n$$\\text{Diameter} = 2{,}3\\ \\text{cm} + 0{,}06\\ \\text{cm} = 2{,}36\\ \\text{cm}$$\n\n**Kesimpulan:** Diameter kelereng tersebut adalah 2,36 cm.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -158,7 +158,7 @@ export default bab({
       options: ['1,28 mm', '1,78 mm', '4,3 mm', '1,528 mm'],
       answer: 'B',
       hint: 'Skala putar mikrometer bernilai 0,01 mm tiap garis.',
-      solution: 'Hasil = 1,5 mm + 28 × 0,01 mm = 1,5 mm + 0,28 mm = **1,78 mm**. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Skala utama mikrometer sekrup = $1{,}5\\ \\text{mm}$\n- Garis skala putar ke-28 berimpit\n- Ketelitian skala putar = $0{,}01\\ \\text{mm}$ per garis\n\n**Ditanya:** Tebal koin.\n\n**Langkah Penyelesaian:**\n1. Gunakan rumus hasil pengukuran mikrometer sekrup:\n$$\\text{Hasil} = \\text{skala utama} + (\\text{skala putar} \\times 0{,}01\\ \\text{mm})$$\n2. Hitung kontribusi skala putar:\n$$\\text{Skala putar} = 28 \\times 0{,}01\\ \\text{mm} = 0{,}28\\ \\text{mm}$$\n3. Jumlahkan dengan skala utama:\n$$\\text{Tebal} = 1{,}5\\ \\text{mm} + 0{,}28\\ \\text{mm} = 1{,}78\\ \\text{mm}$$\n\n**Kesimpulan:** Tebal koin tersebut adalah 1,78 mm.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -171,7 +171,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Dalam percobaan yang adil, hanya satu faktor yang boleh berbeda.',
-      solution: 'Variabel bebasnya warna gelas, jadi faktor lain termasuk **volume air harus sama** (variabel kontrol). Karena volumenya berbeda (200 mL dan 100 mL), perbedaan suhu bisa disebabkan oleh volume air, bukan warna gelas. Jawaban: **C**.'
+      solution: '**Konsep:** Percobaan yang adil harus mengubah satu variabel bebas saja, sedangkan variabel lain yang dapat memengaruhi hasil dijaga tetap sebagai variabel kontrol.\n\n**Analisis:** Ani ingin menguji pengaruh warna gelas terhadap kenaikan suhu air. Variabel bebasnya adalah warna gelas, sehingga variabel kontrol seperti volume air, jenis air, dan lama penjemuran harus dibuat sama. Dalam rancangan Ani, volume air berbeda, yaitu 200 mL pada gelas hitam dan 100 mL pada gelas putih. Perbedaan volume ini dapat menyebabkan perbedaan kenaikan suhu, sehingga hasil tidak dapat dipastikan hanya disebabkan oleh warna gelas.\n\n**Kesimpulan:** Kelemahan rancangan percobaan Ani adalah volume air tidak sama sehingga perbedaan suhu tidak dapat dipastikan akibat warna gelas.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -184,7 +184,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Data adalah hakim bagi hipotesis.',
-      solution: 'Data menunjukkan air garam membuat tanaman layu, jadi hipotesis "tidak berpengaruh" **ditolak**. Ilmuwan bersikap **jujur dan objektif**: melaporkan data apa adanya, bukan mengubah atau menyembunyikannya. Jawaban: **B**.'
+      solution: '**Konsep:** Sikap ilmiah yang baik menuntut kejujuran dan objektivitas. Hipotesis harus diterima atau ditolak berdasarkan data pengamatan, bukan data yang disesuaikan dengan keinginan.\n\n**Analisis:** Data percobaan menunjukkan tanaman yang disiram air garam layu dalam 2 hari, sedangkan tanaman dengan air biasa tetap segar. Fakta ini bertentangan dengan hipotesis awal bahwa air garam tidak berpengaruh pada tanaman, sehingga hipotesis tersebut ditolak. Ilmuwan seharusnya melaporkan data apa adanya, tidak mengubah data, tidak mengulang percobaan hanya agar sesuai hipotesis, dan tidak menyembunyikan hasil percobaan.\n\n**Kesimpulan:** Sikap ilmiah yang tepat adalah menyimpulkan bahwa hipotesis ditolak dan melaporkan data apa adanya.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -192,7 +192,7 @@ export default bab({
       options: ['kg·m³', 'kg/m', 'kg/m³', 'm³/kg'],
       answer: 'C',
       hint: 'Satuan hasil bagi = satuan pembilang dibagi satuan penyebut.',
-      solution: 'Massa jenis = massa : volume, sehingga satuannya = kg : m³ = **kg/m³**. Massa jenis adalah besaran turunan yang diturunkan dari massa dan panjang. Jawaban: **C**.'
+      solution: '**Konsep:** Massa jenis merupakan besaran turunan yang diperoleh dari hasil bagi massa dan volume. Satuannya diturunkan dari satuan massa dan satuan panjang dalam SI, yaitu kilogram dan meter kubik.\n\n**Analisis:** Rumus massa jenis adalah $\\rho = \\dfrac{m}{V}$. Jika massa memiliki satuan kilogram dan volume memiliki satuan meter kubik, maka satuan massa jenis adalah kilogram dibagi meter kubik, yaitu $\\text{kg/m}^3$. Bentuk kg·m³ salah karena pangkat volume seharusnya di penyebut, kg/m salah karena volumenya bukan panjang, dan m³/kg adalah kebalikan dari satuan massa jenis.\n\n**Kesimpulan:** Satuan SI massa jenis adalah kg/m³.\n\nJawaban: **C**.'
     })
   ]
 });

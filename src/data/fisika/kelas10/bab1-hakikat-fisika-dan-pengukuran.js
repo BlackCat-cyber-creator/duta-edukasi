@@ -58,7 +58,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Periksa apakah ketiganya benar-benar termasuk 7 besaran pokok SI.',
-      solution: 'Suhu adalah besaran pokok dengan satuan SI kelvin dan dimensi $[\\Theta]$. Massa satuannya kilogram, kuat arus satuannya ampere, sedangkan kecepatan adalah besaran turunan. Jawaban: **B**.'
+      solution: '**Konsep:** Besaran pokok adalah besaran dasar yang tidak diturunkan dari besaran lain. Dalam SI, massa bersatuan kilogram dengan dimensi $[M]$, suhu bersatuan kelvin dengan dimensi $[\\Theta]$, dan kuat arus bersatuan ampere dengan dimensi $[I]$. Kecepatan merupakan besaran turunan dari panjang dan waktu dengan satuan $\\text{m/s}$ dan dimensi $[L][T]^{-1}$.\n\n**Analisis:** Pasangan suhu — kelvin — $[\\Theta]$ benar seluruhnya. Pasangan massa — gram — $[M]$ keliru karena satuan SI massa adalah kilogram, bukan gram. Pasangan kuat arus — volt — $[I]$ keliru karena volt adalah satuan beda potensial sehingga tidak cocok dengan dimensi arus. Adapun kecepatan bukan besaran pokok, melainkan besaran turunan, sehingga dimensinya tidak boleh ditulis sebagai besaran pokok.\n\n**Kesimpulan:** Pasangan besaran pokok, satuan SI, dan dimensi yang seluruhnya benar adalah suhu — kelvin — $[\\Theta]$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -71,7 +71,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Massa berdimensi $[M]$ dan percepatan berdimensi $[L][T]^{-2}$.',
-      solution: '$[F] = [m][a] = [M] \\cdot [L][T]^{-2} = [M][L][T]^{-2}$. Jawaban: **A**.'
+      solution: '**Diketahui:** Hukum II Newton $F = m \\cdot a$. Dimensi massa $[m] = [M]$ dan dimensi percepatan $[a] = [L][T]^{-2}$.\n\n**Ditanya:** Dimensi gaya $[F]$.\n\n**Langkah Penyelesaian:**\n1. Tuliskan gaya sebagai hasil kali massa dan percepatan, lalu substitusi dimensi masing-masing besaran:\n$$[F] = [m][a]$$\n2. Masukkan dimensi massa dan percepatan:\n$$[F] = [M] \\cdot [L][T]^{-2}$$\n3. Gabungkan pangkat yang sejenis:\n$$[F] = [M][L][T]^{-2}$$\n\n**Kesimpulan:** Dimensi besaran gaya adalah $[M][L][T]^{-2}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -79,7 +79,7 @@ export default bab({
       options: ['2 angka penting', '3 angka penting', '4 angka penting', '5 angka penting'],
       answer: 'C',
       hint: 'Nol di sebelah kiri angka 4 tidak dihitung, sedangkan nol di antara dan di kanan angka desimal bukan nol dihitung.',
-      solution: 'Dua angka nol di sebelah kiri angka 4 bukan angka penting. Angka $4, 0, 5,$ dan $0$ di belakang koma adalah angka penting, sehingga seluruhnya ada **4 angka penting**. Jawaban: **C**.'
+      solution: '**Diketahui:** Hasil pengukuran panjang batang $= 0{,}04050\\text{ m}$.\n\n**Ditanya:** Jumlah angka penting pada hasil pengukuran tersebut.\n\n**Langkah Penyelesaian:**\n1. Angka nol di sebelah kiri angka bukan nol (dua nol sebelum angka 4) bukan angka penting karena hanya menunjukkan posisi desimal.\n2. Angka nol yang berada di antara angka bukan nol atau di belakang angka bukan nol pada bagian desimal termasuk angka penting. Jadi angka pentingnya adalah 4, 0, 5, dan 0.\n3. Hitung banyaknya angka penting:\n$$0{,}04050\\text{ m} \\rightarrow 4\\text{ angka penting}$$\n\n**Kesimpulan:** Hasil pengukuran $0{,}04050\\text{ m}$ memiliki 4 angka penting.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -92,7 +92,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Dalam notasi ilmiah $a \\times 10^n$, koefisien $a$ harus memenuhi $1 \\le a < 10$.',
-      solution: 'Koma digeser 5 langkah ke kanan agar diperoleh $a = 7{,}25$ (antara 1 dan 10), sehingga pangkat sepuluhnya menjadi $-5$: **$7{,}25 \\times 10^{-5}\\text{ m}$**. Jawaban: **D**.'
+      solution: '**Diketahui:** Panjang gelombang $= 0{,}0000725\\text{ m}$.\n\n**Ditanya:** Penulisan notasi ilmiah $a \\times 10^n$ dengan syarat $1 \\le a < 10$.\n\n**Langkah Penyelesaian:**\n1. Geser koma desimal ke kanan sampai koefisien berada antara 1 dan 10. Menggeser 5 kali ke kanan menghasilkan $a = 7{,}25$.\n2. Karena koma bergeser 5 tempat ke kanan, bilangan semula sama dengan $7{,}25$ dikali $10^{-5}$:\n$$0{,}0000725\\text{ m} = 7{,}25 \\times 10^{-5}\\text{ m}$$\n3. Periksa syarat: $1 \\le 7{,}25 < 10$ sudah terpenuhi dan pangkat $-5$ sesuai banyaknya pergeseran koma.\n\n**Kesimpulan:** Notasi ilmiah yang tepat adalah $7{,}25 \\times 10^{-5}\\text{ m}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -100,7 +100,7 @@ export default bab({
       options: ['mikrometer sekrup', 'jangka sorong', 'mistar milimeter', 'rol meter'],
       answer: 'A',
       hint: 'Bandingkan nilai skala terkecil (nst) masing-masing alat ukur panjang.',
-      solution: '**Mikrometer sekrup** memiliki ketelitian $0{,}01\\text{ mm}$, lebih teliti dibandingkan jangka sorong ($0{,}1\\text{ mm}$) maupun mistar ($1\\text{ mm}$). Jawaban: **A**.'
+      solution: '**Konsep:** Ketelitian alat ukur panjang ditentukan oleh skala terkecilnya (nst). Mikrometer sekrup memiliki skala terkecil $0{,}01\\text{ mm}$, jangka sorong $0{,}1\\text{ mm}$, mistar milimeter $1\\text{ mm}$, dan rol meter $1\\text{ mm}$.\n\n**Analisis:** Ketebalan pelat aluminium tipis memerlukan alat ukur dengan ketelitian hingga $0{,}01\\text{ mm}$. Mikrometer sekrup memenuhi kebutuhan itu karena skala putarnya mampu membaca hingga $0{,}01\\text{ mm}$, jauh lebih teliti daripada jangka sorong, mistar milimeter, maupun rol meter yang skala terkecilnya lebih besar sehingga kurang tepat untuk mengukur ketebalan sangat tipis.\n\n**Kesimpulan:** Alat ukur yang paling tepat digunakan adalah mikrometer sekrup.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -108,7 +108,7 @@ export default bab({
       options: ['4,20 cm', '4,80 cm', '4,26 cm', '4,06 cm'],
       answer: 'C',
       hint: 'Hasil = skala utama + (garis nonius $\\times$ $0{,}01\\text{ cm}$).',
-      solution: 'Hasil pengukuran $= 4{,}2\\text{ cm} + (6 \\times 0{,}01\\text{ cm}) = 4{,}2 + 0{,}06 = 4{,}26\\text{ cm}$. Jawaban: **C**.'
+      solution: '**Diketahui:** Jangka sorong berketelitian $0{,}01\\text{ cm}$; skala utama $= 4{,}2\\text{ cm}$; garis nonius ke-6 berimpit dengan skala utama.\n\n**Ditanya:** Diameter luar silinder.\n\n**Langkah Penyelesaian:**\n1. Hasil pengukuran jangka sorong adalah skala utama ditambah skala nonius yang berimpit dikalikan ketelitian alat:\n$$d = \\text{skala utama} + (n \\times \\text{ketelitian})$$\n2. Substitusi angka ke dalam rumus:\n$$d = 4{,}2\\text{ cm} + (6 \\times 0{,}01\\text{ cm})$$\n$$d = 4{,}2\\text{ cm} + 0{,}06\\text{ cm} = 4{,}26\\text{ cm}$$\n\n**Kesimpulan:** Diameter luar silinder adalah $4{,}26\\text{ cm}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -116,7 +116,7 @@ export default bab({
       options: ['3,24 mm', '3,74 mm', '3,524 mm', '5,90 mm'],
       answer: 'B',
       hint: 'Skala putar bernilai $0{,}01\\text{ mm}$ per skala dan ditambahkan pada pembacaan skala utama $3{,}5\\text{ mm}$.',
-      solution: 'Hasil pengukuran $= 3{,}5\\text{ mm} + (24 \\times 0{,}01\\text{ mm}) = 3{,}5 + 0{,}24 = 3{,}74\\text{ mm}$. Jawaban: **B**.'
+      solution: '**Diketahui:** Mikrometer sekrup; skala utama $= 3{,}5\\text{ mm}$; skala putar garis ke-24 berimpit; satu skala putar bernilai $0{,}01\\text{ mm}$.\n\n**Ditanya:** Diameter kawat tembaga.\n\n**Langkah Penyelesaian:**\n1. Hasil pengukuran mikrometer sekrup adalah skala utama ditambah pembacaan skala putar:\n$$d = \\text{skala utama} + (n \\times 0{,}01\\text{ mm})$$\n2. Substitusi angka:\n$$d = 3{,}5\\text{ mm} + (24 \\times 0{,}01\\text{ mm})$$\n$$d = 3{,}5\\text{ mm} + 0{,}24\\text{ mm} = 3{,}74\\text{ mm}$$\n\n**Kesimpulan:** Diameter kawat tembaga adalah $3{,}74\\text{ mm}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -124,7 +124,7 @@ export default bab({
       options: ['3,54 m', '3,50 m', '4 m', '3,5 m'],
       answer: 'D',
       hint: 'Pada penjumlahan angka penting, hasil akhir hanya boleh memiliki satu angka taksiran (mengikuti angka di belakang koma paling sedikit).',
-      solution: 'Hasil hitung $2{,}34 + 1{,}2 = 3{,}54\\text{ m}$. Bilangan $1{,}2$ hanya memiliki 1 angka di belakang koma, sehingga hasil dibulatkan menjadi **$3{,}5\\text{ m}$**. Jawaban: **D**.'
+      solution: '**Diketahui:** Panjang batang pertama $= 2{,}34\\text{ m}$ (3 angka penting, 2 desimal); panjang batang kedua $= 1{,}2\\text{ m}$ (2 angka penting, 1 desimal).\n\n**Ditanya:** Panjang total kedua batang menurut aturan angka penting.\n\n**Langkah Penyelesaian:**\n1. Pada penjumlahan, hasil akhir dibulatkan mengikuti bilangan yang paling kurang teliti, yaitu yang memiliki angka di belakang koma paling sedikit.\n2. Jumlahkan terlebih dahulu:\n$$2{,}34\\text{ m} + 1{,}2\\text{ m} = 3{,}54\\text{ m}$$\n3. Karena $1{,}2\\text{ m}$ hanya memiliki satu angka di belakang koma, hasil $3{,}54\\text{ m}$ dibulatkan menjadi satu angka di belakang koma, yaitu $3{,}5\\text{ m}$.\n\n**Kesimpulan:** Panjang total kedua batang menurut aturan angka penting adalah $3{,}5\\text{ m}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -132,7 +132,7 @@ export default bab({
       options: ['$26\\text{ cm}^2$', '$26{,}0\\text{ cm}^2$', '$26{,}04\\text{ cm}^2$', '$30\\text{ cm}^2$'],
       answer: 'A',
       hint: 'Pada perkalian, jumlah angka penting hasil sama dengan jumlah angka penting paling sedikit dari faktornya.',
-      solution: 'Bilangan $12{,}4$ memiliki 3 AP dan $2{,}1$ memiliki 2 AP. Hasil kali $12{,}4 \\times 2{,}1 = 26{,}04\\text{ cm}^2$ dibulatkan menjadi 2 AP, yaitu **$26\\text{ cm}^2$**. Jawaban: **A**.'
+      solution: '**Diketahui:** Panjang kartu nama $= 12{,}4\\text{ cm}$ (3 angka penting); lebar kartu nama $= 2{,}1\\text{ cm}$ (2 angka penting).\n\n**Ditanya:** Luas kartu nama menurut aturan angka penting.\n\n**Langkah Penyelesaian:**\n1. Kalikan panjang dengan lebar:\n$$L = p \\times l = 12{,}4\\text{ cm} \\times 2{,}1\\text{ cm} = 26{,}04\\text{ cm}^2$$\n2. Pada perkalian, jumlah angka penting hasil mengikuti faktor dengan angka penting paling sedikit, yaitu 2 angka penting (dari $2{,}1\\text{ cm}$).\n3. Bulatkan $26{,}04\\text{ cm}^2$ menjadi 2 angka penting:\n$$L \\approx 26\\text{ cm}^2$$\n\n**Kesimpulan:** Luas kartu nama tersebut menurut aturan angka penting adalah $26\\text{ cm}^2$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -145,7 +145,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Ketidakpastian pengukuran tunggal $\\Delta x = \\frac{1}{2} \\times \\text{nst}$, dan jumlah angka desimal nilai ukur disamakan dengan $\\Delta x$.',
-      solution: '$\\Delta x = \\frac{1}{2} \\times 0{,}01\\text{ cm} = 0{,}005\\text{ cm}$ (3 angka di belakang koma). Karena itu nilai ukur ditulis $2{,}450\\text{ cm}$, sehingga pelaporannya **$(2{,}450 \\pm 0{,}005)\\text{ cm}$**. Jawaban: **C**.'
+      solution: '**Diketahui:** Jangka sorong berketelitian $0{,}01\\text{ cm}$; pembacaan pengukuran tunggal $= 2{,}45\\text{ cm}$.\n\n**Ditanya:** Penulisan hasil pengukuran beserta ketidakpastiannya.\n\n**Langkah Penyelesaian:**\n1. Ketidakpastian pengukuran tunggal adalah setengah skala terkecil:\n$$\\Delta x = \\frac{1}{2} \\times \\text{nst} = \\frac{1}{2} \\times 0{,}01\\text{ cm} = 0{,}005\\text{ cm}$$\n2. Ketidakpastian $0{,}005\\text{ cm}$ memiliki tiga angka di belakang koma, sehingga nilai ukur harus ditulis dengan tiga angka di belakang koma juga:\n$$x = 2{,}45\\text{ cm} = 2{,}450\\text{ cm}$$\n3. Gabungkan nilai ukur dan ketidakpastiannya:\n$$(2{,}450 \\pm 0{,}005)\\text{ cm}$$\n\n**Kesimpulan:** Penulisan hasil pengukuran yang tepat adalah $(2{,}450 \\pm 0{,}005)\\text{ cm}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -158,7 +158,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Nyatakan $G = \\dfrac{F r^2}{m_1 m_2}$, lalu substitusi dimensi masing-masing besaran.',
-      solution: '$[G] = \\dfrac{[F][r]^2}{[m_1][m_2]} = \\dfrac{[M][L][T]^{-2} \\cdot [L]^2}{[M]^2} = [M]^{-1}[L]^3[T]^{-2}$. Jawaban: **B**.'
+      solution: '**Diketahui:** Hukum gravitasi Newton $F = G\\dfrac{m_1 m_2}{r^2}$. Dimensi gaya $[F] = [M][L][T]^{-2}$, jarak $[r] = [L]$, dan massa $[m_1] = [m_2] = [M]$.\n\n**Ditanya:** Dimensi konstanta gravitasi universal $[G]$.\n\n**Langkah Penyelesaian:**\n1. Susun ulang rumus sehingga $G$ dinyatakan dalam besaran lain:\n$$G = \\frac{F r^2}{m_1 m_2}$$\n2. Substitusi dimensi setiap besaran:\n$$[G] = \\frac{[M][L][T]^{-2} \\cdot [L]^2}{[M]^2}$$\n3. Kelompokkan pangkat $[M]$, $[L]$, dan $[T]$:\n$$[G] = [M]^{1-2}[L]^{1+2}[T]^{-2} = [M]^{-1}[L]^3[T]^{-2}$$\n\n**Kesimpulan:** Dimensi konstanta gravitasi universal $G$ adalah $[M]^{-1}[L]^3[T]^{-2}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -171,7 +171,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Samakan pangkat $[L]$ dan $[T]$ di ruas kiri $[T]^1$ dan ruas kanan $[L]^a ([L][T]^{-2})^b$.',
-      solution: '$[L]^0 [T]^1 = [L]^{a+b} [T]^{-2b}$. Dari pangkat $[T]$: $-2b = 1 \\Rightarrow b = -\\tfrac{1}{2}$. Dari pangkat $[L]$: $a + b = 0 \\Rightarrow a = \\tfrac{1}{2}$. Jawaban: **D**.'
+      solution: '**Diketahui:** Periode ayunan $T = k\\,l^a g^b$ dengan $k$ konstanta tak berdimensi. Dimensi $[T] = [T]$, panjang tali $[l] = [L]$, dan percepatan gravitasi $[g] = [L][T]^{-2}$.\n\n**Ditanya:** Nilai $a$ dan $b$ menurut analisis dimensi.\n\n**Langkah Penyelesaian:**\n1. Tuliskan dimensi kedua ruas persamaan:\n$$[T]^1 = [L]^a \\left([L][T]^{-2}\\right)^b = [L]^{a+b}[T]^{-2b}$$\n2. Samakan pangkat $[T]$ di kedua ruas:\n$$-2b = 1 \\Rightarrow b = -\\tfrac{1}{2}$$\n3. Samakan pangkat $[L]$ di kedua ruas (ruas kiri tidak memiliki $[L]$, artinya pangkatnya 0):\n$$a + b = 0 \\Rightarrow a = -b = \\tfrac{1}{2}$$\n\n**Kesimpulan:** Diperoleh $a = \\tfrac{1}{2}$ dan $b = -\\tfrac{1}{2}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -184,7 +184,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Hitung rata-rata $\\bar{x}$ terlebih dahulu, lalu jumlahkan kuadrat selisih tiap data terhadap $\\bar{x}$.',
-      solution: 'Rata-rata $\\bar{x} = \\dfrac{10{,}4 + 10{,}8 + 11{,}0 + 11{,}2 + 11{,}6}{5} = 11{,}0\\text{ mm}$.\nJumlah kuadrat selisih $= (-0{,}6)^2 + (-0{,}2)^2 + 0^2 + 0{,}2^2 + 0{,}6^2 = 0{,}80$.\n$\\Delta x = \\sqrt{\\dfrac{0{,}80}{5 \\times 4}} = \\sqrt{0{,}04} = 0{,}2\\text{ mm}$. Jadi hasilnya **$(11{,}0 \\pm 0{,}2)\\text{ mm}$**. Jawaban: **A**.'
+      solution: '**Diketahui:** Data 5 kali pengukuran: $10{,}4$; $10{,}8$; $11{,}0$; $11{,}2$; dan $11{,}6\\text{ mm}$. Banyak data $N = 5$. Rumus ketidakpastian:\n$$\\Delta x = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{N(N-1)}}$$\n\n**Ditanya:** Pelaporan hasil pengukuran yang tepat.\n\n**Langkah Penyelesaian:**\n1. Hitung rata-rata data:\n$$\\bar{x} = \\frac{10{,}4 + 10{,}8 + 11{,}0 + 11{,}2 + 11{,}6}{5} = \\frac{55{,}0}{5} = 11{,}0\\text{ mm}$$\n2. Hitung jumlah kuadrat simpangan setiap data terhadap rata-rata:\n$$\\sum (x_i - \\bar{x})^2 = (-0{,}6)^2 + (-0{,}2)^2 + 0^2 + 0{,}2^2 + 0{,}6^2$$\n$$\\sum (x_i - \\bar{x})^2 = 0{,}36 + 0{,}04 + 0 + 0{,}04 + 0{,}36 = 0{,}80\\text{ mm}^2$$\n3. Substitusi ke rumus ketidakpastian:\n$$\\Delta x = \\sqrt{\\frac{0{,}80}{5(5-1)}} = \\sqrt{\\frac{0{,}80}{20}} = \\sqrt{0{,}04} = 0{,}2\\text{ mm}$$\n\n**Kesimpulan:** Hasil pengukuran dilaporkan sebagai $(11{,}0 \\pm 0{,}2)\\text{ mm}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -192,7 +192,7 @@ export default bab({
       options: ['1,87 mm', '1,83 mm', '1,85 mm', '1,65 mm'],
       answer: 'B',
       hint: 'Karena alat sudah terbaca lebih besar $+0{,}02\\text{ mm}$ saat nol, hasil pembacaan harus dikoreksi dengan mengurangkan kesalahan nol tersebut.',
-      solution: 'Hasil sebenarnya $=$ pembacaan alat $-$ kesalahan titik nol $= 1{,}85\\text{ mm} - 0{,}02\\text{ mm} = 1{,}83\\text{ mm}$. Jawaban: **B**.'
+      solution: '**Diketahui:** Kesalahan titik nol mikrometer sekrup $= +0{,}02\\text{ mm}$; pembacaan saat mengukur tebal kawat $= 1{,}85\\text{ mm}$.\n\n**Ditanya:** Tebal kawat sebenarnya.\n\n**Langkah Penyelesaian:**\n1. Kesalahan titik nol positif berarti alat sudah membaca lebih besar $0{,}02\\text{ mm}$ ketika seharusnya menunjukkan nol, sehingga hasil pembacaan harus dikurangi kesalahan tersebut.\n2. Substitusi angka:\n$$t_{\\text{benar}} = t_{\\text{baca}} - e_0 = 1{,}85\\text{ mm} - 0{,}02\\text{ mm}$$\n$$t_{\\text{benar}} = 1{,}83\\text{ mm}$$\n\n**Kesimpulan:** Tebal kawat sebenarnya adalah $1{,}83\\text{ mm}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -205,7 +205,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Ketelitian pengukuran ditentukan oleh ketidakpastian relatif $KR = \\dfrac{\\Delta x}{\\bar{x}} \\times 100\\%$; makin kecil $KR$, makin teliti.',
-      solution: '$KR_P = \\dfrac{0{,}5}{25{,}0} \\times 100\\% = 2\\%$, sedangkan $KR_Q = \\dfrac{0{,}5}{50{,}0} \\times 100\\% = 1\\%$. Karena $KR_Q < KR_P$, **pengukuran Q lebih teliti**. Jawaban: **C**.'
+      solution: '**Diketahui:** Pengukuran P: panjang $(25{,}0 \\pm 0{,}5)\\text{ cm}$. Pengukuran Q: panjang $(50{,}0 \\pm 0{,}5)\\text{ cm}$.\n\n**Ditanya:** Pengukuran yang lebih teliti.\n\n**Langkah Penyelesaian:**\n1. Ketelitian pengukuran ditentukan oleh ketidakpastian relatif:\n$$KR = \\frac{\\Delta x}{x} \\times 100\\%$$\n2. Hitung ketidakpastian relatif pengukuran P dan Q:\n$$KR_P = \\frac{0{,}5}{25{,}0} \\times 100\\% = 2\\%$$\n$$KR_Q = \\frac{0{,}5}{50{,}0} \\times 100\\% = 1\\%$$\n3. Bandingkan: $KR_Q < KR_P$. Semakin kecil ketidakpastian relatif, semakin tinggi ketelitian pengukuran.\n\n**Kesimpulan:** Pengukuran Q lebih teliti karena ketidakpastian relatifnya $1\\%$, lebih kecil daripada pengukuran P sebesar $2\\%$.\n\nJawaban: **C**.'
     })
   ]
 });

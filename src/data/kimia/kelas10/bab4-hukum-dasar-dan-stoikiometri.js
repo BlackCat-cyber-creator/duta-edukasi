@@ -57,7 +57,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Dalam wadah tertutup, jumlah massa pereaksi sama persis dengan massa hasil reaksi.',
-      solution: 'Menurut Hukum Kekekalan Massa, $\\text{massa Mg} + \\text{massa O}_2 = \\text{massa MgO}$. Dengan demikian, $12\\text{ g} + m_{\\text{O}_2} = 20\\text{ g}$, sehingga massa gas oksigen yang bereaksi adalah $20 - 12 = 8\\text{ gram}$. Jawaban: **D**'
+      solution: '**Diketahui:** Massa $\\text{Mg} = 12\\text{ gram}$, massa $\\text{MgO}$ yang terbentuk $= 20\\text{ gram}$, reaksi berlangsung dalam wadah tertutup menurut persamaan $2\\,\\text{Mg}(s) + \\text{O}_2(g) \\longrightarrow 2\\,\\text{MgO}(s)$.\n\n**Ditanya:** Massa gas oksigen yang bereaksi.\n\n**Langkah Penyelesaian:**\n1. Menurut Hukum Kekekalan Massa Lavoisier, massa total pereaksi sama dengan massa total hasil reaksi dalam wadah tertutup:\n$$m_{\\text{Mg}} + m_{\\text{O}_2} = m_{\\text{MgO}}$$\n2. Substitusi angka:\n$$12\\text{ g} + m_{\\text{O}_2} = 20\\text{ g}$$\n$$m_{\\text{O}_2} = 20\\text{ g} - 12\\text{ g} = 8\\text{ g}$$\n\n**Kesimpulan:** Massa gas oksigen yang ikut bereaksi adalah $8\\text{ gram}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -70,7 +70,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Setarakan atom $\\text{Cl}$ dan $\\text{H}$ secara bersamaan dengan mencari kelipatan persekutuan terkecil antara indeks $3$ pada $\\text{AlCl}_3$ dan $2$ pada $\\text{H}_2$.',
-      solution: 'Jika $c = 1$, dibutuhkan $3\\text{ HCl}$, tetapi $3$ atom $\\text{H}$ menghasilkan koefisien pecahan $\\frac{3}{2}$ untuk $\\text{H}_2$. Kalikan seluruh koefisien dengan $2$ sehingga diperoleh $2\\,\\text{Al}(s) + 6\\,\\text{HCl}(aq) \\longrightarrow 2\\,\\text{AlCl}_3(aq) + 3\\,\\text{H}_2(g)$, dengan nilai $a, b, c, d$ berturut-turut $2, 6, 2,$ dan $3$. Jawaban: **B**'
+      solution: '**Diketahui:** Persamaan reaksi belum setara: $a\\,\\text{Al}(s) + b\\,\\text{HCl}(aq) \\longrightarrow c\\,\\text{AlCl}_3(aq) + d\\,\\text{H}_2(g)$.\n\n**Ditanya:** Nilai koefisien $a, b, c,$ dan $d$ agar persamaan reaksi setara.\n\n**Langkah Penyelesaian:**\n1. Misalkan $c = 1$: di ruas kanan terdapat $1$ atom $\\text{Al}$, $3$ atom $\\text{Cl}$, dan $2$ atom $\\text{H}$. Maka $a = 1$ dan $b = 3$ untuk menyeimbangkan $\\text{Al}$ dan $\\text{Cl}$.\n2. Dengan $b = 3$, ruas kiri memiliki $3$ atom $\\text{H}$, sehingga $d = \\frac{3}{2}$. Persamaan menjadi $\\text{Al} + 3\\,\\text{HCl} \\longrightarrow \\text{AlCl}_3 + \\frac{3}{2}\\,\\text{H}_2$.\n3. Kalikan semua koefisien dengan $2$ untuk memperoleh bilangan bulat:\n$$2\\,\\text{Al}(s) + 6\\,\\text{HCl}(aq) \\longrightarrow 2\\,\\text{AlCl}_3(aq) + 3\\,\\text{H}_2(g)$$\n4. Periksa kesetaraan atom: $\\text{Al}: 2 = 2$; $\\text{H}: 6 = 6$; $\\text{Cl}: 6 = 6$. Persamaan sudah setara.\n\n**Kesimpulan:** Nilai $a, b, c,$ dan $d$ berturut-turut adalah $2, 6, 2,$ dan $3$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -83,7 +83,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Pada suhu dan tekanan yang sama, perbandingan volume gas-gas sama dengan perbandingan koefisien reaksinya.',
-      solution: 'Perbandingan koefisien $\\text{C}_2\\text{H}_6 : \\text{O}_2 : \\text{CO}_2 = 2 : 7 : 4$. Untuk $10\\text{ L}$ gas $\\text{C}_2\\text{H}_6$, diperlukan $V_{\\text{O}_2} = \\frac{7}{2} \\times 10\\text{ L} = 35\\text{ L}$ dan dihasilkan $V_{\\text{CO}_2} = \\frac{4}{2} \\times 10\\text{ L} = 20\\text{ L}$. Jawaban: **A**'
+      solution: '**Diketahui:** Volume $\\text{C}_2\\text{H}_6 = 10\\text{ L}$; persamaan reaksi setara $2\\,\\text{C}_2\\text{H}_6(g) + 7\\,\\text{O}_2(g) \\longrightarrow 4\\,\\text{CO}_2(g) + 6\\,\\text{H}_2\\text{O}(g)$; suhu dan tekanan sama.\n\n**Ditanya:** Volume $\\text{O}_2$ yang diperlukan dan volume $\\text{CO}_2$ yang dihasilkan.\n\n**Langkah Penyelesaian:**\n1. Pada suhu dan tekanan yang sama, perbandingan volume gas sama dengan perbandingan koefisien reaksi:\n$$V_{\\text{C}_2\\text{H}_6} : V_{\\text{O}_2} : V_{\\text{CO}_2} = 2 : 7 : 4$$\n2. Volume $\\text{O}_2$ yang diperlukan:\n$$V_{\\text{O}_2} = \\frac{7}{2} \\times 10\\text{ L} = 35\\text{ L}$$\n3. Volume $\\text{CO}_2$ yang dihasilkan:\n$$V_{\\text{CO}_2} = \\frac{4}{2} \\times 10\\text{ L} = 20\\text{ L}$$\n\n**Kesimpulan:** Diperlukan $35\\text{ L}$ gas $\\text{O}_2$ dan dihasilkan $20\\text{ L}$ gas $\\text{CO}_2$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -96,7 +96,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Hitung $M_r\\,\\text{H}_2\\text{O}$ terlebih dahulu, cari jumlah mol ($n = m / M_r$), lalu kalikan dengan tetapan Avogadro.',
-      solution: 'Massa molekul relatif $M_r\\,\\text{H}_2\\text{O} = 2(1) + 16 = 18$. Jumlah mol air $n = \\frac{9}{18} = 0{,}5\\text{ mol}$. Jumlah molekulnya adalah $N = 0{,}5 \\times 6{,}02 \\times 10^{23} = 3{,}01 \\times 10^{23}$ molekul. Jawaban: **C**'
+      solution: '**Diketahui:** Massa air $= 9\\text{ gram}$; $A_r\\text{ H} = 1$, $A_r\\text{ O} = 16$; $N_A = 6{,}02 \\times 10^{23}\\text{ mol}^{-1}$.\n\n**Ditanya:** Jumlah molekul air dalam $9\\text{ gram}$ air.\n\n**Langkah Penyelesaian:**\n1. Hitung massa molekul relatif air: $M_r\\,\\text{H}_2\\text{O} = 2(1) + 16 = 18$.\n2. Hitung jumlah mol: $n = \\frac{m}{M_r} = \\frac{9}{18} = 0{,}5\\text{ mol}$.\n3. Hitung jumlah molekul: $N = n \\times N_A = 0{,}5 \\times 6{,}02 \\times 10^{23} = 3{,}01 \\times 10^{23}$ molekul.\n\n**Kesimpulan:** Terdapat $3{,}01 \\times 10^{23}$ molekul air dalam $9\\text{ gram}$ air.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -109,7 +109,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Cari jumlah mol gas $\\text{CO}_2$ ($M_r = 44$), lalu kalikan dengan volume molar standar $22{,}4\\text{ L/mol}$.',
-      solution: 'Massa molekul relatif $M_r\\,\\text{CO}_2 = 12 + 2(16) = 44$. Jumlah mol $\\text{CO}_2$ adalah $n = \\frac{11}{44} = 0{,}25\\text{ mol}$. Pada kondisi STP, volumenya $V = 0{,}25 \\times 22{,}4 = 5{,}6\\text{ L}$. Jawaban: **D**'
+      solution: '**Diketahui:** Massa $\\text{CO}_2 = 11\\text{ gram}$; $A_r\\text{ C} = 12$, $A_r\\text{ O} = 16$; keadaan STP dengan $V_m = 22{,}4\\text{ L/mol}$.\n\n**Ditanya:** Volume gas $\\text{CO}_2$ pada keadaan STP.\n\n**Langkah Penyelesaian:**\n1. Hitung massa molekul relatif: $M_r\\,\\text{CO}_2 = 12 + 2(16) = 44$.\n2. Hitung jumlah mol: $n = \\frac{m}{M_r} = \\frac{11}{44} = 0{,}25\\text{ mol}$.\n3. Hitung volume pada STP: $V = n \\times V_m = 0{,}25 \\times 22{,}4\\text{ L} = 5{,}6\\text{ L}$.\n\n**Kesimpulan:** Volume gas $\\text{CO}_2$ pada keadaan STP adalah $5{,}6\\text{ L}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -122,7 +122,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Bagi masing-masing massa mula-mula dengan angka perbandingannya ($21/7$ dan $15/4$) untuk mengetahui unsur mana yang habis lebih dahulu.',
-      solution: 'Faktor pengali besi adalah $\\frac{21}{7} = 3$, sedangkan faktor pengali belerang adalah $\\frac{15}{4} = 3{,}75$. Karena lebih kecil, $21\\text{ gram}$ besi habis bereaksi dan hanya memerlukan belerang sebanyak $3 \\times 4 = 12\\text{ gram}$. Dengan demikian terbentuk $21 + 12 = 33\\text{ gram}$ $\\text{FeS}$ dan tersisa $15 - 12 = 3\\text{ gram}$ belerang. Jawaban: **A**'
+      solution: '**Diketahui:** Perbandingan massa $\\text{Fe} : \\text{S}$ dalam $\\text{FeS} = 7 : 4$; massa $\\text{Fe} = 21\\text{ gram}$ dan massa $\\text{S} = 15\\text{ gram}$.\n\n**Ditanya:** Massa $\\text{FeS}$ yang terbentuk dan massa pereaksi yang tersisa.\n\n**Langkah Penyelesaian:**\n1. Bagi massa masing-masing dengan angka perbandingannya untuk mengetahui pereaksi pembatas:\n$$\\frac{m_{\\text{Fe}}}{7} = \\frac{21}{7} = 3, \\qquad \\frac{m_{\\text{S}}}{4} = \\frac{15}{4} = 3{,}75$$\n2. Karena $3 < 3{,}75$, besi habis bereaksi dan menjadi pereaksi pembatas. Massa belerang yang diperlukan $= 3 \\times 4 = 12\\text{ gram}$.\n3. Massa $\\text{FeS}$ yang terbentuk $= 21\\text{ gram} + 12\\text{ gram} = 33\\text{ gram}$; sisa belerang $= 15 - 12 = 3\\text{ gram}$.\n\n**Kesimpulan:** Terbentuk $33\\text{ gram}$ $\\text{FeS}$ dan tersisa $3\\text{ gram}$ belerang.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -135,7 +135,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Samakan terlebih dahulu massa nitrogen pada kedua senyawa menjadi $14\\text{ gram}$ dengan mengalikan komposisi oksida I sebesar $2$ kali.',
-      solution: 'Pada oksida I, perbandingan $\\text{N} : \\text{O} = 7 : 8$, yang jika massa nitrogen dijadikan $14\\text{ gram}$ menjadi $14\\text{ g N} : 16\\text{ g O}$. Pada oksida II, untuk $14\\text{ g N}$ terdapat $32\\text{ g O}$. Dengan demikian perbandingan massa oksigen pada oksida I terhadap oksida II adalah $16 : 32 = 1 : 2$. Jawaban: **B**'
+      solution: '**Diketahui:** Oksida I tersusun dari $7\\text{ gram N}$ dan $8\\text{ gram O}$; oksida II tersusun dari $14\\text{ gram N}$ dan $32\\text{ gram O}$.\n\n**Ditanya:** Perbandingan massa oksigen pada oksida I terhadap oksida II jika massa nitrogen dibuat sama.\n\n**Langkah Penyelesaian:**\n1. Pada oksida I, perbandingan $\\text{N} : \\text{O} = 7 : 8$. Agar massa nitrogen menjadi $14\\text{ gram}$ (dikalikan $2$), massa oksigennya menjadi $2 \\times 8 = 16\\text{ gram}$.\n2. Pada oksida II, untuk $14\\text{ gram N}$ terdapat $32\\text{ gram O}$.\n3. Dengan massa nitrogen sama ($14\\text{ gram}$), perbandingan massa oksigennya:\n$$m_{\\text{O}}(\\text{I}) : m_{\\text{O}}(\\text{II}) = 16 : 32 = 1 : 2$$\n\n**Kesimpulan:** Perbandingan massa oksigen pada oksida I terhadap oksida II adalah $1 : 2$ sesuai Hukum Perbandingan Berganda Dalton.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -148,7 +148,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Tentukan rumus empiris dari perbandingan mol $\\text{C} : \\text{H}$, lalu bandingkan $M_r$ senyawa dengan $M_r$ rumus empirisnya.',
-      solution: 'Dalam $100\\text{ g}$ senyawa terdapat $80\\text{ g C}$ dan $20\\text{ g H}$, sehingga $n_{\\text{C}} : n_{\\text{H}} = \\frac{80}{12} : \\frac{20}{1} = 6{,}67 : 20 = 1 : 3$. Rumus empirisnya adalah $\\text{CH}_3$ dengan $M_r\\text{ RE} = 12 + 3 = 15$. Faktor kelipatan $k = \\frac{30}{15} = 2$, sehingga rumus molekulnya adalah $(\\text{CH}_3)_2 = \\text{C}_2\\text{H}_6$. Jawaban: **D**'
+      solution: '**Diketahui:** Senyawa hidrokarbon mengandung $80\\%$ massa C dan $20\\%$ massa H; $A_r\\text{ C} = 12$, $A_r\\text{ H} = 1$; $M_r$ senyawa $= 30$.\n\n**Ditanya:** Rumus molekul senyawa hidrokarbon.\n\n**Langkah Penyelesaian:**\n1. Dalam $100\\text{ gram}$ senyawa terdapat $80\\text{ gram C}$ dan $20\\text{ gram H}$. Perbandingan mol:\n$$n_{\\text{C}} : n_{\\text{H}} = \\frac{80}{12} : \\frac{20}{1} = 6{,}67 : 20 = 1 : 3$$\n2. Rumus empiris $= \\text{CH}_3$ dengan $M_r$ rumus empiris $= 12 + 3(1) = 15$.\n3. Faktor kelipatan:\n$$k = \\frac{M_r\\text{ senyawa}}{M_r\\text{ rumus empiris}} = \\frac{30}{15} = 2$$\n4. Rumus molekul $= (\\text{CH}_3)_2 = \\text{C}_2\\text{H}_6$.\n\n**Kesimpulan:** Rumus molekul senyawa hidrokarbon tersebut adalah $\\text{C}_2\\text{H}_6$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -161,7 +161,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Hitung $M_r$ urea dan perhatikan bahwa setiap $1$ molekul $\\text{CO(NH}_2)_2$ mengandung $2$ atom nitrogen.',
-      solution: 'Massa molekul relatif urea $M_r\\,\\text{CO(NH}_2)_2 = 12 + 16 + 2(14 + 2) = 60$. Dalam $60\\text{ bagian}$ massa urea terdapat $2 \\times 14 = 28\\text{ bagian}$ massa nitrogen. Oleh karena itu, massa urea yang diperlukan adalah $\\frac{60}{28} \\times 14\\text{ kg} = 30\\text{ kg}$. Jawaban: **C**'
+      solution: '**Diketahui:** Kebutuhan nitrogen $= 14\\text{ kg}$; pupuk urea $\\text{CO(NH}_2)_2$; $A_r\\text{ C} = 12$, $\\text{O} = 16$, $\\text{N} = 14$, $\\text{H} = 1$.\n\n**Ditanya:** Massa pupuk urea murni yang harus disiapkan.\n\n**Langkah Penyelesaian:**\n1. Hitung massa molekul relatif urea:\n$$M_r = 12 + 16 + 2(14 + 2 \\times 1) = 12 + 16 + 32 = 60$$\n2. Dalam $1$ mol urea ($60\\text{ g/mol}$) terdapat $2$ mol atom $\\text{N}$ atau $2 \\times 14 = 28\\text{ g N}$.\n3. Massa urea yang diperlukan:\n$$m_{\\text{urea}} = \\frac{M_r\\text{ urea}}{\\text{massa N dalam urea}} \\times m_{\\text{N}} = \\frac{60}{28} \\times 14\\text{ kg} = 30\\text{ kg}$$\n\n**Kesimpulan:** Massa pupuk urea murni yang harus disiapkan adalah $30\\text{ kg}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -174,7 +174,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Tentukan pereaksi pembatas antara $\\text{Al}$ ($0{,}2\\text{ mol}$) dan $\\text{H}_2\\text{SO}_4$ ($0{,}4\\text{ mol}$) dengan membagi mol masing-masing terhadap koefisiennya.',
-      solution: 'Mol awal $n_{\\text{Al}} = \\frac{5{,}4}{27} = 0{,}2\\text{ mol}$ dan $n_{\\text{H}_2\\text{SO}_4} = 0{,}4\\text{ mol}$. Perbandingan $\\frac{n}{\\text{koefisien}}$ untuk $\\text{Al}$ adalah $\\frac{0{,}2}{2} = 0{,}10$, sedangkan untuk $\\text{H}_2\\text{SO}_4$ adalah $\\frac{0{,}4}{3} \\approx 0{,}133$. Jadi $\\text{Al}$ adalah pereaksi pembatas. Mol $\\text{H}_2 = \\frac{3}{2} \\times 0{,}2 = 0{,}3\\text{ mol}$, sehingga volume pada STP adalah $0{,}3 \\times 22{,}4 = 6{,}72\\text{ L}$. Jawaban: **A**'
+      solution: '**Diketahui:** Massa $\\text{Al} = 5{,}4\\text{ gram}$ dengan $A_r\\text{ Al} = 27$; mol $\\text{H}_2\\text{SO}_4 = 0{,}4\\text{ mol}$; reaksi $2\\,\\text{Al}(s) + 3\\,\\text{H}_2\\text{SO}_4(aq) \\longrightarrow \\text{Al}_2(\\text{SO}_4)_3(aq) + 3\\,\\text{H}_2(g)$; volume molar STP $22{,}4\\text{ L/mol}$.\n\n**Ditanya:** Volume gas $\\text{H}_2$ yang dihasilkan pada keadaan STP.\n\n**Langkah Penyelesaian:**\n1. Mol awal: $n_{\\text{Al}} = \\frac{5{,}4}{27} = 0{,}2\\text{ mol}$ dan $n_{\\text{H}_2\\text{SO}_4} = 0{,}4\\text{ mol}$.\n2. Tentukan pereaksi pembatas dengan membagi mol dengan koefisien:\n$$\\frac{n_{\\text{Al}}}{2} = \\frac{0{,}2}{2} = 0{,}10, \\qquad \\frac{n_{\\text{H}_2\\text{SO}_4}}{3} = \\frac{0{,}4}{3} \\approx 0{,}133$$\nKarena $0{,}10 < 0{,}133$, $\\text{Al}$ habis lebih dahulu dan menjadi pereaksi pembatas.\n3. Mol $\\text{H}_2$ yang terbentuk:\n$$n_{\\text{H}_2} = \\frac{3}{2} \\times n_{\\text{Al}} = \\frac{3}{2} \\times 0{,}2 = 0{,}3\\text{ mol}$$\n4. Volume $\\text{H}_2$ pada STP:\n$$V = 0{,}3 \\times 22{,}4\\text{ L} = 6{,}72\\text{ L}$$\n\n**Kesimpulan:** Volume gas hidrogen yang dihasilkan pada STP adalah $6{,}72\\text{ L}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -187,7 +187,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Selisih massa sebelum dan sesudah pemanasan adalah massa $\\text{H}_2\\text{O}$ yang menguap; bandingkan mol $\\text{MgSO}_4$ ($M_r = 120$) dengan mol $\\text{H}_2\\text{O}$ ($M_r = 18$).',
-      solution: 'Massa air kristal yang terlepas $= 4{,}92 - 2{,}40 = 2{,}52\\text{ gram}$. Jumlah mol garam anhidrat $n_{\\text{MgSO}_4} = \\frac{2{,}40}{120} = 0{,}02\\text{ mol}$ dan jumlah mol air $n_{\\text{H}_2\\text{O}} = \\frac{2{,}52}{18} = 0{,}14\\text{ mol}$. Perbandingan $1 : x = 0{,}02 : 0{,}14 = 1 : 7$, sehingga rumusnya adalah $\\text{MgSO}_4 \\cdot 7\\text{H}_2\\text{O}$. Jawaban: **B**'
+      solution: '**Diketahui:** Massa kristal $\\text{MgSO}_4 \\cdot x\\text{H}_2\\text{O} = 4{,}92\\text{ gram}$; massa $\\text{MgSO}_4$ anhidrat $= 2{,}40\\text{ gram}$; $A_r\\text{ Mg} = 24$, $\\text{S} = 32$, $\\text{O} = 16$, $\\text{H} = 1$.\n\n**Ditanya:** Rumus kimia kristal garam hidrat $\\text{MgSO}_4 \\cdot x\\text{H}_2\\text{O}$.\n\n**Langkah Penyelesaian:**\n1. Massa air kristal yang menguap:\n$$m_{\\text{H}_2\\text{O}} = 4{,}92 - 2{,}40 = 2{,}52\\text{ gram}$$\n2. Hitung massa molekul relatif: $M_r\\,\\text{MgSO}_4 = 24 + 32 + 4(16) = 120$ dan $M_r\\,\\text{H}_2\\text{O} = 2(1) + 16 = 18$.\n3. Hitung mol masing-masing:\n$$n_{\\text{MgSO}_4} = \\frac{2{,}40}{120} = 0{,}02\\text{ mol}, \\qquad n_{\\text{H}_2\\text{O}} = \\frac{2{,}52}{18} = 0{,}14\\text{ mol}$$\n4. Perbandingan mol:\n$$n_{\\text{MgSO}_4} : n_{\\text{H}_2\\text{O}} = 0{,}02 : 0{,}14 = 1 : 7$$\nSehingga $x = 7$.\n\n**Kesimpulan:** Rumus kristal garam hidrat tersebut adalah $\\text{MgSO}_4 \\cdot 7\\text{H}_2\\text{O}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -200,7 +200,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Hitung mol dan massa atom $\\text{C}$ dari $\\text{CO}_2$ ($M_r = 44$) serta atom $\\text{H}$ dari $\\text{H}_2\\text{O}$ ($M_r = 18$), lalu kurangkan dari massa sampel untuk memperoleh massa oksigen.',
-      solution: 'Mol $\\text{C} = n_{\\text{CO}_2} = \\frac{8{,}8}{44} = 0{,}2\\text{ mol}$ ($m_{\\text{C}} = 2{,}4\\text{ g}$). Mol $\\text{H} = 2 \\times n_{\\text{H}_2\\text{O}} = 2 \\times \\frac{5{,}4}{18} = 0{,}6\\text{ mol}$ ($m_{\\text{H}} = 0{,}6\\text{ g}$). Massa oksigen dalam sampel $= 4{,}6 - (2{,}4 + 0{,}6) = 1{,}6\\text{ g}$, sehingga $n_{\\text{O}} = \\frac{1{,}6}{16} = 0{,}1\\text{ mol}$. Perbandingan $n_{\\text{C}} : n_{\\text{H}} : n_{\\text{O}} = 0{,}2 : 0{,}6 : 0{,}1 = 2 : 6 : 1$, menghasilkan $\\text{C}_2\\text{H}_6\\text{O}$ yang tepat memiliki $M_r = 46$. Jawaban: **D**'
+      solution: '**Diketahui:** Massa senyawa $= 4{,}6\\text{ gram}$; hasil pembakaran $8{,}8\\text{ gram CO}_2$ dan $5{,}4\\text{ gram H}_2\\text{O}$; senyawa hanya mengandung C, H, dan O; $A_r\\text{ C} = 12$, $\\text{H} = 1$, $\\text{O} = 16$; $M_r = 46$.\n\n**Ditanya:** Rumus molekul senyawa organik tersebut.\n\n**Langkah Penyelesaian:**\n1. Mol dan massa karbon:\n$$n_{\\text{CO}_2} = \\frac{8{,}8}{44} = 0{,}2\\text{ mol} \\Rightarrow n_{\\text{C}} = 0{,}2\\text{ mol}, \\quad m_{\\text{C}} = 0{,}2 \\times 12 = 2{,}4\\text{ gram}$$\n2. Mol dan massa hidrogen:\n$$n_{\\text{H}_2\\text{O}} = \\frac{5{,}4}{18} = 0{,}3\\text{ mol} \\Rightarrow n_{\\text{H}} = 2 \\times 0{,}3 = 0{,}6\\text{ mol}, \\quad m_{\\text{H}} = 0{,}6 \\times 1 = 0{,}6\\text{ gram}$$\n3. Massa oksigen dalam sampel:\n$$m_{\\text{O}} = 4{,}6 - (2{,}4 + 0{,}6) = 1{,}6\\text{ gram} \\Rightarrow n_{\\text{O}} = \\frac{1{,}6}{16} = 0{,}1\\text{ mol}$$\n4. Perbandingan mol:\n$$n_{\\text{C}} : n_{\\text{H}} : n_{\\text{O}} = 0{,}2 : 0{,}6 : 0{,}1 = 2 : 6 : 1$$\nRumus empiris $= \\text{C}_2\\text{H}_6\\text{O}$ dengan $M_r = 2(12) + 6(1) + 16 = 46$, sama dengan $M_r$ senyawa, sehingga faktor kelipatannya $1$.\n\n**Kesimpulan:** Rumus molekul senyawa organik tersebut adalah $\\text{C}_2\\text{H}_6\\text{O}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -213,7 +213,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Tentukan hasil teoretis dari pereaksi pembatas terlebih dahulu, lalu kalikan dengan persen hasil $60\\%$.',
-      solution: 'Mol awal $n_{\\text{N}_2} = \\frac{14}{28} = 0{,}5\\text{ mol}$ ($0{,}5 / 1 = 0{,}5$) dan $n_{\\text{H}_2} = \\frac{6}{2} = 3{,}0\\text{ mol}$ ($3{,}0 / 3 = 1{,}0$). Karena lebih kecil, $\\text{N}_2$ adalah pereaksi pembatas. Mol $\\text{NH}_3$ teoretis $= 2 \\times 0{,}5 = 1{,}0\\text{ mol}$ atau $17\\text{ gram}$. Dengan rendemen $60\\%$, massa aktual $\\text{NH}_3 = 60\\% \\times 17\\text{ g} = 10{,}2\\text{ gram}$. Jawaban: **C**'
+      solution: '**Diketahui:** Massa $\\text{N}_2 = 14\\text{ gram}$ ($A_r\\text{ N} = 14$), massa $\\text{H}_2 = 6\\text{ gram}$ ($A_r\\text{ H} = 1$); reaksi $\\text{N}_2(g) + 3\\,\\text{H}_2(g) \\longrightarrow 2\\,\\text{NH}_3(g)$; persen hasil $= 60\\%$.\n\n**Ditanya:** Pereaksi pembatas dan massa $\\text{NH}_3$ yang benar-benar diperoleh.\n\n**Langkah Penyelesaian:**\n1. Hitung mol awal:\n$$n_{\\text{N}_2} = \\frac{14}{28} = 0{,}5\\text{ mol}, \\qquad n_{\\text{H}_2} = \\frac{6}{2} = 3{,}0\\text{ mol}$$\n2. Tentukan pereaksi pembatas:\n$$\\frac{n_{\\text{N}_2}}{1} = 0{,}5, \\qquad \\frac{n_{\\text{H}_2}}{3} = \\frac{3{,}0}{3} = 1{,}0$$\nKarena $0{,}5 < 1{,}0$, $\\text{N}_2$ adalah pereaksi pembatas.\n3. Mol $\\text{NH}_3$ teoretis $= 2 \\times 0{,}5 = 1{,}0\\text{ mol}$. Massa teoretis $= 1{,}0 \\times 17 = 17\\text{ gram}$.\n4. Massa aktual dengan rendemen $60\\%$:\n$$m_{\\text{NH}_3} = 60\\% \\times 17\\text{ gram} = 10{,}2\\text{ gram}$$\n\n**Kesimpulan:** Pereaksi pembatasnya adalah $\\text{N}_2$ dan massa $\\text{NH}_3$ yang benar-benar diperoleh adalah $10{,}2\\text{ gram}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -226,7 +226,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Misalkan massa $\\text{Al} = x\\text{ gram}$ sehingga massa $\\text{Mg} = (9 - x)\\text{ gram}$, lalu jumlahkan mol gas $\\text{H}_2$ dari kedua reaksi.',
-      solution: 'Total mol gas $\\text{H}_2 = \\frac{10{,}08}{22{,}4} = 0{,}45\\text{ mol}$. Jika massa $\\text{Al} = x$ dan massa $\\text{Mg} = 9 - x$, maka $\\frac{3}{2}\\left(\\frac{x}{27}\\right) + \\frac{9 - x}{24} = 0{,}45 \\implies \\frac{x}{18} + \\frac{9 - x}{24} = 0{,}45$. Kalikan kedua ruas dengan $72$: $4x + 3(9 - x) = 32{,}4 \\implies x = 5{,}4\\text{ gram}$. Persentase massa aluminium adalah $\\frac{5{,}4}{9{,}0} \\times 100\\% = 60\\%$. Jawaban: **A**'
+      solution: '**Diketahui:** Massa paduan $\\text{Al}$ dan $\\text{Mg} = 9{,}0\\text{ gram}$; $A_r\\text{ Al} = 27$, $A_r\\text{ Mg} = 24$; volume $\\text{H}_2 = 10{,}08\\text{ L}$ pada STP ($22{,}4\\text{ L/mol}$); reaksi $2\\,\\text{Al}(s) + 6\\,\\text{HCl}(aq) \\longrightarrow 2\\,\\text{AlCl}_3(aq) + 3\\,\\text{H}_2(g)$ dan $\\text{Mg}(s) + 2\\,\\text{HCl}(aq) \\longrightarrow \\text{MgCl}_2(aq) + \\text{H}_2(g)$.\n\n**Ditanya:** Persentase massa aluminium dalam paduan.\n\n**Langkah Penyelesaian:**\n1. Total mol $\\text{H}_2$:\n$$n_{\\text{H}_2} = \\frac{10{,}08}{22{,}4} = 0{,}45\\text{ mol}$$\n2. Misalkan massa $\\text{Al} = x\\text{ gram}$, maka massa $\\text{Mg} = (9 - x)\\text{ gram}$. Dari persamaan reaksi, $1\\text{ mol Al}$ menghasilkan $\\frac{3}{2}\\text{ mol H}_2$ dan $1\\text{ mol Mg}$ menghasilkan $1\\text{ mol H}_2$:\n$$\\frac{3}{2}\\left(\\frac{x}{27}\\right) + \\frac{9 - x}{24} = 0{,}45$$\n$$\\frac{x}{18} + \\frac{9 - x}{24} = 0{,}45$$\n3. Kalikan kedua ruas dengan $72$:\n$$4x + 3(9 - x) = 32{,}4$$\n$$4x + 27 - 3x = 32{,}4 \\Rightarrow x = 5{,}4\\text{ gram}$$\n4. Persentase massa aluminium:\n$$\\%\\text{Al} = \\frac{5{,}4}{9{,}0} \\times 100\\% = 60\\%$$\n\n**Kesimpulan:** Persentase massa aluminium dalam paduan tersebut adalah $60\\%$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -239,7 +239,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Gunakan persamaan umum pembakaran $\\text{C}_x\\text{H}_y + (x + \\frac{y}{4})\\,\\text{O}_2 \\longrightarrow x\\,\\text{CO}_2 + \\frac{y}{2}\\,\\text{H}_2\\text{O}$ dan ubah perbandingan volume menjadi koefisien.',
-      solution: 'Pada $P$ dan $T$ yang sama, perbandingan volume gas $\\text{C}_x\\text{H}_y : \\text{O}_2 : \\text{CO}_2 = 4 : 18 : 12 = 1 : 4{,}5 : 3$. Dari persamaan reaksi pembakaran sempurna, diperoleh $x = 3$ dan koefisien $\\text{O}_2$ yaitu $x + \\frac{y}{4} = 4{,}5$. Substitusi $x = 3$ menghasilkan $\\frac{y}{4} = 1{,}5 \\implies y = 6$. Jadi rumus molekul hidrokarbon tersebut adalah $\\text{C}_3\\text{H}_6$. Jawaban: **B**'
+      solution: '**Diketahui:** Volume $\\text{C}_x\\text{H}_y = 4\\text{ L}$, volume $\\text{O}_2 = 18\\text{ L}$, dan volume $\\text{CO}_2 = 12\\text{ L}$, diukur pada suhu dan tekanan yang sama.\n\n**Ditanya:** Rumus molekul gas hidrokarbon $\\text{C}_x\\text{H}_y$.\n\n**Langkah Penyelesaian:**\n1. Pada suhu dan tekanan sama, perbandingan volume gas sama dengan perbandingan koefisien reaksi:\n$$V_{\\text{C}_x\\text{H}_y} : V_{\\text{O}_2} : V_{\\text{CO}_2} = 4 : 18 : 12 = 1 : 4{,}5 : 3$$\n2. Persamaan umum pembakaran sempurna hidrokarbon:\n$$\\text{C}_x\\text{H}_y + \\left(x + \\frac{y}{4}\\right)\\text{O}_2 \\longrightarrow x\\,\\text{CO}_2 + \\frac{y}{2}\\,\\text{H}_2\\text{O}$$\n3. Dari perbandingan koefisien, jumlah $\\text{CO}_2$ sama dengan $x$, sehingga $x = 3$.\n4. Koefisien $\\text{O}_2$: $x + \\frac{y}{4} = 4{,}5$. Substitusi $x = 3$:\n$$3 + \\frac{y}{4} = 4{,}5 \\Rightarrow \\frac{y}{4} = 1{,}5 \\Rightarrow y = 6$$\n\n**Kesimpulan:** Rumus molekul gas hidrokarbon tersebut adalah $\\text{C}_3\\text{H}_6$.\n\nJawaban: **B**.'
     })
   ]
 });

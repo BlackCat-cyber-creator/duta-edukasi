@@ -54,7 +54,7 @@ export default bab({
       options: ['10 N·m', '20 N·m', '17,3 N·m', '5 N·m'],
       answer: 'A',
       hint: 'Gunakan $\\tau = r F \\sin\\theta$ dengan $\\sin 30^\\circ = 0{,}5$.',
-      solution: '$\\tau = r F \\sin\\theta = 0{,}4 \\times 50 \\times \\sin 30^\\circ = 20 \\times 0{,}5 = 10\\text{ N}\\cdot\\text{m}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Panjang lengan kunci pas $r = 0{,}4\\text{ m}$\n- Gaya tarik $F = 50\\text{ N}$\n- Sudut antara gaya dan lengan $θ = 30^\\circ$ dengan $\\sin 30^\\circ = 0{,}5$\n\n**Ditanya:** Besar momen gaya terhadap poros baut ($\\tau$).\n\n**Langkah Penyelesaian:**\n1. Momen gaya besarnya hasil kali lengan, gaya, dan sinus sudut antara gaya dengan lengan:\n$$\\tau = r F \\sin\\theta$$\n2. Substitusi nilai dengan satuan:\n$$\\tau = 0{,}4\\text{ m} \\times 50\\text{ N} \\times \\sin 30^\\circ = 0{,}4\\text{ m} \\times 50\\text{ N} \\times 0{,}5 = 10\\text{ N}\\cdot\\text{m}$$\n\n**Kesimpulan:** Momen gaya yang dihasilkan terhadap poros baut adalah $10\\text{ N}\\cdot\\text{m}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -62,7 +62,7 @@ export default bab({
       options: ['6 kg·m²', '14 kg·m²', '8 kg·m²', '10 kg·m²'],
       answer: 'D',
       hint: 'Jumlahkan $m_i r_i^2$ untuk seluruh partikel.',
-      solution: '$I = \\sum m_i r_i^2 = 2(0)^2 + 2(1)^2 + 2(2)^2 = 0 + 2 + 8 = 10\\text{ kg}\\cdot\\text{m}^2$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Tiga partikel identik, masing-masing bermassa $m = 2\\text{ kg}$\n- Jarak terhadap poros: $r_1 = 0$, $r_2 = 1\\text{ m}$, $r_3 = 2\\text{ m}$\n- Batang penghubung ringan tak bermassa\n\n**Ditanya:** Momen inersia sistem terhadap poros ($I$).\n\n**Langkah Penyelesaian:**\n1. Momen inersia sistem partikel adalah jumlah hasil kali massa dengan kuadrat jarak terhadap poros:\n$$I = \\sum m_i r_i^2 = m(r_1^2 + r_2^2 + r_3^2)$$\n2. Substitusi nilai:\n$$I = 2\\text{ kg} \\times \\left((0\\text{ m})^2 + (1\\text{ m})^2 + (2\\text{ m})^2\\right) = 2\\text{ kg} \\times (0 + 1 + 4)\\text{ m}^2 = 2 \\times 5\\text{ kg}\\cdot\\text{m}^2 = 10\\text{ kg}\\cdot\\text{m}^2$$\n\n**Kesimpulan:** Momen inersia total ketiga partikel terhadap poros adalah $10\\text{ kg}\\cdot\\text{m}^2$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -75,7 +75,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Tidak ada torsi luar berarti momentum sudut $L = I\\omega$ bersifat kekal.',
-      solution: 'Ketika lengan dirapatkan, jarak massa terhadap sumbu putar berkurang sehingga **momen inersia $I$ mengecil**. Karena tidak ada torsi luar ($L = I\\omega$ kekal), **kecepatan sudut $\\omega$ harus membesar**. Jawaban: **B**.'
+      solution: '**Konsep:** Pada gerak rotasi, momentum sudut didefinisikan $L = I\\omega$. Jika tidak ada torsi dari luar yang bekerja pada sistem, momentum sudut sistem bersifat kekal.\n\n**Analisis:** Saat penari merapatkan kedua lengannya ke tubuh, massa tubuhnya menjadi lebih dekat ke sumbu putar sehingga momen inersia $I$ mengecil. Karena tidak ada torsi luar, momentum sudut $L = I\\omega$ harus tetap. Agar hasil kali $I\\omega$ konstan ketika $I$ mengecil, kecepatan sudut $\\omega$ harus membesar. Energi kinetik rotasi tidak tetap karena penari melakukan usaha saat menarik lengannya ke dalam.\n\n**Kesimpulan:** Momen inersia yang mengecil menyebabkan kecepatan sudut penari membesar agar momentum sudut tetap kekal.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -88,7 +88,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Kesetimbangan benda tegar menuntut tidak adanya percepatan translasi dan percepatan rotasi.',
-      solution: 'Benda tegar setimbang statis bila bebas dari gerak translasi ($\\Sigma F = 0$) dan bebas dari gerak rotasi ($\\Sigma\\tau = 0$) terhadap titik mana pun. Jawaban: **C**.'
+      solution: '**Konsep:** Benda tegar berada dalam kesetimbangan statis sempurna apabila tidak mengalami percepatan translasi maupun percepatan rotasi. Artinya, benda tersebut tidak bergerak atau diam.\n\n**Analisis:** Syarat pertama adalah resultan gaya sama dengan nol, $\\Sigma F = 0$, agar titik pusat massa tidak mengalami percepatan translasi. Syarat kedua adalah resultan momen gaya sama dengan nol terhadap titik mana pun, $\\Sigma\\tau = 0$, agar benda tidak mengalami percepatan sudut. Kedua syarat harus dipenuhi bersama-sama; resultan gaya nol saja belum menjamin kesetimbangan jika masih ada resultan torsi yang memutar benda.\n\n**Kesimpulan:** Kesetimbangan statis sempurna memenuhi $\\Sigma F = 0$ dan $\\Sigma\\tau = 0$ terhadap titik mana pun.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -101,7 +101,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Percepatan di bidang miring adalah $a = \\dfrac{g\\sin\\theta}{1 + k}$; semakin kecil nilai $k$, semakin besar percepatannya.',
-      solution: 'Karena $\\frac{2}{5} < \\frac{1}{2} < 1$, percepatan bola pejal paling besar dan cincin tipis paling kecil. Jadi urutannya **bola pejal, silinder pejal, lalu cincin tipis**. Jawaban: **A**.'
+      solution: '**Konsep:** Benda yang menggelinding tanpa selip dari puncak bidang miring mengalami percepatan pusat massa yang bergantung pada bentuk benda melalui hubungan $I = k m R^2$.\n\n**Analisis:** Untuk bola pejal $k = \\frac{2}{5} = 0{,}4$, silinder pejal $k = \\frac{1}{2} = 0{,}5$, dan cincin tipis $k = 1$. Dengan menggabungkan gerak translasi dan rotasi, percepatan di bidang miring adalah:\n$$a = \\frac{g\\sin\\theta}{1 + k}$$\nKarena $g$ dan $\\theta$ sama untuk ketiganya, semakin kecil nilai $k$ semakin besar percepatan sehingga semakin cepat tiba di dasar. Urutan $k$ dari terkecil adalah bola pejal, silinder pejal, lalu cincin tipis. Massa tidak memengaruhi hasil karena faktor massa saling meniadakan.\n\n**Kesimpulan:** Urutan dari paling cepat hingga paling lambat adalah bola pejal, silinder pejal, lalu cincin tipis.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -109,7 +109,7 @@ export default bab({
       options: ['100 N', '600 N', '150 N', '200 N'],
       answer: 'C',
       hint: 'Samakan torsi berlawanan jarum jam oleh beban dengan torsi searah jarum jam oleh gaya $F$.',
-      solution: '$\\Sigma\\tau = 0 \\Rightarrow w \\times L_1 = F \\times L_2 \\Rightarrow 300 \\times 1 = F \\times 2 \\Rightarrow F = 150\\text{ N}$. Jawaban: **C**.',
+      solution: '**Diketahui:**\n- Berat beban $w = 300\\text{ N}$ bekerja pada jarak $L_1 = 1\\text{ m}$ di kiri titik tumpu\n- Gaya penyeimbang $F$ bekerja tegak lurus batang pada jarak $L_2 = 2\\text{ m}$ di kanan titik tumpu\n- Batang ringan seimbang\n\n**Ditanya:** Besar gaya $F$.\n\n**Langkah Penyelesaian:**\n1. Ambil titik tumpu sebagai poros. Beban di kiri menghasilkan torsi berlawanan arah jarum jam, sedangkan gaya $F$ di kanan menghasilkan torsi searah jarum jam. Syarat kesetimbangan rotasi:\n$$\\Sigma\\tau = 0 \\Rightarrow w L_1 = F L_2$$\n2. Substitusi nilai:\n$$300\\text{ N} \\times 1\\text{ m} = F \\times 2\\text{ m}$$\n3. Selesaikan untuk $F$:\n$$F = \\frac{300\\text{ N}\\cdot\\text{m}}{2\\text{ m}} = 150\\text{ N}$$\n\n**Kesimpulan:** Agar batang tetap seimbang, gaya penyeimbang di kanan titik tumpu harus sebesar $150\\text{ N}$.\n\nJawaban: **C**.',
       visual: {
         type: 'lever',
         props: {
@@ -128,7 +128,7 @@ export default bab({
       options: ['5 rad/s²', '10 rad/s²', '20 rad/s²', '2,5 rad/s²'],
       answer: 'B',
       hint: 'Hitung dulu momen inersia $I$ dan torsi $\\tau = R \\times F$, lalu cari $\\alpha = \\tau / I$.',
-      solution: '$I = \\tfrac{1}{2}(4)(0{,}5)^2 = 0{,}5\\text{ kg}\\cdot\\text{m}^2$ dan $\\tau = 0{,}5 \\times 10 = 5\\text{ N}\\cdot\\text{m}$.\n$\\alpha = \\dfrac{\\tau}{I} = \\dfrac{5}{0{,}5} = 10\\text{ rad/s}^2$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Massa roda $m = 4\\text{ kg}$\n- Jari-jari roda $R = 0{,}5\\text{ m}$\n- Momen inersia silinder pejal $I = \\frac{1}{2} m R^2$\n- Gaya tangensial tetap $F = 10\\text{ N}$\n\n**Ditanya:** Percepatan sudut roda ($\\alpha$).\n\n**Langkah Penyelesaian:**\n1. Hitung momen inersia roda:\n$$I = \\frac{1}{2} m R^2 = \\frac{1}{2} \\times 4\\text{ kg} \\times (0{,}5\\text{ m})^2 = 2 \\times 0{,}25\\text{ kg}\\cdot\\text{m}^2 = 0{,}5\\text{ kg}\\cdot\\text{m}^2$$\n2. Hitung torsi yang dihasilkan gaya tangensial:\n$$\\tau = R F = 0{,}5\\text{ m} \\times 10\\text{ N} = 5\\text{ N}\\cdot\\text{m}$$\n3. Terapkan Hukum II Newton untuk rotasi:\n$$\\alpha = \\frac{\\tau}{I} = \\frac{5\\text{ N}\\cdot\\text{m}}{0{,}5\\text{ kg}\\cdot\\text{m}^2} = 10\\text{ rad/s}^2$$\n\n**Kesimpulan:** Roda mengalami percepatan sudut sebesar $10\\text{ rad/s}^2$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -136,7 +136,7 @@ export default bab({
       options: ['40 J', '16 J', '80 J', '56 J'],
       answer: 'D',
       hint: 'Jumlahkan energi kinetik translasi dan rotasi: $E_k = \\tfrac{1}{2}mv^2(1 + k)$ dengan $k = \\tfrac{2}{5}$.',
-      solution: '$E_k = \\tfrac{1}{2}(5)(4^2)\\left(1 + \\tfrac{2}{5}\\right) = 40 \\times \\dfrac{7}{5} = 56\\text{ J}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Massa bola pejal $m = 5\\text{ kg}$\n- Kelajuan pusat massa $v = 4\\text{ m/s}$\n- Bola menggelinding tanpa selip di lantai datar\n- Untuk bola pejal $I = \\frac{2}{5} m R^2$, sehingga $k = \\frac{2}{5}$\n\n**Ditanya:** Energi kinetik total bola ($E_k$).\n\n**Langkah Penyelesaian:**\n1. Energi kinetik total merupakan jumlah energi kinetik translasi dan rotasi:\n$$E_k = \\frac{1}{2} m v^2 + \\frac{1}{2} I \\omega^2$$\n2. Untuk menggelinding tanpa selip, $\\omega = \\frac{v}{R}$, sehingga:\n$$E_k = \\frac{1}{2} m v^2 + \\frac{1}{2} \\left(\\frac{2}{5} m R^2\\right)\\left(\\frac{v}{R}\\right)^2 = \\frac{1}{2} m v^2\\left(1 + \\frac{2}{5}\\right)$$\n3. Substitusi nilai:\n$$E_k = \\frac{1}{2} \\times 5\\text{ kg} \\times (4\\text{ m/s})^2 \\times \\frac{7}{5} = 40\\text{ J} \\times \\frac{7}{5} = 56\\text{ J}$$\nRinciannya: energi translasi $40\\text{ J}$ dan energi rotasi $16\\text{ J}$.\n\n**Kesimpulan:** Energi kinetik total bola yang menggelinding tanpa selip adalah $56\\text{ J}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -144,7 +144,7 @@ export default bab({
       options: ['4 rad/s', '3 rad/s', '12 rad/s', '2 rad/s'],
       answer: 'A',
       hint: 'Gunakan kekekalan momentum sudut $I_1\\omega_1 = (I_1 + I_2)\\omega\'$.',
-      solution: '$4 \\times 6 = (4 + 2)\\omega\' \\Rightarrow 24 = 6\\omega\' \\Rightarrow \\omega\' = 4\\text{ rad/s}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Cakram pertama $I_1 = 4\\text{ kg}\\cdot\\text{m}^2$ berputar dengan $\\omega_1 = 6\\text{ rad/s}$\n- Cakram kedua $I_2 = 2\\text{ kg}\\cdot\\text{m}^2$ mula-mula diam, $\\omega_2 = 0$\n- Kedua cakram seporos dan berputar bersama setelah digabung\n\n**Ditanya:** Kecepatan sudut gabungan ($\\omega\'$).\n\n**Langkah Penyelesaian:**\n1. Karena tidak ada torsi luar, momentum sudut sistem kekal:\n$$I_1 \\omega_1 + I_2 \\omega_2 = (I_1 + I_2)\\omega\'$$\n2. Cakram kedua mula-mula diam, sehingga momentum sudut awalnya nol:\n$$4 \\times 6 + 0 = (4 + 2)\\omega\'$$\n$$24 = 6\\omega\'$$\n3. Selesaikan untuk $\\omega\'$:\n$$\\omega\' = \\frac{24}{6}\\text{ rad/s} = 4\\text{ rad/s}$$\n\n**Kesimpulan:** Setelah kedua cakram berputar bersama, kecepatan sudut gabungannya adalah $4\\text{ rad/s}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -152,7 +152,7 @@ export default bab({
       options: ['3,5 cm', '4,0 cm', '3,8 cm', '4,5 cm'],
       answer: 'C',
       hint: 'Titik berat segitiga terletak pada $\\tfrac{1}{3}$ tinggi dari alasnya ($y_2 = 6 + \\tfrac{1}{3}(3)$).',
-      solution: 'Persegi panjang: $A_1 = 4 \\times 6 = 24\\text{ cm}^2$, $y_1 = 3\\text{ cm}$.\nSegitiga: $A_2 = \\tfrac{1}{2} \\times 4 \\times 3 = 6\\text{ cm}^2$, $y_2 = 6 + 1 = 7\\text{ cm}$.\n$y_0 = \\dfrac{24(3) + 6(7)}{24 + 6} = \\dfrac{72 + 42}{30} = \\dfrac{114}{30} = 3{,}8\\text{ cm}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Persegi panjang berukuran $4\\text{ cm} \\times 6\\text{ cm}$ berdiri pada alas $4\\text{ cm}$ dan tinggi $6\\text{ cm}$\n- Segitiga sama kaki beralas $4\\text{ cm}$ dan tinggi $3\\text{ cm}$ disambung di atas persegi panjang ($y = 6\\text{ cm}$ sampai $y = 9\\text{ cm}$)\n- Bangun homogen tipis\n\n**Ditanya:** Tinggi titik berat bangun gabungan dari alas bawah ($y_0$).\n\n**Langkah Penyelesaian:**\n1. Bagi bangun menjadi persegi panjang (bagian 1) dan segitiga (bagian 2).\n2. Persegi panjang: luas $A_1 = 4\\text{ cm} \\times 6\\text{ cm} = 24\\text{ cm}^2$ dan titik berat di tengah tingginya $y_1 = \\frac{6}{2} = 3\\text{ cm}$.\n3. Segitiga: luas $A_2 = \\frac{1}{2} \\times 4\\text{ cm} \\times 3\\text{ cm} = 6\\text{ cm}^2$. Titik berat segitiga terletak pada sepertiga tingginya diukur dari alas segitiga, yaitu $y_2 = 6\\text{ cm} + \\frac{1}{3}(3\\text{ cm}) = 7\\text{ cm}$.\n4. Gunakan rumus titik berat gabungan:\n$$y_0 = \\frac{A_1 y_1 + A_2 y_2}{A_1 + A_2} = \\frac{24\\text{ cm}^2 \\times 3\\text{ cm} + 6\\text{ cm}^2 \\times 7\\text{ cm}}{24\\text{ cm}^2 + 6\\text{ cm}^2}$$\n$$y_0 = \\frac{72 + 42}{30}\\text{ cm} = \\frac{114}{30}\\text{ cm} = 3{,}8\\text{ cm}$$\n\n**Kesimpulan:** Titik berat bangun gabungan berada pada ketinggian $3{,}8\\text{ cm}$ dari alas bawah.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -165,7 +165,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Gaya $F_1$ ke atas memutar batang berlawanan jarum jam, sedangkan $F_2$ ke bawah memutar searah jarum jam.',
-      solution: '$\\tau_1 = 2 \\times 15 = 30\\text{ N}\\cdot\\text{m}$ (berlawanan jarum jam).\n$\\tau_2 = 4 \\times 20 \\times \\sin 30^\\circ = 40\\text{ N}\\cdot\\text{m}$ (searah jarum jam).\nResultan: $40 - 30 = 10\\text{ N}\\cdot\\text{m}$ searah jarum jam. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Batang ringan AB panjang $4\\text{ m}$ berporos di A\n- Gaya $F_1 = 15\\text{ N}$ bekerja ke atas pada jarak $2\\text{ m}$ dari A, tegak lurus batang\n- Gaya $F_2 = 20\\text{ N}$ bekerja ke bawah di B ($4\\text{ m}$ dari A) membentuk sudut $30^\\circ$ terhadap batang\n\n**Ditanya:** Besar dan arah torsi total terhadap poros A.\n\n**Langkah Penyelesaian:**\n1. Gaya $F_1$ ke atas memutar batang berlawanan arah jarum jam:\n$$\\tau_1 = r_1 F_1 \\sin 90^\\circ = 2\\text{ m} \\times 15\\text{ N} \\times 1 = 30\\text{ N}\\cdot\\text{m} \\text{ (berlawanan jarum jam)}$$\n2. Gaya $F_2$ ke bawah di B memutar batang searah jarum jam. Komponen gaya yang tegak lurus batang adalah $F_2 \\sin 30^\\circ$:\n$$\\tau_2 = r_2 F_2 \\sin 30^\\circ = 4\\text{ m} \\times 20\\text{ N} \\times 0{,}5 = 40\\text{ N}\\cdot\\text{m} \\text{ (searah jarum jam)}$$\n3. Karena kedua torsi berlawanan arah, resultannya adalah selisihnya. Torsi searah jarum jam lebih besar:\n$$\\tau_{\\text{total}} = \\tau_2 - \\tau_1 = 40\\text{ N}\\cdot\\text{m} - 30\\text{ N}\\cdot\\text{m} = 10\\text{ N}\\cdot\\text{m} \\text{ searah jarum jam}$$\n\n**Kesimpulan:** Torsi total terhadap poros A sebesar $10\\text{ N}\\cdot\\text{m}$ searah jarum jam.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -173,7 +173,7 @@ export default bab({
       options: ['6,0 m/s²', '7,5 m/s²', '10,0 m/s²', '5,0 m/s²'],
       answer: 'B',
       hint: 'Gabungkan persamaan translasi beban ($mg - T = ma$) dengan rotasi katrol ($TR = I\\alpha = \\tfrac{1}{2}m_k R a$).',
-      solution: 'Dari rotasi katrol diperoleh $T = \\tfrac{1}{2}m_k a = 2a$.\nSubstitusi ke gerak beban: $6(10) - 2a = 6a \\Rightarrow 8a = 60 \\Rightarrow a = 7{,}5\\text{ m/s}^2$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Katrol berbentuk silinder pejal, massa $m_k = 4\\text{ kg}$, $I = \\frac{1}{2} m_k R^2$\n- Beban tergantung massa $m = 6\\text{ kg}$\n- Percepatan gravitasi $g = 10\\text{ m/s}^2$\n- Beban dilepaskan dari keadaan diam\n\n**Ditanya:** Percepatan turun beban ($a$).\n\n**Langkah Penyelesaian:**\n1. Untuk beban yang bergerak turun, berlaku Hukum II Newton translasi:\n$$m g - T = m a$$\n2. Untuk katrol yang berputar, torsi oleh tegangan tali menghasilkan percepatan sudut. Karena tali tidak selip, $\\alpha = \\frac{a}{R}$:\n$$T R = I \\alpha = \\left(\\frac{1}{2} m_k R^2\\right)\\left(\\frac{a}{R}\\right) \\Rightarrow T = \\frac{1}{2} m_k a = \\frac{1}{2} \\times 4\\text{ kg} \\times a = 2a$$\n3. Substitusi $T = 2a$ ke persamaan beban:\n$$6\\text{ kg} \\times 10\\text{ m/s}^2 - 2a = 6\\text{ kg} \\times a$$\n$$60 - 2a = 6a \\Rightarrow 8a = 60 \\Rightarrow a = 7{,}5\\text{ m/s}^2$$\nTegangan tali menjadi $T = 2 \\times 7{,}5 = 15\\text{ N}$.\n\n**Kesimpulan:** Karena sebagian gaya berat digunakan untuk memutar katrol, percepatan turun beban menjadi $7{,}5\\text{ m/s}^2$, lebih kecil dari $g$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -181,7 +181,7 @@ export default bab({
       options: ['10 m/s', '14 m/s', '7 m/s', '12 m/s'],
       answer: 'A',
       hint: 'Gunakan kekekalan energi mekanik: $mgh = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}I\\omega^2$ dengan $\\omega = v/R$.',
-      solution: '$mgh = \\tfrac{1}{2}mv^2\\left(1 + \\tfrac{2}{5}\\right) = \\dfrac{7}{10}mv^2$.\n$v = \\sqrt{\\dfrac{10}{7}gh} = \\sqrt{\\dfrac{10}{7} \\times 10 \\times 7} = \\sqrt{100} = 10\\text{ m/s}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Bola pejal dengan $I = \\frac{2}{5} m R^2$\n- Ketinggian awal $h = 7\\text{ m}$\n- Bola dilepaskan dari keadaan diam dan menggelinding tanpa selip\n- Percepatan gravitasi $g = 10\\text{ m/s}^2$\n\n**Ditanya:** Kelajuan pusat massa bola saat tiba di dasar ($v$).\n\n**Langkah Penyelesaian:**\n1. Energi mekanik kekal. Energi potensial di puncak berubah menjadi energi kinetik translasi dan rotasi di dasar:\n$$m g h = \\frac{1}{2} m v^2 + \\frac{1}{2} I \\omega^2$$\n2. Untuk menggelinding tanpa selip, $\\omega = \\frac{v}{R}$. Substitusi $I = \\frac{2}{5} m R^2$:\n$$m g h = \\frac{1}{2} m v^2 + \\frac{1}{2}\\left(\\frac{2}{5} m R^2\\right)\\left(\\frac{v}{R}\\right)^2 = \\frac{1}{2} m v^2 + \\frac{1}{5} m v^2 = \\frac{7}{10} m v^2$$\n3. Massa $m$ dapat dicoret, lalu selesaikan untuk $v$:\n$$v^2 = \\frac{10}{7} g h = \\frac{10}{7} \\times 10\\text{ m/s}^2 \\times 7\\text{ m} = 100\\text{ m}^2/\\text{s}^2 \\Rightarrow v = 10\\text{ m/s}$$\n\n**Kesimpulan:** Kelajuan pusat massa bola saat tiba di dasar bidang miring adalah $10\\text{ m/s}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -189,7 +189,7 @@ export default bab({
       options: ['20 N', '30 N', '40 N', '80 N'],
       answer: 'C',
       hint: 'Pilih engsel A sebagai poros; gaya berat bekerja di tengah batang ($1{,}5\\text{ m}$ dari A).',
-      solution: '$\\Sigma\\tau_A = 0 \\Rightarrow w \\cdot \\left(\\dfrac{L}{2}\\right) = (T\\sin 30^\\circ) \\cdot L$.\n$40 \\times 1{,}5 = T(0{,}5) \\times 3 \\Rightarrow 60 = 1{,}5 T \\Rightarrow T = 40\\text{ N}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Batang homogen AB bermassa $m = 4\\text{ kg}$ dan panjang $L = 3\\text{ m}$\n- Batang berengsel di A dan ditahan tali di B\n- Tali di B membentuk sudut $30^\\circ$ terhadap batang mendatar\n- Percepatan gravitasi $g = 10\\text{ m/s}^2$\n\n**Ditanya:** Besar tegangan tali ($T$).\n\n**Langkah Penyelesaian:**\n1. Berat batang bekerja di titik tengah, jarak $\\frac{L}{2} = 1{,}5\\text{ m}$ dari A:\n$$w = m g = 4\\text{ kg} \\times 10\\text{ m/s}^2 = 40\\text{ N}$$\n2. Ambil engsel A sebagai poros sehingga gaya reaksi engsel tidak menghasilkan torsi. Berat batang cenderung memutar searah jarum jam, sedangkan komponen vertikal tegangan tali $T\\sin 30^\\circ$ di B memutar berlawanan arah jarum jam dengan lengan $L = 3\\text{ m}$:\n$$\\Sigma\\tau_A = 0 \\Rightarrow w \\times \\frac{L}{2} = (T\\sin 30^\\circ) \\times L$$\n3. Substitusi nilai:\n$$40\\text{ N} \\times 1{,}5\\text{ m} = (T \\times 0{,}5) \\times 3\\text{ m}$$\n$$60\\text{ N}\\cdot\\text{m} = 1{,}5\\text{ m} \\times T \\Rightarrow T = \\frac{60}{1{,}5}\\text{ N} = 40\\text{ N}$$\n\n**Kesimpulan:** Tegangan tali yang menahan batang di ujung B adalah $40\\text{ N}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -197,7 +197,7 @@ export default bab({
       options: ['0,750', '0,500', '0,667', '0,375'],
       answer: 'D',
       hint: 'Ambil poros di kaki tangga: $w(\\tfrac{L}{2}\\cos\\theta) = N_{\\text{dinding}}(L\\sin\\theta)$ dan syarat batas $N_{\\text{dinding}} = f_s \\le \\mu_s w$.',
-      solution: 'Kesetimbangan vertikal memberi $N_{\\text{lantai}} = w$, dan kesetimbangan horizontal memberi $f_s = N_{\\text{dinding}}$.\nDari $\\Sigma\\tau_{\\text{kaki}} = 0$: $w(\\tfrac{L}{2}\\cos 53^\\circ) = N_{\\text{dinding}}(L\\sin 53^\\circ) \\Rightarrow N_{\\text{dinding}} = \\dfrac{w}{2\\tan 53^\\circ}$.\nSyarat tidak selip: $\\mu_s \\ge \\dfrac{N_{\\text{dinding}}}{w} = \\dfrac{1}{2 \\times \\tfrac{4}{3}} = \\dfrac{3}{8} = 0{,}375$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Tangga homogen bermassa $m = 10\\text{ kg}$, panjang $L$, berat $w = mg = 100\\text{ N}$\n- Dinding vertikal licin, lantai mendatar kasar\n- Sudut kemiringan tangga terhadap lantai $\\theta = 53^\\circ$ dengan $\\tan 53^\\circ = \\frac{4}{3}$\n\n**Ditanya:** Koefisien gesek statis minimum agar tangga tidak tergelincir ($\\mu_{s,\\min}$).\n\n**Langkah Penyelesaian:**\n1. Pada dinding licin tidak ada gesekan, sehingga dinding hanya memberikan gaya normal horizontal $N_{\\text{dinding}}$. Kesetimbangan vertikal memberi gaya normal lantai $N_{\\text{lantai}} = w$, dan kesetimbangan horizontal memberi gaya gesek lantai $f_s = N_{\\text{dinding}}$.\n2. Ambil poros di kaki tangga agar gaya normal lantai dan gaya gesek lantai tidak memberikan torsi. Berat bekerja di tengah tangga $\\frac{L}{2}$ dengan lengan horizontal $\\frac{L}{2}\\cos\\theta$, sedangkan $N_{\\text{dinding}}$ bekerja di ujung atas setinggi $L\\sin\\theta$:\n$$\\Sigma\\tau_{\\text{kaki}} = 0 \\Rightarrow w\\left(\\frac{L}{2}\\cos\\theta\\right) = N_{\\text{dinding}}(L\\sin\\theta)$$\n$$N_{\\text{dinding}} = \\frac{w}{2}\\frac{\\cos\\theta}{\\sin\\theta} = \\frac{w}{2\\tan\\theta} = \\frac{w}{2 \\times \\frac{4}{3}} = \\frac{3w}{8} = 0{,}375w$$\n3. Syarat tangga tidak tergelincir adalah $f_s \\le \\mu_s N_{\\text{lantai}}$:\n$$N_{\\text{dinding}} \\le \\mu_s w \\Rightarrow \\mu_s \\ge \\frac{N_{\\text{dinding}}}{w} = \\frac{0{,}375w}{w} = 0{,}375$$\n\n**Kesimpulan:** Koefisien gesek statis minimum antara kaki tangga dan lantai agar tangga tidak tergelincir adalah $0{,}375$.\n\nJawaban: **D**.'
     })
   ]
 });

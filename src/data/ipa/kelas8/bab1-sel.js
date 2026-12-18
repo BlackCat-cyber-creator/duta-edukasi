@@ -53,7 +53,7 @@ export default bab({
       options: ['Robert Hooke', 'Charles Darwin', 'Gregor Mendel', 'Isaac Newton'],
       answer: 'A',
       hint: 'Ia menamai ruang-ruang kecil pada gabus dengan istilah "cell".',
-      solution: '**Robert Hooke** (1665) mengamati irisan gabus dan melihat ruang-ruang kecil yang ia sebut *cell*. Jawaban: **A**.'
+      solution: '**Konsep:** Robert Hooke adalah ilmuwan yang pertama kali mengamati sel pada tahun 1665.\n\n**Analisis:** Hooke mengamati irisan tipis gabus di bawah mikroskop rakitanannya. Ia melihat ruang-ruang kosong kecil berdinding yang menyerupai kamar-kamar biara, lalu menyebutnya *cell* (sel). Penemuan ini menjadi awal teori sel. Charles Darwin dikenal dengan teori evolusi, Gregor Mendel dengan genetika, dan Isaac Newton dengan hukum gerak, sehingga bukan mereka yang pertama mengamati sel.\n\n**Kesimpulan:** Ilmuwan yang pertama mengamati sel gabus menggunakan mikroskop adalah Robert Hooke.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -61,7 +61,7 @@ export default bab({
       options: ['ribosom', 'mitokondria', 'lisosom', 'vakuola'],
       answer: 'B',
       hint: 'Organel ini sering disebut "pembangkit tenaga" sel.',
-      solution: '**Mitokondria** adalah tempat respirasi sel yang menghasilkan energi. Jawaban: **B**.'
+      solution: '**Konsep:** Mitokondria adalah organel tempat berlangsungnya respirasi sel untuk menghasilkan energi.\n\n**Analisis:** Di dalam mitokondria, zat makanan seperti glukosa dioksidasi dengan bantuan oksigen untuk menghasilkan energi yang dipakai sel. Karena itu mitokondria sering disebut pembangkit tenaga sel. Ribosom berfungsi untuk sintesis protein, lisosom untuk mencerna zat sisa di dalam sel, dan vakuola untuk menyimpan air serta zat makanan, sehingga ketiganya bukan tempat respirasi sel.\n\n**Kesimpulan:** Organel yang berfungsi sebagai tempat respirasi sel untuk menghasilkan energi adalah mitokondria.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -69,7 +69,7 @@ export default bab({
       options: ['membran sel dan inti sel', 'mitokondria dan ribosom', 'sitoplasma dan lisosom', 'dinding sel dan kloroplas'],
       answer: 'D',
       hint: 'Pikirkan bagian yang membuat tumbuhan berbentuk kaku dan berwarna hijau.',
-      solution: '**Dinding sel** (membuat bentuk tetap) dan **kloroplas** (tempat fotosintesis) khas sel tumbuhan. Bagian lain dimiliki keduanya. Jawaban: **D**.'
+      solution: '**Konsep:** Sel tumbuhan dan sel hewan memiliki beberapa organel yang sama, tetapi ada bagian yang khas hanya dimiliki sel tumbuhan.\n\n**Analisis:** Dinding sel tersusun dari selulosa dan memberi bentuk kaku pada sel tumbuhan, sedangkan kloroplas berisi klorofil untuk fotosintesis. Kedua bagian ini tidak dimiliki sel hewan. Membran sel, inti sel, mitokondria, ribosom, sitoplasma, dan lisosom dapat ditemukan pada kedua jenis sel, sehingga bukan ciri khas sel tumbuhan.\n\n**Kesimpulan:** Bagian sel yang hanya dimiliki sel tumbuhan adalah dinding sel dan kloroplas.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -77,7 +77,7 @@ export default bab({
       options: ['membran sel', 'sitoplasma', 'inti sel', 'vakuola'],
       answer: 'C',
       hint: 'Bagian ini menyimpan DNA.',
-      solution: '**Inti sel (nukleus)** berisi DNA dan mengendalikan kegiatan sel. Jawaban: **C**.'
+      solution: '**Konsep:** Inti sel (nukleus) adalah pusat pengendali seluruh kegiatan sel.\n\n**Analisis:** Inti sel mengandung DNA sebagai materi genetik yang menyimpan informasi untuk sintesis protein serta mengatur pembelahan dan aktivitas sel. Membran sel mengatur keluar-masuknya zat, sitoplasma adalah tempat berlangsungnya reaksi sel, dan vakuola berperan menyimpan air serta zat lain. Bagian yang mengendalikan seluruh kegiatan sel sekaligus berisi materi genetik adalah inti sel.\n\n**Kesimpulan:** Bagian sel yang mengendalikan seluruh kegiatan sel dan berisi materi genetik adalah inti sel.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -90,7 +90,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Kumpulan sel sejenis membentuk jaringan.',
-      solution: 'Sel-sel sejenis membentuk **jaringan**, jaringan membentuk **organ**, organ bekerja sama dalam **sistem organ**, dan sistem organ menyusun **organisme**. Jawaban: **A**.'
+      solution: '**Konsep:** Tingkatan organisasi kehidupan tersusun bertingkat dari yang paling sederhana (sel) sampai yang paling kompleks (organisme).\n\n**Analisis:** Sel adalah unit terkecil kehidupan. Kumpulan sel sejenis yang bekerja sama membentuk jaringan; beberapa jaringan berbeda menyusun organ; organ-organ bekerja sama membentuk sistem organ; dan seluruh sistem organ bekerja sama di dalam organisme. Urutan yang benar adalah sel, lalu jaringan, organ, sistem organ, dan organisme.\n\n**Kesimpulan:** Urutan tingkatan organisasi kehidupan dari yang paling sederhana adalah sel → jaringan → organ → sistem organ → organisme.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -98,7 +98,7 @@ export default bab({
       options: ['55 kali', '25 kali', '600 kali', '400 kali'],
       answer: 'C',
       hint: 'Perbesaran total = okuler × objektif.',
-      solution: 'Perbesaran = 15 × 40 = **600 kali**. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Perbesaran lensa okuler $= 15\\times$\n- Perbesaran lensa objektif $= 40\\times$\n\n**Ditanya:** Perbesaran bayangan total yang dilihat siswa.\n\n**Langkah Penyelesaian:**\n1. Perbesaran total mikroskop adalah hasil kali perbesaran lensa okuler dan lensa objektif:\n$$M = M_{\\text{okuler}} \\times M_{\\text{objektif}}$$\n2. Substitusi nilai kedua lensa:\n$$M = 15 \\times 40 = 600$$\nArtinya bayangan tampak 600 kali lebih besar daripada benda aslinya.\n\n**Kesimpulan:** Perbesaran bayangan yang dilihat siswa adalah 600 kali.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -111,7 +111,7 @@ export default bab({
       ],
       answer: 'A',
       hint: '"Pro-karyon" berarti sebelum inti.',
-      solution: 'Sel prokariotik **tidak memiliki membran inti**, sehingga materi genetiknya tersebar di sitoplasma. Bakteri tetap memiliki membran sel. Jawaban: **A**.'
+      solution: '**Konsep:** Sel prokariotik adalah sel yang tidak memiliki membran inti, sehingga materi genetiknya berada bebas di sitoplasma.\n\n**Analisis:** Bakteri digolongkan sebagai prokariotik karena tidak memiliki membran inti (nukleus bermembran) dan tidak memiliki organel bermembran seperti mitokondria. Bakteri tetap memiliki membran sel dan sitoplasma, tidak memiliki kloroplas sehingga tidak berfotosintesis, dan berukuran sangat kecil (mikroskopis), bukan sangat besar. Jadi ciri yang tepat adalah tidak memiliki membran inti sel.\n\n**Kesimpulan:** Bakteri digolongkan sebagai sel prokariotik karena tidak memiliki membran inti sel.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -119,7 +119,7 @@ export default bab({
       options: ['kloroplas', 'vakuola', 'dinding sel', 'mitokondria'],
       answer: 'D',
       hint: 'Organel mana yang menghasilkan energi?',
-      solution: 'Sel yang aktif membutuhkan banyak energi, sehingga memiliki banyak **mitokondria** sebagai tempat respirasi sel. Jawaban: **D**.'
+      solution: '**Konsep:** Mitokondria adalah tempat respirasi sel yang menghasilkan energi untuk aktivitas sel.\n\n**Analisis:** Sel otot jantung terus-menerus berkontraksi sehingga membutuhkan energi dalam jumlah besar. Kebutuhan energi ini dipenuhi melalui respirasi sel yang berlangsung di mitokondria, sehingga mitokondria diperkirakan paling banyak terdapat pada sel otot jantung. Kloroplas dan dinding sel tidak dimiliki sel hewan, sedangkan vakuola berperan menyimpan air, bukan menghasilkan energi.\n\n**Kesimpulan:** Organel yang diperkirakan paling banyak terdapat pada sel otot jantung adalah mitokondria.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -127,7 +127,7 @@ export default bab({
       options: ['osmosis', 'difusi', 'transpor aktif', 'fotosintesis'],
       answer: 'B',
       hint: 'Zat berpindah dari tempat yang konsentrasinya tinggi ke rendah.',
-      solution: 'Partikel parfum menyebar dari daerah berkonsentrasi tinggi (dekat semprotan) ke daerah berkonsentrasi rendah. Ini adalah **difusi**. Osmosis khusus perpindahan air melalui membran. Jawaban: **B**.'
+      solution: '**Konsep:** Difusi adalah perpindahan partikel zat dari daerah berkonsentrasi tinggi ke daerah berkonsentrasi rendah.\n\n**Analisis:** Saat parfum disemprotkan di sudut ruangan, partikel parfum berkumpul di daerah tersebut dengan konsentrasi tinggi. Partikel kemudian menyebar ke bagian ruangan yang konsentrasinya lebih rendah hingga merata, sehingga baunya tercium di seluruh ruangan. Peristiwa ini adalah difusi gas di udara. Osmosis khusus perpindahan air melalui membran, transpor aktif memerlukan energi, dan fotosintesis adalah proses pembentukan makanan pada tumbuhan.\n\n**Kesimpulan:** Menyebarnya bau parfum ke seluruh ruangan merupakan contoh difusi.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -135,7 +135,7 @@ export default bab({
       options: ['sel', 'jaringan', 'organ', 'sistem organ'],
       answer: 'C',
       hint: 'Gabungan beberapa jenis jaringan yang menjalankan satu fungsi.',
-      solution: 'Jantung tersusun atas beberapa jenis jaringan yang bekerja sama memompa darah, sehingga termasuk **organ**. Jantung bersama pembuluh darah membentuk sistem organ peredaran darah. Jawaban: **C**.'
+      solution: '**Konsep:** Organ adalah kumpulan beberapa jenis jaringan yang bekerja sama melaksanakan fungsi tertentu.\n\n**Analisis:** Jantung tersusun atas jaringan otot, jaringan saraf, dan jaringan ikat yang bekerja sama memompa darah. Karena terdiri atas beberapa jaringan berbeda dengan satu fungsi khusus, jantung termasuk organ, bukan sekadar jaringan atau sel. Jantung bersama pembuluh darah membentuk sistem peredaran darah, sedangkan organisme dibentuk oleh kumpulan sistem organ.\n\n**Kesimpulan:** Dalam tingkatan organisasi kehidupan, jantung termasuk organ.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -148,7 +148,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Air bergerak dari larutan encer ke larutan pekat.',
-      solution: 'Wortel A: air tawar lebih encer daripada cairan sel, sehingga air **masuk** ke sel → sel menegang, wortel sedikit membesar dan keras. Wortel B: larutan garam lebih pekat, sehingga air **keluar** dari sel → wortel mengecil dan lembek. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Wortel A direndam dalam air tawar (larutan encer)\n- Wortel B direndam dalam larutan garam pekat (larutan pekat)\n- Cairan sel wortel memiliki konsentrasi zat terlarut tertentu\n\n**Ditanya:** Keadaan wortel A dan B setelah direndam 1 jam.\n\n**Langkah Penyelesaian:**\n1. Peristiwa yang terjadi adalah osmosis, yaitu perpindahan air melalui membran sel dari larutan encer ke larutan pekat.\n2. Wortel A berada di air tawar yang lebih encer daripada cairan sel, sehingga air masuk ke dalam sel. Sel menjadi turgid, wortel sedikit membesar dan terasa keras.\n3. Wortel B berada di larutan garam yang lebih pekat daripada cairan sel, sehingga air keluar dari sel. Sel kehilangan air, wortel mengecil dan menjadi lembek.\n\n**Kesimpulan:** Wortel A sedikit membesar dan keras, sedangkan wortel B mengecil dan lembek.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -156,7 +156,7 @@ export default bab({
       options: ['daun bayam', 'bakteri', 'pipi bagian dalam manusia', 'akar bawang merah'],
       answer: 'C',
       hint: 'Sel eukariotik tanpa dinding sel.',
-      solution: 'Inti bermembran → eukariotik (bukan bakteri). Tanpa dinding sel dan kloroplas → bukan sel tumbuhan. Jadi sel itu adalah **sel hewan**, misalnya sel epitel **pipi manusia**. Jawaban: **C**.'
+      solution: '**Konsep:** Ciri-ciri sel dapat digunakan untuk menentukan asal sel, yaitu sel hewan, sel tumbuhan, atau sel prokariotik.\n\n**Analisis:** Sel tersebut memiliki inti bermembran sehingga merupakan sel eukariotik, bukan bakteri yang prokariotik tanpa membran inti. Sel tidak memiliki dinding sel dan kloroplas sehingga bukan sel tumbuhan seperti daun bayam atau akar bawang merah. Sel hewan tidak memiliki dinding sel dan kloroplas serta bentuknya tidak beraturan, misalnya sel epitel pipi bagian dalam manusia.\n\n**Kesimpulan:** Sel tersebut kemungkinan berasal dari pipi bagian dalam manusia.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -164,7 +164,7 @@ export default bab({
       options: ['revolver', 'mikrometer (pengatur halus)', 'cermin', 'diafragma'],
       answer: 'B',
       hint: 'Makrometer untuk mencari bayangan, satu bagian lagi untuk memperjelasnya.',
-      solution: 'Makrometer untuk menemukan bayangan secara kasar, sedangkan **mikrometer (pengatur halus)** untuk mempertajam bayangan. Cermin dan diafragma mengatur cahaya, revolver mengganti lensa objektif. Jawaban: **B**.'
+      solution: '**Konsep:** Mikroskop cahaya memiliki pengatur fokus, yaitu makrometer (pengatur kasar) dan mikrometer (pengatur halus).\n\n**Analisis:** Makrometer digunakan untuk menaikkan atau menurunkan tabung secara cepat agar bayangan mulai terlihat. Setelah bayangan terlihat tetapi masih kabur, mikrometer (pengatur halus) diputar untuk menggeser tabung sedikit demi sedikit sehingga bayangan menjadi tajam. Revolver berfungsi mengganti lensa objektif, cermin mengarahkan cahaya, dan diafragma mengatur banyaknya cahaya yang masuk.\n\n**Kesimpulan:** Untuk mempertajam bayangan yang sudah terlihat, langkah yang paling tepat adalah memutar mikrometer (pengatur halus).\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -172,7 +172,7 @@ export default bab({
       options: ['pembentukan protein', 'fotosintesis', 'pembentukan dinding sel', 'penyimpanan air'],
       answer: 'A',
       hint: 'Ingat fungsi ribosom.',
-      solution: 'Ribosom adalah tempat **sintesis (pembentukan) protein**. Protein diperlukan untuk enzim dan struktur sel, sehingga kerusakan ribosom mengganggu banyak kegiatan sel. Jawaban: **A**.'
+      solution: '**Konsep:** Ribosom adalah organel tempat berlangsungnya sintesis protein.\n\n**Analisis:** Ribosom menyusun protein dari asam amino sesuai perintah DNA. Protein sangat dibutuhkan sel untuk membentuk enzim, membran, dan struktur sel lainnya, sehingga kerusakan ribosom paling mengganggu pembentukan protein. Fotosintesis berlangsung di kloroplas, pembentukan dinding sel melibatkan aparatus Golgi, dan penyimpanan air berkaitan dengan vakuola.\n\n**Kesimpulan:** Kegiatan sel yang paling terganggu jika ribosom rusak adalah pembentukan protein.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -185,7 +185,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Ingat spesialisasi sel: bentuk sel menyesuaikan tugasnya.',
-      solution: 'Bentuk sel saraf yang panjang (akson) dan bercabang (dendrit) memungkinkannya **menghantarkan rangsang dengan cepat ke tempat yang jauh dan ke banyak sel**. Ini contoh spesialisasi sel. Mengangkut oksigen adalah tugas sel darah merah, melawan kuman tugas sel darah putih. Jawaban: **B**.'
+      solution: '**Konsep:** Bentuk dan struktur sel berkaitan erat dengan fungsi khususnya (spesialisasi sel).\n\n**Analisis:** Sel saraf (neuron) memiliki badan sel dengan dendrit bercabang untuk menerima rangsang dan akson panjang untuk meneruskan rangsang. Dengan bentuk tersebut, rangsang dapat dihantarkan dengan cepat ke bagian tubuh yang jauh dan diteruskan ke banyak sel lain. Menyimpan cadangan makanan adalah fungsi jaringan parenkim, mengangkut oksigen adalah tugas sel darah merah, dan melawan kuman adalah tugas sel darah putih.\n\n**Kesimpulan:** Bentuk sel saraf yang panjang dan bercabang sesuai untuk menghantarkan rangsang dengan cepat ke bagian tubuh yang jauh dan ke banyak sel lain.\n\nJawaban: **B**.'
     })
   ]
 });

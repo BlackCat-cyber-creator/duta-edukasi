@@ -53,7 +53,7 @@ export default bab({
       options: ['15.000 kg·m/s', '20.000 kg·m/s', '30.000 kg·m/s', '45.000 kg·m/s'],
       answer: 'C',
       hint: 'Gunakan definisi momentum linear $p = m \\times v$.',
-      solution: '$p = m \\times v = 2.000 \\times 15 = 30.000\\text{ kg}\\cdot\\text{m/s}$ ke timur. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Massa truk $m = 2.000\\text{ kg}$\n- Kelajuan truk $v = 15\\text{ m/s}$ ke timur\n\n**Ditanya:** Besar momentum linear truk ($p$).\n\n**Langkah Penyelesaian:**\n1. Momentum linear didefinisikan sebagai hasil kali massa dan kecepatan:\n$$p = m v$$\n2. Substitusi nilai dengan satuan:\n$$p = 2.000\\text{ kg} \\times 15\\text{ m/s} = 30.000\\text{ kg}\\cdot\\text{m/s}$$\n3. Arah momentum sama dengan arah kecepatan, yaitu ke timur.\n\n**Kesimpulan:** Besar momentum linear truk adalah $30.000\\text{ kg}\\cdot\\text{m/s}$ berarah ke timur.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -66,7 +66,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Ingat hubungan $F_{\\text{rata-rata}} = \\Delta p / \\Delta t$ untuk perubahan momentum yang tetap.',
-      solution: 'Untuk menghentikan penumpang hingga diam, perubahan momentum ($\\Delta p$) bernilai tetap. Kantung udara dan zona remuk **memperpanjang selang waktu tumbukan ($\\Delta t$)** sehingga gaya benturan rata-rata mengecil. Jawaban: **A**.'
+      solution: '**Konsep:** Impuls yang diterima benda sama dengan perubahan momentumnya, $I = F_{\\text{rata-rata}} \\Delta t = \\Delta p$. Bila perubahan momentum $\\Delta p$ tetap, memperpanjang selang waktu kontak $\\Delta t$ akan memperkecil gaya rata-rata yang bekerja.\n\n**Analisis:** Saat tabrakan, penumpang harus dihentikan sehingga perubahan momentumnya pada dasarnya tetap. Kantung udara (airbag) dan zona remuk (crumple zone) dirancang untuk memperpanjang selang waktu kontak saat tumbukan. Dengan $\\Delta t$ yang lebih lama, gaya benturan rata-rata $F = \\Delta p / \\Delta t$ menjadi lebih kecil sehingga risiko cedera berkurang. Pilihan lain keliru karena perubahan momentum total tidak diubah menjadi nol oleh airbag, impuls tidak diperbesar, dan energi kinetik tidak dihilangkan sebelum pengereman.\n\n**Kesimpulan:** Airbag dan crumple zone mengurangi gaya benturan dengan memperpanjang waktu kontak saat tumbukan.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -79,7 +79,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Nilai $e = 0$ berarti beda kecepatan setelah tumbukan ($v_1\' - v_2\'$) bernilai nol.',
-      solution: 'Pada tumbukan tidak lenting sama sekali dalam sistem terisolasi, **momentum total sistem kekal**, sebagian energi kinetik berubah menjadi kalor/bunyi, dan **kedua benda menyatu bergerak dengan kecepatan sama**. Jawaban: **D**.'
+      solution: '**Konsep:** Pada tumbukan tidak lenting sama sekali, koefisien restitusi $e = 0$. Artinya, setelah tumbukan tidak ada kecepatan relatif antara kedua benda, sehingga keduanya menyatu dan bergerak bersama dengan kecepatan akhir yang sama.\n\n**Analisis:** Dalam sistem terisolasi (tidak ada gaya luar), hukum kekekalan momentum selalu berlaku:\n$$m_1 v_1 + m_2 v_2 = (m_1 + m_2) v\'$$\nEnergi kinetik total tidak kekal; sebagian energi kinetik berubah menjadi panas, bunyi, dan deformasi benda. Oleh karena itu, momentum total sistem kekal, sedangkan kedua benda menyatu dengan kecepatan yang sama setelah tumbukan.\n\n**Kesimpulan:** Ciri tumbukan tidak lenting sama sekali adalah momentum total kekal dan kedua benda bergerak bersama dengan kecepatan sama.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -87,7 +87,7 @@ export default bab({
       options: ['6 m/s', '18 m/s', '24 m/s', '36 m/s'],
       answer: 'B',
       hint: 'Samakan impuls $F\\Delta t$ dengan perubahan momentum $m(v_t - v_0)$.',
-      solution: '$F\\Delta t = m(v_t - v_0) \\Rightarrow 12 \\times 3 = 2(v_t - 0) \\Rightarrow v_t = \\dfrac{36}{2} = 18\\text{ m/s}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Massa benda $m = 2\\text{ kg}$\n- Gaya tetap $F = 12\\text{ N}$\n- Selang waktu gaya bekerja $\\Delta t = 3\\text{ s}$\n- Kelajuan awal $v_0 = 0$ (mula-mula diam)\n\n**Ditanya:** Kelajuan benda setelah didorong ($v_t$).\n\n**Langkah Penyelesaian:**\n1. Impuls yang diberikan gaya tetap sama dengan perubahan momentum:\n$$I = F \\Delta t = \\Delta p = m(v_t - v_0)$$\n2. Hitung impuls:\n$$F \\Delta t = 12\\text{ N} \\times 3\\text{ s} = 36\\text{ N}\\cdot\\text{s}$$\n3. Substitusi ke persamaan momentum untuk mencari $v_t$:\n$$36\\text{ N}\\cdot\\text{s} = 2\\text{ kg} \\times (v_t - 0) \\Rightarrow v_t = \\frac{36\\text{ N}\\cdot\\text{s}}{2\\text{ kg}} = 18\\text{ m/s}$$\n\n**Kesimpulan:** Setelah didorong selama $3\\text{ s}$, kelajuan benda menjadi $18\\text{ m/s}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -95,7 +95,7 @@ export default bab({
       options: ['2,5 m/s', '10 m/s', '5 m/s', '20 m/s'],
       answer: 'C',
       hint: 'Momentum total awal nol, sehingga $m_p v_p + m_s v_s\' = 0$.',
-      solution: '$0 = 0{,}04(250) + 2 v_s\' \\Rightarrow 2 v_s\' = -10 \\Rightarrow v_s\' = -5\\text{ m/s}$ (besar kelajuan $5\\text{ m/s}$ ke belakang). Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Massa peluru $m_p = 0{,}04\\text{ kg}$\n- Kelajuan peluru $v_p = 250\\text{ m/s}$\n- Massa senapan $m_s = 2\\text{ kg}$\n- Senapan mula-mula diam, $v_s = 0$\n\n**Ditanya:** Besar kelajuan hentakan senapan ke belakang ($v_s\'$).\n\n**Langkah Penyelesaian:**\n1. Sistem peluru dan senapan tidak dipengaruhi gaya luar pada saat penembakan, sehingga momentum total kekal. Momentum awal sistem sama dengan nol:\n$$0 = m_p v_p + m_s v_s\'$$\n2. Substitusi nilai (arah peluru dianggap positif):\n$$0 = 0{,}04\\text{ kg} \\times 250\\text{ m/s} + 2\\text{ kg} \\times v_s\' = 10\\text{ kg}\\cdot\\text{m/s} + 2\\text{ kg} \\times v_s\'$$\n3. Selesaikan untuk $v_s\'$:\n$$v_s\' = -\\frac{10}{2}\\text{ m/s} = -5\\text{ m/s}$$\nTanda negatif menunjukkan senapan bergerak berlawanan arah dengan peluru.\n\n**Kesimpulan:** Senapan terhentak ke belakang dengan kelajuan $5\\text{ m/s}$, sesuai hukum kekekalan momentum.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -103,7 +103,7 @@ export default bab({
       options: ['7 N·s', '1 N·s', '3,5 N·s', '14 N·s'],
       answer: 'A',
       hint: 'Karena arah kecepatan berbalik, tetapkan satu arah positif dan satu arah negatif pada $\\Delta p = m(v_2 - v_1)$.',
-      solution: 'Dengan $v_1 = +20\\text{ m/s}$ dan $v_2 = -15\\text{ m/s}$, diperoleh $I = 0{,}2(-15 - 20) = -7\\text{ N}\\cdot\\text{s}$. Besar impulsnya $7\\text{ N}\\cdot\\text{s}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Massa bola $m = 0{,}2\\text{ kg}$\n- Kelajuan awal $v_1 = 20\\text{ m/s}$ menuju dinding\n- Kelajuan pantul $v_2 = 15\\text{ m/s}$ menjauhi dinding\n\n**Ditanya:** Besar impuls yang dikerjakan dinding pada bola ($|I|$).\n\n**Langkah Penyelesaian:**\n1. Tetapkan arah menuju dinding sebagai positif, sehingga kecepatan setelah memantul berarah negatif:\n$$v_1 = +20\\text{ m/s}, \\qquad v_2 = -15\\text{ m/s}$$\n2. Impuls sama dengan perubahan momentum bola:\n$$I = \\Delta p = m(v_2 - v_1)$$\n3. Substitusi nilai:\n$$I = 0{,}2\\text{ kg} \\times (-15\\text{ m/s} - 20\\text{ m/s}) = 0{,}2\\text{ kg} \\times (-35\\text{ m/s}) = -7\\text{ N}\\cdot\\text{s}$$\nTanda negatif berarti impuls berarah menjauhi dinding. Besar impuls adalah nilai mutlaknya.\n\n**Kesimpulan:** Besar impuls yang dikerjakan dinding pada bola adalah $7\\text{ N}\\cdot\\text{s}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -111,7 +111,7 @@ export default bab({
       options: ['210 N·s', '90 N·s', '120 N·s', '150 N·s'],
       answer: 'D',
       hint: 'Impuls sama dengan luas daerah trapesium di bawah grafik $F\\text{--}t$.',
-      solution: 'Luas trapesium memiliki sisi sejajar bawah $7\\text{ s}$, sisi sejajar atas $5 - 2 = 3\\text{ s}$, dan tinggi $30\\text{ N}$.\n$I = \\dfrac{7 + 3}{2} \\times 30 = 5 \\times 30 = 150\\text{ N}\\cdot\\text{s}$. Jawaban: **D**.',
+      solution: '**Diketahui:**\n- Massa benda $m = 4\\text{ kg}$\n- Grafik gaya terhadap waktu: naik linear dari $0$ ke $30\\text{ N}$ pada $t = 0$ sampai $2\\text{ s}$, konstan $30\\text{ N}$ pada $2\\text{ s}$ sampai $5\\text{ s}$, lalu turun linear ke $0$ pada $t = 7\\text{ s}$\n\n**Ditanya:** Besar impuls total yang diterima benda ($I$).\n\n**Langkah Penyelesaian:**\n1. Impuls total sama dengan luas daerah di bawah grafik gaya terhadap waktu. Daerah grafik berbentuk trapesium dengan sisi sejajar bawah $7\\text{ s}$, sisi sejajar atas $5\\text{ s} - 2\\text{ s} = 3\\text{ s}$, dan tinggi $30\\text{ N}$.\n2. Hitung luas trapesium:\n$$I = \\frac{a + b}{2} \\times h = \\frac{7\\text{ s} + 3\\text{ s}}{2} \\times 30\\text{ N} = 5\\text{ s} \\times 30\\text{ N} = 150\\text{ N}\\cdot\\text{s}$$\n3. Sebagai pemeriksaan, jumlahkan tiga bagian: segitiga naik $\\frac{1}{2} \\times 2 \\times 30 = 30\\text{ N}\\cdot\\text{s}$, persegi panjang $3 \\times 30 = 90\\text{ N}\\cdot\\text{s}$, dan segitiga turun $\\frac{1}{2} \\times 2 \\times 30 = 30\\text{ N}\\cdot\\text{s}$, totalnya $150\\text{ N}\\cdot\\text{s}$.\n\n**Kesimpulan:** Luas daerah di bawah grafik sebesar $150\\text{ N}\\cdot\\text{s}$ merupakan impuls total yang diterima benda.\n\nJawaban: **D**.',
       visual: {
         type: 'motion-graph',
         props: {
@@ -130,7 +130,7 @@ export default bab({
       options: ['15 kN', '30 kN', '60 kN', '20 kN'],
       answer: 'B',
       hint: 'Gaya dorong roket sebanding dengan laju perubahan momentum gas: $F = v_{\\text{gas}} (\\Delta m / \\Delta t)$.',
-      solution: '$F = v_{\\text{gas}}\\dfrac{\\Delta m}{\\Delta t} = 2.000 \\times 15 = 30.000\\text{ N} = 30\\text{ kN}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Kelajuan relatif gas buang $v_{\\text{gas}} = 2.000\\text{ m/s}$\n- Laju pembakaran bahan bakar $\\frac{\\Delta m}{\\Delta t} = 15\\text{ kg/s}$\n\n**Ditanya:** Besar gaya dorong (thrust) mesin roket ($F$).\n\n**Langkah Penyelesaian:**\n1. Gaya dorong roket sama dengan laju perubahan momentum gas buang:\n$$F = \\frac{\\Delta p}{\\Delta t} = v_{\\text{gas}} \\frac{\\Delta m}{\\Delta t}$$\n2. Substitusi nilai:\n$$F = 2.000\\text{ m/s} \\times 15\\text{ kg/s} = 30.000\\text{ kg}\\cdot\\text{m/s}^2 = 30.000\\text{ N}$$\n3. Konversi ke kilonewton:\n$$F = \\frac{30.000}{1.000}\\text{ kN} = 30\\text{ kN}$$\n\n**Kesimpulan:** Mesin roket menghasilkan gaya dorong sebesar $30\\text{ kN}$ ke arah maju.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -138,7 +138,7 @@ export default bab({
       options: ['4 m/s ke kanan', '2 m/s ke kiri', '2 m/s ke kanan', '1 m/s ke kanan'],
       answer: 'C',
       hint: 'Gunakan $m_1 v_1 + m_2 v_2 = (m_1 + m_2) v\'$ dengan $v_2$ bertanda negatif karena ke kiri.',
-      solution: '$3(8) + 5(-1{,}6) = (3 + 5)v\' \\Rightarrow 24 - 8 = 8v\' \\Rightarrow v\' = \\dfrac{16}{8} = +2\\text{ m/s}$ ($2\\text{ m/s}$ ke kanan). Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Massa troli pertama $m_1 = 3\\text{ kg}$, kecepatan $v_1 = 8\\text{ m/s}$ ke kanan\n- Massa troli kedua $m_2 = 5\\text{ kg}$, kecepatan $v_2 = 1{,}6\\text{ m/s}$ ke kiri\n- Kedua troli menempel setelah tumbukan\n\n**Ditanya:** Kecepatan dan arah gerak kedua troli setelah tumbukan ($v\'$).\n\n**Langkah Penyelesaian:**\n1. Ambil arah ke kanan sebagai positif, sehingga $v_1 = +8\\text{ m/s}$ dan $v_2 = -1{,}6\\text{ m/s}$. Pada tumbukan tidak lenting sama sekali, momentum kekal:\n$$m_1 v_1 + m_2 v_2 = (m_1 + m_2) v\'$$\n2. Hitung momentum awal sistem:\n$$3\\text{ kg} \\times 8\\text{ m/s} + 5\\text{ kg} \\times (-1{,}6\\text{ m/s}) = 24\\text{ kg}\\cdot\\text{m/s} - 8\\text{ kg}\\cdot\\text{m/s} = 16\\text{ kg}\\cdot\\text{m/s}$$\n3. Hitung kecepatan gabungan:\n$$v\' = \\frac{16\\text{ kg}\\cdot\\text{m/s}}{3\\text{ kg} + 5\\text{ kg}} = \\frac{16}{8}\\text{ m/s} = 2\\text{ m/s}$$\nTanda positif menunjukkan arah ke kanan.\n\n**Kesimpulan:** Kedua troli bergerak bersama dengan kecepatan $2\\text{ m/s}$ ke kanan.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -146,7 +146,7 @@ export default bab({
       options: ['0,5 dan 0,5 m', '0,25 dan 0,5 m', '0,5 dan 1,0 m', '0,25 dan 0,25 m'],
       answer: 'A',
       hint: 'Gunakan $e = \\sqrt{h_2 / h_1} = \\sqrt{h_3 / h_2}$.',
-      solution: '$e = \\sqrt{\\dfrac{2}{8}} = \\sqrt{\\dfrac{1}{4}} = 0{,}5$.\nTinggi pantulan berikutnya: $h_3 = e^2 h_2 = (0{,}5)^2 \\times 2 = 0{,}5\\text{ m}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Ketinggian mula-mula $h_1 = 8\\text{ m}$\n- Ketinggian pantulan pertama $h_2 = 2\\text{ m}$\n\n**Ditanya:** Koefisien restitusi ($e$) dan tinggi pantulan berikutnya ($h_3$).\n\n**Langkah Penyelesaian:**\n1. Untuk pantulan bola terhadap lantai, koefisien restitusi memenuhi:\n$$e = \\sqrt{\\frac{h_2}{h_1}}$$\n2. Substitusi nilai:\n$$e = \\sqrt{\\frac{2\\text{ m}}{8\\text{ m}}} = \\sqrt{\\frac{1}{4}} = 0{,}5$$\n3. Tinggi pantulan berikutnya berkaitan dengan kuadrat koefisien restitusi:\n$$h_3 = e^2 h_2 = (0{,}5)^2 \\times 2\\text{ m} = 0{,}25 \\times 2\\text{ m} = 0{,}5\\text{ m}$$\n\n**Kesimpulan:** Koefisien restitusi bola terhadap lantai adalah $0{,}5$ dan tinggi pantulan berikutnya $0{,}5\\text{ m}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -159,7 +159,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Gabungkan persamaan kekekalan momentum $2v_A\' + 4v_B\' = 18$ dengan syarat lenting sempurna $v_B\' - v_A\' = 9$.',
-      solution: 'Dari $2(9) + 0 = 2v_A\' + 4v_B\'$ diperoleh $v_A\' + 2v_B\' = 9$.\nDari $e = 1$ diperoleh $v_B\' - v_A\' = 9$.\nJumlahkan keduanya: $3v_B\' = 18 \\Rightarrow v_B\' = 6\\text{ m/s}$ (ke kanan) dan $v_A\' = 6 - 9 = -3\\text{ m/s}$ ($3\\text{ m/s}$ ke kiri). Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Massa bola A $m_A = 2\\text{ kg}$, kecepatan $v_A = 9\\text{ m/s}$ ke kanan\n- Massa bola B $m_B = 4\\text{ kg}$, mula-mula diam $v_B = 0$\n- Tumbukan lenting sempurna, $e = 1$\n\n**Ditanya:** Kecepatan bola A ($v_A\'$) dan bola B ($v_B\'$) setelah tumbukan.\n\n**Langkah Penyelesaian:**\n1. Ambil arah ke kanan sebagai positif. Kekekalan momentum:\n$$m_A v_A + m_B v_B = m_A v_A\' + m_B v_B\'$$\n$$2\\text{ kg} \\times 9\\text{ m/s} + 0 = 2\\text{ kg} \\times v_A\' + 4\\text{ kg} \\times v_B\'$$\nBagi kedua ruas dengan $2\\text{ kg}$:\n$$v_A\' + 2v_B\' = 9\\text{ m/s}$$\n2. Untuk tumbukan lenting sempurna, kecepatan relatif setelah tumbukan sama dengan kecepatan relatif sebelum tumbukan:\n$$v_B\' - v_A\' = e(v_A - v_B) = 1 \\times (9\\text{ m/s} - 0) = 9\\text{ m/s}$$\n3. Jumlahkan kedua persamaan:\n$$(v_A\' + 2v_B\') + (v_B\' - v_A\') = 9 + 9 \\Rightarrow 3v_B\' = 18 \\Rightarrow v_B\' = 6\\text{ m/s}$$\n4. Substitusi ke persamaan restitusi:\n$$v_A\' = v_B\' - 9\\text{ m/s} = 6\\text{ m/s} - 9\\text{ m/s} = -3\\text{ m/s}$$\nTanda negatif berarti bola A bergerak ke kiri.\n\n**Kesimpulan:** Setelah tumbukan, bola A bergerak $3\\text{ m/s}$ ke kiri dan bola B bergerak $6\\text{ m/s}$ ke kanan.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -172,7 +172,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Susun dua persamaan linear dari kekekalan momentum dan $v_Q\' - v_P\' = e(v_P - v_Q)$.',
-      solution: 'Kekekalan momentum: $2(8) + 3(-2) = 2v_P\' + 3v_Q\' \\Rightarrow 2v_P\' + 3v_Q\' = 10$.\nKoefisien restitusi: $v_Q\' - v_P\' = 0{,}5(8 - (-2)) = 5 \\Rightarrow v_P\' = v_Q\' - 5$.\nSubstitusi: $2(v_Q\' - 5) + 3v_Q\' = 10 \\Rightarrow 5v_Q\' = 20 \\Rightarrow v_Q\' = 4\\text{ m/s}$ (ke kanan) dan $v_P\' = -1\\text{ m/s}$ ($1\\text{ m/s}$ ke kiri). Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Massa benda P $m_P = 2\\text{ kg}$, kecepatan $v_P = 8\\text{ m/s}$ ke kanan\n- Massa benda Q $m_Q = 3\\text{ kg}$, kecepatan $v_Q = 2\\text{ m/s}$ ke kiri\n- Koefisien restitusi $e = 0{,}5$\n\n**Ditanya:** Kelajuan dan arah benda P ($v_P\'$) serta Q ($v_Q\'$) setelah tumbukan.\n\n**Langkah Penyelesaian:**\n1. Ambil arah ke kanan sebagai positif: $v_P = +8\\text{ m/s}$ dan $v_Q = -2\\text{ m/s}$. Kekekalan momentum:\n$$m_P v_P + m_Q v_Q = m_P v_P\' + m_Q v_Q\'$$\n$$2 \\times 8 + 3 \\times (-2) = 2v_P\' + 3v_Q\' \\Rightarrow 2v_P\' + 3v_Q\' = 10$$\n2. Persamaan koefisien restitusi:\n$$v_Q\' - v_P\' = e(v_P - v_Q) = 0{,}5 \\times (8 - (-2)) = 5 \\Rightarrow v_P\' = v_Q\' - 5$$\n3. Substitusi $v_P\'$ ke persamaan momentum:\n$$2(v_Q\' - 5) + 3v_Q\' = 10 \\Rightarrow 5v_Q\' - 10 = 10 \\Rightarrow 5v_Q\' = 20 \\Rightarrow v_Q\' = 4\\text{ m/s}$$\n4. Hitung kecepatan P:\n$$v_P\' = 4 - 5 = -1\\text{ m/s}$$\nTanda negatif berarti P bergerak ke kiri.\n\n**Kesimpulan:** Setelah tumbukan, benda P bergerak $1\\text{ m/s}$ ke kiri dan benda Q bergerak $4\\text{ m/s}$ ke kanan.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -180,7 +180,7 @@ export default bab({
       options: ['24 J', '48 J', '72 J', '12 J'],
       answer: 'A',
       hint: 'Cari kecepatan gabungan dulu dengan kekekalan momentum, lalu hitung selisih $E_{k,\\text{awal}} - E_{k,\\text{akhir}}$.',
-      solution: '$v\' = \\dfrac{4 \\times 6}{4 + 2} = 4\\text{ m/s}$.\n$E_{k,\\text{awal}} = \\tfrac{1}{2}(4)(6^2) = 72\\text{ J}$ dan $E_{k,\\text{akhir}} = \\tfrac{1}{2}(6)(4^2) = 48\\text{ J}$.\nEnergi kinetik yang hilang: $\\Delta E_k = 72 - 48 = 24\\text{ J}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Massa bola besi $m_1 = 4\\text{ kg}$, kelajuan $v_1 = 6\\text{ m/s}$\n- Massa balok plastisin $m_2 = 2\\text{ kg}$, mula-mula diam $v_2 = 0$\n- Keduanya menempel setelah tumbukan di lantai licin\n\n**Ditanya:** Energi kinetik yang berubah menjadi panas dan bunyi ($\\Delta E_k$).\n\n**Langkah Penyelesaian:**\n1. Tumbukan tidak lenting sama sekali, sehingga kecepatan gabungan dicari dengan kekekalan momentum:\n$$m_1 v_1 + m_2 v_2 = (m_1 + m_2) v\'$$\n$$v\' = \\frac{4\\text{ kg} \\times 6\\text{ m/s} + 0}{4\\text{ kg} + 2\\text{ kg}} = \\frac{24}{6}\\text{ m/s} = 4\\text{ m/s}$$\n2. Hitung energi kinetik sebelum tumbukan:\n$$E_{k,\\text{awal}} = \\frac{1}{2} m_1 v_1^2 = \\frac{1}{2} \\times 4\\text{ kg} \\times (6\\text{ m/s})^2 = 72\\text{ J}$$\n3. Hitung energi kinetik setelah tumbukan:\n$$E_{k,\\text{akhir}} = \\frac{1}{2}(m_1 + m_2)v\'^2 = \\frac{1}{2} \\times 6\\text{ kg} \\times (4\\text{ m/s})^2 = 48\\text{ J}$$\n4. Selisih energi kinetik yang hilang:\n$$\\Delta E_k = E_{k,\\text{awal}} - E_{k,\\text{akhir}} = 72\\text{ J} - 48\\text{ J} = 24\\text{ J}$$\n\n**Kesimpulan:** Sebesar $24\\text{ J}$ energi kinetik berubah menjadi panas, bunyi, dan deformasi selama tumbukan.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -188,7 +188,7 @@ export default bab({
       options: ['100 m/s', '150 m/s', '200 m/s', '400 m/s'],
       answer: 'C',
       hint: 'Ubah $20\\text{ g}$ ke kg dan $20\\text{ cm}$ ke m; hitung $v\' = \\sqrt{2gh}$ setelah tumbukan, lalu gunakan kekekalan momentum.',
-      solution: 'Kelajuan gabungan setelah tumbukan: $v\' = \\sqrt{2gh} = \\sqrt{2 \\times 10 \\times 0{,}2} = 2\\text{ m/s}$.\nKekekalan momentum: $0{,}02 v_p = (0{,}02 + 1{,}98) \\times 2 \\Rightarrow 0{,}02 v_p = 4 \\Rightarrow v_p = 200\\text{ m/s}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Massa peluru $m_p = 20\\text{ g} = 0{,}02\\text{ kg}$\n- Massa balok $m_b = 1{,}98\\text{ kg}$\n- Ketinggian ayunan maksimum $h = 20\\text{ cm} = 0{,}2\\text{ m}$\n- Percepatan gravitasi $g = 10\\text{ m/s}^2$\n- Peluru bersarang di dalam balok\n\n**Ditanya:** Kelajuan peluru sesaat sebelum mengenai balok ($v_p$).\n\n**Langkah Penyelesaian:**\n1. Setelah tumbukan, peluru dan balok bergerak bersama dengan massa total $M = m_p + m_b = 0{,}02\\text{ kg} + 1{,}98\\text{ kg} = 2{,}00\\text{ kg}$. Dari kekekalan energi mekanik saat berayun:\n$$\\frac{1}{2} M v\'^2 = M g h \\Rightarrow v\' = \\sqrt{2 g h}$$\n2. Substitusi nilai:\n$$v\' = \\sqrt{2 \\times 10\\text{ m/s}^2 \\times 0{,}2\\text{ m}} = \\sqrt{4\\text{ m}^2/\\text{s}^2} = 2\\text{ m/s}$$\n3. Pada saat tumbukan, momentum kekal:\n$$m_p v_p = (m_p + m_b) v\'$$\n$$0{,}02\\text{ kg} \\times v_p = 2{,}00\\text{ kg} \\times 2\\text{ m/s} = 4\\text{ kg}\\cdot\\text{m/s}$$\n4. Selesaikan untuk $v_p$:\n$$v_p = \\frac{4\\text{ kg}\\cdot\\text{m/s}}{0{,}02\\text{ kg}} = 200\\text{ m/s}$$\n\n**Kesimpulan:** Kelajuan peluru sesaat sebelum mengenai balok adalah $200\\text{ m/s}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -196,7 +196,7 @@ export default bab({
       options: ['5 m/s ke timur', '6 m/s ke timur', '8 m/s ke timur', '7 m/s ke timur'],
       answer: 'D',
       hint: 'Momentum awal sistem adalah $(m_{\\text{perahu}} + m_{\\text{orang}})v$; kecepatan penumpang ke barat bernilai negatif.',
-      solution: 'Momentum awal: $(120 + 60) \\times 4 = 720\\text{ kg}\\cdot\\text{m/s}$.\nMomentum akhir: $120 v_{\\text{perahu}}\' + 60(-2) = 720 \\Rightarrow 120 v_{\\text{perahu}}\' = 840 \\Rightarrow v_{\\text{perahu}}\' = 7\\text{ m/s}$ ke timur. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Massa perahu $m_{\\text{perahu}} = 120\\text{ kg}$\n- Massa penumpang $m_{\\text{orang}} = 60\\text{ kg}$\n- Kecepatan awal keduanya $v = 4\\text{ m/s}$ ke timur\n- Penumpang melompat ke barat dengan kelajuan $2\\text{ m/s}$ relatif terhadap air\n\n**Ditanya:** Kecepatan perahu sesaat setelah penumpang melompat ($v_{\\text{perahu}}\'$).\n\n**Langkah Penyelesaian:**\n1. Ambil arah ke timur sebagai positif. Momentum awal sistem:\n$$p_{\\text{awal}} = (m_{\\text{perahu}} + m_{\\text{orang}})v = (120\\text{ kg} + 60\\text{ kg}) \\times 4\\text{ m/s} = 720\\text{ kg}\\cdot\\text{m/s}$$\n2. Kecepatan penumpang setelah melompat ke barat adalah $v_{\\text{orang}}\' = -2\\text{ m/s}$. Kekekalan momentum:\n$$p_{\\text{awal}} = m_{\\text{perahu}} v_{\\text{perahu}}\' + m_{\\text{orang}} v_{\\text{orang}}\'$$\n$$720 = 120 v_{\\text{perahu}}\' + 60 \\times (-2)$$\n3. Selesaikan persamaan:\n$$720 = 120 v_{\\text{perahu}}\' - 120 \\Rightarrow 120 v_{\\text{perahu}}\' = 840 \\Rightarrow v_{\\text{perahu}}\' = 7\\text{ m/s}$$\nTanda positif berarti perahu bergerak ke timur.\n\n**Kesimpulan:** Setelah penumpang melompat ke barat, perahu bergerak lebih cepat yaitu $7\\text{ m/s}$ ke timur agar momentum total tetap kekal.\n\nJawaban: **D**.'
     })
   ]
 });

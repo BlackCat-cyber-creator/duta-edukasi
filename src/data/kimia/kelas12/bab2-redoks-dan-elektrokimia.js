@@ -58,7 +58,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Jumlah bilangan oksidasi seluruh atom dalam ion poliatomik sama dengan muatan ion tersebut, dengan biloks $\\text{O} = -2$.',
-      solution: 'Misalkan biloks $\\text{Cr} = x$. Maka $2x + 7(-2) = -2 \\implies 2x - 14 = -2 \\implies 2x = +12$, sehingga $x = \\mathbf{+6}$. Jawaban: **C**.'
+      solution: '**Diketahui:** Ion dikromat $\\text{Cr}_2\\text{O}_7^{2-}$ dengan bilangan oksidasi oksigen $= -2$ dan muatan ion $= -2$.\n\n**Ditanya:** Bilangan oksidasi atom $\\text{Cr}$.\n\n**Langkah Penyelesaian:**\n1. Misalkan biloks $\\text{Cr} = x$. Jumlah biloks seluruh atom dalam ion poliatomik sama dengan muatan ion:\n$$2x + 7(-2) = -2$$\n2. Sederhanakan dan selesaikan:\n$$2x - 14 = -2 \\Rightarrow 2x = +12 \\Rightarrow x = +6$$\n\n**Kesimpulan:** Bilangan oksidasi atom kromium dalam ion $\\text{Cr}_2\\text{O}_7^{2-}$ adalah $+6$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -71,7 +71,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Ingat sel Volta menghasilkan listrik secara spontan (KPAN dan KRAO).',
-      solution: 'Pada sel Volta, reaksi redoks berlangsung spontan ($E^\\circ_{\\text{sel}} > 0$). Anoda bermuatan negatif (tempat oksidasi) melepaskan elektron yang mengalir lewat kawat luar menuju katoda bermuatan positif (tempat reduksi). Jawaban: **A**.'
+      solution: '**Konsep:** Sel Volta adalah sel elektrokimia yang mengubah energi kimia menjadi energi listrik melalui reaksi redoks yang berlangsung spontan, sehingga $E^\\circ_{\\text{sel}} > 0$. Pada sel Volta berlaku KPAN (katoda positif, anoda negatif) dan KRAO (katoda reduksi, anoda oksidasi).\n\n**Analisis:**\n- Anoda bermuatan negatif dan menjadi tempat terjadinya oksidasi, sedangkan katoda bermuatan positif dan menjadi tempat terjadinya reduksi.\n- Elektron mengalir dari anoda menuju katoda melalui kawat penghantar luar, bukan melalui jembatan garam (jembatan garam menyeimbangkan muatan dengan aliran ion).\n- Reaksi sel berlangsung spontan dengan $E^\\circ_{\\text{sel}} > 0$.\n\n**Kesimpulan:** Pernyataan yang benar adalah anoda bermuatan negatif dan menjadi tempat terjadinya reaksi oksidasi.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -84,7 +84,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Reduktor adalah pereaksi yang mengalami kenaikan bilangan oksidasi (oksidasi).',
-      solution: 'Biloks $\\text{Sn}$ naik dari $+2$ pada $\\text{Sn}^{2+}$ menjadi $+4$ pada $\\text{Sn}^{4+}$ (mengalami oksidasi), sedangkan biloks $\\text{Fe}$ turun dari $+3$ menjadi $+2$. Dengan demikian, reduktornya adalah **$\\text{Sn}^{2+}$**. Jawaban: **D**.'
+      solution: '**Konsep:** Reduktor (zat pereduksi) adalah pereaksi yang mengalami oksidasi, yaitu bilangan oksidasinya naik. Oksidator adalah pereaksi yang mengalami reduksi, yaitu bilangan oksidasinya turun.\n\n**Analisis:** Pada reaksi\n$$2\\text{Fe}^{3+}(aq) + \\text{Sn}^{2+}(aq) \\rightarrow 2\\text{Fe}^{2+}(aq) + \\text{Sn}^{4+}(aq)$$\nbiloks $\\text{Fe}$ turun dari $+3$ menjadi $+2$ (reduksi, $\\text{Fe}^{3+}$ bertindak sebagai oksidator), sedangkan biloks $\\text{Sn}$ naik dari $+2$ pada $\\text{Sn}^{2+}$ menjadi $+4$ pada $\\text{Sn}^{4+}$ (oksidasi). Zat yang teroksidasi inilah yang berperan sebagai reduktor.\n\n**Kesimpulan:** Spesi yang berperan sebagai reduktor adalah $\\text{Sn}^{2+}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -97,7 +97,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Pilih logam dengan $E^\\circ$ lebih negatif daripada besi agar lebih mudah teroksidasi sebagai anoda.',
-      solution: 'Anoda korban harus memiliki potensial reduksi standar lebih negatif dari besi ($-0{,}44\\text{ V}$) sehingga logam tersebut teroksidasi menggantikan besi. Di antara pilihan, hanya **magnesium** ($-2{,}37\\text{ V}$) yang lebih negatif dari besi. Jawaban: **B**.'
+      solution: '**Konsep:** Proteksi katodik dengan anoda korban melindungi logam besi dengan cara menghubungkannya ke logam lain yang potensial reduksi standarnya lebih negatif. Logam korban tersebut lebih mudah teroksidasi (menjadi anoda), sehingga besi tetap utuh sebagai katoda.\n\n**Analisis:** Potensial reduksi standar besi adalah $E^\\circ(\\text{Fe}^{2+}/\\text{Fe}) = -0{,}44\\text{ V}$. Logam yang dapat menjadi anoda korban harus memiliki $E^\\circ$ lebih negatif (lebih kecil) daripada $-0{,}44\\text{ V}$.\n- Tembaga $+0{,}34\\text{ V}$ dan perak $+0{,}80\\text{ V}$: lebih positif, justru mempercepat korosi besi.\n- Timah $-0{,}14\\text{ V}$: lebih positif daripada besi, sehingga besi yang teroksidasi.\n- Magnesium $-2{,}37\\text{ V}$: jauh lebih negatif daripada besi, sehingga magnesium teroksidasi lebih dahulu dan melindungi besi.\n\n**Kesimpulan:** Logam yang paling efektif digunakan sebagai anoda korban adalah magnesium.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -110,7 +110,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Ion $\\text{Cu}^{2+}$ bukan kation golongan IA, IIA, $\\text{Al}^{3+}$, atau $\\text{Mn}^{2+}$, sehingga ion logamnya langsung tereduksi di katoda.',
-      solution: 'Di katoda terjadi reaksi reduksi. Karena $E^\\circ(\\text{Cu}^{2+}/\\text{Cu}) > E^\\circ(\\text{H}_2\\text{O}/\\text{H}_2)$, kation $\\text{Cu}^{2+}$ tereduksi langsung menjadi logam tembaga: $\\text{Cu}^{2+}(aq) + 2e^- \\longrightarrow \\text{Cu}(s)$. Jawaban: **C**.'
+      solution: '**Konsep:** Pada elektrolisis, katoda adalah elektroda negatif tempat terjadinya reaksi reduksi (penangkapan elektron), sedangkan anoda adalah elektroda positif tempat terjadinya oksidasi.\n\n**Analisis:** Dalam larutan $\\text{CuSO}_4$, kation yang ada adalah $\\text{Cu}^{2+}$ dan $\\text{H}_2\\text{O}$. Karena $E^\\circ(\\text{Cu}^{2+}/\\text{Cu}) = +0{,}34\\text{ V}$ jauh lebih besar daripada $E^\\circ(\\text{H}_2\\text{O}/\\text{H}_2)$, ion $\\text{Cu}^{2+}$ lebih mudah tereduksi di katoda:\n$$\\text{Cu}^{2+}(aq) + 2e^- \\rightarrow \\text{Cu}(s)$$\nReaksi air yang tereduksi menjadi gas $\\text{H}_2$ dan pembentukan $\\text{OH}^-$ tidak terjadi selama $\\text{Cu}^{2+}$ masih tersedia. Reaksi oksidasi air atau pelarutan $\\text{Cu}$ berlangsung di anoda, bukan di katoda.\n\n**Kesimpulan:** Reaksi di katoda adalah $\\text{Cu}^{2+}(aq) + 2e^- \\rightarrow \\text{Cu}(s)$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -123,7 +123,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Biloks $\\text{Mn}$ turun $5$ satuan ($+7 \\to +2$), sedangkan biloks $\\text{Fe}$ naik $1$ satuan ($+2 \\to +3$).',
-      solution: 'Agar serah-terima elektron setara, $1\\text{ mol } \\text{MnO}_4^-$ ($\\Delta\\text{biloks} = 5$) dipasangkan dengan $5\\text{ mol } \\text{Fe}^{2+}$ ($\\Delta\\text{biloks} = 1$). Empat atom $\\text{O}$ menghasilkan $4\\text{H}_2\\text{O}$, sehingga diperlukan $8\\text{H}^+$: $\\text{MnO}_4^- + 5\\text{Fe}^{2+} + 8\\text{H}^+ \\longrightarrow \\text{Mn}^{2+} + 5\\text{Fe}^{3+} + 4\\text{H}_2\\text{O}$. Jadi $a=1$, $b=5$, $c=8$. Jawaban: **A**.'
+      solution: '**Diketahui:** Reaksi redoks dalam suasana asam:\n$$a\\,\\text{MnO}_4^-(aq) + b\\,\\text{Fe}^{2+}(aq) + c\\,\\text{H}^+(aq) \\rightarrow d\\,\\text{Mn}^{2+}(aq) + e\\,\\text{Fe}^{3+}(aq) + f\\,\\text{H}_2\\text{O}(l)$$\n\n**Ditanya:** Nilai koefisien $a$, $b$, dan $c$ setelah disetarakan.\n\n**Langkah Penyelesaian:**\n1. Tentukan perubahan bilangan oksidasi:\n- $\\text{Mn}$ pada $\\text{MnO}_4^-$: $+7 \\rightarrow +2$ pada $\\text{Mn}^{2+}$ (turun $5$, reduksi).\n- $\\text{Fe}$ pada $\\text{Fe}^{2+}$: $+2 \\rightarrow +3$ pada $\\text{Fe}^{3+}$ (naik $1$, oksidasi).\n2. Samakan serah-terima elektron: satu $\\text{MnO}_4^-$ ($5e^-$) memasangkan lima $\\text{Fe}^{2+}$ ($5 \\times 1e^-$), sehingga $a = 1$, $b = 5$, $d = 1$, $e = 5$.\n3. Setarakan atom O dan H dalam suasana asam: $4$ atom O pada $\\text{MnO}_4^-$ menghasilkan $4\\text{H}_2\\text{O}$ ($f = 4$), sehingga diperlukan $8\\text{H}^+$ ($c = 8$).\n4. Periksa muatan: kiri $= -1 + 5(+2) + 8(+1) = +17$; kanan $= +2 + 5(+3) = +17$ (setara).\n$$\\text{MnO}_4^- + 5\\text{Fe}^{2+} + 8\\text{H}^+ \\rightarrow \\text{Mn}^{2+} + 5\\text{Fe}^{3+} + 4\\text{H}_2\\text{O}$$\n\n**Kesimpulan:** Koefisien $a = 1$, $b = 5$, dan $c = 8$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -136,7 +136,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Notasi sel ditulis: Anoda $|$ Ion anoda $||$ Ion katoda $|$ Katoda, dan $E^\\circ$ tidak dikalikan koefisien reaksi.',
-      solution: 'Karena $E^\\circ(\\text{Ag}^+/\\text{Ag}) > E^\\circ(\\text{Zn}^{2+}/\\text{Zn})$, $\\text{Zn}$ menjadi anoda dan $\\text{Ag}$ menjadi katoda. Notasi sel: $\\text{Zn}(s) \\mid \\text{Zn}^{2+}(aq) \\parallel \\text{Ag}^+(aq) \\mid \\text{Ag}(s)$ dengan $E^\\circ_{\\text{sel}} = +0{,}80 - (-0{,}76) = \\mathbf{+1{,}56\\text{ V}}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- $\\text{Zn}^{2+}(aq) + 2e^- \\rightarrow \\text{Zn}(s)$, $E^\\circ = -0{,}76\\text{ V}$\n- $\\text{Ag}^+(aq) + e^- \\rightarrow \\text{Ag}(s)$, $E^\\circ = +0{,}80\\text{ V}$\n\n**Ditanya:** Notasi sel Volta dan $E^\\circ_{\\text{sel}}$.\n\n**Langkah Penyelesaian:**\n1. Tentukan anoda dan katoda: potensial reduksi $\\text{Ag}$ lebih besar ($+0{,}80\\text{ V}$) daripada $\\text{Zn}$ ($-0{,}76\\text{ V}$), sehingga $\\text{Ag}$ menghasilkan reaksi reduksi (katoda) dan $\\text{Zn}$ mengalami oksidasi (anoda).\n2. Susun notasi sel dengan pola anoda $\\mid$ ion anoda $\\parallel$ ion katoda $\\mid$ katoda:\n$$\\text{Zn}(s) \\mid \\text{Zn}^{2+}(aq) \\parallel \\text{Ag}^+(aq) \\mid \\text{Ag}(s)$$\n3. Hitung potensial sel standar:\n$$E^\\circ_{\\text{sel}} = E^\\circ_{\\text{katoda}} - E^\\circ_{\\text{anoda}} = (+0{,}80) - (-0{,}76) = +1{,}56\\text{ V}$$\n\n**Kesimpulan:** Notasi sel yang benar adalah $\\text{Zn}(s) \\mid \\text{Zn}^{2+}(aq) \\parallel \\text{Ag}^+(aq) \\mid \\text{Ag}(s)$ dengan $E^\\circ_{\\text{sel}} = +1{,}56\\text{ V}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -149,7 +149,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Baik $\\text{Na}^+$ maupun sisa asam oksi $\\text{SO}_4^{2-}$ tidak bereaksi dalam larutan berair, sehingga air yang tereduksi di katoda dan teroksidasi di anoda.',
-      solution: 'Di katoda, air tereduksi menjadi $\\text{H}_2(g) + 2\\text{OH}^-$ (basa). Di anoda inert, $\\text{SO}_4^{2-}$ tidak teroksidasi sehingga air teroksidasi menjadi $\\text{O}_2(g) + 4\\text{H}^+$ (asam). Jawaban: **B**.'
+      solution: '**Diketahui:** Elektrolisis larutan $\\text{Na}_2\\text{SO}_4$ dengan elektroda grafit (inert). Ion yang terdapat dalam larutan: $\\text{Na}^+$, $\\text{SO}_4^{2-}$, dan $\\text{H}_2\\text{O}$.\n\n**Ditanya:** Hasil reaksi di katoda dan anoda.\n\n**Langkah Penyelesaian:**\n1. Di katoda, kation $\\text{Na}^+$ berasal dari logam golongan IA yang tidak tereduksi dalam air; karena itu air yang tereduksi:\n$$2\\text{H}_2\\text{O}(l) + 2e^- \\rightarrow \\text{H}_2(g) + 2\\text{OH}^-(aq)$$\nPembentukan $\\text{OH}^-$ membuat suasana di sekitar katoda bersifat basa.\n2. Di anoda inert, sisa asam oksi $\\text{SO}_4^{2-}$ tidak teroksidasi dalam larutan berair; karena itu air yang teroksidasi:\n$$2\\text{H}_2\\text{O}(l) \\rightarrow \\text{O}_2(g) + 4\\text{H}^+(aq) + 4e^-$$\nPembentukan $\\text{H}^+$ membuat suasana di sekitar anoda bersifat asam.\n\n**Kesimpulan:** Di katoda terbentuk gas $\\text{H}_2$ dalam suasana basa dan di anoda terbentuk gas $\\text{O}_2$ dalam suasana asam.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -162,7 +162,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Pada reduksi $\\text{Cu}^{2+} + 2e^- \\longrightarrow \\text{Cu}$, massa ekuivalen $e = \\dfrac{A_r}{2}$.',
-      solution: 'Dengan Hukum Faraday I, $w = \\dfrac{e \\cdot I \\cdot t}{96500} = \\dfrac{(63{,}5 / 2) \\times 10 \\times 965}{96500} = 31{,}75 \\times 0{,}1 = \\mathbf{3{,}175\\text{ g}}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Elektrolisis $\\text{CuSO}_4$ dengan reaksi katoda $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$\n- $A_r\\text{ Cu} = 63{,}5\\text{ g/mol}$, sehingga massa ekuivalen $e = \\dfrac{63{,}5}{2} = 31{,}75$\n- Arus $I = 10\\text{ A}$, waktu $t = 965\\text{ detik}$\n\n**Ditanya:** Massa tembaga yang mengendap di katoda ($w$).\n\n**Langkah Penyelesaian:**\n1. Gunakan Hukum Faraday I:\n$$w = \\frac{e \\cdot I \\cdot t}{96\\,500}$$\n2. Substitusi angka:\n$$w = \\frac{31{,}75 \\times 10 \\times 965}{96\\,500} = \\frac{31{,}75 \\times 9\\,650}{96\\,500} = 31{,}75 \\times 0{,}1 = 3{,}175\\text{ g}$$\n\n**Kesimpulan:** Massa tembaga yang mengendap di katoda adalah $3{,}175\\text{ g}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -175,7 +175,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Korosi besi memerlukan kontak langsung dengan oksigen ($\\text{O}_2$) dan air ($\\text{H}_2\\text{O}$).',
-      solution: 'Minyak pelumas kering dalam tabung tertutup mengisolasi permukaan besi dari $\\text{O}_2$ dan $\\text{H}_2\\text{O}$, sedangkan larutan garam, kontak dengan $\\text{Cu}$ ($E^\\circ$ lebih positif), dan suasana asam justru mempercepat perkaratan besi. Jawaban: **A**.'
+      solution: '**Konsep:** Korosi besi (perkaratan) merupakan reaksi oksidasi besi yang memerlukan kontak dengan oksigen ($\\text{O}_2$) dan air ($\\text{H}_2\\text{O}$). Faktor yang mempercepat korosi antara lain elektrolit (seperti garam), suasana asam, dan kontak dengan logam yang potensial reduksinya lebih positif (sel galvanik).\n\n**Analisis:**\n- Paku dalam minyak pelumas kering pada tabung tertutup terisolasi dari udara dan air, sehingga korosi sangat lambat.\n- Rendaman larutan $\\text{NaCl}$ menyediakan elektrolit yang mempercepat korosi.\n- Lilitan kawat tembaga ($E^\\circ$ lebih positif daripada besi) membentuk sel galvanik yang menjadikan besi anoda sehingga cepat terkorosi.\n- Udara lembap dan uap asam mempercepat oksidasi besi.\n\n**Kesimpulan:** Paku paling lambat mengalami korosi bila direndam seluruhnya dalam minyak pelumas kering pada tabung tertutup.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -188,7 +188,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Setarakan setengah reaksi $\\text{Cl}_2 \\to 2\\text{Cl}^-$ ($2e^-$) dan $\\text{Cl}_2 \\to 2\\text{ClO}_3^-$ ($10e^-$) dalam suasana basa.',
-      solution: 'Setengah reaksi reduksi (dikali $5$): $5\\text{Cl}_2 + 10e^- \\longrightarrow 10\\text{Cl}^-$. Setengah reaksi oksidasi: $\\text{Cl}_2 + 12\\text{OH}^- \\longrightarrow 2\\text{ClO}_3^- + 6\\text{H}_2\\text{O} + 10e^-$. Penjumlahan menghasilkan $6\\text{Cl}_2 + 12\\text{OH}^- \\longrightarrow 10\\text{Cl}^- + 2\\text{ClO}_3^- + 6\\text{H}_2\\text{O}$, yang disederhanakan menjadi $3\\text{Cl}_2 + 6\\text{OH}^- \\longrightarrow 5\\text{Cl}^- + \\text{ClO}_3^- + 3\\text{H}_2\\text{O}$. Jadi $3\\text{ mol}$ $\\text{Cl}_2$ memerlukan **$\\mathbf{6\\text{ mol}}$** $\\text{OH}^-$. Jawaban: **D**.'
+      solution: '**Diketahui:** Reaksi disproporsionasi belum setara dalam suasana basa:\n$$\\text{Cl}_2(g) + \\text{OH}^-(aq) \\rightarrow \\text{Cl}^-(aq) + \\text{ClO}_3^-(aq) + \\text{H}_2\\text{O}(l)$$\n\n**Ditanya:** Mol $\\text{OH}^-$ untuk tepat $3\\text{ mol}$ $\\text{Cl}_2$.\n\n**Langkah Penyelesaian:**\n1. Setengah reaksi reduksi: $\\text{Cl}_2 + 2e^- \\rightarrow 2\\text{Cl}^-$. Dikali $5$ agar menyamai $10e^-$:\n$$5\\text{Cl}_2 + 10e^- \\rightarrow 10\\text{Cl}^-$$\n2. Setengah reaksi oksidasi dalam suasana basa: $\\text{Cl}_2$ dioksidasi menjadi $\\text{ClO}_3^-$ (biloks $\\text{Cl}$ naik dari $0$ ke $+5$, sehingga $2$ atom Cl melepas $10e^-$):\n$$\\text{Cl}_2 + 12\\text{OH}^- \\rightarrow 2\\text{ClO}_3^- + 6\\text{H}_2\\text{O} + 10e^-$$\n3. Jumlahkan kedua setengah reaksi:\n$$6\\text{Cl}_2 + 12\\text{OH}^- \\rightarrow 10\\text{Cl}^- + 2\\text{ClO}_3^- + 6\\text{H}_2\\text{O}$$\n4. Bagi seluruh koefisien dengan $2$:\n$$3\\text{Cl}_2 + 6\\text{OH}^- \\rightarrow 5\\text{Cl}^- + \\text{ClO}_3^- + 3\\text{H}_2\\text{O}$$\n\n**Kesimpulan:** Untuk mereaksikan $3\\text{ mol}$ $\\text{Cl}_2$ diperlukan $6\\text{ mol}$ ion $\\text{OH}^-$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -201,7 +201,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Hitung $E^\\circ_{\\text{sel}} = E^\\circ_{\\text{reduksi}} - E^\\circ_{\\text{oksidasi}}$ pada tiap opsi.',
-      solution: 'Untuk reaksi $\\text{Mg}(s) + \\text{Cu}^{2+}(aq) \\longrightarrow \\text{Mg}^{2+}(aq) + \\text{Cu}(s)$, $\\text{Cu}^{2+}$ tereduksi ($+0{,}34\\text{ V}$) dan $\\text{Mg}$ teroksidasi ($-2{,}37\\text{ V}$), sehingga $E^\\circ_{\\text{sel}} = +0{,}34 - (-2{,}37) = \\mathbf{+2{,}71\\text{ V}} > 0$ (spontan). Reaksi $\\text{Mg} + \\text{Fe}^{2+}$ hanya menghasilkan $+1{,}93\\text{ V}$, sedangkan dua opsi lain bernilai negatif (tidak spontan). Jawaban: **B**.'
+      solution: '**Diketahui:**\n- $E^\\circ(\\text{Mg}^{2+}/\\text{Mg}) = -2{,}37\\text{ V}$\n- $E^\\circ(\\text{Fe}^{2+}/\\text{Fe}) = -0{,}44\\text{ V}$\n- $E^\\circ(\\text{Cu}^{2+}/\\text{Cu}) = +0{,}34\\text{ V}$\n\n**Ditanya:** Reaksi spontan dengan $E^\\circ_{\\text{sel}} = +2{,}71\\text{ V}$.\n\n**Langkah Penyelesaian:**\n1. Gunakan $E^\\circ_{\\text{sel}} = E^\\circ_{\\text{reduksi}} - E^\\circ_{\\text{oksidasi}}$; reaksi spontan bila $E^\\circ_{\\text{sel}} > 0$.\n2. Uji kandidat yang melibatkan $\\text{Mg}$ teroksidasi dan $\\text{Cu}^{2+}$ tereduksi:\n$$\\text{Mg}(s) + \\text{Cu}^{2+}(aq) \\rightarrow \\text{Mg}^{2+}(aq) + \\text{Cu}(s)$$\n$$E^\\circ_{\\text{sel}} = (+0{,}34) - (-2{,}37) = +2{,}71\\text{ V}$$\nKarena $E^\\circ_{\\text{sel}} > 0$, reaksi ini spontan.\n3. Pembanding: $\\text{Mg} + \\text{Fe}^{2+}$ menghasilkan $(-0{,}44) - (-2{,}37) = +1{,}93\\text{ V}$ (bukan $+2{,}71\\text{ V}$); reaksi $\\text{Fe} + \\text{Mg}^{2+}$ menghasilkan $-1{,}93\\text{ V}$ dan $\\text{Cu} + \\text{Fe}^{2+}$ menghasilkan $-0{,}78\\text{ V}$, keduanya tidak spontan.\n\n**Kesimpulan:** Reaksi yang spontan dengan $E^\\circ_{\\text{sel}} = +2{,}71\\text{ V}$ adalah $\\text{Mg}(s) + \\text{Cu}^{2+}(aq) \\rightarrow \\text{Mg}^{2+}(aq) + \\text{Cu}(s)$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -214,7 +214,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Gunakan Hukum Faraday II ($\\dfrac{w_1}{e_1} = \\dfrac{w_2}{e_2}$) dengan $e_{\\text{Ag}} = \\dfrac{108}{1}$ dan $e_{\\text{Cr}} = \\dfrac{52}{3}$.',
-      solution: 'Jumlah mol elektron yang mengalir sama pada kedua sel: $n_{e^-} = n_{\\text{Ag}} = \\dfrac{16{,}2}{108} = 0{,}15\\text{ mol}$. Pada sel kedua, $\\text{Cr}^{3+} + 3e^- \\longrightarrow \\text{Cr}$, sehingga $n_{\\text{Cr}} = \\dfrac{0{,}15}{3} = 0{,}05\\text{ mol}$ dan massa $\\text{Cr} = 0{,}05 \\times 52 = \\mathbf{2{,}6\\text{ g}}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Sel I berisi $\\text{AgNO}_3$, sel II berisi $\\text{CrCl}_3$, disusun seri sehingga jumlah mol elektron yang mengalir sama\n- Massa perak yang mengendap $= 16{,}2\\text{ g}$, $A_r\\text{ Ag} = 108$\n- $A_r\\text{ Cr} = 52$, reaksi katoda sel II: $\\text{Cr}^{3+} + 3e^- \\rightarrow \\text{Cr}$\n\n**Ditanya:** Massa kromium yang mengendap.\n\n**Langkah Penyelesaian:**\n1. Pada sel I: $\\text{Ag}^+ + e^- \\rightarrow \\text{Ag}$, sehingga mol elektron sama dengan mol Ag:\n$$n_{e^-} = n_{\\text{Ag}} = \\frac{16{,}2}{108} = 0{,}15\\text{ mol}$$\n2. Pada sel II, setiap $1\\text{ mol}$ Cr memerlukan $3\\text{ mol}$ elektron:\n$$n_{\\text{Cr}} = \\frac{n_{e^-}}{3} = \\frac{0{,}15}{3} = 0{,}05\\text{ mol}$$\n3. Hitung massa kromium:\n$$m_{\\text{Cr}} = n_{\\text{Cr}} \\times A_r = 0{,}05 \\times 52 = 2{,}6\\text{ g}$$\n\n**Kesimpulan:** Massa kromium yang mengendap di katoda sel kedua adalah $2{,}6\\text{ g}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -227,7 +227,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Hitung mol $\\text{OH}^-$ yang terbentuk di katoda dari reaksi $2\\text{H}_2\\text{O} + 2e^- \\longrightarrow \\text{H}_2 + 2\\text{OH}^-$ dan pastikan $\\text{Cl}^-$ di anoda belum habis.',
-      solution: 'Mol $\\text{Cl}^-$ awal $= 0{,}5 \\times 0{,}2 = 0{,}10\\text{ mol}$, sehingga muatan $0{,}05\\text{ F}$ hanya mengoksidasi separuh $\\text{Cl}^-$ di anoda tanpa menghasilkan $\\text{H}^+$. Di katoda, $2\\text{ mol } e^-$ menghasilkan $2\\text{ mol } \\text{OH}^-$, sehingga $n_{\\text{OH}^-} = 0{,}05\\text{ mol}$. Maka $[\\text{OH}^-] = \\dfrac{0{,}05}{0{,}5} = 0{,}1\\text{ M}$, $\\text{pOH} = 1$, dan $\\text{pH} = 14 - 1 = \\mathbf{13}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Volume larutan $\\text{NaCl} = 500\\text{ mL} = 0{,}5\\text{ L}$, konsentrasi $0{,}2\\text{ M}$\n- Elektroda $\\text{Pt}$ (inert), muatan listrik $= 0{,}05\\text{ Faraday} = 0{,}05\\text{ mol } e^-$\n- Volume larutan dianggap tetap\n\n**Ditanya:** pH larutan setelah elektrolisis.\n\n**Langkah Penyelesaian:**\n1. Hitung mol $\\text{Cl}^-$ awal:\n$$n_{\\text{Cl}^-} = 0{,}5\\text{ L} \\times 0{,}2\\text{ mol/L} = 0{,}10\\text{ mol}$$\n2. Di anoda, $\\text{Cl}^-$ teroksidasi lebih dahulu daripada air:\n$$2\\text{Cl}^- \\rightarrow \\text{Cl}_2 + 2e^-$$\nMuatan $0{,}05\\text{ mol } e^-$ hanya mengoksidasi $0{,}05\\text{ mol } \\text{Cl}^-$, sehingga $\\text{Cl}^-$ belum habis dan air tidak teroksidasi menjadi $\\text{H}^+$ (tidak ada tambahan asam).\n3. Di katoda, air tereduksi:\n$$2\\text{H}_2\\text{O} + 2e^- \\rightarrow \\text{H}_2 + 2\\text{OH}^-$$\nJumlah $\\text{OH}^-$ yang terbentuk sama dengan mol elektron, yaitu $0{,}05\\text{ mol}$.\n4. Hitung konsentrasi dan pH:\n$$[\\text{OH}^-] = \\frac{0{,}05}{0{,}5} = 0{,}1\\text{ M} \\Rightarrow \\text{pOH} = 1 \\Rightarrow \\text{pH} = 14 - 1 = 13$$\n\n**Kesimpulan:** pH larutan setelah elektrolisis adalah $13$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -240,7 +240,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Di katoda terbentuk endapan logam $\\text{Cu}$ (bukan gas), sedangkan di anoda inert air teroksidasi menghasilkan gas $\\text{O}_2$ ($4e^-$ per $1\\text{ mol O}_2$).',
-      solution: 'Jumlah mol elektron $n_{e^-} = \\dfrac{19{,}3 \\times 500}{96500} = \\dfrac{9650}{96500} = 0{,}1\\text{ mol}$. Di katoda $\\text{Cu}^{2+}$ tereduksi menjadi padatan $\\text{Cu}$, sedangkan di anoda inert terjadi $2\\text{H}_2\\text{O} \\longrightarrow 4\\text{H}^+ + \\text{O}_2(g) + 4e^-$. Maka $n_{\\text{O}_2} = \\dfrac{0{,}1}{4} = 0{,}025\\text{ mol}$ dan $V_{\\text{O}_2}(\\text{STP}) = 0{,}025 \\times 22{,}4 = \\mathbf{0{,}56\\text{ L}}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Elektrolisis larutan $\\text{CuSO}_4$ dengan elektroda grafit (inert)\n- Arus $I = 19{,}3\\text{ A}$, waktu $t = 500\\text{ detik}$\n- Volume molar gas STP $V_m = 22{,}4\\text{ L/mol}$\n\n**Ditanya:** Volume total gas yang terbentuk pada STP.\n\n**Langkah Penyelesaian:**\n1. Hitung mol elektron yang mengalir:\n$$n_{e^-} = \\frac{I \\cdot t}{96\\,500} = \\frac{19{,}3 \\times 500}{96\\,500} = \\frac{9\\,650}{96\\,500} = 0{,}1\\text{ mol}$$\n2. Di katoda, $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}(s)$ menghasilkan endapan logam, bukan gas.\n3. Di anoda inert, air teroksidasi:\n$$2\\text{H}_2\\text{O}(l) \\rightarrow \\text{O}_2(g) + 4\\text{H}^+(aq) + 4e^-$$\nSetiap $1\\text{ mol}$ $\\text{O}_2$ memerlukan $4\\text{ mol}$ elektron:\n$$n_{\\text{O}_2} = \\frac{0{,}1}{4} = 0{,}025\\text{ mol}$$\n4. Volume gas $\\text{O}_2$ pada STP:\n$$V = n \\times 22{,}4 = 0{,}025 \\times 22{,}4 = 0{,}56\\text{ L}$$\n\n**Kesimpulan:** Volume total gas yang terbentuk pada STP adalah $0{,}56\\text{ L}$ (gas $\\text{O}_2$ di anoda).\n\nJawaban: **D**.'
     })
   ]
 });

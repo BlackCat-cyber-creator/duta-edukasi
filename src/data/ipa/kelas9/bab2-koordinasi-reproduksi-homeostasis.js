@@ -52,7 +52,7 @@ export default bab({
       options: ['akson', 'dendrit', 'sinapsis', 'selubung mielin'],
       answer: 'B',
       hint: 'Bentuknya bercabang-cabang seperti ranting.',
-      solution: '**Dendrit** menerima rangsang dan meneruskannya ke badan sel. Akson meneruskan impuls dari badan sel ke sel lain. Jawaban: **B**.'
+      solution: '**Konsep:** Sel saraf (neuron) memiliki bagian utama berupa badan sel, dendrit, dan akson. Dendrit adalah serabut pendek bercabang-cabang, sedangkan akson adalah serabut panjang tunggal.\n\n**Analisis:** Dendrit berfungsi menerima rangsang dari reseptor atau neuron lain dan meneruskannya menuju badan sel. Akson berfungsi menghantarkan impuls dari badan sel ke neuron berikutnya atau ke otot dan kelenjar. Sinapsis adalah celah penghubung antarneuron, sedangkan selubung mielin melindungi akson dan mempercepat penghantaran impuls.\n\n**Kesimpulan:** Bagian sel saraf yang menerima rangsang dan meneruskannya ke badan sel adalah dendrit.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -60,7 +60,7 @@ export default bab({
       options: ['otak besar', 'batang otak', 'otak kecil', 'sumsum tulang belakang'],
       answer: 'C',
       hint: 'Letaknya di bagian belakang bawah kepala.',
-      solution: '**Otak kecil (serebelum)** mengatur keseimbangan dan koordinasi gerak. Jawaban: **C**.'
+      solution: '**Konsep:** Otak terdiri atas otak besar (serebrum), otak kecil (serebelum), dan batang otak. Masing-masing memiliki fungsi utama yang berbeda.\n\n**Analisis:** Otak kecil terletak di belakang bawah kepala dan berfungsi mengatur keseimbangan tubuh, koordinasi gerak, serta kesadaran posisi tubuh. Otak besar berperan dalam berpikir, ingatan, dan gerak sadar; batang otak mengatur fungsi vital seperti detak jantung dan pernapasan; sumsum tulang belakang meneruskan impuls dan menjadi pusat gerak refleks.\n\n**Kesimpulan:** Bagian otak yang berperan mengatur keseimbangan tubuh adalah otak kecil.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -68,7 +68,7 @@ export default bab({
       options: ['pankreas', 'tiroid', 'hipofisis', 'adrenal'],
       answer: 'A',
       hint: 'Kekurangan hormon ini menyebabkan diabetes.',
-      solution: '**Pankreas** menghasilkan insulin yang menurunkan kadar gula darah. Jawaban: **A**.'
+      solution: '**Konsep:** Kelenjar endokrin menghasilkan hormon yang mengatur proses fisiologis tubuh. Pankreas memiliki bagian endokrin berupa sel-sel pulau Langerhans yang menghasilkan insulin dan glukagon.\n\n**Analisis:** Insulin berfungsi menurunkan kadar gula darah dengan membantu sel-sel tubuh menyerap glukosa dan mendorong hati menyimpannya sebagai glikogen. Jika insulin kurang atau tidak bekerja dengan baik, kadar gula darah meningkat dan dapat menimbulkan diabetes melitus. Kelenjar tiroid menghasilkan tiroksin, hipofisis menghasilkan beberapa hormon pengatur pertumbuhan, dan adrenal menghasilkan adrenalin.\n\n**Kesimpulan:** Hormon insulin yang mengatur kadar gula darah dihasilkan oleh pankreas.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -76,7 +76,7 @@ export default bab({
       options: ['ovarium', 'rahim', 'vagina', 'tuba falopi'],
       answer: 'D',
       hint: 'Saluran yang menghubungkan ovarium dan rahim.',
-      solution: 'Fertilisasi umumnya terjadi di **tuba falopi** (saluran telur). Embrio kemudian menempel di rahim. Jawaban: **D**.'
+      solution: '**Konsep:** Fertilisasi adalah peleburan sel telur dengan sperma membentuk zigot. Organ reproduksi perempuan meliputi ovarium, tuba falopi, rahim, dan vagina.\n\n**Analisis:** Ovarium menghasilkan sel telur (ovum) dan hormon. Sel telur yang dilepaskan kemudian bergerak menuju tuba falopi (saluran telur). Di bagian ampula tuba falopi, sel telur bertemu sperma dan terjadi pembuahan. Setelah itu zigot terus berkembang sambil bergerak menuju rahim dan menempel pada dinding endometrium.\n\n**Kesimpulan:** Tempat terjadinya pembuahan sel telur oleh sperma adalah tuba falopi.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -84,7 +84,7 @@ export default bab({
       options: ['vitamin C', 'nikotin', 'protein', 'kalsium'],
       answer: 'B',
       hint: 'Zat ini termasuk zat adiktif.',
-      solution: '**Nikotin** adalah zat adiktif dalam rokok yang menimbulkan ketagihan dan membahayakan jantung serta pembuluh darah. Jawaban: **B**.'
+      solution: '**Konsep:** Rokok mengandung berbagai zat berbahaya, antara lain nikotin, tar, dan karbon monoksida. Nikotin termasuk zat adiktif.\n\n**Analisis:** Nikotin bekerja pada sistem saraf dan menimbulkan rasa ketagihan sehingga perokok sulit berhenti. Nikotin juga merangsang peningkatan denyut jantung dan penyempitan pembuluh darah. Tar dapat memicu kanker, sedangkan karbon monoksida mengganggu pengikatan oksigen oleh hemoglobin. Vitamin C, protein, dan kalsium bukan zat adiktif dalam rokok.\n\n**Kesimpulan:** Zat pada rokok yang menyebabkan ketagihan adalah nikotin.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -92,7 +92,7 @@ export default bab({
       options: ['menulis jawaban ujian', 'menendang bola ke gawang', 'mata berkedip saat ada debu', 'membaca buku'],
       answer: 'C',
       hint: 'Gerak refleks terjadi spontan tanpa dipikirkan.',
-      solution: '**Berkedip saat ada debu** terjadi spontan tanpa diolah otak besar, jadi termasuk gerak refleks. Pilihan lain adalah gerak sadar. Jawaban: **C**.'
+      solution: '**Konsep:** Gerak refleks adalah gerak spontan dan cepat yang tidak disadari karena impulsnya tidak diolah di otak besar, melainkan melalui jalur pendek di sumsum tulang belakang.\n\n**Analisis:** Mata berkedip saat ada debu merupakan respons cepat untuk melindungi kornea dari benda asing. Impuls dari reseptor di mata langsung diteruskan ke pusat refleks di sumsum tulang belakang lalu ke otot kelopak mata. Menulis jawaban ujian, menendang bola ke gawang, dan membaca buku merupakan gerakan sadar yang direncanakan dan dikendalikan oleh otak besar.\n\n**Kesimpulan:** Contoh gerak refleks adalah mata berkedip saat ada debu.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -100,7 +100,7 @@ export default bab({
       options: ['menghasilkan panas agar suhu tubuh tetap stabil', 'mengeluarkan keringat', 'menurunkan kadar gula darah', 'menghemat oksigen'],
       answer: 'A',
       hint: 'Gerakan otot menghasilkan panas.',
-      solution: 'Menggigil adalah kontraksi otot yang cepat dan **menghasilkan panas** untuk mempertahankan suhu tubuh sekitar 37 °C. Jawaban: **A**.'
+      solution: '**Konsep:** Homeostasis adalah kemampuan tubuh mempertahankan kondisi internal yang stabil, termasuk suhu tubuh sekitar 37 derajat Celsius. Saat suhu lingkungan dingin, tubuh melakukan respons untuk mengurangi kehilangan panas dan menambah produksi panas.\n\n**Analisis:** Menggigil adalah kontraksi dan relaksasi otot secara cepat dan berulang-ulang. Reaksi penguraian zat di dalam otot saat berkontraksi melepaskan energi panas sehingga suhu tubuh dapat dipertahankan. Mengeluarkan keringat terjadi saat tubuh kepanasan untuk mendinginkan diri, bukan saat menggigil. Mengatur kadar gula darah merupakan fungsi insulin, bukan tujuan menggigil.\n\n**Kesimpulan:** Menggigil saat cuaca dingin bertujuan menghasilkan panas agar suhu tubuh tetap stabil.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -113,7 +113,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Pada refleks, impuls tidak melewati otak.',
-      solution: 'Refleks melalui jalur pendek: **reseptor → saraf sensorik → sumsum tulang belakang → saraf motorik → otot**, tanpa melewati otak sehingga lebih cepat. Jawaban: **D**.'
+      solution: '**Konsep:** Gerak refleks berjalan melalui lengkung refleks: reseptor, neuron sensorik (aferen), pusat refleks di sumsum tulang belakang, neuron motorik (eferen), dan efektor berupa otot.\n\n**Analisis:** Saat tangan menyentuh benda panas, reseptor nyeri di kulit menerima rangsang. Impuls dibawa oleh saraf sensorik ke sumsum tulang belakang, tidak langsung ke otak besar, sehingga lebih cepat. Di sumsum tulang belakang, impuls diteruskan ke saraf motorik yang memerintahkan otot lengan menarik tangan menjauh. Setelah itu impuls juga diteruskan ke otak agar kita menyadari rasa panas.\n\n**Kesimpulan:** Jalur impuls gerak refleks menarik tangan dari benda panas adalah reseptor, saraf sensorik, sumsum tulang belakang, saraf motorik, lalu otot.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -121,7 +121,7 @@ export default bab({
       options: ['insulin', 'tiroksin', 'adrenalin', 'estrogen'],
       answer: 'C',
       hint: 'Hormon "lawan atau lari".',
-      solution: '**Adrenalin** dari kelenjar adrenal dilepaskan saat takut atau tegang, mempercepat detak jantung dan napas. Jawaban: **C**.'
+      solution: '**Konsep:** Saat tubuh menghadapi keadaan darurat atau ketakutan, sistem saraf simpatis dan kelenjar adrenal bekerja meningkatkan kesiapan tubuh untuk berjuang atau melarikan diri (fight or flight).\n\n**Analisis:** Kelenjar adrenal melepaskan hormon adrenalin ke aliran darah. Adrenalin mempercepat denyut jantung, memperlebar saluran napas, dan meningkatkan aliran darah ke otot serta otak, sehingga jantung terasa berdebar kencang. Insulin mengatur kadar gula darah, tiroksin mengatur kecepatan metabolisme, dan estrogen berkaitan dengan ciri kelamin perempuan.\n\n**Kesimpulan:** Hormon yang berperan saat seseorang ketakutan hingga jantung berdebar kencang adalah adrenalin.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -129,7 +129,7 @@ export default bab({
       options: ['testis', 'prostat', 'ovarium', 'penis'],
       answer: 'A',
       hint: 'Pasangan organ ini pada perempuan adalah ovarium.',
-      solution: '**Testis** menghasilkan sperma dan hormon testosteron. Jawaban: **A**.'
+      solution: '**Konsep:** Sistem reproduksi laki-laki terdiri atas testis, saluran sperma (vas deferens), kelenjar prostat, uretra, dan penis. Testis terletak di dalam skrotum.\n\n**Analisis:** Testis memiliki dua fungsi utama, yaitu menghasilkan sel kelamin jantan (sperma) melalui proses spermatogenesis dan menghasilkan hormon testosteron yang mengatur perkembangan ciri kelamin laki-laki. Prostat adalah kelenjar yang menambah cairan pada sperma, penis adalah organ kopulasi untuk mengeluarkan sperma dan urin, sedangkan ovarium adalah organ reproduksi perempuan yang menghasilkan sel telur.\n\n**Kesimpulan:** Organ pada laki-laki yang menghasilkan sperma dan hormon testosteron adalah testis.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -142,7 +142,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Hormon apa yang menurunkan kadar gula darah?',
-      solution: 'Insulin menurunkan kadar gula darah. Jika insulin kurang atau tidak bekerja baik, gula menumpuk di darah: **diabetes melitus**. Jawaban: **A**.'
+      solution: '**Konsep:** Kadar gula darah diatur oleh hormon insulin dan glukagon yang dihasilkan pankreas. Insulin menurunkan kadar gula darah, sedangkan glukagon meningkatkannya.\n\n**Analisis:** Pasien dengan kadar gula darah yang selalu tinggi, sering merasa haus, dan sering buang air kecil menunjukkan gejala khas diabetes melitus. Gejala ini timbul karena insulin kurang diproduksi atau sel tubuh tidak merespons insulin dengan baik, sehingga glukosa menumpuk di darah dan sebagian dibuang lewat urine. Gondok berkaitan dengan kekurangan tiroksin, anemia dengan kekurangan zat besi, dan kerdil dengan kekurangan hormon pertumbuhan.\n\n**Kesimpulan:** Gangguan yang paling mungkin adalah diabetes melitus karena kekurangan atau gangguan kerja insulin.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -155,7 +155,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Kafein merangsang sistem saraf.',
-      solution: 'Kafein adalah zat adiktif ringan yang bersifat **stimulan** (merangsang saraf). Konsumsi berlebihan menyebabkan gelisah, jantung berdebar, sulit tidur, dan **ketergantungan**. Jawaban: **C**.'
+      solution: '**Konsep:** Kafein adalah zat adiktif ringan yang terdapat dalam kopi, teh, dan minuman energi. Kafein bekerja sebagai stimulan atau perangsang sistem saraf.\n\n**Analisis:** Kafein merangsang sistem saraf sehingga mengurangi rasa kantuk dan meningkatkan kewaspadaan. Namun, konsumsi berlebihan dapat menyebabkan gelisah, sulit tidur, jantung berdebar, dan ketergantungan sehingga tubuh sulit berfungsi normal tanpa kafein. Kafein bukan vitamin dan bukan narkotika golongan I. Kopi yang dikonsumsi berlebihan tetap merugikan kesehatan.\n\n**Kesimpulan:** Kafein bersifat stimulan dan dapat menimbulkan ketergantungan bila dikonsumsi berlebihan.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -168,7 +168,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Ingat fungsi otak kecil.',
-      solution: 'Otak kecil mengatur **keseimbangan dan koordinasi gerak**, sehingga kerusakannya membuat penderita sulit berjalan seimbang. Ingatan diatur otak besar, detak jantung oleh batang otak. Jawaban: **B**.'
+      solution: '**Konsep:** Otak kecil (serebelum) terletak di bagian belakang bawah otak dan berfungsi mengatur keseimbangan, koordinasi gerakan, serta posisi tubuh.\n\n**Analisis:** Jika otak kecil rusak, penderita akan mengalami gangguan keseimbangan dan koordinasi gerak, misalnya mudah tersandung, sulit berjalan lurus, atau gerakan menjadi tidak teratur. Ingatan dan kemampuan berpikir dikendalikan oleh otak besar, detak jantung diatur oleh batang otak, sedangkan penglihatan diproses di otak besar bagian belakang oleh saraf optik. Jadi, gejala yang paling sesuai adalah sulit menjaga keseimbangan saat berjalan.\n\n**Kesimpulan:** Kerusakan otak kecil menyebabkan penderita sulit menjaga keseimbangan saat berjalan.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -181,7 +181,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Obat tanpa merek dan resep bisa berupa psikotropika atau narkotika.',
-      solution: 'Obat tanpa merek dan resep dapat berupa psikotropika/narkotika yang merusak saraf dan menimbulkan ketergantungan bahkan dari pemakaian pertama. Sikap yang tepat: **menolak dengan tegas dan melapor** kepada orang dewasa yang dipercaya. Jawaban: **D**.'
+      solution: '**Konsep:** Narkotika dan psikotropika adalah zat yang memengaruhi kerja otak dan dapat menimbulkan ketergantungan. Obat tanpa merek, tanpa resep, dan ditawarkan secara rahasia sangat berisiko mengandung zat terlarang.\n\n**Analisis:** Zat terlarang dapat merusak sistem saraf, menimbulkan ketergantungan, bahkan kematian, dan pemakaiannya melanggar hukum. Tekanan teman sebaya bukan alasan untuk mencoba. Menerima atau menyimpan obat tersebut juga berisiko hukum dan membahayakan orang lain. Sikap paling tepat adalah menolak dengan tegas, menjauhi tawaran itu, serta melapor kepada guru atau orang tua agar mendapat perlindungan dan penanganan yang benar.\n\n**Kesimpulan:** Sikap yang paling tepat adalah menolak dengan tegas, menjauhi tawaran, dan melaporkannya kepada guru atau orang tua.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -194,7 +194,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Hormon apa yang menurunkan gula darah?',
-      solution: 'Saat gula darah tinggi, pankreas melepaskan **insulin** yang membantu sel menyerap gula dan hati menyimpannya sebagai glikogen, sehingga **kadar gula darah turun** kembali normal (homeostasis). Jawaban: **A**.'
+      solution: '**Konsep:** Homeostasis kadar glukosa darah diatur oleh dua hormon pankreas, yaitu insulin dan glukagon. Setelah makan, kadar gula darah meningkat sehingga tubuh harus menurunkannya kembali.\n\n**Analisis:** Peningkatan kadar glukosa darah setelah makan merangsang pankreas untuk mengeluarkan insulin. Insulin membantu sel-sel tubuh menyerap glukosa untuk digunakan sebagai energi dan merangsang hati serta otot menyimpan kelebihan glukosa sebagai glikogen. Karena glukosa masuk ke dalam sel dan disimpan, kadar glukosa dalam darah menurun hingga kembali normal. Glukagon bekerja sebaliknya, yaitu meningkatkan kadar gula darah saat tubuh lapar.\n\n**Kesimpulan:** Kadar gula darah kembali normal karena pankreas melepaskan insulin sehingga gula diubah dan disimpan, lalu kadar gula darah turun.\n\nJawaban: **A**.'
     })
   ]
 });

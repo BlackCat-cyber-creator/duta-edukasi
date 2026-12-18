@@ -48,7 +48,7 @@ export function kelas({ grade, level, phase, description, chapters }) {
  * Kalimat penutup "Jawaban: **X**." ditambahkan otomatis agar selalu sama dengan kunci.
  */
 const tingkat = (level) => (q, options, answer, hint, solution) =>
-  soal({ level, q, options, answer, hint, solution: `${solution.trim()} Jawaban: **${answer}**.` });
+  soal({ level, q, options, answer, hint, solution: `${solution.trim()}\n\nJawaban: **${answer}**.` });
 
 export const dasar = tingkat('Dasar');
 export const sedang = tingkat('Sedang');

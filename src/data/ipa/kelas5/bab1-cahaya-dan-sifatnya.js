@@ -51,7 +51,7 @@ export default bab({
       options: ['dapat diuraikan', 'merambat lurus', 'dapat dibiaskan', 'menembus benda gelap'],
       answer: 'B',
       hint: 'Amati bentuk berkas sinar yang masuk melalui celah sempit.',
-      solution: 'Berkas cahaya matahari dari celah genting terlihat lurus tanpa membelok sendiri di udara seragam. Ini membuktikan cahaya **merambat lurus**. Jawaban: **B**.'
+      solution: '**Konsep:** Salah satu sifat cahaya adalah merambat lurus selama melewati medium yang seragam.\n\n**Analisis:** Berkas sinar matahari yang masuk melalui celah genting di ruangan gelap terlihat sebagai garis-garis lurus. Cahaya tidak membelok dengan sendirinya di udara yang seragam, sehingga bentuk lurus tersebut merupakan bukti langsung bahwa cahaya merambat lurus. Sifat dapat diuraikan terlihat pada pelangi, pembiasan terjadi saat cahaya melewati dua medium berbeda, dan cahaya tidak dapat menembus benda gelap.\n\n**Kesimpulan:** Peristiwa berkas cahaya yang tampak lurus melalui celah membuktikan sifat cahaya merambat lurus.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -59,7 +59,7 @@ export default bab({
       options: ['kaca jendela polos', 'papan kayu jati', 'kertas karton tebal', 'lembaran seng'],
       answer: 'A',
       hint: 'Pilih benda yang memungkinkan kita melihat pemandangan di baliknya dengan jelas.',
-      solution: '**Kaca jendela polos** meneruskan hampir seluruh cahaya sehingga benda di baliknya tampak jelas (benda bening). Kayu, karton, dan seng adalah benda gelap yang menghalangi cahaya. Jawaban: **A**.'
+      solution: '**Konsep:** Benda bening adalah benda yang dapat ditembus cahaya dengan jelas sehingga benda di baliknya terlihat nyata.\n\n**Analisis:** Kaca jendela polos bersifat bening dan meneruskan hampir seluruh cahaya yang mengenainya, sehingga pemandangan di luar jendela tampak jelas. Sebaliknya, papan kayu jati, kertas karton tebal, dan lembaran seng merupakan benda gelap yang tidak dapat ditembus cahaya sehingga menghalangi pandangan.\n\n**Kesimpulan:** Di antara pilihan yang tersedia, kaca jendela polos adalah benda bening yang mudah ditembus cahaya.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -67,7 +67,7 @@ export default bab({
       options: ['kornea', 'retina', 'saraf optik', 'iris'],
       answer: 'D',
       hint: 'Bagian ini juga memberi warna pada mata manusia.',
-      solution: '**Iris** adalah selaput berwarna yang bekerja memperkecil pupil saat cahaya terang dan melebarkan pupil saat cahaya redup. Jawaban: **D**.'
+      solution: '**Konsep:** Mata memiliki beberapa bagian dengan fungsi khusus, salah satunya iris yang mengatur jumlah cahaya yang masuk.\n\n**Analisis:** Iris adalah selaput berwarna pada mata yang membentuk celah bernama pupil. Saat lingkungan terang, iris memperkecil pupil agar cahaya yang masuk ke retina tidak berlebihan. Saat lingkungan redup, iris melebarkan pupil agar lebih banyak cahaya masuk. Kornea berfungsi melindungi dan meneruskan cahaya, retina adalah layar tempat bayangan terbentuk, dan saraf optik meneruskan impuls ke otak.\n\n**Kesimpulan:** Bagian mata yang mengatur besar kecilnya pupil sesuai kebutuhan cahaya adalah iris.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -80,7 +80,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bandingkan ukuran tubuhmu dengan bayangan saat bercermin di cermin datar.',
-      solution: 'Cermin datar selalu menghasilkan bayangan **maya, tegak, dan sama besar** dengan bendanya (serta bertukar posisi kiri dan kanan). Jawaban: **C**.'
+      solution: '**Konsep:** Cermin datar menghasilkan bayangan yang bersifat maya, tegak, sama besar dengan benda, dan posisi kiri-kanannya bertukar.\n\n**Analisis:** Ketika Budi berdiri di depan cermin datar, berkas cahaya dari tubuhnya dipantulkan oleh permukaan cermin yang rata secara teratur. Perpanjangan sinar pantul membentuk bayangan di belakang cermin yang tidak dapat ditangkap layar (maya), berorientasi tegak, dan ukurannya sama dengan tubuh Budi. Bayangan nyata dan diperbesar bukan sifat cermin datar, melainkan dapat dihasilkan oleh cermin cekung pada kondisi tertentu.\n\n**Kesimpulan:** Sifat bayangan tubuh Budi pada cermin datar adalah maya, tegak, dan sama besar.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -88,7 +88,7 @@ export default bab({
       options: ['lup (kaca pembesar)', 'periskop', 'cermin datar', 'teropong pantul'],
       answer: 'A',
       hint: 'Sering digunakan oleh tukang jam atau siswa saat mengamati bagian bunga.',
-      solution: '**Lup (kaca pembesar)** menggunakan sebuah lensa cembung untuk membentuk bayangan tegak dan diperbesar dari benda kecil. Jawaban: **A**.'
+      solution: '**Konsep:** Lup atau kaca pembesar adalah alat optik sederhana yang memanfaatkan satu lensa cembung untuk memperbesar benda kecil.\n\n**Analisis:** Lensa cembung bersifat mengumpulkan cahaya dan dapat membentuk bayangan tegak serta diperbesar bila benda berada di antara titik fokus dan lensa. Karena itu lup banyak digunakan untuk mengamati bagian bunga, komponen jam, atau tulisan kecil. Periskop memakai dua cermin datar atau prisma untuk melihat di balik penghalang, cermin datar hanya membentuk bayangan sama besar, dan teropong pantul menggunakan cermin lengkung untuk benda jauh.\n\n**Kesimpulan:** Alat optik sederhana dengan satu lensa cembung untuk memperbesar benda kecil adalah lup.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -101,7 +101,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Tetesan air hujan bertindak seperti prisma kecil.',
-      solution: 'Tetesan air hujan membiaskan dan menguraikan cahaya putih matahari menjadi spektrum tujuh warna (me-ji-ku-hi-bi-ni-u). Ini menunjukkan sifat cahaya **dapat diuraikan**. Jawaban: **C**.'
+      solution: '**Konsep:** Cahaya putih matahari tersusun atas berbagai warna yang dapat dipisahkan melalui peristiwa dispersi atau penguraian cahaya.\n\n**Analisis:** Tetesan air hujan di udara berperan seperti prisma kecil. Ketika cahaya putih matahari masuk ke tetesan air, cahaya dibiaskan dan dipantulkan di dalamnya, lalu keluar terurai menjadi spektrum warna merah, jingga, kuning, hijau, biru, nila, dan ungu yang membentuk pelangi. Peristiwa ini menunjukkan sifat cahaya dapat diuraikan, bukan sekadar merambat atau memantul secara baur.\n\n**Kesimpulan:** Munculnya warna-warna pelangi membuktikan cahaya putih matahari dapat diuraikan menjadi berbagai warna oleh tetesan air hujan.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -114,7 +114,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Cahaya berpindah dari air ke udara sebelum sampai ke mata.',
-      solution: 'Cahaya dari bagian sendok di dalam air dibelokkan saat berpindah dari air ke udara (dua medium berbeda kerapatan). Peristiwa ini disebut **pembiasan cahaya**. Jawaban: **D**.'
+      solution: '**Konsep:** Pembiasan cahaya adalah pembelokan arah rambat cahaya saat berpindah dari satu medium ke medium lain yang kerapatannya berbeda.\n\n**Analisis:** Bagian sendok di dalam air memantulkan cahaya yang kemudian merambat dari air menuju udara sebelum sampai ke mata pengamat. Karena kerapatan air dan udara berbeda, cahaya dibelokkan di perbatasan kedua medium tersebut. Akibatnya, posisi ujung sendok tampak bergeser sehingga sendok terlihat seolah-olah patah. Peristiwa ini bukan pemantulan teratur, penyerapan, maupun penguraian warna.\n\n**Kesimpulan:** Sendok tampak patah di perbatasan air dan udara karena pembiasan cahaya yang melewati dua medium berbeda kerapatan.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -127,7 +127,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Cermin ini juga digunakan sebagai kaca spion mobil dan motor.',
-      solution: 'Cermin di tikungan jalan dan spion kendaraan adalah **cermin cembung** karena selalu menghasilkan bayangan **tegak dan diperkecil**, sehingga area jalan yang terlihat lebih lebar. Jawaban: **B**.'
+      solution: '**Konsep:** Cermin cembung memiliki permukaan melengkung ke luar dan bersifat menyebarkan cahaya pantul.\n\n**Analisis:** Cermin cembung selalu membentuk bayangan maya, tegak, dan diperkecil. Karena bayangannya diperkecil dan cahaya pantul menyebar, cermin ini menghasilkan daerah pandang yang luas. Sifat inilah yang dimanfaatkan pada cermin tikungan jalan dan kaca spion kendaraan agar pengendara dapat melihat kendaraan dari arah samping atau belakang. Cermin cekung justru mengumpulkan cahaya dan dapat menghasilkan bayangan terbalik atau diperbesar.\n\n**Kesimpulan:** Cermin bundar di pertigaan jalan adalah cermin cembung yang memanfaatkan bayangan tegak dan diperkecil agar daerah pandang luas.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -140,7 +140,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Cahaya pertama kali masuk melewati bagian bening paling luar mata, lalu melalui lubang hitam pupil.',
-      solution: 'Cahaya masuk melalui **kornea**, melewati lubang **pupil**, difokuskan oleh **lensa mata** ke layar **retina**, lalu impuls dikirim melalui **saraf optik** ke **otak**. Jawaban: **A**.'
+      solution: '**Konsep:** Proses melihat dimulai dari masuknya cahaya ke mata hingga impuls saraf diterima otak.\n\n**Analisis:** Cahaya dari benda pertama kali melewati kornea, yaitu bagian bening paling depan mata. Setelah itu cahaya melewati pupil, lubang yang lebarnya diatur oleh iris, kemudian difokuskan oleh lensa mata. Bayangan benda terbentuk di retina, yaitu lapisan peka cahaya pada bagian belakang mata. Impuls yang dihasilkan retina diteruskan oleh saraf optik menuju otak untuk diterjemahkan sebagai bentuk benda.\n\n**Kesimpulan:** Urutan yang benar adalah kornea, pupil, lensa mata, retina, saraf optik, lalu otak.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -153,7 +153,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Kita bisa melihat suatu benda yang bukan sumber cahaya apabila ada cahaya yang memantul darinya.',
-      solution: 'Kursi tidak menghasilkan cahaya sendiri. Kita baru dapat melihatnya jika ada cahaya dari luar yang mengenai kursi dan **dipantulkan masuk ke mata**. Jawaban: **C**.'
+      solution: '**Konsep:** Benda yang bukan sumber cahaya dapat dilihat apabila ada cahaya yang mengenai benda itu lalu dipantulkan masuk ke mata.\n\n**Analisis:** Kursi tidak memancarkan cahaya sendiri. Saat malam hari, tirai tertutup rapat, dan listrik padam, tidak ada sumber cahaya di dalam kamar. Dengan demikian tidak ada cahaya yang mengenai kursi dan dipantulkan menuju mata, sehingga mata tidak menerima informasi visual tentang kursi tersebut meskipun pupil terbuka lebar. Lensa mata dan retina berfungsi normal, tetapi tetap memerlukan adanya cahaya pantul dari objek.\n\n**Kesimpulan:** Kursi tidak terlihat karena tidak ada cahaya yang dipantulkan oleh kursi menuju ke mata.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -166,7 +166,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Cahaya datang mendatar harus dibelokkan 90° ke bawah, lalu dibelokkan 90° lagi ke arah mata.',
-      solution: 'Dua cermin datar pada periskop dipasang **sejajar dan miring 45°**: cermin atas membelokkan cahaya mendatar 90° ke bawah, dan cermin bawah membelokkannya 90° mendatar ke mata pengamat. Jawaban: **D**.'
+      solution: '**Konsep:** Periskop sederhana menggunakan dua cermin datar untuk mengubah arah rambat cahaya melalui pemantulan.\n\n**Analisis:** Cahaya dari pemandangan di balik tembok masuk secara mendatar melalui lubang atas. Cermin atas dipasang miring 45 derajat terhadap arah datang sehingga membelokkan cahaya 90 derajat ke bawah. Setelah merambat turun di dalam tabung, cahaya mengenai cermin bawah yang juga miring 45 derajat dan sejajar dengan cermin atas, lalu dibelokkan 90 derajat lagi menuju lubang pengintip di depan mata. Posisi tegak lurus, mendatar, atau sudut sembarang tidak akan mengarahkan cahaya tepat ke mata.\n\n**Kesimpulan:** Kedua cermin datar harus dipasang sejajar dengan kemiringan 45 derajat menghadap lubang masuk dan lubang pengintip.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -179,7 +179,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Bandingkan kehalusan permukaan cermin dan tembok.',
-      solution: 'Permukaan cermin sangat rata sehingga terjadi **pemantulan teratur** yang membentuk bayangan jelas. Tembok yang kasar memantulkan cahaya ke segala arah (**pemantulan baur**), sehingga bayangan wajah tidak terbentuk. Jawaban: **B**.'
+      solution: '**Konsep:** Pemantulan teratur terjadi pada permukaan rata dan menghasilkan bayangan jelas, sedangkan pemantulan baur terjadi pada permukaan kasar.\n\n**Analisis:** Permukaan cermin sangat halus dan rata sehingga sinar pantul memiliki arah yang teratur dan membentuk bayangan wajah Raka dengan jelas. Sebaliknya, permukaan tembok yang agak kasar membuat sinar pantul menyebar ke segala arah atau terjadi pemantulan baur. Karena arah pantulan tidak teratur, bayangan wajah tidak terbentuk di tembok meskipun tembok tersebut memantulkan cahaya. Tembok tidak membiaskan atau mengubah cahaya menjadi bunyi.\n\n**Kesimpulan:** Wajah hanya terlihat jelas di cermin karena cermin memantulkan cahaya secara teratur, sedangkan tembok yang kasar memantulkannya secara baur ke segala arah.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -192,7 +192,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Cermin yang mengumpulkan sinar bersifat cekung, sedangkan yang menyebarkan sinar bersifat cembung.',
-      solution: 'Reflektor lampu senter memakai **cermin cekung** untuk mengarahkan dan mengumpulkan sinar ke depan, sedangkan spion memakai **cermin cembung** agar daerah pandangan luas. Jawaban: **A**.'
+      solution: '**Konsep:** Cermin cekung mengumpulkan cahaya pantul, sedangkan cermin cembung menyebarkan cahaya pantul dan memperluas bidang pandang.\n\n**Analisis:** Reflektor di belakang bohlam lampu senter menggunakan cermin cekung agar cahaya dari bohlam yang berada di sekitar titik fokus dipantulkan sejajar dan terkumpul menjadi berkas yang menyorot jauh ke depan. Pada kaca spion mobil dan motor digunakan cermin cembung karena bayangannya selalu tegak dan diperkecil sehingga bidang pandang menjadi lebar. Urutan yang sesuai untuk lampu senter dan kaca spion adalah cermin cekung lalu cermin cembung.\n\n**Kesimpulan:** Lampu senter memakai cermin cekung dan kaca spion memakai cermin cembung.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -205,7 +205,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Pikirkan apa akibatnya jika terlalu banyak cahaya terang masuk ke retina atau terlalu sedikit cahaya saat gelap.',
-      solution: 'Pupil menyempit saat sangat terang agar retina tidak silau atau rusak oleh cahaya berlebih, dan melebar saat redup agar lebih banyak cahaya masuk sehingga tetap dapat melihat. Jawaban: **C**.'
+      solution: '**Konsep:** Pupil merupakan lubang pengatur jumlah cahaya yang masuk ke mata dan bekerja bersama iris.\n\n**Analisis:** Pada siang hari yang terik, cahaya sangat berlimpah sehingga pupil menyempit tajam. Tujuannya membatasi jumlah cahaya yang masuk agar retina tidak silau dan tidak rusak, serta bayangan tetap tajam. Sebaliknya, di kamar redup pupil melebar agar lebih banyak cahaya masuk dan mengenai retina sehingga mata masih dapat melihat dengan jelas. Perubahan pupil tidak mengubah warna mata, tidak mengubah lensa menjadi cermin, dan tidak memperbesar benda jauh.\n\n**Kesimpulan:** Penyempitan pupil saat terang dan pelebaran saat redup berfungsi mengatur jumlah cahaya yang masuk agar penglihatan jelas dan retina aman.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -218,7 +218,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Perhatikan posisi tubuh, jarak membaca ideal, dan pencahayaan.',
-      solution: 'Posisi duduk tegak, jarak baca aman sekitar 30 cm, pencahayaan yang cukup terang, serta istirahat mata secara berkala membantu menjaga kerja lensa mata dan mencegah kelelahan mata. Jawaban: **B**.'
+      solution: '**Konsep:** Kesehatan mata perlu dijaga dengan kebiasaan membaca yang benar, yaitu posisi tubuh baik, jarak cukup, pencahayaan memadai, dan istirahat teratur.\n\n**Analisis:** Membaca sambil berbaring dengan jarak sangat dekat di ruangan redup memaksa otot pengatur lensa mata bekerja keras terus-menerus. Akibatnya mata cepat lelah, perih, dan penglihatan menjadi buram. Kebiasaan ini sebaiknya diperbaiki dengan membaca sambil duduk tegak, menjaga jarak baca sekitar 30 cm, menggunakan penerangan yang cukup, serta mengistirahatkan mata secara berkala dengan melihat objek jauh. Mengucek mata atau membaca di tempat gelap justru dapat memperburuk iritasi dan kelelahan mata.\n\n**Kesimpulan:** Cara yang tepat adalah membaca sambil duduk tegak pada jarak sekitar 30 cm di tempat terang dan mengistirahatkan mata secara berkala.\n\nJawaban: **B**.'
     })
   ]
 });

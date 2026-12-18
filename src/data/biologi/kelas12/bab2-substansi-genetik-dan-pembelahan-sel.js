@@ -53,105 +53,105 @@ export default bab({
       ['adenin', 'timin', 'guanin', 'urasil'],
       'D',
       'Basa ini menggantikan timin pada RNA.',
-      'Urasil menggantikan timin pada RNA. Adenin dan guanin terdapat pada DNA maupun RNA, sedangkan timin hanya pada DNA.'
+      '**Konsep:** RNA dan DNA sama-sama tersusun atas nukleotida dengan basa nitrogen adenin (A), guanin (G), dan sitosin (C), tetapi memiliki satu basa khas yang berbeda.\n\n**Analisis:** Pada RNA, basa timin (T) digantikan oleh urasil (U) yang berpasangan dengan adenin. Timin hanya terdapat pada DNA, sedangkan adenin dan guanin terdapat baik pada DNA maupun RNA. Dengan demikian, basa nitrogen yang hanya terdapat pada RNA adalah urasil.\n\n**Kesimpulan:** Basa nitrogen yang hanya terdapat pada RNA adalah urasil.'
     ),
     dasar(
       'Pasangan basa pada DNA yang dihubungkan tiga ikatan hidrogen adalah...',
       ['adenin dan timin', 'adenin dan urasil', 'guanin dan sitosin', 'timin dan sitosin'],
       'C',
       'Pasangan purin-pirimidin yang paling kuat.',
-      'Guanin berpasangan dengan sitosin melalui tiga ikatan hidrogen, sedangkan adenin dengan timin hanya dua ikatan hidrogen.'
+      '**Konsep:** Pada molekul DNA, basa nitrogen berpasangan secara komplementer antara purin dan pirimidin, yaitu adenin (A) dengan timin (T) dan guanin (G) dengan sitosin (C).\n\n**Analisis:** Pasangan A–T dihubungkan oleh dua ikatan hidrogen, sedangkan pasangan G–C dihubungkan oleh tiga ikatan hidrogen sehingga ikatan G–C lebih kuat. Pasangan adenin–urasil tidak ditemukan pada DNA (urasil ada pada RNA), dan timin–sitosin bukan pasangan basa komplementer. Jadi pasangan basa dengan tiga ikatan hidrogen adalah guanin dan sitosin.\n\n**Kesimpulan:** Pasangan basa pada DNA yang dihubungkan tiga ikatan hidrogen adalah guanin dan sitosin.'
     ),
     dasar(
       'Enzim yang menambahkan nukleotida baru ke untai DNA yang sedang disintesis pada replikasi adalah...',
       ['helikase', 'DNA polimerase', 'ligase', 'primase'],
       'B',
       'Helikase hanya membuka heliks.',
-      'DNA polimerase menambahkan nukleotida sesuai cetakan arah 5′ ke 3′. Helikase membuka heliks, primase membuat primer, dan ligase menyambung fragmen Okazaki.'
+      '**Konsep:** Replikasi DNA berlangsung melalui beberapa enzim dengan fungsi berbeda: helikase membuka heliks DNA, primase membuat primer RNA, DNA polimerase menyintesis untai DNA baru, dan ligase menyambung fragmen.\n\n**Analisis:** DNA polimerase adalah enzim yang menambahkan nukleotida baru ke ujung 3′ untai DNA yang sedang disintesis dengan membaca untai cetakan, sehingga untai baru tumbuh pada arah 5′ ke 3′. Helikase hanya memutus ikatan hidrogen untuk membuka heliks, primase membentuk primer sebagai titik awal sintesis, dan ligase menyambung fragmen Okazaki setelah sintesis selesai.\n\n**Kesimpulan:** Enzim yang menambahkan nukleotida baru ke untai DNA yang sedang disintesis adalah DNA polimerase.'
     ),
     dasar(
       'Tahap pembentukan mRNA menggunakan DNA sebagai cetakan disebut...',
       ['transkripsi', 'translasi', 'replikasi', 'sitokinesis'],
       'A',
       'Tahap ini terjadi di inti sel eukariota.',
-      'Transkripsi adalah penyalinan informasi DNA menjadi mRNA oleh RNA polimerase. Translasi menerjemahkan mRNA menjadi polipeptida di ribosom.'
+      '**Konsep:** Dogma sentral biologi molekuler menjelaskan alur informasi genetik, yaitu DNA ditranskripsi menjadi RNA lalu RNA ditranslasi menjadi protein.\n\n**Analisis:** Transkripsi adalah proses penyalinan informasi genetik dari DNA menjadi mRNA dengan bantuan RNA polimerase, yang pada eukariota terjadi di dalam inti sel. Translasi adalah penerjemahan kodon mRNA menjadi urutan asam amino pada ribosom di sitoplasma. Replikasi adalah penggandaan DNA untuk pewarisan sifat, sedangkan sitokinesis adalah pembagian sitoplasma saat pembelahan sel.\n\n**Kesimpulan:** Tahap pembentukan mRNA dengan DNA sebagai cetakan disebut transkripsi.'
     ),
     dasar(
       'Pada fase mitosis berikut, kromosom berjajar pada bidang ekuator sel pada fase...',
       ['profase', 'anafase', 'metafase', 'telofase'],
       'C',
       'Setelah fase ini kromatid saudara akan berpisah.',
-      'Pada metafase kromosom berjajar di bidang ekuator dan terikat serabut spindel. Anafase memisahkan kromatid, telofase membentuk dua inti baru.'
+      '**Konsep:** Mitosis terdiri atas fase profase, metafase, anafase, dan telofase yang masing-masing memiliki ciri khas pada kromosom.\n\n**Analisis:** Pada metafase, kromosom yang telah menggandakan diri menjadi dua kromatid saudara berjajar rapi pada bidang ekuator sel dan terikat pada serabut spindel, sehingga sebagian besar kromosom tampak di tengah sel. Pada profase kromosom mulai memendek dan selubung inti memudar, pada anafase kromatid saudara ditarik ke kutub yang berlawanan, dan pada telofase dua inti baru terbentuk. Jadi kromosom berjajar di bidang ekuator terjadi pada metafase.\n\n**Kesimpulan:** Fase saat kromosom berjajar pada bidang ekuator sel adalah metafase.'
     ),
     sedang(
       'Replikasi DNA bersifat semikonservatif, artinya...',
       ['setiap DNA anak terdiri atas satu untai lama dan satu untai baru', 'kedua untai DNA anak semuanya baru', 'DNA lama tetap utuh dan DNA baru terbentuk terpisah', 'fragmen DNA lama dan baru bercampur acak'],
       'A',
       'Semi berarti separuh.',
-      'Pada replikasi semikonservatif, tiap untai DNA lama menjadi cetakan sehingga setiap DNA anak mengandung satu untai lama dan satu untai baru (percobaan Meselson-Stahl).'
+      '**Konsep:** Replikasi DNA bersifat semikonservatif, yaitu setiap molekul DNA baru tersusun atas satu untai DNA lama sebagai cetakan dan satu untai DNA baru hasil sintesis.\n\n**Analisis:** Saat DNA bereplikasi, kedua untai DNA lama memisah dan masing-masing berfungsi sebagai cetakan untuk membentuk untai pasangannya yang baru. Akibatnya, setiap DNA anak mengandung satu untai lama dan satu untai baru. Percobaan Meselson-Stahl dengan isotop nitrogen mendukung model semikonservatif ini. Pendapat bahwa kedua untai DNA anak seluruhnya baru (konservatif) atau bercampur acak tidak sesuai dengan hasil pengamatan tersebut.\n\n**Kesimpulan:** Replikasi semikonservatif berarti setiap DNA anak terdiri atas satu untai lama dan satu untai baru.'
     ),
     sedang(
       'Suatu molekul DNA mengandung 30 persen adenin. Persentase guanin dalam DNA tersebut adalah...',
       ['30%', '20%', '40%', '70%'],
       'B',
       'A = T dan A + G = 50 persen.',
-      'A = T = 30% sehingga A + T = 60%. Sisanya 40% adalah G + C yang sama banyak, sehingga G = 20%.'
+      '**Diketahui:**\n- Persentase adenin (A) dalam DNA = 30%\n- Aturan pasangan basa: A = T dan G = C\n\n**Ditanya:** Persentase guanin (G) dalam DNA tersebut.\n\n**Langkah Penyelesaian:**\n1. Karena A berpasangan dengan T, maka persentase timin sama dengan adenin:\n$$A = T = 30\\%$$\n2. Jumlah A dan T adalah $30\\% + 30\\% = 60\\%$. Sisa basa adalah G dan C:\n$$G + C = 100\\% - 60\\% = 40\\%$$\n3. Karena G = C, maka masing-masing bernilai setengah dari 40%:\n$$G = C = \\frac{40\\%}{2} = 20\\%$$\n\n**Kesimpulan:** Persentase guanin dalam DNA tersebut adalah 20%.'
     ),
     sedang(
       'Sebuah mRNA 5′-AUG GCU UAA-3′ diterjemahkan (AUG = Met, GCU = Ala, UAA = stop). Jumlah asam amino pada polipeptida yang terbentuk adalah...',
       ['1', '3', '0', '2'],
       'D',
       'Kodon stop tidak menyandi asam amino.',
-      'AUG menyandi metionin, GCU menyandi alanin, dan UAA adalah kodon stop sehingga translasi berhenti. Polipeptida terdiri atas 2 asam amino (Met-Ala).'
+      '**Konsep:** Translasi membaca kodon pada mRNA satu per satu, dan setiap kodon stop (UAA, UAG, UGA) menandakan berakhirnya sintesis polipeptida tanpa menyandi asam amino.\n\n**Analisis:** Urutan mRNA $5\'\\text{-AUG GCU UAA-}3\'$ dibaca sebagai tiga kodon. Kodon AUG menyandi metionin (Met) sebagai kodon start, kodon GCU menyandi alanin (Ala), lalu kodon UAA adalah kodon stop yang mengakhiri translasi sehingga tidak menambah asam amino. Jadi polipeptida yang terbentuk adalah Met–Ala yang tersusun atas 2 asam amino.\n\n**Kesimpulan:** Jumlah asam amino pada polipeptida yang terbentuk adalah 2.'
     ),
     sedang(
       'Peristiwa pindah silang (crossing over) terjadi pada...',
       ['metafase II', 'anafase I', 'profase I', 'telofase II'],
       'C',
       'Kromosom homolog berpasangan membentuk tetrad.',
-      'Pindah silang terjadi pada profase I meiosis saat kromosom homolog berpasangan (tetrad) dan bertukar segmen kromatid sehingga menambah variasi genetik.'
+      '**Konsep:** Meiosis terdiri atas meiosis I dan meiosis II. Peristiwa penting yang menghasilkan variasi genetik adalah pindah silang dan pemilahan kromosom secara bebas.\n\n**Analisis:** Pindah silang (crossing over) adalah pertukaran segmen antara kromatid bukan saudara dari kromosom homolog. Peristiwa ini terjadi pada profase I ketika kromosom homolog berpasangan membentuk tetrad (bivalen) sehingga gen-gen yang tertaut dapat bertukar dan menghasilkan kombinasi gen baru. Pada metafase II, anafase I, dan telofase II kromosom tidak lagi berpasangan sebagai homolog atau sedang memisah, sehingga pindah silang tidak terjadi pada fase-fase tersebut.\n\n**Kesimpulan:** Peristiwa pindah silang terjadi pada profase I.'
     ),
     sedang(
       'Hasil akhir meiosis pada manusia dari satu sel diploid adalah...',
       ['dua sel diploid identik', 'empat sel diploid', 'dua sel haploid identik', 'empat sel haploid yang berbeda secara genetik'],
       'D',
       'Meiosis mengurangi jumlah kromosom dan menambah variasi.',
-      'Meiosis I dan II menghasilkan empat sel haploid. Karena pindah silang dan pemilahan bebas, sel-sel tersebut berbeda secara genetik.'
+      '**Konsep:** Meiosis adalah pembelahan sel yang mengurangi jumlah kromosom menjadi setengah (haploid) dan menghasilkan sel kelamin atau spora.\n\n**Analisis:** Satu sel diploid mengalami meiosis I yang memisahkan kromosom homolog, lalu meiosis II yang memisahkan kromatid saudara, sehingga menghasilkan empat sel anak dengan jumlah kromosom haploid (n). Karena adanya pindah silang pada profase I dan pemilahan kromosom secara bebas saat anafase I, keempat sel anak tersebut tidak identik secara genetik. Ini berbeda dari mitosis yang menghasilkan dua sel diploid identik.\n\n**Kesimpulan:** Hasil akhir meiosis pada manusia dari satu sel diploid adalah empat sel haploid yang berbeda secara genetik.'
     ),
     tantangan(
       'DNA untai ganda berisi total 2.000 nukleotida dengan 30 persen adenin. Jumlah ikatan hidrogen antarbasa pada DNA tersebut adalah...',
       ['2.400', '2.600', '3.000', '1.800'],
       'A',
       'Hitung A, T, G, C lebih dahulu, lalu gunakan H = 2A + 3G.',
-      'A = T = 600 dan G = C = 400. H = (2 × 600) + (3 × 400) = 1.200 + 1.200 = 2.400.'
+      '**Diketahui:**\n- Total nukleotida DNA = 2.000\n- Persentase adenin = 30%\n- A = T dan G = C\n\n**Ditanya:** Jumlah ikatan hidrogen antarbasa pada DNA tersebut.\n\n**Langkah Penyelesaian:**\n1. Hitung jumlah nukleotida adenin dan timin:\n$$A = T = 30\\% \\times 2000 = 600\\ \\text{nukleotida}$$\n2. Hitung sisa nukleotida untuk guanin dan sitosin:\n$$G + C = 2000 - (600 + 600) = 800$$\nKarena G = C, maka:\n$$G = C = \\frac{800}{2} = 400\\ \\text{nukleotida}$$\n3. Setiap pasangan A–T memiliki 2 ikatan hidrogen dan setiap pasangan G–C memiliki 3 ikatan hidrogen. Jumlah pasangan A–T sama dengan jumlah A (600 pasang), dan pasangan G–C sama dengan jumlah G (400 pasang), sehingga:\n$$H = 2A + 3G = 2(600) + 3(400) = 1200 + 1200 = 2400$$\n\n**Kesimpulan:** Total ikatan hidrogen antarbasa pada DNA tersebut adalah 2.400.'
     ),
     tantangan(
       'Untai templat DNA 3′-TAC GGT CAA ATT-5′ ditranskripsi dan ditranslasi (AUG = Met, CCA = Pro, GUU = Val, UAA = stop; GGU = Gly, CAA = Gln). Urutan polipeptida yang terbentuk adalah...',
       ['Met - Gly - Val', 'Met - Pro - Val', 'Met - Pro - Gln', 'Tyr - Gly - Gln'],
       'B',
       'Cari mRNA komplementer dari templat, lalu baca kodon.',
-      'mRNA komplementer: 5′-AUG CCA GUU UAA-3′. Pembacaan: Met, Pro, Val, lalu stop. Polipeptidanya Met - Pro - Val.'
+      '**Diketahui:**\n- Untai templat DNA: $3\'\\text{-TAC GGT CAA ATT-}5\'$\n- Kodon: AUG = Met, CCA = Pro, GUU = Val, UAA = stop; GGU = Gly, CAA = Gln\n\n**Ditanya:** Urutan polipeptida yang terbentuk setelah transkripsi dan translasi.\n\n**Langkah Penyelesaian:**\n1. Tentukan mRNA komplementer dari untai templat DNA dengan pasangan basa A–U, T–A, G–C, dan C–G, lalu tuliskan arahnya $5\'$ ke $3\'$:\n$$\\text{DNA templat: } 3\'\\text{-TAC GGT CAA ATT-}5\'$$\n$$\\text{mRNA: } 5\'\\text{-AUG CCA GUU UAA-}3\'$$\n2. Baca kodon mRNA satu per satu sesuai tabel kodon:\n- AUG = Met (metionin)\n- CCA = Pro (prolin)\n- GUU = Val (valin)\n- UAA = stop, sehingga translasi berhenti dan tidak menambah asam amino\n3. Urutan polipeptida yang terbentuk adalah Met–Pro–Val. Pilihan yang memuat Gln atau Gly keliru karena kodon CAA dan GGT tidak terdapat pada mRNA hasil transkripsi tersebut.\n\n**Kesimpulan:** Polipeptida yang terbentuk memiliki urutan Met–Pro–Val.'
     ),
     tantangan(
       'DNA berlabel ¹⁵N pada kedua untainya direplikasi dalam medium ¹⁴N selama dua generasi. Persentase DNA yang kedua untainya ringan (¹⁴N/¹⁴N) pada generasi kedua adalah...',
       ['0 persen', '25 persen', '75 persen', '50 persen'],
       'D',
       'Ada 2 pangkat 2 DNA, dan hanya dua yang menyimpan untai lama.',
-      'Generasi kedua terdiri atas 4 DNA: 2 hibrid (¹⁵N/¹⁴N) dan 2 ringan (¹⁴N/¹⁴N). DNA ringan = 2/4 = 50 persen.'
+      '**Diketahui:**\n- DNA awal berlabel $^{15}\\text{N}$ pada kedua untainya ($^{15}\\text{N}/^{15}\\text{N}$)\n- Replikasi berlangsung dalam medium $^{14}\\text{N}$ selama dua generasi\n- Replikasi bersifat semikonservatif\n\n**Ditanya:** Persentase DNA yang kedua untainya ringan ($^{14}\\text{N}/^{14}\\text{N}$) pada generasi kedua.\n\n**Langkah Penyelesaian:**\n1. Setelah satu generasi, dua DNA anak masing-masing memiliki satu untai lama $^{15}\\text{N}$ dan satu untai baru $^{14}\\text{N}$ (hibrid).\n2. Setelah dua generasi, jumlah DNA menjadi $2^2 = 4$ molekul. Dua DNA berasal dari hibrid yang mempertahankan untai $^{15}\\text{N}$ sehingga tetap hibrid ($^{15}\\text{N}/^{14}\\text{N}$), sedangkan dua DNA lainnya terbentuk dari cetakan untai $^{14}\\text{N}$ yang baru disintesis sehingga keduanya ringan ($^{14}\\text{N}/^{14}\\text{N}$).\n3. Persentase DNA ringan:\n$$\\frac{2}{4} \\times 100\\% = 50\\%$$\n\n**Kesimpulan:** DNA yang kedua untainya ringan pada generasi kedua adalah 50 persen.'
     ),
     tantangan(
       'Perubahan kodon GAG (asam glutamat) menjadi GUG (valin) pada gen globin menyebabkan anemia sel sabit. Jenis mutasi yang terjadi adalah...',
       ['delesi satu basa yang menggeser kerangka baca', 'substitusi satu basa yang mengganti satu asam amino (missense)', 'insersi tiga basa tanpa pergeseran kerangka', 'nonsense yang membentuk kodon stop'],
       'B',
       'Hanya satu basa yang berubah dan asam aminonya berganti.',
-      'Penggantian satu basa (A menjadi U pada mRNA) mengubah satu asam amino (Glu menjadi Val). Ini mutasi substitusi bertipe missense, bukan frameshift atau nonsense.'
+      '**Konsep:** Mutasi gen pada tingkat basa dapat berupa substitusi (penggantian satu basa), insersi (penambahan basa), atau delesi (pengurangan basa). Substitusi yang mengganti satu asam amino disebut mutasi missense.\n\n**Analisis:** Perubahan kodon GAG menjadi GUG hanya melibatkan penggantian satu basa, yaitu adenin menjadi urasil pada posisi tengah. Perubahan satu basa ini tidak menggeser kerangka baca karena jumlah basa tetap, tetapi mengubah asam amino yang disandi dari asam glutamat menjadi valin. Inilah mutasi substitusi bertipe missense. Mutasi nonsense akan mengubah kodon menjadi kodon stop, sedangkan delesi atau insersi akan menggeser kerangka baca (frameshift).\n\n**Kesimpulan:** Jenis mutasi yang terjadi adalah substitusi satu basa yang mengganti satu asam amino (missense).'
     ),
     tantangan(
       'Manusia memiliki 23 pasang kromosom. Tanpa pindah silang, jumlah kemungkinan kombinasi kromosom pada gamet adalah...',
       ['2 pangkat 23, sekitar 8,4 juta', '23 pangkat 2, yaitu 529', '46 pangkat 2, yaitu 2.116', '2 pangkat 46, sekitar 70 triliun'],
       'A',
       'Tiap pasang homolog menyumbang dua kemungkinan secara bebas.',
-      'Setiap pasang kromosom homolog berpisah secara bebas dengan dua kemungkinan sehingga kombinasi gamet = 2²³ ≈ 8,4 juta, belum termasuk variasi akibat pindah silang.'
+      '**Diketahui:**\n- Jumlah pasangan kromosom homolog manusia = 23 pasang\n- Tanpa pindah silang, setiap pasang kromosom homolog dapat memisah ke dua kutub secara bebas\n\n**Ditanya:** Jumlah kemungkinan kombinasi kromosom pada gamet.\n\n**Langkah Penyelesaian:**\n1. Setiap pasang kromosom homolog memberikan dua kemungkinan, yaitu kromosom dari ayah atau dari ibu. Untuk $n$ pasang, kombinasi bebas dihitung dengan:\n$$\\text{jumlah kombinasi} = 2^n$$\n2. Substitusikan $n = 23$:\n$$2^{23} = 8.388.608 \\approx 8{,}4\\ \\text{juta}$$\n3. Nilai ini belum memperhitungkan variasi tambahan akibat pindah silang. Jadi kemungkinan kombinasi kromosom pada gamet adalah sekitar 8,4 juta.\n\n**Kesimpulan:** Tanpa pindah silang, kombinasi kromosom pada gamet berjumlah $2^{23}$, sekitar 8,4 juta.'
     )
   ]
 });

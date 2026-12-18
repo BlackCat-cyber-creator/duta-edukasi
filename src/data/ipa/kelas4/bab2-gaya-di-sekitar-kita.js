@@ -57,7 +57,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Gaya otot berasal dari tenaga manusia atau hewan.',
-      solution: 'Mendorong gerobak menggunakan tenaga otot tangan dan kaki manusia, sehingga termasuk **gaya otot**. Pilihan A dan D memakai gaya magnet, sedangkan C adalah gaya gravitasi. Jawaban: **B**.'
+      solution: '**Konsep:** Gaya otot adalah gaya yang berasal dari tenaga manusia atau hewan.\n\n**Analisis:** Ayah mendorong gerobak berisi pasir menggunakan tenaga tangan dan kaki, sehingga kegiatan ini memanfaatkan gaya otot. Jarum kompas yang menunjuk utara dan paku yang menempel pada magnet memanfaatkan gaya magnet, sedangkan kelapa yang jatuh dari pohon terjadi karena gaya gravitasi bumi.\n\n**Kesimpulan:** Contoh pemanfaatan gaya otot adalah mendorong gerobak berisi pasir.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -70,7 +70,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Bentuk plastisin sebelum dan sesudah ditekan berbeda.',
-      solution: 'Plastisin yang ditekan dengan tangan berubah bentuknya menjadi patung. Hal ini membuktikan bahwa gaya dapat **mengubah bentuk benda**. Jawaban: **D**.'
+      solution: '**Konsep:** Gaya dapat mengubah bentuk benda apabila benda diberi dorongan atau tekanan.\n\n**Analisis:** Plastisin awalnya berupa adonan yang belum berbentuk. Ketika ditekan dan dibentuk dengan tangan, plastisin berubah menjadi patung kura-kura. Perubahan ini menunjukkan pengaruh gaya terhadap bentuk benda. Gaya yang diberikan tidak mengubah warna asli, tidak membuat benda melayang, dan tidak menghilangkan massa plastisin.\n\n**Kesimpulan:** Peristiwa tersebut membuktikan bahwa gaya dapat mengubah bentuk benda.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -78,7 +78,7 @@ export default bab({
       options: ['gaya pegas', 'gaya magnet', 'gaya gravitasi', 'gaya gesek'],
       answer: 'A',
       hint: 'Karet merupakan benda lentur (elastis) yang kembali ke bentuk semula.',
-      solution: 'Karet ketapel bersifat lentur; saat ditarik lalu dilepas, ia kembali ke bentuk semula sambil mendorong batu. Gaya ini disebut **gaya pegas**. Jawaban: **A**.'
+      solution: '**Konsep:** Gaya pegas dihasilkan oleh benda lentur atau elastis yang kembali ke bentuk semula setelah ditarik atau ditekan.\n\n**Analisis:** Karet ketapel bersifat elastis. Saat karet ditarik, karet meregang dan menyimpan energi. Ketika dilepaskan, karet kembali ke bentuk semula sambil mendorong batu kecil sehingga batu terlontar. Sifat inilah yang merupakan gaya pegas, bukan gaya magnet, gravitasi, atau gesek.\n\n**Kesimpulan:** Gaya yang bekerja pada karet ketapel disebut gaya pegas.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -91,7 +91,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bumi menarik semua benda di dekatnya ke arah bawah.',
-      solution: 'Semua benda yang dilepaskan dari ketinggian jatuh ke tanah karena ditarik oleh **gaya gravitasi bumi**. Jawaban: **C**.'
+      solution: '**Konsep:** Gaya gravitasi bumi adalah gaya tarik bumi yang mengarahkan benda-benda di dekatnya menuju pusat bumi atau ke bawah.\n\n**Analisis:** Daun kering yang terlepas dari ranting tidak lagi ditahan oleh pohon, sehingga ditarik oleh gravitasi bumi dan jatuh ke tanah. Peristiwa ini tidak disebabkan oleh dorongan dari dalam tanah, gaya pegas batang pohon, atau gaya magnet karena daun tidak bersifat magnetis.\n\n**Kesimpulan:** Daun jatuh ke tanah karena adanya gaya gravitasi bumi.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -104,7 +104,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Magnet menarik kuat benda yang terbuat dari besi atau baja.',
-      solution: '**Paku besi, jarum jahit, dan penjepit kertas besi** terbuat dari bahan magnetis (besi/baja) sehingga dapat ditarik oleh magnet. Kayu, karet, kaca, plastik, kertas, dan kain tidak ditarik magnet. Jawaban: **B**.'
+      solution: '**Konsep:** Magnet dapat menarik benda yang terbuat dari bahan magnetis, terutama besi dan baja.\n\n**Analisis:** Paku besi, jarum jahit, dan penjepit kertas besi semuanya terbuat dari besi atau baja sehingga tertarik kuat oleh magnet. Kelompok benda lain terdiri atas kayu, karet, kaca, plastik, kertas, dan kain yang termasuk bahan nonmagnetis sehingga tidak ditarik oleh magnet.\n\n**Kesimpulan:** Kelompok yang semuanya dapat ditarik magnet adalah paku besi, jarum jahit, dan penjepit kertas besi.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -112,7 +112,7 @@ export default bab({
       options: ['24 N', '6 N', '12 N', '3 N'],
       answer: 'C',
       hint: 'Gaya dorong dan gaya gesek arahnya berlawanan, sehingga dikurangkan.',
-      solution: 'Karena arah gaya dorong (ke kanan) berlawanan dengan gaya gesek (ke kiri), selisih gayanya adalah $18 - 6 = 12\\ \\text{N}$ ke kanan. Jawaban: **C**.',
+      solution: '**Diketahui:** Gaya dorong ke kanan $F_1 = 18\\ \\text{N}$ dan gaya gesek ke kiri $F_2 = 6\\ \\text{N}$.\n\n**Ditanya:** Selisih atau resultan gaya yang menggerakkan kotak ke kanan.\n\n**Langkah Penyelesaian:**\n1. Karena kedua gaya bekerja pada garis yang sama tetapi berlawanan arah, resultannya adalah selisih kedua gaya:\n$$F = F_1 - F_2$$\n2. Substitusikan besar masing-masing gaya:\n$$F = 18\\ \\text{N} - 6\\ \\text{N} = 12\\ \\text{N}$$\n3. Karena gaya ke kanan lebih besar, resultan berarah ke kanan.\n\n**Kesimpulan:** Selisih gaya yang menggerakkan kotak adalah $12\\ \\text{N}$ ke kanan.\n\nJawaban: **C**.',
       visual: {
         type: 'force',
         props: {
@@ -136,7 +136,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Permukaan kasar atau bergerigi menambah cengkeraman terhadap tanah.',
-      solution: 'Tonjolan pada sol sepatu membuat permukaan bawah menjadi kasar sehingga **memperbesar gaya gesek** dengan rumput dan mencegah pemain terpeleset. Jawaban: **C**.'
+      solution: '**Konsep:** Gaya gesek dapat diperbesar dengan membuat permukaan benda lebih kasar atau bergerigi.\n\n**Analisis:** Pul atau tonjolan pada sol sepatu bola membuat permukaan bawah sepatu tidak rata sehingga mencengkeram rumput lebih kuat. Dengan demikian gaya gesek antara sepatu dan lapangan menjadi lebih besar dan pemain tidak mudah terpeleset. Tonjolan tersebut tidak mengurangi massa sepatu dan tidak menghilangkan gaya gravitasi.\n\n**Kesimpulan:** Tujuan utama pul pada sol sepatu adalah memperbesar gaya gesek agar pemain tidak terpeleset.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -149,7 +149,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Benda yang menggelinding bergesekan jauh lebih kecil daripada benda yang digeser.',
-      solution: 'Menggelindingkan lemari beroda menghasilkan **gaya gesek yang jauh lebih kecil** dibandingkan menggeser alas lemari langsung di lantai, sehingga lebih ringan didorong. Jawaban: **D**.'
+      solution: '**Konsep:** Gaya gesek gelinding jauh lebih kecil daripada gaya gesek geser.\n\n**Analisis:** Tanpa roda, lemari harus digeser sehingga alas kayu bergesekan langsung dengan lantai dan gaya geseknya besar. Setelah dipasangi roda, lemari menggelinding dan kontak dengan lantai berubah menjadi gelinding, sehingga gaya gesek yang melawan dorongan menjadi jauh lebih kecil. Roda tidak menghilangkan gravitasi, tidak membuat lantai lebih kasar, dan tidak mengurangi isi lemari.\n\n**Kesimpulan:** Pemasangan roda memudahkan pemindahan karena memperkecil gaya gesek antara lemari dan lantai.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -162,7 +162,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Perhatikan perubahan jalur terbang bola sebelum dan sesudah dipukul.',
-      solution: 'Pukulan tongkat memberikan gaya pada bola sehingga bola yang semula datang ke pemukul berbalik ke lapangan. Hal ini membuktikan gaya dapat **mengubah arah gerak benda**. Jawaban: **B**.'
+      solution: '**Konsep:** Gaya dapat mengubah arah gerak suatu benda.\n\n**Analisis:** Bola kasti semula melambung menuju ke arah pemukul. Ketika dipukul dengan tongkat kayu, bola mendapat gaya dari tongkat sehingga berbalik arah menuju lapangan. Perubahan jalur terbang bola ini menunjukkan gaya mengubah arah gerak benda, bukan mengubah wujud, menghilangkan berat, atau membuat bola diam selamanya.\n\n**Kesimpulan:** Peristiwa tersebut menunjukkan bahwa gaya dapat mengubah arah gerak benda.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -175,7 +175,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Ingat aturan interaksi kutub senama pada magnet.',
-      solution: 'Kutub magnet yang **senama** (utara dengan utara, atau selatan dengan selatan) apabila didekatkan akan **saling tolak-menolak**. Jawaban: **A**.'
+      solution: '**Konsep:** Kutub-kutub magnet yang senama akan saling tolak-menolak, sedangkan kutub yang tidak senama akan saling tarik-menarik.\n\n**Analisis:** Kutub utara magnet pertama didekatkan dengan kutub utara magnet kedua. Karena kedua kutub tersebut senama, medan magnet di antara keduanya saling menolak sehingga kedua magnet terdorong saling menjauh. Magnet tidak menyatu permanen dan sifat kemagnetannya tidak hilang hanya karena didekatkan.\n\n**Kesimpulan:** Kedua magnet akan saling tolak-menolak.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -188,7 +188,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Jumlahkan dulu gaya Ani dan Budi yang searah ke kanan, lalu kurangkan dengan gaya Ciko ke kiri.',
-      solution: 'Total gaya ke kanan = $15 + 20 = 35\\ \\text{N}$.\nGaya ke kiri = $25\\ \\text{N}$.\nKarena $35 > 25$, peti bergerak **ke kanan** dengan selisih $35 - 25 = 10\\ \\text{N}$. Jawaban: **A**.',
+      solution: '**Diketahui:** Gaya ke kanan: Ani $15\\ \\text{N}$ dan Budi $20\\ \\text{N}$. Gaya ke kiri: Ciko $25\\ \\text{N}$.\n\n**Ditanya:** Arah gerak peti dan selisih gayanya.\n\n**Langkah Penyelesaian:**\n1. Jumlahkan gaya-gaya yang searah, yaitu gaya ke kanan:\n$$F_{\\text{kanan}} = 15\\ \\text{N} + 20\\ \\text{N} = 35\\ \\text{N}$$\n2. Bandingkan dengan total gaya ke kiri, lalu hitung selisihnya:\n$$F_{\\text{resultan}} = F_{\\text{kanan}} - F_{\\text{kiri}} = 35\\ \\text{N} - 25\\ \\text{N} = 10\\ \\text{N}$$\n3. Karena gaya ke kanan lebih besar daripada gaya ke kiri, resultan berarah ke kanan.\n\n**Kesimpulan:** Peti bergerak ke kanan dengan selisih gaya $10\\ \\text{N}$.\n\nJawaban: **A**.',
       visual: {
         type: 'force',
         props: {
@@ -213,7 +213,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Permukaan yang paling halus menghambat gerak paling sedikit.',
-      solution: 'Permukaan lantai keramik paling halus dan licin sehingga menghasilkan **gaya gesek paling kecil** terhadap roda mobil mainan. Akibatnya mobil dapat meluncur paling jauh. Jawaban: **D**.'
+      solution: '**Konsep:** Gaya gesek menghambat gerak benda, dan besarnya dipengaruhi oleh kekasaran permukaan.\n\n**Analisis:** Ketiga lintasan dilewati mobil mainan dengan keadaan awal yang sama dari papan miring. Lantai keramik licin memiliki permukaan paling halus, sehingga gaya gesek yang menghambat roda mobil paling kecil. Akibatnya mobil kehilangan kecepatan paling lambat dan meluncur paling jauh dibandingkan di karpet berbulu atau pasir. Lantai keramik tidak menarik mobil dengan magnet dan berat mobil tidak berubah.\n\n**Kesimpulan:** Mobil melaju paling jauh di lantai keramik karena gaya gesek di permukaannya paling kecil.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -226,7 +226,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Semakin besar gaya tarikan pada benda elastis, semakin besar regangannya.',
-      solution: 'Beban 300 gram memberikan tarikan lebih besar daripada beban 100 gram, sehingga karet meregang **lebih panjang daripada 2 cm**. Jawaban: **B**.'
+      solution: '**Konsep:** Pada benda elastis seperti karet, semakin besar gaya tarik yang diberikan, semakin besar pertambahan panjang atau regangannya.\n\n**Analisis:** Beban $300\\ \\text{gram}$ lebih berat daripada beban $100\\ \\text{gram}$, sehingga gaya tarik yang bekerja pada karet gelang juga lebih besar. Karet yang masih elastis akan meregang lebih panjang daripada pertambahan $2\\ \\text{cm}$ sebelumnya. Panjang karet tidak berkurang, tidak tetap sama, dan tidak langsung menjadi kaku.\n\n**Kesimpulan:** Perubahan panjang karet paling mungkin bertambah lebih panjang daripada $2\\ \\text{cm}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -239,7 +239,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Permukaan yang lebar mengenai lebih banyak udara saat jatuh.',
-      solution: 'Kertas yang terbuka memiliki permukaan luas sehingga mendapat **gaya gesek (hambatan) udara yang lebih besar** yang menahan jatuhnya. Kertas gumpalan memiliki hambatan udara lebih kecil sehingga jatuh lebih cepat. Jawaban: **D**.'
+      solution: '**Konsep:** Benda yang bergerak di udara mengalami hambatan atau gaya gesek udara yang bergantung pada luas permukaannya.\n\n**Analisis:** Kedua lembar kertas memiliki massa dan ketinggian awal yang sama, sehingga gaya gravitasi yang bekerja sama besar. Namun, kertas yang dibiarkan terbuka memiliki permukaan luas sehingga menabrak lebih banyak udara dan mengalami hambatan udara lebih besar. Hambatan ini memperlambat jatuhnya kertas terbuka, sedangkan kertas gumpalan memiliki hambatan lebih kecil sehingga lebih cepat mencapai lantai.\n\n**Kesimpulan:** Kertas yang diremas jatuh lebih dahulu karena hambatan gesekan udara pada kertas terbuka lebih besar.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -252,7 +252,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Memutar setang mengubah arah; menarik rem mengubah kelajuan sepeda.',
-      solution: 'Memutar setang **mengubah arah gerak** sepeda ke kiri, sedangkan gaya gesek dari rem **memperlambat gerak** sepeda agar aman saat berbelok. Jawaban: **A**.'
+      solution: '**Konsep:** Gaya dapat mengubah arah gerak benda dan dapat pula memperlambat atau mempercepat gerak benda.\n\n**Analisis:** Memutar setang sepeda ke kiri memberikan gaya yang membelokkan sepeda sehingga arah geraknya berubah ke kiri. Menarik tuas rem menimbulkan gaya gesek pada roda yang melawan arah gerak sehingga sepeda diperlambat. Peristiwa ini tidak mengubah bentuk sepeda, tidak menghilangkan gravitasi, dan gaya pada rem bekerja melalui gesekan.\n\n**Kesimpulan:** Gaya dapat mengubah arah gerak sekaligus memperlambat gerak benda.\n\nJawaban: **A**.'
     })
   ]
 });

@@ -54,7 +54,7 @@ export default bab({
       options: ['oksigen', 'nitrogen', 'karbon dioksida', 'hidrogen'],
       answer: 'C',
       hint: 'Gas ini juga dihasilkan saat kita bernapas.',
-      solution: 'Pembakaran bahan bakar fosil menghasilkan banyak **karbon dioksida (CO₂)**, gas rumah kaca utama. Jawaban: **C**.'
+      solution: '**Konsep:** Efek rumah kaca terjadi karena gas-gas rumah kaca di atmosfer menahan radiasi inframerah yang dipancarkan bumi. Gas rumah kaca utama yang dihasilkan dari pembakaran bahan bakar fosil adalah karbon dioksida ($\\text{CO}_2$).\n\n**Analisis:** Pembakaran batu bara, minyak bumi, dan gas alam mengandung karbon yang bereaksi dengan oksigen menghasilkan karbon dioksida dalam jumlah besar. Oksigen dan nitrogen adalah komponen utama udara yang tidak berperan sebagai gas rumah kaca utama, sedangkan hidrogen bukan hasil utama pembakaran bahan bakar fosil. Karbon dioksida juga dihasilkan oleh pernapasan makhluk hidup.\n\n**Kesimpulan:** Gas yang paling banyak menyumbang efek rumah kaca dari pembakaran bahan bakar fosil adalah karbon dioksida.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -62,7 +62,7 @@ export default bab({
       options: ['menghasilkan hujan', 'menyaring sinar ultraviolet dari matahari', 'menyimpan karbon dioksida', 'mendinginkan bumi pada malam hari'],
       answer: 'B',
       hint: 'Sinar ini dapat menyebabkan kanker kulit.',
-      solution: 'Lapisan ozon **menyaring sinar ultraviolet (UV)** yang berbahaya bagi makhluk hidup. Jawaban: **B**.'
+      solution: '**Konsep:** Lapisan ozon ($\\text{O}_3$) berada di stratosfer dan berfungsi menyerap sebagian besar sinar ultraviolet (UV) dari matahari sebelum mencapai permukaan bumi.\n\n**Analisis:** Sinar ultraviolet dengan intensitas tinggi dapat merusak sel dan DNA, menyebabkan kanker kulit, katarak, serta gangguan pada tumbuhan dan hewan. Lapisan ozon menyaring sinar tersebut sehingga makhluk hidup di bumi terlindungi. Lapisan ozon tidak menghasilkan hujan, tidak menyimpan karbon dioksida, dan bukan pengatur suhu malam.\n\n**Kesimpulan:** Lapisan ozon berfungsi menyaring sinar ultraviolet dari matahari.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -70,7 +70,7 @@ export default bab({
       options: ['reuse', 'reduce', 'recycle', 'replace'],
       answer: 'A',
       hint: 'Barang dipakai ulang tanpa diolah.',
-      solution: 'Memakai kembali barang untuk fungsi lain tanpa mengolahnya adalah **reuse**. Jawaban: **A**.'
+      solution: '**Konsep:** Prinsip 3R dalam pengelolaan sampah meliputi reduce (mengurangi), reuse (memakai ulang), dan recycle (mendaur ulang). Reuse berarti memakai kembali barang bekas untuk fungsi yang sama atau fungsi lain tanpa melalui proses pengolahan.\n\n**Analisis:** Memakai kembali botol bekas sebagai tempat pensil berarti botol tersebut digunakan ulang tanpa diolah terlebih dahulu menjadi bahan baru. Tindakan ini termasuk reuse. Reduce berarti mengurangi pemakaian barang sekali pakai, recycle berarti mengolah sampah menjadi produk baru, sedangkan replace berarti mengganti barang dengan alternatif yang lebih ramah lingkungan.\n\n**Kesimpulan:** Memakai kembali botol bekas sebagai tempat pensil termasuk prinsip reuse.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -78,7 +78,7 @@ export default bab({
       options: ['oksigen dan nitrogen', 'karbon dioksida dan uap air', 'CFC dan metana', 'belerang dioksida dan nitrogen oksida'],
       answer: 'D',
       hint: 'Gas-gas ini dihasilkan pabrik dan kendaraan.',
-      solution: '**Belerang dioksida (SO₂) dan nitrogen oksida (NOx)** bereaksi dengan air hujan membentuk asam. Jawaban: **D**.'
+      solution: '**Konsep:** Hujan asam terjadi ketika gas-gas oksida yang bersifat asam larut dalam uap air di atmosfer membentuk asam, lalu turun bersama hujan.\n\n**Analisis:** Belerang dioksida ($\\text{SO}_2$) dan nitrogen oksida ($\\text{NO}_x$) terutama dihasilkan oleh pembakaran bahan bakar fosil di pabrik dan kendaraan bermotor. Di atmosfer, kedua gas tersebut bereaksi dengan air membentuk asam sulfat dan asam nitrat, sehingga hujan menjadi bersifat asam. Oksigen dan nitrogen bukan penyebab utama hujan asam, sedangkan karbon dioksida dan uap air dapat membentuk hujan normal yang sedikit asam, dan CFC serta metana lebih berkaitan dengan penipisan ozon dan efek rumah kaca.\n\n**Kesimpulan:** Hujan asam terutama disebabkan oleh gas belerang dioksida dan nitrogen oksida.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -86,7 +86,7 @@ export default bab({
       options: ['daun kering', 'kulit buah', 'kantong plastik', 'sisa nasi'],
       answer: 'C',
       hint: 'Sampah anorganik membutuhkan waktu sangat lama untuk terurai.',
-      solution: '**Kantong plastik** adalah sampah anorganik yang memerlukan ratusan tahun untuk terurai. Daun, kulit buah, dan nasi adalah sampah organik yang cepat terurai. Jawaban: **C**.'
+      solution: '**Konsep:** Sampah organik berasal dari sisa makhluk hidup dan dapat diuraikan oleh mikroorganisme dengan cepat, sedangkan sampah anorganik seperti plastik sangat sulit diuraikan oleh mikroorganisme.\n\n**Analisis:** Daun kering, kulit buah, dan sisa nasi merupakan sampah organik yang akan membusuk dan terurai dalam waktu relatif singkat melalui bantuan bakteri dan jamur. Sebaliknya, kantong plastik tersusun atas polimer sintetik yang tidak dapat diuraikan mikroorganisme dengan mudah sehingga memerlukan waktu sangat lama, bahkan ratusan tahun, untuk terurai di tanah.\n\n**Kesimpulan:** Sampah yang paling sulit terurai di tanah adalah kantong plastik.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -99,7 +99,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Gas tidak berwarna dan tidak berbau dari pembakaran tidak sempurna.',
-      solution: '**Karbon monoksida (CO)** mengikat hemoglobin jauh lebih kuat daripada oksigen, sehingga darah kekurangan oksigen dan orang bisa pingsan bahkan meninggal. Jawaban: **A**.'
+      solution: '**Konsep:** Karbon monoksida ($\\text{CO}$) adalah gas tidak berwarna dan tidak berbau yang dihasilkan dari pembakaran bahan bakar yang tidak sempurna. Gas ini berbahaya karena kemampuannya mengikat hemoglobin darah jauh lebih kuat daripada oksigen.\n\n**Analisis:** Di dalam mobil tertutup dengan mesin menyala, pembakaran bahan bakar menghasilkan gas CO yang terperangkap di dalam kabin. Ketika terhirup, CO berikatan dengan hemoglobin membentuk karboksihemoglobin sehingga hemoglobin tidak dapat mengangkut oksigen ke seluruh tubuh. Akibatnya jaringan tubuh kekurangan oksigen, sehingga orang tersebut dapat pingsan bahkan meninggal. Oksigen, nitrogen, dan uap air bukan gas beracun penyebab peristiwa tersebut.\n\n**Kesimpulan:** Gas berbahaya penyebabnya adalah karbon monoksida karena mengikat hemoglobin lebih kuat daripada oksigen.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -112,7 +112,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Pikirkan eutrofikasi.',
-      solution: 'Fosfat dari deterjen memicu **eutrofikasi**: eceng gondok tumbuh lebat menutupi permukaan dan menghabiskan oksigen saat membusuk. **Oksigen terlarut berkurang sehingga ikan mati**. Jawaban: **B**.'
+      solution: '**Konsep:** Eutrofikasi adalah pengayaan unsur hara, terutama fosfat dan nitrat, di perairan. Unsur hara berlebih memicu pertumbuhan tumbuhan air dan alga secara berlebihan, lalu saat mati dan membusuk mikroorganisme pengurai menghabiskan oksigen terlarut.\n\n**Analisis:** Deterjen mengandung fosfat yang menyuburkan perairan. Eceng gondok tumbuh sangat lebat menutupi permukaan sungai sehingga cahaya matahari bagi tumbuhan air di bawahnya berkurang. Ketika eceng gondok dan organisme air lain mati, bakteri pengurai menguraikan bahan organik tersebut dengan menggunakan oksigen terlarut dalam jumlah besar. Akibatnya kadar oksigen terlarut di air turun drastis sehingga ikan mati karena kekurangan oksigen.\n\n**Kesimpulan:** Dampak yang paling mungkin terjadi pada ikan adalah ikan mati karena kadar oksigen terlarut di air berkurang.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -125,7 +125,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Es di kutub mencair.',
-      solution: 'Mencairnya es kutub dan memuainya air laut menyebabkan **permukaan laut naik**, sehingga daerah pesisir mengalami banjir rob dan abrasi. Jawaban: **C**.'
+      solution: '**Konsep:** Pemanasan global menyebabkan suhu rata-rata bumi meningkat sehingga es di kutub mencair dan air laut memuai. Keduanya menaikkan permukaan air laut.\n\n**Analisis:** Naiknya permukaan air laut berdampak langsung pada wilayah pesisir Indonesia yang memiliki garis pantai panjang. Air laut dapat masuk ke daratan saat pasang sehingga terjadi banjir rob, serta gelombang laut mengikis pantai sehingga menimbulkan abrasi. Permukaan laut tidak turun dan pantai tidak makin luas; suhu laut justru cenderung menghangat, bukan menjadi lebih dingin.\n\n**Kesimpulan:** Dampak pemanasan global terhadap daerah pesisir Indonesia adalah naiknya permukaan laut sehingga terjadi banjir rob dan abrasi.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -138,7 +138,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Mitigasi = mengurangi penyebab (emisi).',
-      solution: 'Lampu LED mengurangi pemakaian listrik dari pembangkit berbahan bakar fosil, sehingga **mengurangi emisi** gas rumah kaca: ini mitigasi. Pilihan lain adalah adaptasi (menyesuaikan diri dengan dampak). Jawaban: **D**.'
+      solution: '**Konsep:** Mitigasi perubahan iklim adalah upaya mengurangi penyebab perubahan iklim, terutama dengan menekan emisi gas rumah kaca. Adaptasi adalah upaya menyesuaikan diri untuk mengurangi dampak perubahan iklim yang sudah terjadi.\n\n**Analisis:** Mengganti lampu biasa dengan lampu LED hemat energi mengurangi pemakaian listrik, sehingga pembangkit listrik berbahan bakar fosil perlu membakar lebih sedikit bahan bakar. Berkurangnya pembakaran bahan bakar fosil menurunkan emisi gas rumah kaca, sehingga tindakan ini termasuk mitigasi. Membangun rumah panggung di daerah banjir, menanam padi varietas tahan kekeringan, dan membuat tanggul laut merupakan upaya adaptasi terhadap dampak perubahan iklim.\n\n**Kesimpulan:** Kegiatan yang termasuk upaya mitigasi perubahan iklim adalah mengganti lampu biasa dengan lampu LED hemat energi.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -151,7 +151,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bandingkan persediaan dan kebutuhan.',
-      solution: 'Batu bara adalah bahan bakar fosil yang **tidak terbarukan**. Cadangannya berkurang setiap kali dipakai, sementara **kebutuhan energi terus naik**. Kesenjangan inilah yang memicu krisis energi, sehingga perlu penghematan dan peralihan ke energi terbarukan. Jawaban: **C**.'
+      solution: '**Konsep:** Krisis energi dapat terjadi ketika kebutuhan energi terus meningkat sementara persediaan sumber energi yang digunakan terbatas dan tidak dapat diperbarui dalam waktu singkat.\n\n**Analisis:** Batu bara adalah bahan bakar fosil yang terbentuk selama jutaan tahun, sehingga termasuk sumber energi tidak terbarukan. Ketika batu bara terus digunakan untuk pembangkit listrik, cadangannya makin lama makin berkurang dan tidak dapat dipulihkan dalam waktu singkat. Sementara itu, kebutuhan listrik masyarakat terus meningkat seiring pertumbuhan penduduk dan kegiatan ekonomi. Kesenjangan antara persediaan yang menipis dan kebutuhan yang meningkat inilah yang dapat memicu krisis energi. Batu bara justru merupakan bahan bakar yang mudah dibakar dan menghasilkan panas serta banyak tersedia di dalam negeri.\n\n**Kesimpulan:** Alasan utama krisis energi adalah batu bara tidak terbarukan sehingga cadangannya terus berkurang, sedangkan kebutuhan listrik terus meningkat.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -164,7 +164,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Zat yang tidak terurai dalam tubuh menumpuk dari mangsa ke pemangsa.',
-      solution: 'DDT sulit diurai dan tersimpan dalam tubuh. Setiap pemangsa memakan banyak mangsa, sehingga DDT **terakumulasi makin pekat di tingkat trofik yang lebih tinggi** (biomagnifikasi). Konsumen puncak seperti elang menerima kadar tertinggi. Jawaban: **B**.'
+      solution: '**Konsep:** Biomagnifikasi adalah peningkatan konsentrasi zat pencemar yang sulit diurai, seperti DDT, di dalam tubuh organisme pada setiap tingkat trofik rantai makanan. Zat tersebut tidak terurai dan tersimpan dalam jaringan tubuh, lalu berpindah ke pemangsa ketika mangsa dimakan.\n\n**Analisis:** DDT yang disemprotkan ke sawah masuk ke tubuh padi atau tikus dalam kadar kecil. Tikus memakan padi dalam jumlah banyak sepanjang hidupnya, sehingga DDT dari banyak padi terakumulasi di tubuh tikus. Ular yang memakan banyak tikus menumpuk DDT dalam kadar lebih tinggi, dan elang yang memakan banyak ular menumpuk DDT paling tinggi karena berada di tingkat trofik puncak. Jadi elang tidak menyemprotkan DDT sendiri, DDT tidak hanya beracun bagi elang, dan padi maupun tikus tidak mengubah DDT menjadi zat yang hilang.\n\n**Kesimpulan:** Kadar DDT tertinggi ditemukan pada elang karena DDT terakumulasi dan makin pekat di setiap tingkat trofik rantai makanan.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -177,7 +177,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Pilah berdasarkan jenis: organik, anorganik, dan B3.',
-      solution: 'Pengelolaan yang benar dimulai dengan **memilah**: organik dikompos, anorganik yang bernilai disetor ke bank sampah untuk didaur ulang, dan **baterai sebagai limbah B3** dikumpulkan terpisah agar logam beratnya tidak mencemari tanah dan air. Jawaban: **C**.'
+      solution: '**Konsep:** Pengelolaan sampah yang tepat dimulai dengan pemilahan berdasarkan jenisnya, yaitu sampah organik, sampah anorganik yang dapat didaur ulang, dan sampah bahan berbahaya dan beracun (B3).\n\n**Analisis:** Sisa makanan merupakan sampah organik yang dapat diolah menjadi kompos sehingga bermanfaat bagi tanah. Botol plastik dan kertas adalah sampah anorganik yang masih bernilai dan dapat disetor ke bank sampah untuk didaur ulang. Baterai bekas termasuk limbah B3 karena mengandung logam berat berbahaya, sehingga harus dikumpulkan terpisah agar tidak mencemari tanah dan air. Membakar semua sampah menghasilkan asap dan zat beracun, mencampur semua sampah menyulitkan daur ulang, serta menimbun baterai dan membuang sampah ke sungai mencemari lingkungan.\n\n**Kesimpulan:** Rencana pengelolaan yang paling tepat adalah sisa makanan dikompos, botol dan kertas disetor ke bank sampah, serta baterai dikumpulkan terpisah sebagai limbah B3.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -190,7 +190,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Bandingkan angka dari tahun ke tahun.',
-      solution: 'Suhu naik dari 26,1 °C menjadi 27,0 °C, sehingga **cenderung naik**, sesuai gejala pemanasan global. Data ini tidak cukup untuk menyimpulkan kota pasti tenggelam. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Suhu rata-rata kota tahun 1990 = 26,1 °C\n- Suhu rata-rata kota tahun 2010 = 26,6 °C\n- Suhu rata-rata kota tahun 2025 = 27,0 °C\n\n**Ditanya:** kesimpulan yang paling tepat dari data tersebut.\n\n**Langkah Penyelesaian:**\n1. Bandingkan suhu dari tahun ke tahun untuk melihat arah perubahannya. Dari 1990 ke 2010 suhu naik:\n$$26{,}6 - 26{,}1 = 0{,}5\\,^\\circ\\text{C}$$\n2. Dari 2010 ke 2025 suhu kembali naik:\n$$27{,}0 - 26{,}6 = 0{,}4\\,^\\circ\\text{C}$$\n3. Secara keseluruhan dari 1990 hingga 2025 suhu naik sebesar:\n$$27{,}0 - 26{,}1 = 0{,}9\\,^\\circ\\text{C}$$\nData menunjukkan suhu cenderung meningkat terus, tidak turun dan tidak tetap. Data ini sesuai dengan gejala pemanasan global, tetapi belum membuktikan bahwa kota pasti akan tenggelam karena perlu data lain seperti ketinggian daratan dan perubahan permukaan laut.\n\n**Kesimpulan:** Kesimpulan yang paling tepat adalah suhu kota cenderung naik, sesuai dengan gejala pemanasan global.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -203,7 +203,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Cari upaya yang tidak menimbulkan masalah lingkungan baru.',
-      solution: '**Diversifikasi pangan** (jagung, sagu, umbi-umbian) mengurangi ketergantungan pada beras, **varietas tahan kekeringan** tetap dapat dipanen saat kemarau, dan **irigasi hemat air** menjaga pasokan air. Membuka hutan dan membakar jerami justru memperparah perubahan iklim. Jawaban: **D**.'
+      solution: '**Konsep:** Menjaga ketahanan pangan di tengah perubahan iklim memerlukan upaya yang tidak menimbulkan masalah lingkungan baru, yaitu kombinasi diversifikasi pangan, penggunaan varietas tahan kekeringan, dan penghematan air irigasi.\n\n**Analisis:** Kemarau panjang membuat sawah bergantung pada ketersediaan air. Diversifikasi pangan ke jagung, sagu, dan umbi-umbian mengurangi ketergantungan pada beras, sedangkan varietas tahan kekeringan tetap dapat berproduksi saat air terbatas. Irigasi hemat air seperti tetes atau bergilir menjaga pasokan air secara efisien. Sebaliknya, membuka hutan untuk sawah baru merusak hutan dan memperparah perubahan iklim, hanya mengonsumsi beras tidak menjamin pangan tersedia saat panen gagal, dan membakar jerami menambah emisi gas rumah kaca serta mencemari udara.\n\n**Kesimpulan:** Kombinasi upaya yang paling tepat adalah diversifikasi pangan, menanam varietas tahan kekeringan, dan memakai irigasi hemat air.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -216,7 +216,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Mitigasi mengurangi penyebab; adaptasi mengurangi dampak.',
-      solution: 'Mangrove **menyimpan banyak karbon** sehingga mengurangi CO₂ di udara (mitigasi), dan akarnya **menahan abrasi serta gelombang** sehingga melindungi permukiman pesisir (adaptasi). Jawaban: **B**.'
+      solution: '**Konsep:** Mitigasi perubahan iklim adalah upaya mengurangi penyebabnya, terutama emisi gas rumah kaca. Adaptasi perubahan iklim adalah upaya mengurangi dampak yang ditimbulkan, misalnya melindungi wilayah dari abrasi dan gelombang.\n\n**Analisis:** Mangrove berperan dalam mitigasi karena mampu menyerap dan menyimpan karbon dioksida dalam jumlah besar melalui fotosintesis dan penyimpanan karbon di sedimen, sehingga mengurangi konsentrasi gas rumah kaca di atmosfer. Mangrove juga berperan dalam adaptasi karena akar dan batangnya yang rapat dapat meredam gelombang laut serta menahan sedimentasi, sehingga melindungi pantai dari abrasi dan mengurangi dampak banjir rob di permukiman pesisir. Mangrove tidak mempercepat naiknya permukaan laut, tidak menghasilkan gas rumah kaca sebagai peran utamanya, dan manfaatnya jauh lebih luas daripada sekadar tempat wisata.\n\n**Kesimpulan:** Alasan yang tepat adalah mangrove menyerap karbon dioksida untuk mitigasi serta melindungi pantai dari abrasi dan gelombang untuk adaptasi.\n\nJawaban: **B**.'
     })
   ]
 });

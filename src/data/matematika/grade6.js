@@ -75,7 +75,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Balikkan pecahan kedua menjadi $\\frac{9}{4}$, lalu lakukan operasi perkalian.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{2}{3} : \\frac{4}{9} = \\frac{2}{3} \\times \\frac{9}{4} = \\frac{18}{12} = \\frac{3}{2} = 1\\frac{1}{2}$$\nHasilnya adalah **$1\\frac{1}{2}$** (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Operasi pembagian pecahan $\\frac{2}{3} : \\frac{4}{9}$.\n\n**Ditanya:** Hasil operasi dalam bentuk paling sederhana.\n\n**Langkah Penyelesaian:**\n1. Pembagian pecahan sama dengan mengalikan pecahan pertama dengan kebalikan pecahan kedua:\n$$\\frac{2}{3} : \\frac{4}{9} = \\frac{2}{3} \\times \\frac{9}{4}$$\n2. Kalikan pembilang dengan pembilang dan penyebut dengan penyebut:\n$$\\frac{2 \\times 9}{3 \\times 4} = \\frac{18}{12}$$\n3. Sederhanakan dengan membagi pembilang dan penyebut dengan FPB 6:\n$$\\frac{18 : 6}{12 : 6} = \\frac{3}{2} = 1\\frac{1}{2}$$\nJadi hasilnya adalah $1\\frac{1}{2}$.\n\n**Jawaban:** $1\\frac{1}{2}$ (Opsi B)."
         },
         {
           "id": "sd6-b1-2",
@@ -102,7 +102,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Ubah penyebut menjadi 10 dengan mengalikan pembilang dan penyebut dengan 2: $\\frac{3 \\times 2}{5 \\times 2} = \\frac{6}{10}$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{3}{5} = \\frac{3 \\times 2}{5 \\times 2} = \\frac{6}{10} = 0{,}6$$\nBentuk desimalnya adalah **0,6** (Opsi D).",
+          "bestSolution": "**Diketahui:**\n- Pecahan $\\frac{3}{5}$.\n\n**Ditanya:** Bentuk pecahan desimal dari $\\frac{3}{5}$.\n\n**Langkah Penyelesaian:**\n1. Agar penyebut menjadi 10, kalikan pembilang dan penyebut dengan 2:\n$$\\frac{3}{5} = \\frac{3 \\times 2}{5 \\times 2} = \\frac{6}{10}$$\n2. Pecahan persepuluh berarti satu angka di belakang koma:\n$$\\frac{6}{10} = 0{,}6$$\nJadi bentuk desimal dari $\\frac{3}{5}$ adalah $0{,}6$.\n\n**Jawaban:** 0,6 (Opsi D).",
           "visual": {
             "type": "fraction-strip",
             "props": {
@@ -139,7 +139,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Kalikan kedua bilangan seolah tanpa tanda koma terlebih dahulu, lalu letakkan koma sesuai jumlah seluruh angka di belakang koma kedua bilangan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. $12 \\times 4 = 48$\n2. Total digit desimal di belakang koma: $1 + 1 = 2$ angka.\n3. Letakkan koma: $0{,}48$\nHasilnya adalah **0,48** (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Perkalian bilangan desimal $1{,}2 \\times 0{,}4$.\n\n**Ditanya:** Hasil perkalian tersebut.\n\n**Langkah Penyelesaian:**\n1. Kalikan kedua bilangan seolah tanpa tanda koma terlebih dahulu:\n$$12 \\times 4 = 48$$\n2. Hitung jumlah angka di belakang koma pada kedua bilangan, yaitu $1 + 1 = 2$ angka.\n3. Letakkan koma desimal sehingga ada 2 angka di belakang koma:\n$$48 \\rightarrow 0{,}48$$\nJadi hasilnya adalah $0{,}48$.\n\n**Jawaban:** 0,48 (Opsi D)."
         },
         {
           "id": "sd6-b1-4",
@@ -166,7 +166,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Ubah $1\\frac{1}{4}$ menjadi $\\frac{5}{4}$, lalu hitung $15 : \\frac{5}{4}$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Ubah ke pecahan biasa: $1\\frac{1}{4} = \\frac{5}{4}$\n2. Hitung pembagian:\n$$15 : \\frac{5}{4} = 15 \\times \\frac{4}{5} = \\frac{60}{5} = 12$$\nBanyak potongan tali adalah **12 potongan** (Opsi C).",
+          "bestSolution": "**Diketahui:**\n- Panjang tali $15\\text{ meter}$.\n- Panjang setiap potongan $1\\frac{1}{4}\\text{ meter}$.\n\n**Ditanya:** Banyak potongan tali yang dihasilkan.\n\n**Langkah Penyelesaian:**\n1. Ubah pecahan campuran menjadi pecahan biasa:\n$$1\\frac{1}{4} = \\frac{1 \\times 4 + 1}{4} = \\frac{5}{4}$$\n2. Bagi panjang tali total dengan panjang setiap potongan:\n$$15 : \\frac{5}{4} = 15 \\times \\frac{4}{5} = \\frac{60}{5} = 12$$\nJadi banyak potongan tali yang dihasilkan adalah 12 potongan.\n\n**Jawaban:** 12 potongan (Opsi C).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -229,7 +229,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Hitung total berat beras seluruhnya dengan mengalikan banyak kantong dan berat tiap kantong, lalu bagi dengan kapasitas satu wadah.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Total beras: $3 \\times 2{,}5 = 7{,}5\\text{ kg}$.\n2. Banyak wadah yang dibutuhkan:\n$$\\text{Banyak wadah} = \\frac{7{,}5}{0{,}5} = \\frac{75}{5} = 15$$\nBanyak wadah kecil yang dibutuhkan adalah **15 wadah** (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Ibu membeli 3 kantong beras, setiap kantong berisi $2{,}5\\text{ kg}$.\n- Setiap wadah kecil berisi $0{,}5\\text{ kg}$.\n\n**Ditanya:** Banyak wadah kecil yang dibutuhkan.\n\n**Langkah Penyelesaian:**\n1. Hitung total berat beras seluruhnya:\n$$3 \\times 2{,}5 = 7{,}5\\text{ kg}$$\n2. Bagi total berat beras dengan kapasitas satu wadah:\n$$7{,}5 : 0{,}5 = \\frac{75}{5} = 15$$\nJadi banyak wadah kecil yang dibutuhkan Ibu adalah 15 wadah.\n\n**Jawaban:** 15 wadah (Opsi B)."
         },
         {
           "id": "sd6-b1-6",
@@ -256,7 +256,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Kalikan pembilang dengan pembilang, penyebut dengan penyebut, lalu sederhanakan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{3 \\times 2}{4 \\times 5} = \\frac{6}{20} = \\frac{3}{10}$$\nHasil paling sederhananya adalah **$\\frac{3}{10}$** (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Operasi perkalian pecahan $\\frac{3}{4} \\times \\frac{2}{5}$.\n\n**Ditanya:** Hasil perkalian dalam bentuk paling sederhana.\n\n**Langkah Penyelesaian:**\n1. Kalikan pembilang dengan pembilang dan penyebut dengan penyebut:\n$$\\frac{3}{4} \\times \\frac{2}{5} = \\frac{3 \\times 2}{4 \\times 5} = \\frac{6}{20}$$\n2. Sederhanakan dengan membagi pembilang dan penyebut dengan FPB 2:\n$$\\frac{6 : 2}{20 : 2} = \\frac{3}{10}$$\nJadi hasil paling sederhananya adalah $\\frac{3}{10}$.\n\n**Jawaban:** $\\frac{3}{10}$ (Opsi B)."
         },
         {
           "id": "sd6-b1-7",
@@ -283,7 +283,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Ubah pembagian menjadi perkalian dengan kebalikan pecahan kedua: $\\frac{5}{6} \\times \\frac{3}{2}$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{5}{6} \\times \\frac{3}{2} = \\frac{15}{12} = \\frac{5}{4} = 1\\frac{1}{4}$$\nHasilnya adalah **$1\\frac{1}{4}$** (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Operasi pembagian pecahan $\\frac{5}{6} : \\frac{2}{3}$.\n\n**Ditanya:** Hasil pembagian tersebut.\n\n**Langkah Penyelesaian:**\n1. Ubah pembagian menjadi perkalian dengan kebalikan pecahan kedua:\n$$\\frac{5}{6} : \\frac{2}{3} = \\frac{5}{6} \\times \\frac{3}{2}$$\n2. Kalikan pembilang dengan pembilang dan penyebut dengan penyebut:\n$$\\frac{5 \\times 3}{6 \\times 2} = \\frac{15}{12}$$\n3. Sederhanakan dengan membagi pembilang dan penyebut dengan 3, lalu ubah ke pecahan campuran:\n$$\\frac{15 : 3}{12 : 3} = \\frac{5}{4} = 1\\frac{1}{4}$$\nJadi hasilnya adalah $1\\frac{1}{4}$.\n\n**Jawaban:** $1\\frac{1}{4}$ (Opsi C)."
         },
         {
           "id": "sd6-b1-8",
@@ -310,7 +310,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Luruskan tanda koma desimal sebelum menjumlahkan bersusun.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$2{,}45 + 1{,}78 = 4{,}23$$\nHasilnya adalah **4,23** (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Penjumlahan bilangan desimal $2{,}45 + 1{,}78$.\n\n**Ditanya:** Hasil penjumlahan tersebut.\n\n**Langkah Penyelesaian:**\n1. Sejajarkan tanda koma desimal kedua bilangan.\n2. Jumlahkan bagian perseratus: $5 + 8 = 13$, tulis 3 dan simpan 1.\n3. Jumlahkan bagian persepuluh: $4 + 7 + 1 = 12$, tulis 2 dan simpan 1.\n4. Jumlahkan bagian satuan: $2 + 1 + 1 = 4$.\nSehingga hasil penjumlahannya adalah:\n$$2{,}45 + 1{,}78 = 4{,}23$$\nJadi hasilnya adalah $4{,}23$.\n\n**Jawaban:** 4,23 (Opsi D)."
         },
         {
           "id": "sd6-b1-9",
@@ -337,7 +337,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Tulis $6{,}50$ agar jumlah digit desimal sama sebelum dikurangkan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$6{,}50 - 2{,}84 = 3{,}66$$\nHasilnya adalah **3,66** (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Pengurangan bilangan desimal $6{,}5 - 2{,}84$.\n\n**Ditanya:** Hasil pengurangan tersebut.\n\n**Langkah Penyelesaian:**\n1. Samakan banyak angka di belakang koma dengan menambahkan nol:\n$$6{,}5 = 6{,}50$$\n2. Kurangkan sesuai nilai tempat. Perseratus: meminjam 1 dari persepuluh sehingga $10 - 4 = 6$. Persepuluh: menjadi 4, meminjam 1 dari satuan sehingga $14 - 8 = 6$. Satuan: menjadi 5 sehingga $5 - 2 = 3$.\n$$6{,}50 - 2{,}84 = 3{,}66$$\nJadi hasilnya adalah $3{,}66$.\n\n**Jawaban:** 3,66 (Opsi A)."
         },
         {
           "id": "sd6-b1-10",
@@ -364,7 +364,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Ubah hint menjadi: 'Ubah perkalian desimal ke bentuk pecahan biasa atau gunakan sifat perkalian bilangan bulat, lalu hitung jumlah tempat desimal.'",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$4 \\times 25 = 100 \\implies 0{,}100 = 0{,}1$$\nHasilnya adalah **0,1** (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Operasi perkalian bilangan desimal $0{,}4 \\times 0{,}25$.\n\n**Ditanya:** Hasil perkalian tersebut.\n\n**Langkah Penyelesaian:**\n1. Kalikan kedua bilangan seolah tanpa tanda koma terlebih dahulu:\n$$4 \\times 25 = 100$$\n2. Jumlah angka di belakang koma pada kedua bilangan adalah $1 + 2 = 3$ angka.\n3. Letakkan koma desimal sehingga ada 3 angka di belakang koma:\n$$0{,}4 \\times 0{,}25 = 0{,}100 = 0{,}1$$\nJadi hasilnya adalah $0{,}1$.\n\n**Jawaban:** 0,1 (Opsi C)."
         },
         {
           "id": "sd6-b1-11",
@@ -391,7 +391,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Bagilah 5 dengan 4, lalu nyatakan dalam pecahan campuran.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$5 : 4 = \\frac{5}{4} = 1\\frac{1}{4}\\text{ kg}$$\n(Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Ibu memiliki $5\\text{ kg}$ gula pasir.\n- Gula dibagi sama banyak ke dalam 4 toples.\n\n**Ditanya:** Berat gula dalam setiap toples.\n\n**Langkah Penyelesaian:**\n1. Bagi total gula dengan banyak toples:\n$$5 : 4 = \\frac{5}{4}$$\n2. Ubah pecahan biasa menjadi pecahan campuran:\n$$\\frac{5}{4} = 1\\frac{1}{4}\\text{ kg}$$\nJadi setiap toples berisi $1\\frac{1}{4}\\text{ kg}$ gula pasir.\n\n**Jawaban:** $1\\frac{1}{4}$ kg (Opsi C)."
         },
         {
           "id": "sd6-b1-12",
@@ -418,7 +418,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Ubah 0,4 menjadi pecahan $\\frac{4}{10}$, lalu hitung luas rumah dan kebun.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Rumah: $\\frac{4}{10} \\times 400 = 160\\text{ m}^2$.\n2. Kebun: $\\frac{1}{4} \\times 400 = 100\\text{ m}^2$.\n3. Halaman: $400 - (160 + 100) = 140\\text{ m}^2$.\n(Opsi B).",
+          "bestSolution": "**Diketahui:**\n- Luas tanah $400\\text{ m}^2$.\n- Bagian untuk rumah $0{,}4$ dari luas tanah.\n- Bagian untuk kebun $\\frac{1}{4}$ dari luas tanah.\n\n**Ditanya:** Sisa tanah untuk halaman.\n\n**Langkah Penyelesaian:**\n1. Ubah $0{,}4$ menjadi pecahan $\\frac{4}{10}$, lalu hitung luas rumah:\n$$\\frac{4}{10} \\times 400 = 160\\text{ m}^2$$\n2. Hitung luas kebun:\n$$\\frac{1}{4} \\times 400 = 100\\text{ m}^2$$\n3. Kurangkan luas rumah dan kebun dari luas tanah total:\n$$400 - (160 + 100) = 400 - 260 = 140\\text{ m}^2$$\nJadi sisa tanah untuk halaman adalah $140\\text{ m}^2$.\n\n**Jawaban:** 140 m² (Opsi B).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -476,7 +476,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Kalikan kedua bilangan pada pembagian desimal dengan 10 agar menjadi pembagian bilangan bulat yang lebih sederhana.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{3}{0{,}6} = \\frac{30}{6} = 5$$\nHasilnya adalah **5** (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Operasi pembagian $3 : 0{,}6$.\n\n**Ditanya:** Hasil pembagian tersebut.\n\n**Langkah Penyelesaian:**\n1. Tulis pembagian dalam bentuk pecahan:\n$$3 : 0{,}6 = \\frac{3}{0{,}6}$$\n2. Kalikan pembilang dan penyebut dengan 10 agar penyebut menjadi bilangan bulat:\n$$\\frac{3 \\times 10}{0{,}6 \\times 10} = \\frac{30}{6} = 5$$\nJadi hasilnya adalah 5.\n\n**Jawaban:** 5 (Opsi C)."
         },
         {
           "id": "sd6-b1-14",
@@ -503,7 +503,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "0,6 dibaca \"enam persepuluh\". Sederhanakan $\\frac{6}{10}$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$0{,}6 = \\frac{6}{10} = \\frac{6 : 2}{10 : 2} = \\frac{3}{5}$$\n(Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Bilangan desimal $0{,}6$.\n\n**Ditanya:** Bentuk pecahan biasa paling sederhana.\n\n**Langkah Penyelesaian:**\n1. Tulis bilangan desimal sebagai pecahan persepuluh:\n$$0{,}6 = \\frac{6}{10}$$\n2. Sederhanakan dengan membagi pembilang dan penyebut dengan FPB 2:\n$$\\frac{6 : 2}{10 : 2} = \\frac{3}{5}$$\nJadi bentuk pecahan biasa paling sederhananya adalah $\\frac{3}{5}$.\n\n**Jawaban:** $\\frac{3}{5}$ (Opsi A)."
         },
         {
           "id": "sd6-b1-15",
@@ -530,7 +530,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Ubah hint menjadi: 'Hitung terlebih dahulu bagian air yang diminum dengan mengalikan pecahan dengan total air, lalu kurangkan dari total volume awal.'",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Diminum: $1{,}2 \\times \\frac{1}{3} = 0{,}4\\text{ liter}$\n2. Sisa: $1{,}2 - 0{,}4 = 0{,}8\\text{ liter}$ (Opsi A).",
+          "bestSolution": "**Diketahui:**\n- Volume air dalam botol $1{,}2\\text{ liter}$.\n- Anton meminum $\\frac{1}{3}$ bagian air.\n\n**Ditanya:** Sisa air di dalam botol.\n\n**Langkah Penyelesaian:**\n1. Hitung volume air yang diminum Anton:\n$$1{,}2 \\times \\frac{1}{3} = 0{,}4\\text{ liter}$$\n2. Kurangkan air yang diminum dari volume awal:\n$$1{,}2 - 0{,}4 = 0{,}8\\text{ liter}$$\nJadi sisa air di dalam botol adalah $0{,}8\\text{ liter}$.\n\n**Jawaban:** 0,8 liter (Opsi A).",
           "visual": {
             "type": "fraction-strip",
             "props": {
@@ -567,7 +567,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Ubah pecahan campuran ke dalam bentuk desimal agar seluruh bilangan di dalam kurung sejenis, baru kalikan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$2{,}25 \\times 0{,}4 = 0{,}90 = 0{,}9$$\nHasilnya adalah **0,9** (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Operasi campuran $\\left(1\\frac{1}{2} + 0{,}75\\right) \\times 0{,}4$.\n\n**Ditanya:** Hasil operasi campuran tersebut.\n\n**Langkah Penyelesaian:**\n1. Ubah pecahan campuran menjadi bentuk desimal:\n$$1\\frac{1}{2} = 1{,}5$$\n2. Hitung operasi di dalam kurung terlebih dahulu:\n$$1{,}5 + 0{,}75 = 2{,}25$$\n3. Kalikan hasilnya dengan $0{,}4$:\n$$2{,}25 \\times 0{,}4 = 0{,}9$$\nJadi hasilnya adalah $0{,}9$.\n\n**Jawaban:** 0,9 (Opsi D)."
         },
         {
           "id": "sd6-b1-17",
@@ -594,7 +594,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Geser koma ke kanan dengan jumlah langkah yang sama pada kedua bilangan desimal agar pembagian berubah menjadi bilangan bulat.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$4{,}5 : \\frac{3}{4} = \\frac{9}{2} \\times \\frac{4}{3} = \\frac{36}{6} = 6$$\nDiperoleh **6 potongan pita** (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Panjang pita Rina $4{,}5\\text{ meter}$.\n- Setiap potongan pita panjangnya $\\frac{3}{4}\\text{ meter}$.\n\n**Ditanya:** Banyak potongan pita yang diperoleh Rina.\n\n**Langkah Penyelesaian:**\n1. Ubah $4{,}5$ menjadi pecahan biasa, lalu ubah pembagian menjadi perkalian dengan kebalikan pecahan kedua:\n$$4{,}5 : \\frac{3}{4} = \\frac{9}{2} \\times \\frac{4}{3}$$\n2. Kalikan pembilang dan penyebut:\n$$\\frac{9 \\times 4}{2 \\times 3} = \\frac{36}{6} = 6$$\nJadi Rina memperoleh 6 potongan pita.\n\n**Jawaban:** 6 potongan (Opsi A)."
         },
         {
           "id": "sd6-b1-18",
@@ -621,7 +621,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Ubah $1\\frac{1}{2}$ menjadi $\\frac{3}{2}$, lalu bagi dengan 6.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{3}{2} : 6 = \\frac{3}{2 \\times 6} = \\frac{3}{12} = \\frac{1}{4}\\text{ liter}$$\n(Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Volume jus dalam botol $1\\frac{1}{2}\\text{ liter}$.\n- Jus dibagikan sama banyak kepada 6 anak.\n\n**Ditanya:** Volume jus yang diterima setiap anak.\n\n**Langkah Penyelesaian:**\n1. Ubah pecahan campuran menjadi pecahan biasa:\n$$1\\frac{1}{2} = \\frac{3}{2}$$\n2. Bagi volume jus dengan banyak anak:\n$$\\frac{3}{2} : 6 = \\frac{3}{2 \\times 6} = \\frac{3}{12}$$\n3. Sederhanakan dengan membagi pembilang dan penyebut dengan 3:\n$$\\frac{3 : 3}{12 : 3} = \\frac{1}{4}\\text{ liter}$$\nJadi setiap anak mendapat $\\frac{1}{4}\\text{ liter}$ jus.\n\n**Jawaban:** $\\frac{1}{4}$ liter (Opsi A)."
         },
         {
           "id": "sd6-b1-19",
@@ -648,7 +648,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Nyatakan semua bilangan (desimal, pecahan biasa, dan persen) ke bentuk desimal dua atau tiga angka di belakang koma agar mudah diurutkan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. $0{,}7 = 0{,}700$\n2. $0{,}65 = 0{,}650$\n3. $\\frac{5}{8} = 0{,}625$\n4. $60\\% = 0{,}600$\nUrutan turun: **0,7; 0,65; 5/8; 60%** (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Bilangan $0{,}65$; $\\frac{5}{8}$; $60\\%$; dan $0{,}7$.\n\n**Ditanya:** Urutan bilangan dari yang terbesar ke terkecil.\n\n**Langkah Penyelesaian:**\n1. Ubah semua bilangan menjadi bentuk desimal agar mudah dibandingkan:\n$$0{,}7 = 0{,}700$$\n$$0{,}65 = 0{,}650$$\n$$\\frac{5}{8} = 0{,}625$$\n$$60\\% = \\frac{60}{100} = 0{,}600$$\n2. Bandingkan nilai desimalnya: $0{,}700 > 0{,}650 > 0{,}625 > 0{,}600$.\n3. Tuliskan kembali sesuai bilangan semula: $0{,}7$; $0{,}65$; $\\frac{5}{8}$; $60\\%$.\nJadi urutan dari terbesar ke terkecil adalah 0,7; 0,65; 5/8; 60%.\n\n**Jawaban:** 0,7; 0,65; 5/8; 60% (Opsi D)."
         },
         {
           "id": "sd6-b1-20",
@@ -675,7 +675,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Ubah hint menjadi: 'Sederhanakan pembilang dengan mengalikan desimalnya terlebih dahulu sebelum melakukan pembagian dengan penyebut.'",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{0{,}2}{0{,}05} = \\frac{20}{5} = 4$$\nHasilnya adalah **4** (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Bentuk pecahan $\\frac{0{,}25 \\times 0{,}8}{0{,}05}$.\n\n**Ditanya:** Nilai dari bentuk tersebut.\n\n**Langkah Penyelesaian:**\n1. Hitung operasi pada pembilang terlebih dahulu:\n$$0{,}25 \\times 0{,}8 = 0{,}2$$\n2. Bagi hasil pembilang dengan penyebut, kalikan pembilang dan penyebut dengan 100 agar penyebut menjadi bilangan bulat:\n$$\\frac{0{,}2}{0{,}05} = \\frac{0{,}2 \\times 100}{0{,}05 \\times 100} = \\frac{20}{5} = 4$$\nJadi nilai dari bentuk tersebut adalah 4.\n\n**Jawaban:** 4 (Opsi B)."
         }
       ]
     },
@@ -744,7 +744,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Bagi kedua angka dengan angka 5 (FPB dari 15 dan 25).",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$15 : 5 = 3 \\quad \\text{dan} \\quad 25 : 5 = 5$$\nRasio paling sederhananya adalah **3 : 5** (Opsi B).",
+          "bestSolution": "**Diketahui:**\n- Rasio $15 : 25$.\n\n**Ditanya:** Bentuk paling sederhana dari rasio tersebut.\n\n**Langkah Penyelesaian:**\n1. Cari FPB dari 15 dan 25. Faktor persekutuan terbesarnya adalah 5.\n2. Bagi kedua suku rasio dengan 5:\n$$15 : 25 = (15 : 5) : (25 : 5) = 3 : 5$$\nJadi bentuk paling sederhananya adalah $3 : 5$.\n\n**Jawaban:** 3 : 5 (Opsi B).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -802,7 +802,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Hitung total seluruh ternak dengan menjumlahkan ayam dan itik, lalu nyatakan perbandingan ayam terhadap total tersebut dalam bentuk paling sederhana.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Total ternak: $12 + 18 = 30$\n2. Rasio ayam terhadap total: $12 : 30$\n3. Sederhanakan dengan membagi 6: $2 : 5$\nRasionya adalah **2 : 5** (Opsi C).",
+          "bestSolution": "**Diketahui:**\n- Di dalam kandang terdapat 12 ekor ayam dan 18 ekor bebek.\n\n**Ditanya:** Rasio jumlah ayam terhadap jumlah seluruh ternak.\n\n**Langkah Penyelesaian:**\n1. Hitung jumlah seluruh ternak di kandang:\n$$12 + 18 = 30\\text{ ekor}$$\n2. Tulis rasio jumlah ayam terhadap seluruh ternak:\n$$12 : 30$$\n3. Sederhanakan dengan membagi kedua suku dengan FPB 6:\n$$(12 : 6) : (30 : 6) = 2 : 5$$\nJadi rasionya adalah $2 : 5$.\n\n**Jawaban:** 2 : 5 (Opsi C).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -860,7 +860,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Tentukan nilai 1 bagian rasio dari umur yang diketahui, lalu kalikan dengan angka bagian milik adiknya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Nilai 1 bagian: $15 : 5 = 3\\text{ tahun}$\n2. Umur adik (3 bagian): $3 \\times 3 = 9\\text{ tahun}$\nUmur adik adalah **9 tahun** (Opsi C).",
+          "bestSolution": "**Diketahui:**\n- Perbandingan umur Rina dan adiknya $5 : 3$.\n- Umur Rina saat ini 15 tahun.\n\n**Ditanya:** Umur adik Rina.\n\n**Langkah Penyelesaian:**\n1. Hitung nilai 1 bagian rasio berdasarkan umur Rina:\n$$\\text{Nilai 1 bagian} = 15 : 5 = 3\\text{ tahun}$$\n2. Kalikan nilai 1 bagian dengan bagian umur adik:\n$$3 \\times 3 = 9\\text{ tahun}$$\nJadi umur adik Rina adalah 9 tahun.\n\n**Jawaban:** 9 tahun (Opsi C).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -948,7 +948,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Cari berat untuk 1 bagian rasio terlebih dahulu dengan membagi berat tepung oleh bagiannya, lalu kalikan untuk bagian gula.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Nilai 1 bagian rasio: $\\frac{600}{4} = 150\\text{ gram}$\n2. Gula pasir yang dibutuhkan: $3 \\times 150 = 450\\text{ gram}$\nGula yang harus ditambahkan adalah **450 gram** (Opsi D).",
+          "bestSolution": "**Diketahui:**\n- Resep membutuhkan tepung dan gula dengan rasio $4 : 3$.\n- Tepung terigu yang digunakan 600 gram.\n\n**Ditanya:** Banyak gula pasir yang harus ditambahkan.\n\n**Langkah Penyelesaian:**\n1. Hitung nilai 1 bagian rasio dari berat tepung:\n$$\\text{Nilai 1 bagian} = \\frac{600}{4} = 150\\text{ gram}$$\n2. Kalikan nilai 1 bagian dengan bagian gula:\n$$3 \\times 150 = 450\\text{ gram}$$\nJadi gula pasir yang harus ditambahkan adalah 450 gram.\n\n**Jawaban:** 450 gram (Opsi D).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -1006,7 +1006,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Jumlahkan angka rasio untuk mencari nilai 1 bagian dari total tabungan mereka, lalu kalikan dengan selisih angka rasio.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Total bagian: $3 + 5 = 8$ bagian.\n2. Nilai 1 bagian: $\\frac{120.000}{8} = 15.000$.\n3. Selisih rasio: $5 - 3 = 2$ bagian.\n4. Selisih uang: $2 \\times 15.000 = \\text{Rp}30.000,00$.\nSelisih tabungan mereka adalah **Rp30.000,00** (Opsi D).",
+          "bestSolution": "**Diketahui:**\n- Jumlah uang tabungan Dimas dan Fajar Rp120.000,00.\n- Perbandingan uang Dimas dan Fajar $3 : 5$.\n\n**Ditanya:** Selisih uang tabungan mereka berdua.\n\n**Langkah Penyelesaian:**\n1. Jumlahkan bagian rasio:\n$$3 + 5 = 8\\text{ bagian}$$\n2. Hitung nilai 1 bagian:\n$$\\frac{120.000}{8} = 15.000$$\n3. Hitung selisih bagian rasio:\n$$5 - 3 = 2\\text{ bagian}$$\n4. Kalikan selisih bagian dengan nilai 1 bagian:\n$$2 \\times 15.000 = \\text{Rp}30.000,00$$\nJadi selisih uang tabungan mereka adalah Rp30.000,00.\n\n**Jawaban:** Rp30.000,00 (Opsi D).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -1064,7 +1064,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Bagi kedua suku perbandingan tersebut dengan FPB dari keduanya hingga diperoleh bentuk rasio paling sederhana.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$18 : 24 = (18:6) : (24:6) = 3 : 4$$\nRasio sederhananya adalah **3 : 4** (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Rasio $18 : 24$.\n\n**Ditanya:** Bentuk paling sederhana dari rasio tersebut.\n\n**Langkah Penyelesaian:**\n1. Cari FPB dari 18 dan 24. Faktor persekutuan terbesarnya adalah 6.\n2. Bagi kedua suku rasio dengan 6:\n$$18 : 24 = (18 : 6) : (24 : 6) = 3 : 4$$\nJadi rasio paling sederhananya adalah $3 : 4$.\n\n**Jawaban:** 3 : 4 (Opsi A)."
         },
         {
           "id": "sd6-b2-7",
@@ -1091,7 +1091,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Hitung nilai 1 bagian rasio dengan membagi kelereng Budi dengan angka 5, lalu kalikan hasilnya dengan 3.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Kelereng Doni} = \\frac{3}{5} \\times 35 = 21\\text{ butir}$$\nBanyak kelereng Doni adalah **21 butir** (Opsi B).",
+          "bestSolution": "**Diketahui:**\n- Perbandingan kelereng Doni dan Budi $3 : 5$.\n- Kelereng Budi berjumlah 35 butir.\n\n**Ditanya:** Banyak kelereng Doni.\n\n**Langkah Penyelesaian:**\n1. Hitung nilai 1 bagian rasio dari jumlah kelereng Budi:\n$$35 : 5 = 7\\text{ butir}$$\n2. Kalikan nilai 1 bagian dengan bagian milik Doni:\n$$3 \\times 7 = 21\\text{ butir}$$\nJadi banyak kelereng Doni adalah 21 butir.\n\n**Jawaban:** 21 butir (Opsi B).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -1149,7 +1149,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Jumlahkan bagian rasio Ayah dan Dimas sebagai penyebut, lalu kalikan pecahan bagian Dimas dengan total umur 45 tahun.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Umur Dimas} = \\frac{2}{7 + 2} \\times 45 = \\frac{2}{9} \\times 45 = 10\\text{ tahun}$$\nUmur Dimas adalah **10 tahun** (Opsi C).",
+          "bestSolution": "**Diketahui:**\n- Perbandingan umur Ayah dan Dimas $7 : 2$.\n- Jumlah umur keduanya 45 tahun.\n\n**Ditanya:** Umur Dimas.\n\n**Langkah Penyelesaian:**\n1. Jumlahkan bagian rasio umur Ayah dan Dimas:\n$$7 + 2 = 9\\text{ bagian}$$\n2. Kalikan bagian umur Dimas terhadap jumlah bagian dengan total umur:\n$$\\frac{2}{9} \\times 45 = 2 \\times 5 = 10\\text{ tahun}$$\nJadi umur Dimas adalah 10 tahun.\n\n**Jawaban:** 10 tahun (Opsi C).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -1207,7 +1207,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Cari selisih bagian rasio untuk menemukan nilai 1 bagiannya dari selisih uang yang diketahui, lalu kalikan dengan bagian milik Riko.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Uang Riko} = \\frac{4}{7 - 4} \\times 15.000 = \\frac{4}{3} \\times 15.000 = 20.000$$\nUang saku Riko adalah **Rp20.000,00** (Opsi D).",
+          "bestSolution": "**Diketahui:**\n- Perbandingan uang saku Riko dan Andi $4 : 7$.\n- Selisih uang saku mereka Rp15.000,00.\n\n**Ditanya:** Uang saku Riko.\n\n**Langkah Penyelesaian:**\n1. Hitung selisih bagian rasio:\n$$7 - 4 = 3\\text{ bagian}$$\n2. Hitung nilai 1 bagian dari selisih uang:\n$$15.000 : 3 = 5.000$$\n3. Kalikan dengan bagian milik Riko:\n$$4 \\times 5.000 = \\text{Rp}20.000,00$$\nJadi uang saku Riko adalah Rp20.000,00.\n\n**Jawaban:** Rp20.000,00 (Opsi D).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -1265,7 +1265,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Tentukan banyak kilometer per liter bensin, lalu bagi total jarak 120 km dengan nilai tersebut.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Bensin} = \\frac{120}{15} = 8\\text{ liter}$$\nDibutuhkan **8 liter bensin** (Opsi C).",
+          "bestSolution": "**Diketahui:**\n- Sebuah mobil membutuhkan 3 liter bensin untuk menempuh jarak 45 km.\n\n**Ditanya:** Bensin yang dibutuhkan untuk menempuh jarak 120 km.\n\n**Langkah Penyelesaian:**\n1. Hitung jarak yang ditempuh untuk setiap 1 liter bensin:\n$$45 : 3 = 15\\text{ km per liter}$$\n2. Bagi jarak 120 km dengan jarak per liter bensin:\n$$120 : 15 = 8\\text{ liter}$$\nJadi bensin yang dibutuhkan adalah 8 liter.\n\n**Jawaban:** 8 liter (Opsi C).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -1323,7 +1323,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Kalikan jarak pada peta dengan angka skala peta, lalu konversikan hasilnya dari sentimeter ke kilometer.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Jarak sebenarnya} = 4 \\times 500.000 = 2.000.000\\text{ cm} = 20\\text{ km}$$\nJarak sebenarnya adalah **20 km** (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Skala peta $1 : 500.000$.\n- Jarak kota A dan kota B pada peta 4 cm.\n\n**Ditanya:** Jarak sebenarnya antara kedua kota.\n\n**Langkah Penyelesaian:**\n1. Kalikan jarak pada peta dengan angka skala:\n$$\\text{Jarak sebenarnya} = 4 \\times 500.000 = 2.000.000\\text{ cm}$$\n2. Konversikan satuan sentimeter ke kilometer. Karena $1\\text{ km} = 100.000\\text{ cm}$:\n$$2.000.000 : 100.000 = 20\\text{ km}$$\nJadi jarak sebenarnya antara kedua kota adalah 20 km.\n\n**Jawaban:** 20 km (Opsi A)."
         },
         {
           "id": "sd6-b2-12",
@@ -1350,7 +1350,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Konversikan jarak sebenarnya dari meter ke sentimeter terlebih dahulu, lalu bagi dengan angka skala peta.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Jarak denah} = \\frac{15.000}{1.000} = 15\\text{ cm}$$\nJarak pada denah adalah **15 cm** (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Jarak sebenarnya antara dua gedung 150 meter.\n- Skala denah $1 : 1.000$.\n\n**Ditanya:** Jarak kedua gedung pada denah.\n\n**Langkah Penyelesaian:**\n1. Ubah jarak sebenarnya dari meter ke sentimeter:\n$$150\\text{ m} = 150 \\times 100 = 15.000\\text{ cm}$$\n2. Bagi jarak sebenarnya dengan angka skala:\n$$\\text{Jarak denah} = \\frac{15.000}{1.000} = 15\\text{ cm}$$\nJadi jarak kedua gedung pada denah adalah 15 cm.\n\n**Jawaban:** 15 cm (Opsi C)."
         },
         {
           "id": "sd6-b2-13",
@@ -1377,7 +1377,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Tentukan faktor kelipatan pemakaian tepung terhadap resep awal, lalu kalikan takaran gula dengan faktor pengali tersebut.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Gula} = 3 \\times 150 = 450\\text{ gram}$$\nDibutuhkan **450 gram gula** (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Resep kue membutuhkan 200 gram tepung untuk setiap 150 gram gula.\n- Ibu menggunakan 600 gram tepung.\n\n**Ditanya:** Gula yang harus ditambahkan.\n\n**Langkah Penyelesaian:**\n1. Tentukan faktor pengali pemakaian tepung:\n$$600 : 200 = 3$$\n2. Kalikan takaran gula dengan faktor pengali:\n$$3 \\times 150 = 450\\text{ gram}$$\nJadi gula yang harus ditambahkan adalah 450 gram.\n\n**Jawaban:** 450 gram (Opsi A)."
         },
         {
           "id": "sd6-b2-14",
@@ -1404,7 +1404,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Hitung jumlah kemeja yang dapat diselesaikan dalam 1 hari, lalu kalikan dengan jumlah hari yang ditanyakan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Kemeja} = 4 \\times 10 = 40\\text{ potong}$$\nDapat diselesaikan **40 potong kemeja** (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Seorang penjahit menyelesaikan 12 potong kemeja dalam waktu 3 hari.\n\n**Ditanya:** Banyak kemeja yang dapat diselesaikan dalam waktu 10 hari.\n\n**Langkah Penyelesaian:**\n1. Hitung banyak kemeja yang diselesaikan dalam 1 hari:\n$$12 : 3 = 4\\text{ potong per hari}$$\n2. Kalikan dengan waktu 10 hari:\n$$4 \\times 10 = 40\\text{ potong}$$\nJadi dalam waktu 10 hari dapat diselesaikan 40 potong kemeja.\n\n**Jawaban:** 40 potong (Opsi D)."
         },
         {
           "id": "sd6-b2-15",
@@ -1431,7 +1431,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Hitung jumlah siswa laki-laki terlebih dahulu berdasarkan rasio dan jumlah siswa perempuan, lalu jumlahkan keduanya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Siswa laki-laki: $\\frac{3}{4} \\times 20 = 15$ orang\n2. Total siswa: $15 + 20 = 35$ orang (Opsi B).",
+          "bestSolution": "**Diketahui:**\n- Perbandingan siswa laki-laki dan perempuan $3 : 4$.\n- Jumlah siswa perempuan 20 orang.\n\n**Ditanya:** Jumlah seluruh siswa di kelas tersebut.\n\n**Langkah Penyelesaian:**\n1. Hitung nilai 1 bagian rasio dari jumlah siswa perempuan:\n$$20 : 4 = 5\\text{ orang}$$\n2. Hitung jumlah siswa laki-laki:\n$$3 \\times 5 = 15\\text{ orang}$$\n3. Jumlahkan siswa laki-laki dan perempuan:\n$$15 + 20 = 35\\text{ orang}$$\nJadi jumlah seluruh siswa di kelas tersebut adalah 35 orang.\n\n**Jawaban:** 35 orang (Opsi B).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -1489,7 +1489,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Samakan angka perbandingan untuk B pada kedua rasio menggunakan KPK-nya agar ketiga bagian dapat digabungkan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n- $A : B = 2 : 3 = 8 : 12$\n- $B : C = 4 : 5 = 12 : 15$\nMaka $A : B : C =$ **8 : 12 : 15** (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Perbandingan uang $A : B = 2 : 3$.\n- Perbandingan uang $B : C = 4 : 5$.\n\n**Ditanya:** Perbandingan uang $A : B : C$.\n\n**Langkah Penyelesaian:**\n1. Samakan bagian $B$ pada kedua rasio dengan mencari KPK dari 3 dan 4, yaitu 12.\n2. Kalikan $A : B$ dengan 4 dan $B : C$ dengan 3:\n$$A : B = (2 \\times 4) : (3 \\times 4) = 8 : 12$$\n$$B : C = (4 \\times 3) : (5 \\times 3) = 12 : 15$$\n3. Gabungkan kedua rasio karena bagian $B$ sudah sama:\n$$A : B : C = 8 : 12 : 15$$\nJadi perbandingan uang $A : B : C$ adalah $8 : 12 : 15$.\n\n**Jawaban:** 8 : 12 : 15 (Opsi A)."
         },
         {
           "id": "sd6-b2-17",
@@ -1516,7 +1516,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Cari nilai 1 bagian rasio dari selisih kelereng Farhan dan Hendi, lalu kalikan dengan jumlah total seluruh bagian rasio.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Total kelereng} = \\frac{2 + 3 + 5}{5 - 2} \\times 24 = \\frac{10}{3} \\times 24 = 80\\text{ butir}$$\nJumlah kelereng mereka adalah **80 butir** (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Perbandingan kelereng Farhan, Gilang, dan Hendi $2 : 3 : 5$.\n- Selisih kelereng Farhan dan Hendi 24 butir.\n\n**Ditanya:** Jumlah seluruh kelereng mereka.\n\n**Langkah Penyelesaian:**\n1. Hitung selisih bagian kelereng Farhan dan Hendi:\n$$5 - 2 = 3\\text{ bagian}$$\n2. Hitung nilai 1 bagian:\n$$24 : 3 = 8\\text{ butir}$$\n3. Jumlahkan seluruh bagian rasio:\n$$2 + 3 + 5 = 10\\text{ bagian}$$\n4. Kalikan dengan nilai 1 bagian:\n$$10 \\times 8 = 80\\text{ butir}$$\nJadi jumlah seluruh kelereng mereka adalah 80 butir.\n\n**Jawaban:** 80 butir (Opsi A)."
         },
         {
           "id": "sd6-b2-18",
@@ -1543,7 +1543,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Gunakan konsep perbandingan berbalik nilai untuk mencari total pekerja yang dibutuhkan, lalu kurangi dengan jumlah pekerja awal.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Pekerja total yang dibutuhkan: $\\frac{6 \\times 15}{10} = 9$ orang\n2. Pekerja tambahan: $9 - 6 = 3$ orang (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- 6 orang pekerja menyelesaikan suatu pekerjaan dalam waktu 15 hari.\n- Pekerjaan ingin diselesaikan dalam waktu 10 hari.\n\n**Ditanya:** Banyak pekerja tambahan yang dibutuhkan.\n\n**Langkah Penyelesaian:**\n1. Hitung total beban pekerjaan dalam satuan pekerja-hari:\n$$6 \\times 15 = 90\\text{ pekerja-hari}$$\n2. Hitung banyak pekerja yang dibutuhkan agar selesai dalam 10 hari:\n$$90 : 10 = 9\\text{ orang}$$\n3. Kurangkan dengan jumlah pekerja awal:\n$$9 - 6 = 3\\text{ orang}$$\nJadi pekerja tambahan yang dibutuhkan adalah 3 orang.\n\n**Jawaban:** 3 orang (Opsi D)."
         },
         {
           "id": "sd6-b2-19",
@@ -1570,7 +1570,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Hitung dahulu tepung untuk 1 orang (rasio satuan).",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Untuk 1 orang: $300 : 4 = 75$ gram.\n2. Untuk 10 orang: $75 \\times 10 = 750$ gram.\n(Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Resep kue untuk 4 orang membutuhkan 300 gram tepung.\n\n**Ditanya:** Tepung yang dibutuhkan untuk membuat kue bagi 10 orang.\n\n**Langkah Penyelesaian:**\n1. Hitung kebutuhan tepung untuk 1 orang:\n$$300 : 4 = 75\\text{ gram}$$\n2. Kalikan dengan 10 orang:\n$$75 \\times 10 = 750\\text{ gram}$$\nJadi tepung yang dibutuhkan untuk 10 orang adalah 750 gram.\n\n**Jawaban:** 750 gram (Opsi B)."
         },
         {
           "id": "sd6-b2-20",
@@ -1597,7 +1597,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Hitung umur Adik dua tahun lalu, cari umur Kakak dua tahun lalu menggunakan rasio, lalu tambahkan 2 tahun untuk mendapat umur Kakak saat ini.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Umur Adik 2 tahun lalu: $10 - 2 = 8$ tahun\n2. Umur Kakak 2 tahun lalu: $\\frac{3}{2} \\times 8 = 12$ tahun\n3. Umur Kakak sekarang: $12 + 2 = 14$ tahun (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Dua tahun lalu perbandingan umur Kakak dan Adik $3 : 2$.\n- Umur Adik saat ini 10 tahun.\n\n**Ditanya:** Umur Kakak saat ini.\n\n**Langkah Penyelesaian:**\n1. Hitung umur Adik dua tahun lalu:\n$$10 - 2 = 8\\text{ tahun}$$\n2. Hitung umur Kakak dua tahun lalu menggunakan rasio:\n$$\\frac{3}{2} \\times 8 = 12\\text{ tahun}$$\n3. Tambahkan 2 tahun untuk mendapatkan umur Kakak saat ini:\n$$12 + 2 = 14\\text{ tahun}$$\nJadi umur Kakak saat ini adalah 14 tahun.\n\n**Jawaban:** 14 tahun (Opsi B)."
         }
       ]
     },
@@ -1671,7 +1671,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Gunakan rumus volume kubus: kalikan panjang rusuknya sebanyak tiga kali ($V = s \\times s \\times s$).",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$V = 8 \\times 8 \\times 8 = 64 \\times 8 = 512\\text{ cm}^3$$\nVolume kubus adalah **$512\\text{ cm}^3$** (Opsi A).",
+          "bestSolution": "**Diketahui:**\n- Bangun: kubus\n- Panjang rusuk: $s = 8\\text{ cm}$\n\n**Ditanya:** Volume kubus.\n\n**Langkah Penyelesaian:**\n1. Rumus volume kubus adalah hasil kali ketiga rusuknya:\n$$V = s \\times s \\times s = s^3$$\n2. Substitusikan $s = 8\\text{ cm}$:\n$$V = 8 \\times 8 \\times 8 = 64 \\times 8 = 512\\text{ cm}^3$$\n\n**Jawaban:** Volume kubus tersebut adalah $512\\text{ cm}^3$ (Opsi A).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -1710,7 +1710,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Kalikan panjang, lebar, dan tinggi: $12 \\times 5 \\times 4$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$V = 12 \\times 5 \\times 4 = 60 \\times 4 = 240\\text{ cm}^3$$\nVolume balok adalah **$240\\text{ cm}^3$** (Opsi A).",
+          "bestSolution": "**Diketahui:**\n- Bangun: balok\n- Panjang $p = 12\\text{ cm}$, lebar $l = 5\\text{ cm}$, dan tinggi $t = 4\\text{ cm}$\n\n**Ditanya:** Volume balok.\n\n**Langkah Penyelesaian:**\n1. Rumus volume balok adalah panjang dikali lebar dikali tinggi:\n$$V = p \\times l \\times t$$\n2. Substitusikan ukuran yang diketahui:\n$$V = 12 \\times 5 \\times 4 = 60 \\times 4 = 240\\text{ cm}^3$$\n\n**Jawaban:** Volume balok tersebut adalah $240\\text{ cm}^3$ (Opsi A).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -1749,7 +1749,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Hitung dulu banyak kubus pada satu lapis, lalu kalikan dengan banyak lapis.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Satu lapis: $3 \\times 2 = 6$ kubus.\n2. Empat lapis: $6 \\times 4 = 24$ kubus.\n(Opsi B).",
+          "bestSolution": "**Diketahui:**\n- Satu lapis tersusun atas 3 baris, setiap baris berisi 2 kubus satuan.\n- Banyak lapisan: 4 lapis.\n\n**Ditanya:** Banyak kubus satuan seluruhnya.\n\n**Langkah Penyelesaian:**\n1. Hitung banyak kubus dalam satu lapis dengan mengalikan banyak baris dan isi tiap baris:\n$$\\text{Satu lapis} = 3 \\times 2 = 6\\text{ kubus}$$\n2. Kalikan banyak kubus satu lapis dengan banyak lapisan:\n$$\\text{Total} = 6 \\times 4 = 24\\text{ kubus}$$\n\n**Jawaban:** Banyak kubus satuan yang digunakan adalah 24 kubus (Opsi B).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -1788,7 +1788,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Hitung volume total balok, lalu ubah ke satuan liter ($1\\text{ liter} = 1.000\\text{ cm}^3$) dan kurangi dengan air yang sudah ada.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Volume total bak mandi:\n$$V = 80 \\times 60 \\times 50 = 240.000\\text{ cm}^3 = 240\\text{ liter}$$\n2. Air yang perlu ditambahkan adalah setengah bagian:\n$$\\text{Air tambahan} = \\frac{1}{2} \\times 240 = 120\\text{ liter}$$\nVolume air yang perlu ditambahkan adalah **120 liter** (Opsi C).",
+          "bestSolution": "**Diketahui:**\n- Bak berbentuk balok: $p = 80\\text{ cm}$, $l = 60\\text{ cm}$, $t = 50\\text{ cm}$\n- Bak sudah terisi $\\frac{1}{2}$ bagian.\n- Konversi: $1\\text{ liter} = 1.000\\text{ cm}^3$\n\n**Ditanya:** Volume air yang perlu ditambahkan agar bak penuh (dalam liter).\n\n**Langkah Penyelesaian:**\n1. Hitung volume total bak:\n$$V = p \\times l \\times t = 80 \\times 60 \\times 50 = 240.000\\text{ cm}^3$$\n2. Ubah volume ke satuan liter dengan membagi $1.000$:\n$$V = \\frac{240.000}{1.000} = 240\\text{ liter}$$\n3. Karena bak sudah terisi setengah bagian, air yang perlu ditambahkan adalah setengah dari volume total:\n$$\\text{Air tambahan} = \\frac{1}{2} \\times 240 = 120\\text{ liter}$$\n\n**Jawaban:** Volume air yang perlu ditambahkan adalah 120 liter (Opsi C).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -1827,7 +1827,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Ingat kembali unsur-unsur pembentuk ruang balok (sisi, rusuk, dan titik sudut).",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nBanyak titik sudut balok adalah **8** (Opsi D)."
+          "bestSolution": "**Konsep:** Balok adalah bangun ruang sisi datar yang memiliki 6 sisi, 12 rusuk, dan sejumlah titik sudut. Titik sudut adalah titik pertemuan tiga rusuk.\n\n**Analisis:** Balok memiliki 4 titik sudut pada sisi atas dan 4 titik sudut pada sisi bawah. Jumlah titik sudutnya adalah $4 + 4 = 8$. Sebagai pembanding, angka 6 adalah banyak sisi balok dan angka 12 adalah banyak rusuk balok, sehingga keduanya bukan banyak titik sudut.\n\n**Jawaban:** Banyaknya titik sudut pada balok adalah 8 (Opsi D)."
         },
         {
           "id": "sd6-b3-6",
@@ -1854,7 +1854,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Bagi panjang seluruh rusuk dengan banyak rusuk pada kubus.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$s = 96 : 12 = 8\\text{ cm}$$\nPanjang rusuknya adalah **8 cm** (Opsi C).",
+          "bestSolution": "**Diketahui:**\n- Bangun: kubus\n- Panjang seluruh rusuk: $96\\text{ cm}$\n- Kubus memiliki 12 rusuk yang sama panjang.\n\n**Ditanya:** Panjang satu rusuk kubus.\n\n**Langkah Penyelesaian:**\n1. Karena seluruh 12 rusuk kubus sama panjang, panjang satu rusuk diperoleh dengan membagi total panjang rusuk dengan 12:\n$$s = \\frac{\\text{Total rusuk}}{12}$$\n2. Substitusikan total panjang rusuk $96\\text{ cm}$:\n$$s = \\frac{96}{12} = 8\\text{ cm}$$\n\n**Jawaban:** Panjang satu rusuk kubus tersebut adalah 8 cm (Opsi C).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -1893,7 +1893,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Gunakan rumus jumlah panjang rusuk balok: $4 \\times (p + l + t)$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$R = 4 \\times (10 + 6 + 4) = 4 \\times 20 = 80\\text{ cm}$$\nPanjang seluruh rusuk adalah **80 cm** (Opsi B).",
+          "bestSolution": "**Diketahui:**\n- Balok dengan $p = 10\\text{ cm}$, $l = 6\\text{ cm}$, dan $t = 4\\text{ cm}$.\n\n**Ditanya:** Jumlah panjang seluruh rusuk balok.\n\n**Langkah Penyelesaian:**\n1. Balok memiliki 4 rusuk panjang, 4 rusuk lebar, dan 4 rusuk tinggi, sehingga rumus jumlah panjang rusuknya:\n$$R = 4 \\times (p + l + t)$$\n2. Substitusikan ukuran balok:\n$$R = 4 \\times (10 + 6 + 4) = 4 \\times 20 = 80\\text{ cm}$$\n\n**Jawaban:** Jumlah panjang seluruh rusuk balok tersebut adalah 80 cm (Opsi B).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -1932,7 +1932,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Kubus besar terdiri atas 3 lapis, dan setiap lapis berisi $3 \\times 3$ kubus.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Satu lapis: $3 \\times 3 = 9$ kubus.\n2. Tiga lapis: $9 \\times 3 = 27$ kubus.\n(Opsi B).",
+          "bestSolution": "**Diketahui:**\n- Kubus besar tersusun dari kubus-kubus satuan.\n- Setiap rusuk kubus besar terdiri atas 3 kubus satuan.\n\n**Ditanya:** Banyak kubus satuan yang diperlukan.\n\n**Langkah Penyelesaian:**\n1. Hitung banyak kubus pada satu lapis, yaitu alas berbentuk persegi $3 \\times 3$:\n$$\\text{Satu lapis} = 3 \\times 3 = 9\\text{ kubus}$$\n2. Kubus besar memiliki 3 lapis, sehingga kalikan isi satu lapis dengan banyak lapis:\n$$\\text{Total} = 9 \\times 3 = 27\\text{ kubus}$$\nHasil ini sama dengan $3^3 = 27$.\n\n**Jawaban:** Banyak kubus satuan yang diperlukan Andi adalah 27 kubus (Opsi B).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -1971,7 +1971,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Bangun ruang mana yang semua sisinya berbentuk persegi yang sama?",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nSemua sisi kubus berbentuk persegi yang sama, sehingga tampak depan, samping, dan atas sama-sama persegi. Bangun tersebut adalah **kubus**.\n(Opsi A)."
+          "bestSolution": "**Konsep:** Bangun ruang yang seluruh sisinya berbentuk persegi dan sama besar disebut kubus. Kubus memiliki 6 sisi persegi yang kongruen serta 12 rusuk yang sama panjang.\n\n**Analisis:** Jika dilihat dari depan, samping, maupun atas, kubus selalu tampak sebagai persegi yang sama besar karena semua rusuknya sama panjang. Balok dengan ukuran berbeda akan tampak persegi panjang dari beberapa arah, tabung tampak persegi panjang dari depan dan lingkaran dari atas, sedangkan limas segiempat tampak segitiga dari samping.\n\n**Jawaban:** Bangun ruang tersebut adalah kubus (Opsi A)."
         },
         {
           "id": "sd6-b3-10",
@@ -1998,7 +1998,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Balok memiliki 6 sisi, dan sisi-sisi yang berhadapan sama besar.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nBalok memiliki 6 sisi berbentuk persegi panjang. Sisi yang berhadapan sama besar, sehingga jaring-jaringnya terdiri atas **6 persegi panjang (3 pasang sama besar)**.\n(Opsi C).",
+          "bestSolution": "**Konsep:** Balok memiliki 6 sisi berbentuk persegi panjang. Sisi-sisi yang berhadapan memiliki bentuk dan ukuran yang sama besar.\n\n**Analisis:** Karena balok tersebut bukan kubus, ukuran panjang, lebar, dan tingginya tidak semuanya sama, sehingga sisinya berupa persegi panjang. Keenam sisi tersebut terdiri atas 3 pasang persegi panjang yang masing-masing pasangannya sama besar, yaitu pasangan alas dengan atap, depan dengan belakang, serta samping kanan dengan samping kiri. Saat beberapa rusuknya digunting dan dibuka menjadi jaring-jaring, keenam sisi itu tetap utuh sehingga jaring-jaringnya terdiri atas 6 persegi panjang dalam 3 pasang sama besar.\n\n**Jawaban:** Bangun datar pada jaring-jaring tersebut adalah 6 persegi panjang yang terdiri atas 3 pasang sama besar (Opsi C).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -2037,7 +2037,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Hitung berapa banyak kubus mainan yang muat pada masing-masing ukuran panjang, lebar, dan tinggi kardus, kemudian kalikan ketiganya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Banyak kotak} = \\frac{40 \\times 30 \\times 20}{10 \\times 10 \\times 10} = 4 \\times 3 \\times 2 = 24\\text{ kotak}$$\nDapat memuat **24 kotak mainan** (Opsi D).",
+          "bestSolution": "**Diketahui:**\n- Kardus berbentuk balok: $p = 40\\text{ cm}$, $l = 30\\text{ cm}$, $t = 20\\text{ cm}$\n- Kotak mainan berbentuk kubus dengan rusuk $s = 10\\text{ cm}$\n\n**Ditanya:** Banyak kotak mainan yang dapat masuk ke dalam kardus.\n\n**Langkah Penyelesaian:**\n1. Tentukan banyak kotak yang muat pada setiap arah dengan membagi ukuran kardus dengan rusuk kotak:\n- Panjang: $40 : 10 = 4$ kotak\n- Lebar: $30 : 10 = 3$ kotak\n- Tinggi: $20 : 10 = 2$ kotak\n2. Kalikan banyak kotak pada ketiga arah:\n$$\\text{Banyak kotak} = 4 \\times 3 \\times 2 = 24\\text{ kotak}$$\nCara volume juga memberikan hasil sama: $\\frac{40 \\times 30 \\times 20}{10 \\times 10 \\times 10} = \\frac{24.000}{1.000} = 24$ kotak.\n\n**Jawaban:** Banyak kotak mainan yang dapat masuk ke dalam kardus adalah 24 kotak (Opsi D).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -2076,7 +2076,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Ubah volume total bak dalam meter kubik menjadi liter ($1\\text{ m}^3 = 1.000\\text{ liter}$), lalu kurangi dengan air yang sudah terisi.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$1.000 - 650 = 350\\text{ liter}$$\nHarus ditambahkan **350 liter air** (Opsi C).",
+          "bestSolution": "**Diketahui:**\n- Bak berbentuk kubus dengan panjang sisi $s = 1\\text{ m}$\n- Bak sudah terisi $650\\text{ liter}$\n- Konversi: $1\\text{ m}^3 = 1.000\\text{ liter}$\n\n**Ditanya:** Banyak air yang harus ditambahkan agar bak penuh.\n\n**Langkah Penyelesaian:**\n1. Hitung volume total bak dalam meter kubik:\n$$V = s^3 = 1^3 = 1\\text{ m}^3$$\n2. Ubah volume ke satuan liter:\n$$V = 1 \\times 1.000 = 1.000\\text{ liter}$$\n3. Kurangi volume total dengan air yang sudah ada:\n$$\\text{Air tambahan} = 1.000 - 650 = 350\\text{ liter}$$\n\n**Jawaban:** Air yang harus ditambahkan agar bak terisi penuh adalah 350 liter (Opsi C).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -2115,7 +2115,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Hitung total kebutuhan kawat untuk kerangka balok, lalu kurangkan dari panjang total kawat yang tersedia.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Kebutuhan kawat: $4 \\times (20 + 15 + 10) = 180\\text{ cm}$\n2. Sisa kawat: $200 - 180 = 20\\text{ cm}$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Panjang kawat tersedia: $2\\text{ m} = 200\\text{ cm}$\n- Kerangka balok berukuran $p = 20\\text{ cm}$, $l = 15\\text{ cm}$, $t = 10\\text{ cm}$\n\n**Ditanya:** Sisa kawat yang tidak terpakai.\n\n**Langkah Penyelesaian:**\n1. Hitung kebutuhan kawat untuk kerangka balok yang memiliki 4 rusuk panjang, 4 rusuk lebar, dan 4 rusuk tinggi:\n$$R = 4 \\times (p + l + t) = 4 \\times (20 + 15 + 10)$$\n$$R = 4 \\times 45 = 180\\text{ cm}$$\n2. Kurangi panjang kawat tersedia dengan kawat yang terpakai:\n$$\\text{Sisa} = 200 - 180 = 20\\text{ cm}$$\n\n**Jawaban:** Sisa kawat yang tidak terpakai adalah 20 cm (Opsi B)."
         },
         {
           "id": "sd6-b3-14",
@@ -2142,7 +2142,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Ada tiga macam sisi: alas (p × l), depan (p × t), dan samping (l × t). Bandingkan luasnya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Alas: $15 \\times 10 = 150\\text{ cm}^2$.\n2. Depan: $15 \\times 8 = 120\\text{ cm}^2$.\n3. Samping: $10 \\times 8 = 80\\text{ cm}^2$.\nSisi terluas berukuran **15 cm × 10 cm**.\n(Opsi A).",
+          "bestSolution": "**Diketahui:**\n- Balok berukuran panjang $15\\text{ cm}$, lebar $10\\text{ cm}$, dan tinggi $8\\text{ cm}$.\n\n**Ditanya:** Ukuran bidang sisi yang paling luas.\n\n**Langkah Penyelesaian:**\n1. Hitung luas setiap jenis sisi:\n- Sisi alas (panjang × lebar): $15 \\times 10 = 150\\text{ cm}^2$\n- Sisi depan (panjang × tinggi): $15 \\times 8 = 120\\text{ cm}^2$\n- Sisi samping (lebar × tinggi): $10 \\times 8 = 80\\text{ cm}^2$\n2. Bandingkan hasilnya: $150 > 120 > 80$, sehingga luas terbesar adalah $150\\text{ cm}^2$ pada sisi berukuran $15\\text{ cm} \\times 10\\text{ cm}$.\n\n**Jawaban:** Bidang sisi kardus yang paling luas berukuran $15\\text{ cm} \\times 10\\text{ cm}$ (Opsi A).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -2181,7 +2181,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Hitung banyak kubus setiap balok, lalu jumlahkan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Balok bawah: $4 \\times 3 \\times 1 = 12$ kubus.\n2. Balok atas: $4 \\times 3 \\times 2 = 24$ kubus.\n3. Gabungan: $12 + 24 = 36$ kubus.\n(Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Balok bawah berukuran $4 \\times 3 \\times 1$ kubus satuan.\n- Balok atas berukuran $4 \\times 3 \\times 2$ kubus satuan.\n\n**Ditanya:** Banyak kubus satuan pada bangun gabungan.\n\n**Langkah Penyelesaian:**\n1. Hitung banyak kubus pada balok bawah:\n$$V_{\\text{bawah}} = 4 \\times 3 \\times 1 = 12\\text{ kubus}$$\n2. Hitung banyak kubus pada balok atas:\n$$V_{\\text{atas}} = 4 \\times 3 \\times 2 = 24\\text{ kubus}$$\n3. Jumlahkan banyak kubus kedua balok:\n$$\\text{Total} = 12 + 24 = 36\\text{ kubus}$$\n\n**Jawaban:** Banyak kubus satuan pada bangun gabungan tersebut adalah 36 kubus (Opsi B)."
         },
         {
           "id": "sd6-b3-16",
@@ -2208,7 +2208,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Satu lapis berisi $5 \\times 4$ kubus. Berapa lapis yang dibutuhkan untuk 60 kubus?",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Satu lapis: $5 \\times 4 = 20$ kubus.\n2. Banyak lapis: $60 : 20 = 3$.\nTinggi balok adalah **3 kubus**.\n(Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Banyak kubus satuan seluruhnya: $60$\n- Panjang balok: $5$ kubus\n- Lebar balok: $4$ kubus\n\n**Ditanya:** Tinggi balok dalam satuan kubus.\n\n**Langkah Penyelesaian:**\n1. Hitung banyak kubus pada satu lapis (panjang × lebar):\n$$\\text{Satu lapis} = 5 \\times 4 = 20\\text{ kubus}$$\n2. Banyak lapis atau tinggi balok diperoleh dengan membagi total kubus dengan isi satu lapis:\n$$t = \\frac{60}{20} = 3\\text{ lapis}$$\n3. Jadi tinggi balok setara dengan 3 kubus satuan.\n\n**Jawaban:** Tinggi balok tersebut adalah 3 kubus (Opsi D)."
         },
         {
           "id": "sd6-b3-17",
@@ -2235,7 +2235,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Volume balok = panjang × lebar × tinggi (kedalaman).",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$V = 20 \\times 10 \\times 2 = 400\\text{ m}^3$$\n(Opsi C).",
+          "bestSolution": "**Diketahui:**\n- Kolam berbentuk balok: panjang $p = 20\\text{ m}$, lebar $l = 10\\text{ m}$, kedalaman $t = 2\\text{ m}$\n\n**Ditanya:** Volume air untuk mengisi kolam sampai penuh.\n\n**Langkah Penyelesaian:**\n1. Gunakan rumus volume balok:\n$$V = p \\times l \\times t$$\n2. Substitusikan ukuran kolam:\n$$V = 20 \\times 10 \\times 2 = 200 \\times 2 = 400\\text{ m}^3$$\n\n**Jawaban:** Banyak air yang dibutuhkan untuk mengisi kolam sampai penuh adalah $400\\text{ m}^3$ (Opsi C).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -2274,7 +2274,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Gunakan rumus banyak kubus kecil pada 12 rusuk kubus: $12 \\times (s - 2)$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Banyak kubus} = 12 \\times (n - 2) = 12 \\times (6 - 2) = 48\\text{ kubus}$$\nAda **48 kubus kecil** (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Kubus kayu rusuk $s = 6\\text{ cm}$, seluruh permukaan dicat merah.\n- Kubus dipotong menjadi kubus kecil bersisi $1\\text{ cm}$, sehingga tersusun $6 \\times 6 \\times 6$.\n- Kubus dengan tepat 2 sisi bercat berada di sepanjang rusuk kubus besar, tidak termasuk kubus pojok yang memiliki 3 sisi bercat.\n\n**Ditanya:** Banyak kubus kecil yang memiliki tepat 2 sisi bercat merah.\n\n**Langkah Penyelesaian:**\n1. Pada setiap rusuk kubus besar terdapat 6 kubus kecil. Dua kubus di ujung (pojok) memiliki 3 sisi bercat, sehingga kubus yang tepat 2 sisi bercat pada satu rusuk adalah:\n$$6 - 2 = 4\\text{ kubus}$$\n2. Kubus memiliki 12 rusuk, sehingga kalikan dengan 12:\n$$\\text{Banyak kubus} = 12 \\times (6 - 2) = 12 \\times 4 = 48\\text{ kubus}$$\n\n**Jawaban:** Banyak kubus kecil yang memiliki tepat 2 sisi bercat merah adalah 48 kubus (Opsi D)."
         },
         {
           "id": "sd6-b3-19",
@@ -2301,7 +2301,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Hitung volume masing-masing balok, lalu bandingkan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Balok A: $12 \\times 8 \\times 6 = 576\\text{ cm}^3$.\n2. Balok B: $10 \\times 10 \\times 6 = 600\\text{ cm}^3$.\n3. Selisih: $600 - 576 = 24\\text{ cm}^3$, balok B lebih besar.\n(Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Balok A: $p = 12\\text{ cm}$, $l = 8\\text{ cm}$, $t = 6\\text{ cm}$\n- Balok B: $p = 10\\text{ cm}$, $l = 10\\text{ cm}$, $t = 6\\text{ cm}$\n\n**Ditanya:** Pernyataan yang benar tentang perbandingan volume balok A dan B.\n\n**Langkah Penyelesaian:**\n1. Hitung volume balok A:\n$$V_A = 12 \\times 8 \\times 6 = 96 \\times 6 = 576\\text{ cm}^3$$\n2. Hitung volume balok B:\n$$V_B = 10 \\times 10 \\times 6 = 100 \\times 6 = 600\\text{ cm}^3$$\n3. Bandingkan dan hitung selisihnya:\n$$V_B - V_A = 600 - 576 = 24\\text{ cm}^3$$\nKarena $V_B > V_A$, volume balok B lebih besar $24\\text{ cm}^3$ daripada balok A.\n\n**Jawaban:** Volume balok B lebih besar $24\\text{ cm}^3$ (Opsi A)."
         },
         {
           "id": "sd6-b3-20",
@@ -2328,7 +2328,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Volume batu sama dengan volume air yang naik, yaitu Luas alas akuarium dikalikan dengan selisih tinggi air sebelum dan sesudah batu dimasukkan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$V = 80 \\times 50 \\times 3 = 12.000\\text{ cm}^3$$\nVolume batu adalah **12.000 cm³** (Opsi D).",
+          "bestSolution": "**Diketahui:**\n- Akuarium berbentuk balok: panjang $p = 80\\text{ cm}$, lebar $l = 50\\text{ cm}$\n- Tinggi air mula-mula: $30\\text{ cm}$\n- Tinggi air setelah batu dimasukkan: $33\\text{ cm}$\n\n**Ditanya:** Volume batu.\n\n**Langkah Penyelesaian:**\n1. Hitung kenaikan tinggi air:\n$$\\Delta t = 33 - 30 = 3\\text{ cm}$$\n2. Volume batu sama dengan volume air yang naik, yaitu luas alas akuarium dikali kenaikan tinggi air:\n$$V = p \\times l \\times \\Delta t$$\n$$V = 80 \\times 50 \\times 3 = 4.000 \\times 3 = 12.000\\text{ cm}^3$$\n\n**Jawaban:** Volume batu tersebut adalah $12.000\\text{ cm}^3$ (Opsi D).",
           "visual": {
             "type": "solid-3d",
             "props": {
@@ -2410,7 +2410,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Koin hanya memiliki dua sisi yang sama-sama bisa muncul.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nKoin memiliki 2 sisi (Angka dan Gambar) dan masing-masing hanya 1 sisi, sehingga **keduanya sama mungkin muncul**.\n(Opsi C).",
+          "bestSolution": "**Konsep:** Peluang adalah kemungkinan suatu kejadian terjadi. Semakin besar peluang suatu kejadian, semakin mungkin kejadian itu terjadi.\n\n**Analisis:** Sebuah koin memiliki dua sisi, yaitu Angka dan Gambar, dan keduanya berukuran sama sehingga tidak ada sisi yang lebih mudah muncul. Masing-masing sisi memiliki 1 dari 2 kemungkinan yang sama besar, sehingga peluang munculnya sisi Angka maupun sisi Gambar sama, yaitu $\\frac{1}{2}$. Karena itu keduanya sama mungkin muncul, bukan mustahil, dan tidak ada yang lebih mungkin.\n\n**Jawaban:** Keduanya sama mungkin muncul (Opsi C).",
           "visual": {
             "type": "coin",
             "props": {
@@ -2445,7 +2445,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Peristiwa pasti memiliki peluang 1 dan selalu terjadi sesuai hukum alam.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nMatahari terbit dari sebelah timur adalah kepastian hukum alam (peluang $= 1$). Jadi, pernyataan tersebut adalah **peristiwa pasti terjadi** (Opsi B)."
+          "bestSolution": "**Konsep:** Peristiwa pasti terjadi adalah peristiwa yang selalu terjadi dan memiliki peluang $1$. Peristiwa mustahil memiliki peluang $0$, sedangkan peristiwa mungkin memiliki peluang antara $0$ dan $1$.\n\n**Analisis:** Matahari terbit dari sebelah timur merupakan hukum alam yang selalu terjadi, sehingga termasuk peristiwa pasti dengan peluang $1$. Sebaliknya, turun hujan lebat belum tentu terjadi, mendapat angka 7 dari dadu biasa mustahil karena mata dadu hanya 1 sampai 6, dan kucing bertelur juga mustahil karena kucing adalah mamalia yang melahirkan.\n\n**Jawaban:** Pernyataan yang merupakan contoh peristiwa pasti terjadi adalah matahari terbit dari sebelah timur (Opsi B)."
         },
         {
           "id": "sd6-b4-3",
@@ -2472,7 +2472,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Daftar mata dadu yang lebih dari 4, lalu yang kurang dari 5.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Lebih dari 4: mata dadu 5 dan 6 (2 kemungkinan).\n2. Kurang dari 5: mata dadu 1, 2, 3, 4 (4 kemungkinan).\nJadi **kurang dari 5 lebih mungkin**.\n(Opsi C).",
+          "bestSolution": "**Konsep:** Pada dadu biasa terdapat 6 mata dadu yang sama mungkin muncul, yaitu 1, 2, 3, 4, 5, dan 6. Semakin banyak mata dadu yang memenuhi suatu kejadian, semakin besar peluang kejadian tersebut.\n\n**Analisis:** Mata dadu lebih dari 4 adalah 5 dan 6, sebanyak 2 kemungkinan dengan peluang $\\frac{2}{6}$. Mata dadu kurang dari 5 adalah 1, 2, 3, dan 4, sebanyak 4 kemungkinan dengan peluang $\\frac{4}{6}$. Karena $\\frac{4}{6} > \\frac{2}{6}$, muncul mata dadu kurang dari 5 lebih mungkin terjadi.\n\n**Jawaban:** Kurang dari 5, karena ada 4 mata dadu yang memenuhi (1, 2, 3, 4) (Opsi C).",
           "visual": {
             "type": "dice",
             "props": {
@@ -2508,7 +2508,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Semakin banyak bola suatu warna, semakin besar kemungkinannya terambil.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nBanyak bola: biru 6, hijau 5, merah 4.\nUrutan dari yang paling mungkin: **biru, hijau, merah**.\n(Opsi B).",
+          "bestSolution": "**Diketahui:**\n- Bola merah: 4\n- Bola biru: 6\n- Bola hijau: 5\n- Total bola: $4 + 6 + 5 = 15$ bola\n\n**Ditanya:** Urutan warna dari yang paling mungkin sampai yang paling kecil kemungkinannya terambil.\n\n**Langkah Penyelesaian:**\n1. Hitung peluang terambilnya setiap warna dengan membandingkan banyak bola warna tersebut terhadap total bola:\n$$P(\\text{merah}) = \\frac{4}{15}, \\quad P(\\text{biru}) = \\frac{6}{15}, \\quad P(\\text{hijau}) = \\frac{5}{15}$$\n2. Semakin banyak bola suatu warna, semakin besar peluangnya. Urutkan banyak bola dari yang terbanyak:\n$$6 > 5 > 4$$\nsehingga urutannya adalah biru, hijau, lalu merah.\n\n**Jawaban:** Urutan warna dari yang paling mungkin terambil adalah biru, hijau, merah (Opsi B).",
           "visual": {
             "type": "probability-bag",
             "props": {
@@ -2566,7 +2566,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Dadu biasa hanya memiliki mata dadu 1 sampai 6.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nDadu biasa tidak memiliki mata dadu 7, sehingga **mendapat mata dadu 7** adalah kejadian mustahil.\n(Opsi C)."
+          "bestSolution": "**Konsep:** Kejadian mustahil adalah kejadian yang tidak mungkin terjadi dan memiliki peluang $0$. Sebaliknya, kejadian pasti memiliki peluang $1$.\n\n**Analisis:** Dadu biasa hanya memiliki mata 1, 2, 3, 4, 5, dan 6, sehingga mendapat mata dadu 7 tidak mungkin terjadi dan peluangnya $0$. Sementara itu, turunnya hujan, bergantinya nama hari, atau munculnya sisi Angka pada koin masih mungkin terjadi, sehingga bukan kejadian mustahil.\n\n**Jawaban:** Kejadian mustahil adalah mendapat mata dadu 7 saat melempar satu dadu biasa (Opsi C)."
         },
         {
           "id": "sd6-b4-6",
@@ -2593,7 +2593,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Mata dadu ganjil: 1, 3, 5. Mata dadu genap: 2, 4, 6.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nGanjil (1, 3, 5) dan genap (2, 4, 6) sama-sama ada 3 mata dadu, sehingga keduanya **sama mungkin**.\n(Opsi C).",
+          "bestSolution": "**Konsep:** Pada dadu biasa terdapat 6 mata dadu yang sama mungkin muncul. Bilangan ganjil tidak habis dibagi 2, sedangkan bilangan genap habis dibagi 2.\n\n**Analisis:** Mata dadu ganjil adalah 1, 3, dan 5, sebanyak 3 mata dadu dengan peluang $\\frac{3}{6}$. Mata dadu genap adalah 2, 4, dan 6, juga sebanyak 3 mata dadu dengan peluang $\\frac{3}{6}$. Karena banyak mata dadu keduanya sama, peluangnya juga sama, yaitu $\\frac{1}{2}$.\n\n**Jawaban:** Keduanya sama mungkin, karena masing-masing ada 3 mata dadu (Opsi C).",
           "visual": {
             "type": "dice",
             "props": {
@@ -2629,7 +2629,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Bandingkan banyak bola setiap warna.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nBola biru paling banyak (5 bola), sehingga **biru** paling mungkin terambil.\n(Opsi B).",
+          "bestSolution": "**Diketahui:**\n- Bola merah: 4\n- Bola biru: 5\n- Bola hijau: 3\n\n**Ditanya:** Warna bola yang paling mungkin terambil.\n\n**Langkah Penyelesaian:**\n1. Hitung total bola dalam kotak:\n$$\\text{Total} = 4 + 5 + 3 = 12\\text{ bola}$$\n2. Bandingkan peluang terambilnya setiap warna:\n$$P(\\text{merah}) = \\frac{4}{12}, \\quad P(\\text{biru}) = \\frac{5}{12}, \\quad P(\\text{hijau}) = \\frac{3}{12}$$\n3. Peluang terbesar dimiliki warna dengan bola terbanyak, yaitu biru dengan peluang $\\frac{5}{12}$.\n\n**Jawaban:** Warna yang paling mungkin terambil adalah biru (Opsi B).",
           "visual": {
             "type": "probability-bag",
             "props": {
@@ -2687,7 +2687,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Apa saja isi kantong tersebut?",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nSemua kelereng di kantong berwarna merah, sehingga kelereng yang terambil **pasti** merah.\n(Opsi D)."
+          "bestSolution": "**Konsep:** Peluang suatu kejadian ditentukan oleh perbandingan banyak hasil yang diinginkan terhadap banyak seluruh hasil yang mungkin. Peluang bernilai $1$ berarti kejadian pasti, sedangkan peluang $0$ berarti kejadian mustahil.\n\n**Analisis:** Kantong hanya berisi 10 kelereng merah, sehingga semua hasil yang mungkin adalah kelereng merah. Peluang terambilnya kelereng merah adalah $\\frac{10}{10} = 1$. Karena peluangnya $1$, kejadian tersebut pasti terjadi, bukan sekadar mungkin atau mustahil.\n\n**Jawaban:** Kejadian terambil kelereng merah termasuk kejadian yang pasti (Opsi D)."
         },
         {
           "id": "sd6-b4-9",
@@ -2714,7 +2714,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Warna dengan bagian lebih banyak lebih mungkin ditunjuk jarum.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nBagian biru (3) lebih banyak daripada merah (1), sehingga jarum **lebih mungkin berhenti di biru**.\n(Opsi B).",
+          "bestSolution": "**Diketahui:**\n- Roda putar dibagi menjadi 4 bagian sama besar.\n- Bagian biru: 3 bagian\n- Bagian merah: 1 bagian\n\n**Ditanya:** Pernyataan yang benar tentang kemungkinan jarum berhenti.\n\n**Langkah Penyelesaian:**\n1. Hitung peluang jarum berhenti di setiap warna:\n$$P(\\text{biru}) = \\frac{3}{4}, \\quad P(\\text{merah}) = \\frac{1}{4}$$\n2. Bandingkan kedua peluang: $\\frac{3}{4} > \\frac{1}{4}$, sehingga jarum lebih mungkin berhenti di bagian biru. Bagian merah masih mungkin terjadi, tetapi peluangnya lebih kecil.\n\n**Jawaban:** Jarum lebih mungkin berhenti di biru (Opsi B).",
           "visual": {
             "type": "spinner",
             "props": {
@@ -2755,7 +2755,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Hitung banyak kartu yang memenuhi setiap kejadian.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Genap: 10 kartu.\n2. Kurang dari 15: 14 kartu.\n3. Ganjil: 10 kartu.\n4. Kelipatan 5 (5, 10, 15, 20): 4 kartu.\nYang paling kecil kemungkinannya adalah **kelipatan 5**.\n(Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Kantong berisi kartu bernomor 1 sampai 20, seluruhnya 20 kartu.\n\n**Ditanya:** Kejadian yang paling kecil kemungkinannya terambil.\n\n**Langkah Penyelesaian:**\n1. Hitung banyak kartu yang memenuhi setiap kejadian:\n- Genap (2, 4, ..., 20): 10 kartu\n- Kurang dari 15 (1 sampai 14): 14 kartu\n- Ganjil (1, 3, ..., 19): 10 kartu\n- Kelipatan 5 (5, 10, 15, 20): 4 kartu\n2. Semakin sedikit kartu yang memenuhi, semakin kecil peluangnya. Bandingkan banyaknya:\n$$4 < 10 < 14$$\nPeluang terkecil dimiliki kejadian terambil kartu kelipatan 5, yaitu $\\frac{4}{20} = \\frac{1}{5}$.\n\n**Jawaban:** Kejadian yang paling kecil kemungkinannya adalah terambil kartu bernomor kelipatan 5 (Opsi D)."
         },
         {
           "id": "sd6-b4-11",
@@ -2782,7 +2782,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Kejadian yang sama mungkin tidak harus muncul dengan jumlah yang persis sama.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nAngka dan Gambar sama mungkin, tetapi hasil percobaan bisa sedikit berbeda. Angka 11 dan Gambar 9 masih **wajar** karena jumlahnya hampir sama.\n(Opsi A)."
+          "bestSolution": "**Konsep:** Peluang teoretis munculnya Angka atau Gambar pada koin adalah sama, yaitu $\\frac{1}{2}$. Hasil percobaan nyata belum tentu persis sama dengan peluang teoretis, terutama untuk jumlah lemparan yang tidak terlalu banyak.\n\n**Analisis:** Dari 20 lemparan, peluang empiris Angka adalah $\\frac{11}{20} = 0{,}55$ dan Gambar adalah $\\frac{9}{20} = 0{,}45$. Kedua nilai ini mendekati $\\frac{1}{2} = 0{,}5$ dan selisihnya kecil, sehingga hasil tersebut masih wajar. Hasil percobaan tidak harus tepat 10 dan 10, dan hasil lemparan berikutnya belum dapat dipastikan.\n\n**Jawaban:** Hasil itu wajar, karena Angka dan Gambar sama mungkin sehingga jumlahnya hampir sama (Opsi A)."
         },
         {
           "id": "sd6-b4-12",
@@ -2809,7 +2809,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Bilangan prima dari 1 sampai 10 adalah 2, 3, 5, dan 7.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Prima: 2, 3, 5, 7 (4 kartu).\n2. Bukan prima: 1, 4, 6, 8, 9, 10 (6 kartu).\nJadi **kartu bukan prima lebih mungkin** terambil.\n(Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Kartu bernomor 1 sampai 10, seluruhnya 10 kartu.\n- Bilangan prima dari 1 sampai 10 adalah 2, 3, 5, dan 7.\n\n**Ditanya:** Mana yang lebih mungkin terambil: kartu bilangan prima atau kartu bukan prima.\n\n**Langkah Penyelesaian:**\n1. Hitung banyak kartu prima:\n$$\\text{Prima}: 2, 3, 5, 7 \\rightarrow 4\\text{ kartu}$$\n2. Hitung banyak kartu bukan prima:\n$$\\text{Bukan prima}: 1, 4, 6, 8, 9, 10 \\rightarrow 6\\text{ kartu}$$\n3. Bandingkan peluangnya:\n$$P(\\text{prima}) = \\frac{4}{10}, \\quad P(\\text{bukan prima}) = \\frac{6}{10}$$\nKarena $\\frac{6}{10} > \\frac{4}{10}$, kartu bukan prima lebih mungkin terambil.\n\n**Jawaban:** Bukan prima, karena ada 6 kartu (Opsi A)."
         },
         {
           "id": "sd6-b4-13",
@@ -2836,7 +2836,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "B",
           "hint": "Bandingkan banyak juring setiap warna.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nMerah (3) dan kuning (3) sama banyak, sedangkan hijau hanya 2. Jadi **merah dan kuning sama mungkin dan lebih mungkin daripada hijau**.\n(Opsi B).",
+          "bestSolution": "**Diketahui:**\n- Roda putar dibagi menjadi 8 juring sama besar.\n- Juring merah: 3, juring kuning: 3, juring hijau: 2.\n\n**Ditanya:** Pernyataan yang benar tentang kemungkinan warna yang ditunjuk jarum.\n\n**Langkah Penyelesaian:**\n1. Hitung peluang tiap warna:\n$$P(\\text{merah}) = \\frac{3}{8}, \\quad P(\\text{kuning}) = \\frac{3}{8}, \\quad P(\\text{hijau}) = \\frac{2}{8}$$\n2. Merah dan kuning sama-sama memiliki 3 juring, sehingga peluang keduanya sama, yaitu $\\frac{3}{8}$. Keduanya lebih besar daripada peluang hijau $\\frac{2}{8}$, sehingga merah dan kuning sama mungkin serta lebih mungkin daripada hijau.\n\n**Jawaban:** Merah dan kuning sama mungkin, dan keduanya lebih mungkin daripada hijau (Opsi B).",
           "visual": {
             "type": "spinner",
             "props": {
@@ -2881,7 +2881,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Tentukan mana yang pasti, mana yang mungkin, dan mana yang mustahil.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n(1) pasti terjadi, (2) mungkin terjadi, (3) mustahil terjadi.\nUrutannya **1, 2, 3**.\n(Opsi D)."
+          "bestSolution": "**Konsep:** Urutan kemungkinan kejadian ditentukan oleh besar peluangnya: kejadian pasti memiliki peluang $1$, kejadian mungkin memiliki peluang antara $0$ dan $1$, dan kejadian mustahil memiliki peluang $0$.\n\n**Analisis:** (1) Matahari terbit besok pagi adalah peristiwa pasti dengan peluang $1$. (2) Mendapat mata dadu 6 saat melempar satu dadu adalah peristiwa mungkin dengan peluang $\\frac{1}{6}$. (3) Kucing berbicara bahasa Indonesia adalah peristiwa mustahil dengan peluang $0$. Urutan dari peluang terbesar ke terkecil adalah $1 > \\frac{1}{6} > 0$, yaitu kejadian 1, 2, lalu 3.\n\n**Jawaban:** Urutan dari yang paling mungkin adalah 1, 2, 3 (Opsi D)."
         },
         {
           "id": "sd6-b4-15",
@@ -2908,7 +2908,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Kedua kantong berisi 10 bola. Kantong mana yang bola merahnya lebih banyak?",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nKedua kantong berisi 10 bola, tetapi kantong B memiliki lebih banyak bola merah (5) daripada kantong A (2). Jadi sebaiknya mengambil dari **kantong B**.\n(Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Kantong A: 2 bola merah dan 8 bola putih (total 10 bola)\n- Kantong B: 5 bola merah dan 5 bola putih (total 10 bola)\n\n**Ditanya:** Kantong yang sebaiknya dipilih agar lebih mungkin mendapat bola merah.\n\n**Langkah Penyelesaian:**\n1. Hitung peluang mendapat bola merah dari setiap kantong:\n$$P_A(\\text{merah}) = \\frac{2}{10} = \\frac{1}{5}, \\quad P_B(\\text{merah}) = \\frac{5}{10} = \\frac{1}{2}$$\n2. Bandingkan kedua peluang:\n$$\\frac{1}{2} > \\frac{1}{5}$$\nPeluang mendapat bola merah lebih besar jika mengambil dari kantong B, karena kantong B memiliki lebih banyak bola merah dengan jumlah bola total yang sama.\n\n**Jawaban:** Sebaiknya Dina mengambil dari kantong B (Opsi A)."
         },
         {
           "id": "sd6-b4-16",
@@ -2935,7 +2935,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Kelereng merah harus lebih banyak daripada 9.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nAgar lebih mungkin, kelereng merah harus lebih dari 9, yaitu paling sedikit 10.\n$$10 - 6 = 4\\text{ kelereng}$$\n(Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Kelereng merah: 6\n- Kelereng putih: 9 dan tidak berubah\n- Agar merah lebih mungkin terambil, banyak kelereng merah harus lebih banyak daripada kelereng putih.\n\n**Ditanya:** Paling sedikit banyak kelereng merah yang harus ditambahkan.\n\n**Langkah Penyelesaian:**\n1. Kelereng merah harus lebih dari 9, sehingga banyak kelereng merah setelah penambahan minimal 10.\n2. Hitung kekurangannya dari banyak kelereng merah mula-mula:\n$$\\text{Tambahan} = 10 - 6 = 4\\text{ kelereng}$$\nDengan menambah 4 kelereng merah, jumlahnya menjadi $6 + 4 = 10 > 9$, sehingga peluang terambil kelereng merah $\\frac{10}{19}$ lebih besar daripada kelereng putih $\\frac{9}{19}$.\n\n**Jawaban:** Paling sedikit 4 kelereng merah harus ditambahkan (Opsi A)."
         },
         {
           "id": "sd6-b4-17",
@@ -2962,7 +2962,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Hitung berapa kali setiap huruf muncul pada kata MATEMATIKA.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nM: 2 kali, A: 3 kali, T: 2 kali, E: 1 kali, I: 1 kali, K: 1 kali.\nHuruf **A** paling banyak, sehingga paling mungkin terambil.\n(Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Kata MATEMATIKA terdiri atas 10 huruf.\n- Huruf penyusunnya: M, A, T, E, M, A, T, I, K, A.\n\n**Ditanya:** Huruf yang paling mungkin terambil.\n\n**Langkah Penyelesaian:**\n1. Hitung banyak kemunculan setiap huruf:\n- M: 2 huruf\n- A: 3 huruf\n- T: 2 huruf\n- E: 1 huruf\n- I: 1 huruf\n- K: 1 huruf\n2. Total huruf: $2 + 3 + 2 + 1 + 1 + 1 = 10$. Peluang terambil huruf A adalah $\\frac{3}{10}$, lebih besar daripada huruf lainnya, sehingga A paling mungkin terambil.\n\n**Jawaban:** Huruf yang paling mungkin terambil adalah A (Opsi D)."
         },
         {
           "id": "sd6-b4-18",
@@ -2989,7 +2989,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "D",
           "hint": "Hitung sisa permen setiap rasa setelah 1 permen mangga dimakan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nSisa permen: jeruk 5, mangga 7, stroberi 7.\nMangga dan stroberi sama banyak, sehingga **mangga dan stroberi sama mungkin** terambil.\n(Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Permen jeruk: 5, mangga: 8, stroberi: 7\n- Satu permen mangga diambil dan dimakan, sehingga sisa permen mangga menjadi $8 - 1 = 7$.\n\n**Ditanya:** Rasa permen yang paling mungkin terambil pada pengambilan berikutnya.\n\n**Langkah Penyelesaian:**\n1. Tentukan sisa permen setiap rasa:\n$$\\text{Jeruk} = 5, \\quad \\text{Mangga} = 7, \\quad \\text{Stroberi} = 7$$\n2. Hitung total sisa permen:\n$$5 + 7 + 7 = 19$$\n3. Hitung peluang terambilnya setiap rasa:\n$$P(\\text{jeruk}) = \\frac{5}{19}, \\quad P(\\text{mangga}) = \\frac{7}{19}, \\quad P(\\text{stroberi}) = \\frac{7}{19}$$\nKarena mangga dan stroberi sama-sama tersisa 7, keduanya memiliki peluang sama dan paling besar dibandingkan jeruk.\n\n**Jawaban:** Mangga dan stroberi sama mungkin (Opsi D)."
         },
         {
           "id": "sd6-b4-19",
@@ -3016,7 +3016,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "C",
           "hint": "Tuliskan semua cara agar setiap kejadian terjadi.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. 3 Angka: hanya 1 cara (AAA).\n2. 2 Angka dan 1 Gambar: 3 cara (AAG, AGA, GAA).\nJadi **2 Angka dan 1 Gambar lebih mungkin**.\n(Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Tiga koin dilempar bersamaan, setiap koin memiliki sisi Angka (A) dan Gambar (G).\n\n**Ditanya:** Mana yang lebih mungkin antara muncul 3 Angka semua atau 2 Angka dan 1 Gambar.\n\n**Langkah Penyelesaian:**\n1. Kejadian muncul 3 Angka semua hanya dapat terjadi dengan 1 cara, yaitu AAA.\n2. Kejadian muncul 2 Angka dan 1 Gambar dapat terjadi dengan 3 cara, yaitu AAG, AGA, dan GAA.\n3. Setiap susunan koin sama mungkin, sehingga kejadian dengan lebih banyak cara memiliki peluang lebih besar. Perbandingannya adalah 3 cara berbanding 1 cara, sehingga muncul 2 Angka dan 1 Gambar lebih mungkin. Seluruh kemungkinan hasil tiga koin ada $2^3 = 8$ hasil.\n\n**Jawaban:** 2 Angka dan 1 Gambar, karena dapat terjadi dengan 3 cara (AAG, AGA, GAA) (Opsi C)."
         },
         {
           "id": "sd6-b4-20",
@@ -3043,7 +3043,7 @@ export const grade6Data = {
           ],
           "correctAnswer": "A",
           "hint": "Bandingkan banyak nama siswa laki-laki dan perempuan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nNama siswa laki-laki (18) lebih banyak daripada siswa perempuan (12), sehingga **siswa laki-laki lebih mungkin terpilih**.\n(Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Nama siswa perempuan: 12\n- Nama siswa laki-laki: 18\n\n**Ditanya:** Pernyataan yang benar tentang siswa yang lebih mungkin terpilih.\n\n**Langkah Penyelesaian:**\n1. Hitung total siswa:\n$$\\text{Total} = 12 + 18 = 30\\text{ siswa}$$\n2. Hitung peluang terpilihnya siswa perempuan dan laki-laki:\n$$P(\\text{perempuan}) = \\frac{12}{30} = \\frac{2}{5}, \\quad P(\\text{laki-laki}) = \\frac{18}{30} = \\frac{3}{5}$$\n3. Bandingkan kedua peluang:\n$$\\frac{3}{5} > \\frac{2}{5}$$\nKarena nama siswa laki-laki lebih banyak, siswa laki-laki lebih mungkin terpilih.\n\n**Jawaban:** Siswa laki-laki lebih mungkin terpilih (Opsi A)."
         }
       ]
     }

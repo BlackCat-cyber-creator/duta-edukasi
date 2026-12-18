@@ -58,7 +58,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Ingat kata kunci "koligatif" yang merujuk pada kumpulan atau banyaknya partikel.',
-      solution: 'Sifat koligatif larutan hanya ditentukan oleh banyaknya partikel zat terlarut (molekul atau ion) di dalam sejumlah tertentu pelarut, bukan sifat kimia atau jenis zat terlarutnya. Jawaban: **B**.'
+      solution: '**Konsep:** Sifat koligatif larutan adalah sifat fisik larutan yang besarnya hanya bergantung pada **jumlah partikel zat terlarut** (molekul atau ion) dalam sejumlah tertentu pelarut, bukan pada jenis atau sifat kimia zat terlarutnya. Contohnya penurunan tekanan uap, kenaikan titik didih, penurunan titik beku, dan tekanan osmotik.\n\n**Analisis:** Karena yang menentukan adalah banyaknya partikel, larutan elektrolit dengan jumlah ion lebih banyak akan memberikan efek koligatif lebih besar daripada larutan nonelektrolit pada konsentrasi sama. Jenis zat, massa molekul relatif, dan pH tidak menjadi penentu utama selama jumlah partikelnya sama.\n\n**Kesimpulan:** Pernyataan yang paling tepat adalah sifat koligatif bergantung pada jumlah partikel zat terlarut dalam larutan.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -71,7 +71,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Gunakan rumus $m = \\dfrac{\\text{massa}}{M_r} \\times \\dfrac{1000}{p(\\text{g})}$.',
-      solution: 'Mol glukosa $= \\dfrac{18}{180} = 0{,}1\\text{ mol}$ dalam $0{,}25\\text{ kg}$ air. Maka $m = \\dfrac{0{,}1}{0{,}25} = \\mathbf{0{,}4\\text{ m}}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Massa glukosa $= 18\\text{ g}$\n- $M_r$ glukosa $= 180\\text{ g/mol}$\n- Massa air (pelarut) $= 250\\text{ g} = 0{,}25\\text{ kg}$\n\n**Ditanya:** Molalitas larutan glukosa ($m$).\n\n**Langkah Penyelesaian:**\n1. Hitung mol glukosa:\n$$n = \\frac{\\text{massa}}{M_r} = \\frac{18}{180} = 0{,}1\\text{ mol}$$\n2. Gunakan rumus molalitas, yaitu mol zat terlarut per kilogram pelarut:\n$$m = \\frac{n}{p(\\text{kg})} = \\frac{0{,}1}{0{,}25} = 0{,}4\\text{ m}$$\n\n**Kesimpulan:** Molalitas larutan glukosa tersebut adalah $0{,}4\\text{ m}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -84,7 +84,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Hitung mol air terlebih dahulu, lalu bagi mol urea dengan jumlah mol total.',
-      solution: 'Mol air $= \\dfrac{162}{18} = 9\\text{ mol}$. Fraksi mol urea $X_{\\text{urea}} = \\dfrac{n_{\\text{urea}}}{n_{\\text{urea}} + n_{\\text{air}}} = \\dfrac{1}{1 + 9} = \\mathbf{0{,}10}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Mol urea $= 1\\text{ mol}$\n- Massa air $= 162\\text{ g}$\n- $M_r$ air $= 18\\text{ g/mol}$\n\n**Ditanya:** Fraksi mol urea ($X_{\\text{urea}}$).\n\n**Langkah Penyelesaian:**\n1. Hitung mol pelarut (air):\n$$n_{\\text{air}} = \\frac{162}{18} = 9\\text{ mol}$$\n2. Jumlah mol total dalam larutan:\n$$n_{\\text{total}} = n_{\\text{urea}} + n_{\\text{air}} = 1 + 9 = 10\\text{ mol}$$\n3. Hitung fraksi mol urea:\n$$X_{\\text{urea}} = \\frac{n_{\\text{urea}}}{n_{\\text{total}}} = \\frac{1}{10} = 0{,}10$$\n\n**Kesimpulan:** Fraksi mol urea dalam larutan adalah $0{,}10$ (sedangkan fraksi mol air $= 0{,}90$).\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -97,7 +97,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Garam yang larut dalam lelehan es menurunkan titik beku air sehingga es mencair di bawah $0^\\circ\\text{C}$.',
-      solution: 'Penaburan garam di jalan bersalju membuat larutan garam memiliki titik beku lebih rendah dari $0^\\circ\\text{C}$ sehingga salju mencair; opsi lain merupakan penerapan tekanan osmotik. Jawaban: **C**.'
+      solution: '**Konsep:** Penurunan titik beku adalah sifat koligatif: zat terlarut menurunkan titik beku pelarut sehingga larutan memiliki titik beku lebih rendah daripada pelarut murninya.\n\n**Analisis:** Penaburan garam dapur di jalan bersalju membuat garam larut dalam lapisan air/es dan membentuk larutan dengan titik beku di bawah $0^\\circ\\text{C}$. Akibatnya es mencair meskipun suhu lingkungan belum melewati $0^\\circ\\text{C}$. Peristiwa penyerapan air oleh akar, penggunaan cairan infus isotonik, dan desalinasi osmosis balik berkaitan dengan peristiwa osmosis/tekanan osmotik, bukan penurunan titik beku.\n\n**Kesimpulan:** Penerapan penurunan titik beku ditunjukkan oleh penaburan garam dapur di jalan raya bersalju.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -110,7 +110,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Tuliskan reaksi ionisasi $\\text{CaCl}_2$ untuk mengetahui jumlah total ion ($n$).',
-      solution: 'Reaksi ionisasi $\\text{CaCl}_2 \\longrightarrow \\text{Ca}^{2+} + 2\\text{Cl}^-$ menghasilkan $n = 1 + 2 = 3$ ion. Karena $\\alpha = 1$, maka $i = 1 + (3 - 1)(1) = \\mathbf{3}$. Jawaban: **A**.'
+      solution: '**Diketahui:** $\\text{CaCl}_2$ terionisasi sempurna dengan derajat ionisasi $\\alpha = 1$.\n\n**Ditanya:** Faktor van\'t Hoff ($i$).\n\n**Langkah Penyelesaian:**\n1. Tuliskan reaksi ionisasi $\\text{CaCl}_2$:\n$$\\text{CaCl}_2(aq) \\rightarrow \\text{Ca}^{2+}(aq) + 2\\text{Cl}^-(aq)$$\n2. Jumlah ion yang dihasilkan ($n$) adalah $1 + 2 = 3$.\n3. Gunakan rumus faktor van\'t Hoff:\n$$i = 1 + (n - 1)\\alpha = 1 + (3 - 1)(1) = 3$$\n\n**Kesimpulan:** Karena terionisasi sempurna menjadi $3$ ion, faktor van\'t Hoff larutan $\\text{CaCl}_2$ adalah $3$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -123,7 +123,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Tekanan uap larutan dihitung dengan $P = P^0 \\cdot X_{\\text{pelarut}}$.',
-      solution: '$n_{\\text{urea}} = \\dfrac{30}{60} = 0{,}5\\text{ mol}$ dan $n_{\\text{air}} = \\dfrac{81}{18} = 4{,}5\\text{ mol}$. Fraksi mol air $X_{\\text{air}} = \\dfrac{4{,}5}{0{,}5 + 4{,}5} = 0{,}9$. Maka $P = 25 \\times 0{,}9 = \\mathbf{22{,}5\\text{ mmHg}}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Massa urea $= 30\\text{ g}$, $M_r$ urea $= 60\\text{ g/mol}$\n- Massa air $= 81\\text{ g}$, $M_r$ air $= 18\\text{ g/mol}$\n- Tekanan uap jenuh air murni $P^0 = 25\\text{ mmHg}$\n\n**Ditanya:** Tekanan uap jenuh larutan ($P$).\n\n**Langkah Penyelesaian:**\n1. Hitung mol masing-masing komponen:\n$$n_{\\text{urea}} = \\frac{30}{60} = 0{,}5\\text{ mol}, \\qquad n_{\\text{air}} = \\frac{81}{18} = 4{,}5\\text{ mol}$$\n2. Fraksi mol pelarut (air):\n$$X_{\\text{air}} = \\frac{n_{\\text{air}}}{n_{\\text{urea}} + n_{\\text{air}}} = \\frac{4{,}5}{0{,}5 + 4{,}5} = 0{,}9$$\n3. Menurut Hukum Raoult:\n$$P = P^0 \\cdot X_{\\text{air}} = 25 \\times 0{,}9 = 22{,}5\\text{ mmHg}$$\n\n**Kesimpulan:** Tekanan uap jenuh larutan adalah $22{,}5\\text{ mmHg}$ (turun sebesar $2{,}5\\text{ mmHg}$ dari air murni).\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -136,7 +136,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Cari molalitas larutan terlebih dahulu dari $\\Delta T_b = m \\cdot K_b$.',
-      solution: '$\\Delta T_b = 100{,}13 - 100 = 0{,}13^\\circ\\text{C}$, sehingga $m = \\dfrac{0{,}13}{0{,}52} = 0{,}25\\text{ m}$. Dari $m = \\dfrac{9}{M_r} \\times \\dfrac{1000}{200} = \\dfrac{45}{M_r}$, diperoleh $M_r = \\dfrac{45}{0{,}25} = \\mathbf{180\\text{ g/mol}}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Massa zat nonelektrolit $= 9\\text{ g}$\n- Massa air $= 200\\text{ g} = 0{,}2\\text{ kg}$\n- Titik didih larutan $= 100{,}13^\\circ\\text{C}$ pada $1\\text{ atm}$, titik didih air murni $= 100^\\circ\\text{C}$\n- $K_b$ air $= 0{,}52^\\circ\\text{C/m}$\n\n**Ditanya:** Massa molar zat ($M_r$).\n\n**Langkah Penyelesaian:**\n1. Hitung kenaikan titik didih:\n$$\\Delta T_b = 100{,}13 - 100 = 0{,}13^\\circ\\text{C}$$\n2. Dari $\\Delta T_b = m \\cdot K_b$, hitung molalitas:\n$$m = \\frac{\\Delta T_b}{K_b} = \\frac{0{,}13}{0{,}52} = 0{,}25\\text{ m}$$\n3. Karena zat nonelektrolit ($i = 1$), gunakan definisi molalitas:\n$$m = \\frac{\\text{massa}}{M_r} \\times \\frac{1000}{p(\\text{g})} \\Rightarrow 0{,}25 = \\frac{9}{M_r} \\times \\frac{1000}{200} = \\frac{45}{M_r}$$\n4. Selesaikan untuk $M_r$:\n$$M_r = \\frac{45}{0{,}25} = 180\\text{ g/mol}$$\n\n**Kesimpulan:** Massa molar zat nonelektrolit tersebut adalah $180\\text{ g/mol}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -149,7 +149,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Asam asetat terionisasi menjadi 2 ion ($\\text{H}^+$ dan $\\text{CH}_3\\text{COO}^-$) dengan $\\alpha = 0{,}2$.',
-      solution: 'Untuk $n = 2$ dan $\\alpha = 0{,}2$, faktor van\'t Hoff $i = 1 + (2 - 1)(0{,}2) = 1{,}2$. Penurunan titik beku $\\Delta T_f = 0{,}5 \\times 1{,}86 \\times 1{,}2 = 1{,}116^\\circ\\text{C}$, sehingga $T_f = 0 - 1{,}116 = \\mathbf{-1{,}116^\\circ\\text{C}}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Molalitas $\\text{CH}_3\\text{COOH} = 0{,}5\\text{ m}$\n- $K_f$ air $= 1{,}86^\\circ\\text{C/m}$\n- Derajat ionisasi $\\alpha = 20\\% = 0{,}2$\n- Asam asetat terionisasi menjadi $2$ ion: $\\text{CH}_3\\text{COOH} \\rightleftharpoons \\text{H}^+ + \\text{CH}_3\\text{COO}^-$\n\n**Ditanya:** Titik beku larutan ($T_f$).\n\n**Langkah Penyelesaian:**\n1. Hitung faktor van\'t Hoff dengan $n = 2$:\n$$i = 1 + (n - 1)\\alpha = 1 + (2 - 1)(0{,}2) = 1{,}2$$\n2. Hitung penurunan titik beku:\n$$\\Delta T_f = m \\cdot K_f \\cdot i = 0{,}5 \\times 1{,}86 \\times 1{,}2 = 1{,}116^\\circ\\text{C}$$\n3. Titik beku larutan:\n$$T_f = 0^\\circ\\text{C} - \\Delta T_f = -1{,}116^\\circ\\text{C}$$\n\n**Kesimpulan:** Titik beku larutan asam asetat tersebut adalah $-1{,}116^\\circ\\text{C}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -162,7 +162,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Ubah suhu ke Kelvin ($T = 27 + 273$) dan kalikan rumus $\\Pi = M R T i$ dengan $i = 2$.',
-      solution: '$T = 300\\text{ K}$ dan $i_{\\text{NaCl}} = 2$. Maka $\\Pi = 0{,}1 \\times 0{,}082 \\times 300 \\times 2 = \\mathbf{4{,}92\\text{ atm}}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Konsentrasi $\\text{NaCl} = 0{,}1\\text{ M}$\n- Terionisasi sempurna: $\\text{NaCl} \\rightarrow \\text{Na}^+ + \\text{Cl}^-$, sehingga $n = 2$ dan $i = 2$\n- Suhu $= 27^\\circ\\text{C} = 27 + 273 = 300\\text{ K}$\n- $R = 0{,}082\\text{ L}\\cdot\\text{atm}\\cdot\\text{mol}^{-1}\\text{K}^{-1}$\n\n**Ditanya:** Tekanan osmotik larutan ($\\Pi$).\n\n**Langkah Penyelesaian:**\n1. Konversi suhu ke Kelvin dan tentukan $i$:\n$$T = 300\\text{ K}, \\qquad i = 1 + (2 - 1)(1) = 2$$\n2. Gunakan rumus tekanan osmotik larutan elektrolit:\n$$\\Pi = M \\cdot R \\cdot T \\cdot i$$\n3. Substitusi angka:\n$$\\Pi = 0{,}1 \\times 0{,}082 \\times 300 \\times 2 = 4{,}92\\text{ atm}$$\n\n**Kesimpulan:** Tekanan osmotik larutan $\\text{NaCl}$ $0{,}1\\text{ M}$ pada $27^\\circ\\text{C}$ adalah $4{,}92\\text{ atm}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -175,7 +175,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bandingkan nilai molalitas partikel total ($m \\cdot i$) dari keempat larutan.',
-      solution: 'Nilai $m \\cdot i$ masing-masing: glukosa $0{,}4 \\times 1 = 0{,}4\\text{ m}$; $\\text{NaCl}$ $0{,}2 \\times 2 = 0{,}4\\text{ m}$; $\\text{Na}_2\\text{SO}_4$ $0{,}2 \\times 3 = 0{,}6\\text{ m}$; $\\text{AlCl}_3$ $0{,}1 \\times 4 = 0{,}4\\text{ m}$. Nilai terbesar dimiliki $\\text{Na}_2\\text{SO}_4$ $0{,}2\\text{ m}$ sehingga kenaikan titik didihnya paling besar. Jawaban: **C**.'
+      solution: '**Konsep:** Kenaikan titik didih sebanding dengan molalitas partikel efektif, yaitu $m \\cdot i$ (molalitas dikalikan faktor van\'t Hoff). Semakin besar nilai $m \\cdot i$, semakin tinggi titik didih larutan.\n\n**Analisis:**\n- Glukosa (nonelektrolit, $i = 1$): $0{,}4 \\times 1 = 0{,}4\\text{ m}$\n- $\\text{NaCl}$ ($n = 2$, $i = 2$): $0{,}2 \\times 2 = 0{,}4\\text{ m}$\n- $\\text{Na}_2\\text{SO}_4$ ($n = 3$, $i = 3$): $0{,}2 \\times 3 = 0{,}6\\text{ m}$\n- $\\text{AlCl}_3$ ($n = 4$, $i = 4$): $0{,}1 \\times 4 = 0{,}4\\text{ m}$\n\nNilai $m \\cdot i$ terbesar dimiliki oleh $\\text{Na}_2\\text{SO}_4$ $0{,}2\\text{ m}$, yaitu $0{,}6\\text{ m}$, sehingga kenaikan titik didihnya paling besar.\n\n**Kesimpulan:** Larutan dengan titik didih paling tinggi adalah $\\text{Na}_2\\text{SO}_4$ $0{,}2\\text{ m}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -188,7 +188,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Tentukan nilai $i$ terlebih dahulu dari $\\Delta T_f = m \\cdot K_f \\cdot i$, lalu substitusi ke $i = 1 + (n - 1)\\alpha$.',
-      solution: '$m = \\dfrac{11{,}1}{111} \\times \\dfrac{1000}{500} = 0{,}2\\text{ m}$. Dari $\\Delta T_f = 1{,}0416 = 0{,}2 \\times 1{,}86 \\times i = 0{,}372\\,i$, didapat $i = \\dfrac{1{,}0416}{0{,}372} = 2{,}8$. Karena $\\text{CaCl}_2$ mempunyai $n = 3$, maka $2{,}8 = 1 + 2\\alpha \\implies \\alpha = \\mathbf{0{,}90}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Massa $\\text{CaCl}_2 = 11{,}1\\text{ g}$, $M_r = 111\\text{ g/mol}$\n- Massa air $= 500\\text{ g} = 0{,}5\\text{ kg}$\n- $K_f$ air $= 1{,}86^\\circ\\text{C/m}$\n- Titik beku larutan $= -1{,}0416^\\circ\\text{C}$, sehingga $\\Delta T_f = 1{,}0416^\\circ\\text{C}$\n- $\\text{CaCl}_2$ menghasilkan $n = 3$ ion\n\n**Ditanya:** Derajat ionisasi $\\alpha$.\n\n**Langkah Penyelesaian:**\n1. Hitung molalitas $\\text{CaCl}_2$:\n$$m = \\frac{11{,}1}{111} \\times \\frac{1000}{500} = 0{,}1 \\times 2 = 0{,}2\\text{ m}$$\n2. Hitung faktor van\'t Hoff dari $\\Delta T_f = m \\cdot K_f \\cdot i$:\n$$1{,}0416 = 0{,}2 \\times 1{,}86 \\times i = 0{,}372\\,i \\Rightarrow i = \\frac{1{,}0416}{0{,}372} = 2{,}8$$\n3. Gunakan $i = 1 + (n - 1)\\alpha$ dengan $n = 3$:\n$$2{,}8 = 1 + (3 - 1)\\alpha \\Rightarrow 1{,}8 = 2\\alpha \\Rightarrow \\alpha = 0{,}90$$\n\n**Kesimpulan:** Derajat ionisasi $\\text{CaCl}_2$ dalam larutan tersebut adalah $0{,}90$ (90%).\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -201,7 +201,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Isotonik pada suhu sama berarti $\\Pi_1 = \\Pi_2 \\implies (M \\cdot i)_1 = (M \\cdot i)_2$.',
-      solution: '$\\text{BaCl}_2$ ($\\alpha = 1$) memiliki $n = 3$ sehingga $i = 3$. Dari kesetaraan isotonik, $M_{\\text{glukosa}} \\times 1 = 0{,}1 \\times 3 = 0{,}3\\text{ M}$. Dalam $0{,}5\\text{ L}$ larutan terdapat $n = 0{,}3 \\times 0{,}5 = 0{,}15\\text{ mol}$ glukosa, sehingga massanya $0{,}15 \\times 180 = \\mathbf{27\\text{ g}}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Larutan glukosa ($i = 1$) volume $500\\text{ mL} = 0{,}5\\text{ L}$, $M_r = 180\\text{ g/mol}$\n- Larutan $\\text{BaCl}_2$ $0{,}1\\text{ M}$ terionisasi sempurna menjadi $3$ ion ($\\text{Ba}^{2+} + 2\\text{Cl}^-$), sehingga $i = 3$\n- Kedua larutan isotonik pada suhu yang sama\n\n**Ditanya:** Massa glukosa.\n\n**Langkah Penyelesaian:**\n1. Syarat isotonik pada suhu sama adalah tekanan osmotik sama:\n$$\\Pi_{\\text{glukosa}} = \\Pi_{\\text{BaCl}_2} \\Rightarrow (M \\cdot i)_{\\text{glukosa}} = (M \\cdot i)_{\\text{BaCl}_2}$$\n2. Hitung konsentrasi efektif $\\text{BaCl}_2$:\n$$M_{\\text{glukosa}} \\times 1 = 0{,}1 \\times 3 = 0{,}3\\text{ M}$$\n3. Hitung mol glukosa dalam $0{,}5\\text{ L}$:\n$$n = M \\times V = 0{,}3 \\times 0{,}5 = 0{,}15\\text{ mol}$$\n4. Hitung massa glukosa:\n$$\\text{massa} = n \\times M_r = 0{,}15 \\times 180 = 27\\text{ g}$$\n\n**Kesimpulan:** Massa glukosa yang terlarut adalah $27\\text{ g}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -214,7 +214,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Hitung $M_r$ senyawa dari persamaan $\\Pi = \\dfrac{\\text{massa}}{M_r \\cdot V} R T$, lalu bandingkan dengan massa rumus empiris $\\text{CH}_2\\text{O}$.',
-      solution: '$T = 300\\text{ K}$ dan $V = 0{,}5\\text{ L}$. Dari $4{,}1 = \\dfrac{15}{M_r \\times 0{,}5} \\times 0{,}082 \\times 300 = \\dfrac{30 \\times 24{,}6}{M_r}$, diperoleh $M_r = \\dfrac{738}{4{,}1} = 180\\text{ g/mol}$. Massa rumus $\\text{CH}_2\\text{O} = 30$, sehingga kelipatannya $\\dfrac{180}{30} = 6$ dan rumus molekulnya adalah **$\\text{C}_6\\text{H}_{12}\\text{O}_6$**. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Massa senyawa $= 15\\text{ g}$, volume larutan $= 500\\text{ mL} = 0{,}5\\text{ L}$\n- Suhu $= 27^\\circ\\text{C} = 300\\text{ K}$, $R = 0{,}082\\text{ L}\\cdot\\text{atm}\\cdot\\text{mol}^{-1}\\text{K}^{-1}$\n- Tekanan osmotik $\\Pi = 4{,}1\\text{ atm}$, zat nonelektrolit ($i = 1$)\n- Rumus empiris $\\text{CH}_2\\text{O}$ dengan $A_r$ C $= 12$, H $= 1$, O $= 16$\n\n**Ditanya:** Rumus molekul senyawa.\n\n**Langkah Penyelesaian:**\n1. Dari $\\Pi = \\dfrac{n}{V}RT = \\dfrac{\\text{massa}}{M_r \\cdot V}RT$, hitung $M_r$:\n$$M_r = \\frac{\\text{massa} \\cdot R \\cdot T}{\\Pi \\cdot V} = \\frac{15 \\times 0{,}082 \\times 300}{4{,}1 \\times 0{,}5} = \\frac{369}{2{,}05} = 180\\text{ g/mol}$$\n2. Massa rumus empiris $\\text{CH}_2\\text{O} = 12 + 2(1) + 16 = 30$.\n3. Tentukan kelipatan:\n$$n = \\frac{M_r}{M_r\\text{ empiris}} = \\frac{180}{30} = 6$$\n4. Kalikan rumus empiris dengan $6$:\n$$\\text{C}_6\\text{H}_{12}\\text{O}_6$$\n\n**Kesimpulan:** Rumus molekul senyawa tersebut adalah $\\text{C}_6\\text{H}_{12}\\text{O}_6$ (glukosa).\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -227,7 +227,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Dari perbandingan $\\dfrac{n_t}{n_p} = \\dfrac{\\Delta P}{P}$, ubah $n_p$ menjadi massa air dalam kilogram untuk memperoleh molalitas.',
-      solution: 'Menurut Hukum Raoult, $\\dfrac{\\Delta P}{P^0} = X_t = \\dfrac{0{,}9}{25{,}9} = \\dfrac{9}{259}$ dan $X_p = \\dfrac{250}{259}$, sehingga perbandingan mol $\\dfrac{n_t}{n_p} = \\dfrac{9}{250}$. Dalam $1\\text{ kg}$ air ($n_p = \\dfrac{1000}{18}\\text{ mol}$), molalitas larutan adalah $m = \\dfrac{9}{250} \\times \\dfrac{1000}{18} = 2{,}0\\text{ m}$. Maka $\\Delta T_f = 2{,}0 \\times 1{,}86 = \\mathbf{3{,}72^\\circ\\text{C}}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- $P^0 = 25{,}9\\text{ mmHg}$, $P = 25{,}0\\text{ mmHg}$, sehingga $\\Delta P = 0{,}9\\text{ mmHg}$\n- Zat nonelektrolit ($i = 1$), $M_r$ air $= 18$, $K_f = 1{,}86^\\circ\\text{C/m}$\n\n**Ditanya:** Penurunan titik beku larutan ($\\Delta T_f$).\n\n**Langkah Penyelesaian:**\n1. Menurut Hukum Raoult:\n$$X_t = \\frac{\\Delta P}{P^0} = \\frac{0{,}9}{25{,}9} = \\frac{9}{259}, \\qquad X_p = 1 - \\frac{9}{259} = \\frac{250}{259}$$\n2. Perbandingan mol zat terlarut dan pelarut:\n$$\\frac{n_t}{n_p} = \\frac{X_t}{X_p} = \\frac{9}{250}$$\n3. Dalam $1\\text{ kg}$ air, $n_p = \\dfrac{1000}{18}\\text{ mol}$, sehingga molalitas:\n$$m = \\frac{n_t}{n_p} \\times \\frac{1000}{18} = \\frac{9}{250} \\times \\frac{1000}{18} = 2{,}0\\text{ m}$$\n4. Hitung penurunan titik beku:\n$$\\Delta T_f = m \\cdot K_f \\cdot i = 2{,}0 \\times 1{,}86 \\times 1 = 3{,}72^\\circ\\text{C}$$\n\n**Kesimpulan:** Penurunan titik beku larutan tersebut adalah $3{,}72^\\circ\\text{C}$ (titik beku larutan $-3{,}72^\\circ\\text{C}$).\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -240,7 +240,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Sifat koligatif bergantung pada jumlah mol total seluruh partikel terlarut (molekul urea + ion $\\text{Na}^+$ dan $\\text{Cl}^-$).',
-      solution: 'Mol partikel urea $= \\dfrac{6}{60} \\times 1 = 0{,}1\\text{ mol}$, sedangkan mol partikel dari $\\text{NaCl}$ $= \\dfrac{5{,}85}{58{,}5} \\times 2 = 0{,}2\\text{ mol}$. Total mol partikel terlarut $= 0{,}3\\text{ mol}$ dalam $0{,}5\\text{ kg}$ air, sehingga molalitas efektif $m_{\\text{total}} = \\dfrac{0{,}3}{0{,}5} = 0{,}6\\text{ m}$. Kenaikan titik didih $\\Delta T_b = 0{,}6 \\times 0{,}52 = 0{,}312^\\circ\\text{C}$, jadi $T_b = \\mathbf{100{,}312^\\circ\\text{C}}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Urea $= 6\\text{ g}$, $M_r = 60\\text{ g/mol}$ (nonelektrolit, $i = 1$)\n- $\\text{NaCl} = 5{,}85\\text{ g}$, $M_r = 58{,}5\\text{ g/mol}$, terionisasi sempurna ($i = 2$)\n- Massa air $= 500\\text{ g} = 0{,}5\\text{ kg}$, $K_b = 0{,}52^\\circ\\text{C/m}$\n\n**Ditanya:** Titik didih larutan campuran.\n\n**Langkah Penyelesaian:**\n1. Hitung mol partikel urea:\n$$n_{\\text{urea}} = \\frac{6}{60} \\times 1 = 0{,}1\\text{ mol}$$\n2. Hitung mol partikel $\\text{NaCl}$ (setiap mol $\\text{NaCl}$ menghasilkan $2$ mol ion):\n$$n_{\\text{NaCl}} = \\frac{5{,}85}{58{,}5} \\times 2 = 0{,}1 \\times 2 = 0{,}2\\text{ mol}$$\n3. Total mol partikel terlarut dan molalitas efektif:\n$$n_{\\text{total}} = 0{,}1 + 0{,}2 = 0{,}3\\text{ mol}, \\qquad m_{\\text{efektif}} = \\frac{0{,}3}{0{,}5} = 0{,}6\\text{ m}$$\n4. Kenaikan titik didih dan titik didih larutan:\n$$\\Delta T_b = m_{\\text{efektif}} \\cdot K_b = 0{,}6 \\times 0{,}52 = 0{,}312^\\circ\\text{C}$$\n$$T_b = 100 + 0{,}312 = 100{,}312^\\circ\\text{C}$$\n\n**Kesimpulan:** Titik didih larutan campuran tersebut pada tekanan $1\\text{ atm}$ adalah $100{,}312^\\circ\\text{C}$.\n\nJawaban: **D**.'
     })
   ]
 });

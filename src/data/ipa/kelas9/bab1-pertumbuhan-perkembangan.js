@@ -53,7 +53,7 @@ export default bab({
       options: ['dapat kembali ke ukuran semula', 'tidak dapat diukur', 'bertambahnya ukuran yang tidak dapat kembali', 'hanya terjadi pada hewan'],
       answer: 'C',
       hint: 'Pertumbuhan bersifat kuantitatif dan irreversibel.',
-      solution: 'Pertumbuhan adalah **bertambahnya ukuran yang tidak dapat kembali (irreversibel)** dan dapat diukur. Jawaban: **C**.'
+      solution: '**Konsep:** Pertumbuhan adalah proses bertambahnya ukuran dan jumlah sel pada makhluk hidup yang bersifat kuantitatif (dapat diukur) dan irreversibel (tidak dapat kembali ke ukuran semula).\n\n**Analisis:** Karena bersifat irreversibel, jaringan yang sudah tumbuh tidak dapat menyusut kembali seperti semula. Pertumbuhan dapat diukur, misalnya melalui pertambahan tinggi dan berat, serta terjadi pada hewan, tumbuhan, dan manusia. Dengan demikian, ciri pertumbuhan yang tepat adalah bertambahnya ukuran yang tidak dapat kembali.\n\n**Kesimpulan:** Pertumbuhan bersifat kuantitatif dan tidak dapat kembali, sehingga pernyataan yang benar adalah bertambahnya ukuran yang tidak dapat kembali.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -61,7 +61,7 @@ export default bab({
       options: ['meristem apikal', 'kambium', 'epidermis', 'xilem'],
       answer: 'A',
       hint: '"Apikal" berarti ujung.',
-      solution: '**Meristem apikal** di ujung batang dan akar terus membelah sehingga tumbuhan bertambah panjang (pertumbuhan primer). Kambium menyebabkan pertumbuhan ke samping. Jawaban: **A**.'
+      solution: '**Konsep:** Meristem adalah jaringan muda yang sel-selnya aktif membelah. Meristem apikal terletak di ujung batang dan ujung akar.\n\n**Analisis:** Aktivitas pembelahan meristem apikal mendorong ujung batang ke atas dan ujung akar ke bawah sehingga tumbuhan bertambah panjang. Peristiwa ini disebut pertumbuhan primer. Kambium terletak di antara xilem dan floem serta berperan dalam pertumbuhan sekunder (batang membesar ke samping), sedangkan epidermis dan xilem adalah jaringan dewasa yang tidak menyebabkan pertumbuhan panjang.\n\n**Kesimpulan:** Jaringan yang menyebabkan ujung batang dan ujung akar bertambah panjang adalah meristem apikal.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -69,7 +69,7 @@ export default bab({
       options: ['telur → nimfa → imago', 'telur → pupa → larva → imago', 'telur → imago → larva → pupa', 'telur → larva → pupa → imago'],
       answer: 'D',
       hint: 'Ulat adalah larva, kepompong adalah pupa.',
-      solution: 'Kupu-kupu: **telur → larva (ulat) → pupa (kepompong) → imago (kupu-kupu dewasa)**. Jawaban: **D**.'
+      solution: '**Konsep:** Metamorfosis sempurna memiliki empat tahap, yaitu telur, larva, pupa, dan imago. Pada kupu-kupu, larva berupa ulat dan pupa berupa kepompong.\n\n**Analisis:** Telur menetas menjadi larva (ulat) yang aktif makan dan tumbuh. Setelah cukup besar, larva berubah menjadi pupa (kepompong) yang tidak bergerak, lalu dari pupa keluar imago (kupu-kupu dewasa). Urutan ini tidak memiliki tahap nimfa; nimfa merupakan ciri metamorfosis tidak sempurna, misalnya pada belalang.\n\n**Kesimpulan:** Urutan metamorfosis sempurna kupu-kupu adalah telur, larva, pupa, lalu imago.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -77,7 +77,7 @@ export default bab({
       options: ['mitosis', 'meiosis', 'fotosintesis', 'respirasi'],
       answer: 'B',
       hint: 'Pembelahan ini menghasilkan 4 sel dengan kromosom setengahnya.',
-      solution: 'Sel kelamin dibentuk melalui **meiosis**, yang menghasilkan 4 sel dengan jumlah kromosom setengah sel induk. Jawaban: **B**.'
+      solution: '**Konsep:** Pembelahan sel untuk reproduksi dibedakan menjadi mitosis dan meiosis. Meiosis terjadi pada organ reproduksi untuk membentuk sel kelamin (gamet).\n\n**Analisis:** Meiosis berlangsung dalam dua kali pembelahan dan menghasilkan empat sel anak dengan jumlah kromosom setengah dari sel induk (haploid). Sifat ini penting agar saat fertilisasi jumlah kromosom anak kembali normal. Mitosis menghasilkan dua sel anak dengan kromosom sama dengan induk dan berfungsi untuk pertumbuhan serta perbaikan jaringan, bukan untuk membentuk gamet.\n\n**Kesimpulan:** Pembelahan sel yang menghasilkan sel kelamin disebut meiosis.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -85,7 +85,7 @@ export default bab({
       options: ['auksin', 'sitokinin', 'etilen', 'giberelin'],
       answer: 'C',
       hint: 'Pisang matang lebih cepat jika diperam bersama buah yang sudah matang.',
-      solution: '**Etilen** adalah hormon berbentuk gas yang mempercepat pematangan buah. Jawaban: **C**.'
+      solution: '**Konsep:** Hormon tumbuhan (fitohormon) mengatur pertumbuhan dan perkembangan. Setiap hormon memiliki fungsi utama yang berbeda.\n\n**Analisis:** Etilen adalah hormon berbentuk gas yang merangsang pematangan buah. Produksi etilen meningkat saat buah mulai matang, dan etilen dari buah matang dapat mempercepat pematangan buah lain di sekitarnya. Auksin berperan dalam pemanjangan sel dan dominansi apikal, sitokinin mendorong pembelahan sel, sedangkan giberelin membantu perkecambahan dan pemanjangan batang.\n\n**Kesimpulan:** Hormon yang mempercepat pematangan buah adalah etilen.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -93,7 +93,7 @@ export default bab({
       options: ['etiolasi', 'fotosintesis', 'dormansi', 'gutasi'],
       answer: 'A',
       hint: 'Di tempat gelap, auksin bekerja maksimal.',
-      solution: 'Pertumbuhan cepat tetapi lemah dan pucat di tempat gelap disebut **etiolasi**. Cahaya menghambat auksin, sehingga tanpa cahaya batang memanjang cepat. Jawaban: **A**.'
+      solution: '**Konsep:** Etiolasi adalah pertumbuhan tanaman yang sangat cepat dalam gelap, tetapi batangnya kurus, lemah, dan daunnya pucat kekuningan karena kekurangan cahaya.\n\n**Analisis:** Dalam keadaan gelap, auksin bekerja maksimal sehingga pemanjangan sel batang berlangsung cepat. Akibatnya tanaman kacang hijau tumbuh lebih tinggi daripada yang terkena cahaya. Namun, karena tidak ada cahaya, pembentukan klorofil dan fotosintesis terhambat, sehingga batang tampak kurus dan daun pucat. Fotosintesis adalah proses pembentukan makanan, dormansi adalah masa istirahat, dan gutasi adalah pengeluaran air dalam bentuk tetesan.\n\n**Kesimpulan:** Peristiwa pertumbuhan tinggi, kurus, dan pucat di tempat gelap disebut etiolasi.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -101,7 +101,7 @@ export default bab({
       options: ['23', '92', '12', '46'],
       answer: 'D',
       hint: 'Mitosis mempertahankan jumlah kromosom.',
-      solution: 'Mitosis menghasilkan sel anak dengan jumlah kromosom **sama** dengan sel induk, yaitu **46**. Jawaban: **D**.'
+      solution: '**Diketahui:** Sel kulit manusia memiliki jumlah kromosom diploid $2n = 46$. Pembelahan yang terjadi adalah mitosis.\n\n**Ditanya:** Jumlah kromosom pada setiap sel hasil pembelahan mitosis.\n\n**Langkah Penyelesaian:**\n1. Mitosis adalah pembelahan yang berfungsi untuk pertumbuhan dan perbaikan jaringan. Sebelum membelah, sel menggandakan kromosomnya sehingga setiap sel anak memperoleh satu salinan lengkap.\n2. Pada mitosis, jumlah kromosom sel anak sama dengan jumlah kromosom sel induk (diploid):\n$$2n_{\\text{anak}} = 2n_{\\text{induk}} = 46$$\n\n**Kesimpulan:** Setiap sel hasil mitosis sel kulit tersebut memiliki 46 kromosom, sama dengan sel induknya.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -109,7 +109,7 @@ export default bab({
       options: ['hipogeal', 'epigeal', 'vegetatif', 'generatif'],
       answer: 'B',
       hint: '"Epi" berarti di atas.',
-      solution: 'Kotiledon yang terangkat ke atas tanah menunjukkan perkecambahan **epigeal**. Pada hipogeal, kotiledon tetap di dalam tanah. Jawaban: **B**.'
+      solution: '**Konsep:** Berdasarkan posisi kotiledon saat berkecambah, perkecambahan dibedakan menjadi epigeal dan hipogeal.\n\n**Analisis:** Pada perkecambahan epigeal, hipokotil memanjang sehingga kotiledon atau keping biji terangkat ke atas permukaan tanah, seperti pada kacang hijau. Sebaliknya, pada perkecambahan hipogeal, hipokotil tidak memanjang dan kotiledon tetap berada di dalam tanah, seperti pada kacang kapri. Istilah vegetatif dan generatif berkaitan dengan cara reproduksi, bukan tipe perkecambahan.\n\n**Kesimpulan:** Karena kotiledon terangkat ke atas permukaan tanah, tipe perkecambahannya adalah epigeal.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -117,7 +117,7 @@ export default bab({
       options: ['pinggul melebar', 'mulai menstruasi', 'suara membesar dan tumbuh jakun', 'payudara membesar'],
       answer: 'C',
       hint: 'Dipengaruhi hormon testosteron.',
-      solution: 'Hormon testosteron menyebabkan **suara membesar dan tumbuh jakun**, kumis, serta otot berkembang. Pilihan lain adalah ciri pubertas perempuan. Jawaban: **C**.'
+      solution: '**Konsep:** Pubertas adalah masa ketika organ reproduksi dan ciri kelamin sekunder mulai berkembang. Pada laki-laki, pubertas dipengaruhi hormon testosteron yang dihasilkan testis.\n\n**Analisis:** Testosteron merangsang pertumbuhan ciri kelamin sekunder laki-laki, antara lain tumbuhnya jakun, pembesaran pita suara yang membuat suara membesar, tumbuhnya kumis dan rambut di sekitar alat kelamin, serta perkembangan otot. Sebaliknya, pinggul melebar, menstruasi, dan payudara membesar merupakan ciri pubertas pada perempuan yang dipengaruhi hormon estrogen dan progesteron.\n\n**Kesimpulan:** Ciri pubertas pada remaja laki-laki adalah suara membesar dan tumbuh jakun.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -125,7 +125,7 @@ export default bab({
       options: ['nyamuk', 'kupu-kupu', 'lalat', 'belalang'],
       answer: 'D',
       hint: 'Metamorfosis tidak sempurna tidak memiliki tahap pupa.',
-      solution: '**Belalang** mengalami telur → nimfa → imago, tanpa tahap pupa. Nyamuk, kupu-kupu, dan lalat mengalami metamorfosis sempurna. Jawaban: **D**.'
+      solution: '**Konsep:** Metamorfosis tidak sempurna hanya melalui tiga tahap, yaitu telur, nimfa, dan imago, tanpa tahap pupa. Nimfa memiliki bentuk mirip imago tetapi berukuran lebih kecil dan belum memiliki organ reproduksi matang.\n\n**Analisis:** Belalang menetas dari telur menjadi nimfa (belalang muda), lalu mengalami beberapa kali pergantian kulit hingga menjadi belalang dewasa (imago). Tidak ada tahap kepompong atau pupa. Sebaliknya, nyamuk, kupu-kupu, dan lalat mengalami metamorfosis sempurna melalui tahap larva dan pupa sebelum menjadi imago.\n\n**Kesimpulan:** Hewan yang mengalami metamorfosis tidak sempurna adalah belalang.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -133,7 +133,7 @@ export default bab({
       options: ['6', '24', '12', '48'],
       answer: 'B',
       hint: 'Gamet memiliki setengah jumlah kromosom sel tubuh.',
-      solution: 'Gamet memiliki kromosom setengah dari sel tubuh, sehingga sel tubuh = 2 × 12 = **24** kromosom. Jawaban: **B**.'
+      solution: '**Diketahui:** Sel kelamin (gamet) hewan memiliki jumlah kromosom $n = 12$ karena dihasilkan melalui meiosis.\n\n**Ditanya:** Jumlah kromosom pada sel tubuh hewan tersebut.\n\n**Langkah Penyelesaian:**\n1. Meiosis menghasilkan gamet yang bersifat haploid, yaitu memiliki setengah jumlah kromosom sel tubuh.\n2. Sel tubuh (sel somatik) bersifat diploid sehingga jumlah kromosomnya dua kali jumlah kromosom gamet:\n$$2n = 2 \\times n = 2 \\times 12 = 24$$\n\n**Kesimpulan:** Sel tubuh hewan tersebut memiliki 24 kromosom, sedangkan gametnya 12 kromosom.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -146,7 +146,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Lingkaran tahun berkaitan dengan pertumbuhan sekunder.',
-      solution: '**Kambium** membentuk jaringan baru setiap tahun. Pada musim hujan sel yang dibentuk besar dan renggang, pada musim kemarau kecil dan rapat, sehingga tampak lingkaran tahun. Jawaban: **B**.'
+      solution: '**Konsep:** Lingkaran tahun pada batang pohon merupakan tanda pertumbuhan sekunder yang disebabkan aktivitas kambium.\n\n**Analisis:** Kambium membentuk xilem ke arah dalam dan floem ke arah luar. Aktivitas kambium dipengaruhi musim: pada musim hujan, sel-sel xilem yang dibentuk berukuran besar dan renggang; pada musim kemarau, sel-selnya kecil dan rapat. Perbedaan susunan sel tiap tahun inilah yang membentuk pola lingkaran tahun. Meristem apikal hanya memanjangkan batang, xilem mengangkut air, dan daun tempat fotosintesis, sehingga tidak membentuk lingkaran tahun.\n\n**Kesimpulan:** Lingkaran tahun terbentuk karena aktivitas kambium yang berbeda pada musim hujan dan musim kemarau.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -159,7 +159,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Batang membengkok ke arah sisi yang tumbuh lebih lambat.',
-      solution: 'Cahaya membuat **auksin berkumpul di sisi yang gelap**. Sel di sisi gelap memanjang lebih cepat daripada sisi terang, sehingga batang membengkok ke arah cahaya (fototropisme positif). Jawaban: **A**.'
+      solution: '**Konsep:** Fototropisme adalah gerak tumbuhan akibat rangsang cahaya. Pada batang, geraknya bersifat positif, yaitu membengkok ke arah datangnya cahaya.\n\n**Analisis:** Cahaya menyebabkan hormon auksin terurai atau berpindah menjauhi sisi yang terkena cahaya, sehingga auksin menumpuk di sisi yang gelap. Auksin mendorong pemanjangan sel, sehingga sel-sel di sisi gelap memanjang lebih cepat daripada sel di sisi terang. Akibatnya batang membengkok ke arah sisi yang lebih lambat tumbuh, yaitu ke arah cahaya. Pilihan lain tidak sesuai dengan mekanisme hormon pada tumbuhan.\n\n**Kesimpulan:** Kecambah membengkok ke arah cahaya karena auksin berpindah ke sisi gelap sehingga sel di sisi gelap memanjang lebih cepat.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -172,7 +172,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Gen mereka sama; yang berbeda adalah lingkungan.',
-      solution: 'Karena gen kedua anak sama, perbedaan tinggi disebabkan **faktor luar**, yaitu gizi. Jadi pertumbuhan dipengaruhi gen dan lingkungan, termasuk gizi. Jawaban: **C**.'
+      solution: '**Konsep:** Pertumbuhan dan perkembangan dipengaruhi oleh faktor internal (gen dan hormon) serta faktor eksternal (gizi, cahaya, air, dan suhu).\n\n**Analisis:** Anak kembar identik berasal dari satu zigot sehingga susunan gennya sama. Perbedaan tinggi badan antara keduanya tidak mungkin disebabkan perbedaan gen. Anak yang mendapat gizi seimbang memperoleh bahan baku dan energi yang cukup untuk pertumbuhan sel dan jaringan, sedangkan anak yang kekurangan gizi pertumbuhannya terhambat. Hal ini menunjukkan bahwa lingkungan, khususnya gizi, berperan penting.\n\n**Kesimpulan:** Selain gen, faktor luar seperti gizi sangat memengaruhi pertumbuhan.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -185,7 +185,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Berudu hidup di air, katak dewasa dapat hidup di darat.',
-      solution: 'Metamorfosis bukan hanya pertumbuhan ukuran, tetapi **perkembangan bentuk dan fungsi organ**: insang untuk hidup di air diganti paru-paru agar dapat hidup di darat. Jawaban: **B**.'
+      solution: '**Konsep:** Metamorfosis adalah perubahan bentuk dan fungsi organ tubuh secara bertahap dari telur hingga dewasa. Pada katak, metamorfosis disertai perubahan habitat dari air ke darat.\n\n**Analisis:** Berudu hidup di air dan bernapas dengan insang. Ketika menjadi katak dewasa, insang lenyap dan diganti paru-paru serta kulit yang dapat membantu pertukaran gas, sehingga katak dapat hidup di darat. Perubahan alat pernapasan ini menunjukkan bahwa metamorfosis tidak sekadar pertambahan ukuran, melainkan juga perubahan bentuk dan fungsi organ yang menyesuaikan diri dengan lingkungan hidupnya.\n\n**Kesimpulan:** Metamorfosis katak disertai perubahan bentuk dan fungsi organ yang menyesuaikan diri dengan tempat hidup di air lalu di darat.\n\nJawaban: **B**.'
     })
   ]
 });

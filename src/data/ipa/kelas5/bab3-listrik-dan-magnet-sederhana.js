@@ -51,7 +51,7 @@ export default bab({
       options: ['kabel tembaga', 'sakelar', 'dudukan lampu', 'kaca penutup'],
       answer: 'B',
       hint: 'Bagian ini digeser atau ditekan saat kita ingin menyalakan dan mematikan senter.',
-      solution: '**Sakelar** bertugas menyambungkan (menutup rangkaian) agar arus mengalir atau memutus (membuka rangkaian) agar lampu padam. Jawaban: **B**.'
+      solution: '**Konsep:** Rangkaian listrik sederhana terdiri atas sumber energi listrik, penghantar, dan komponen pengendali arus.\n\n**Analisis:** Pada senter sederhana, baterai berfungsi sebagai sumber energi listrik dan kabel tembaga menghantarkan arus menuju lampu. Sakelar adalah komponen yang dapat digeser atau ditekan untuk menyambungkan rangkaian sehingga arus mengalir dan lampu menyala, atau memutus rangkaian sehingga lampu padam. Dudukan lampu berfungsi menopang dan menghubungkan lampu dengan kabel, sedangkan kaca penutup melindungi lampu dari benturan.\n\n**Kesimpulan:** Komponen yang berfungsi memutus dan menyambungkan arus listrik dari baterai ke lampu adalah sakelar.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -64,7 +64,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Konduktor umumnya berupa bahan logam yang digunakan untuk kabel atau penghantar.',
-      solution: '**Tembaga dan besi** adalah logam yang mudah menghantarkan arus listrik (konduktor). Plastik, karet, kayu kering, kaca, kertas, dan wol adalah isolator. Jawaban: **D**.'
+      solution: '**Konsep:** Konduktor listrik adalah bahan yang mudah menghantarkan arus listrik, umumnya berupa logam, sedangkan isolator adalah bahan yang sulit menghantarkan listrik.\n\n**Analisis:** Tembaga dan besi merupakan bahan logam yang memiliki elektron bebas sehingga mudah menghantarkan arus listrik. Oleh karena itu, keduanya tergolong konduktor yang baik dan sering digunakan sebagai kabel atau penghantar. Karet, plastik, kayu kering, kaca, kertas karton, dan kain wol tidak mudah menghantarkan listrik sehingga termasuk isolator dan dimanfaatkan sebagai pembungkus atau pegangan alat listrik.\n\n**Kesimpulan:** Pasangan bahan yang keduanya merupakan konduktor listrik yang baik adalah tembaga dan besi.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -72,7 +72,7 @@ export default bab({
       options: ['penjepit kertas dari besi', 'penggaris plastik', 'penghapus karet', 'pensil kayu'],
       answer: 'A',
       hint: 'Pilih benda yang terbuat dari bahan feromagnetik seperti besi atau baja.',
-      solution: '**Penjepit kertas dari besi** termasuk benda magnetik sehingga ditarik kuat oleh magnet. Plastik, karet, dan kayu adalah benda nonmagnetik. Jawaban: **A**.'
+      solution: '**Konsep:** Benda magnetik adalah benda yang dapat ditarik oleh magnet, biasanya terbuat dari bahan feromagnetik seperti besi, baja, nikel, atau kobalt.\n\n**Analisis:** Penjepit kertas dari besi terbuat dari logam feromagnetik sehingga dapat ditarik kuat oleh magnet. Penggaris plastik, penghapus karet, dan pensil kayu terbuat dari bahan nonmagnetik yang tidak dapat ditarik oleh magnet. Karena itu, hanya penjepit kertas dari besi yang memenuhi syarat sebagai benda yang dapat ditarik kuat oleh magnet.\n\n**Kesimpulan:** Benda di dalam kotak pensil yang dapat ditarik kuat oleh magnet adalah penjepit kertas dari besi.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -85,7 +85,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Ingat sifat kutub magnet yang berlawanan jenis.',
-      solution: 'Dua kutub magnet yang **berlawanan jenis** (utara dan selatan) apabila didekatkan akan saling **tarik-menarik**. Jawaban: **C**.'
+      solution: '**Konsep:** Kutub magnet yang sejenis apabila didekatkan akan tolak-menolak, sedangkan kutub yang berlawanan jenis akan tarik-menarik.\n\n**Analisis:** Kutub utara dan kutub selatan adalah dua kutub yang berlawanan jenis. Ketika kutub utara sebuah magnet batang didekatkan dengan kutub selatan magnet batang lainnya, kedua kutub tersebut akan saling tarik-menarik. Peristiwa ini sesuai dengan sifat kutub magnet yang berlawanan jenis saling menarik. Magnet tidak kehilangan sifat kemagnetannya dan kutubnya tidak berubah menjadi sama hanya karena didekatkan.\n\n**Kesimpulan:** Kutub utara yang didekatkan dengan kutub selatan akan saling tarik-menarik.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -98,7 +98,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Plastik dan karet tidak menghantarkan arus listrik.',
-      solution: 'Plastik dan karet adalah **isolator** yang menahan arus listrik tetap di dalam kawat tembaga sehingga kabel aman dan tidak menyetrum saat disentuh. Jawaban: **B**.'
+      solution: '**Konsep:** Isolator listrik adalah bahan yang tidak mudah menghantarkan arus listrik sehingga digunakan untuk melindungi pengguna dari sengatan listrik.\n\n**Analisis:** Kabel listrik di rumah umumnya terbuat dari kawat tembaga di bagian dalam sebagai penghantar arus. Bagian luar kabel dilapisi plastik atau karet yang bersifat isolator. Lapisan ini menahan arus listrik tetap berada di dalam kawat sehingga kabel aman disentuh dan tidak menimbulkan sengatan listrik. Plastik dan karet bukan penghantar arus, bukan sumber listrik cadangan, dan tidak memperkuat gaya tarik magnet.\n\n**Kesimpulan:** Plastik atau karet pada pembungkus luar kabel berfungsi sebagai isolator agar aman disentuh dan mencegah sengatan listrik.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -111,7 +111,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Rangkaian seri hanya memiliki satu jalur; jika satu bagian terbuka, arus tidak dapat mengalir.',
-      solution: 'L₁ dan L₂ disusun **seri** dalam satu lintasan. Jika L₁ dilepas, lintasan arus menjadi terbuka sehingga arus berhenti mengalir dan lampu L₂ **ikut padam**. Jawaban: **B**.',
+      solution: '**Konsep:** Pada rangkaian seri, komponen-komponen listrik disusun berurutan dalam satu jalur sehingga arus listrik hanya memiliki satu lintasan.\n\n**Analisis:** Lampu L₁ dan L₂ terpasang seri dalam satu jalur kabel menuju baterai. Arus listrik mengalir melalui L₁ kemudian L₂ sebelum kembali ke baterai. Jika L₁ dilepas dari dudukannya, jalur rangkaian menjadi terputus atau terbuka. Arus listrik tidak dapat mengalir melewati lintasan yang terbuka tersebut, sehingga lampu L₂ juga ikut padam. Lampu L₂ tidak mungkin tetap menyala atau menyala lebih terang karena tidak ada arus yang sampai kepadanya.\n\n**Kesimpulan:** Karena rangkaian tersusun seri, melepas L₁ membuat lintasan terbuka sehingga lampu L₂ ikut padam.\n\nJawaban: **B**.',
       visual: {
         type: 'circuit',
         props: {
@@ -134,7 +134,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Arus listrik membutuhkan jalur utuh yang tersambung dari satu kutub baterai ke kutub lainnya.',
-      solution: 'Ujung kabel yang terlepas membuat lintasan terputus, disebut **rangkaian terbuka**, sehingga arus listrik tidak dapat mengalir menyalakan lampu. Jawaban: **C**.'
+      solution: '**Konsep:** Arus listrik dapat mengalir dalam rangkaian tertutup, yaitu rangkaian yang jalurnya tersambung utuh dari satu kutub sumber listrik ke kutub lainnya.\n\n**Analisis:** Tina telah merangkai baterai, kabel, dan lampu, tetapi salah satu ujung kabel tidak menempel pada kutub negatif baterai. Akibatnya lintasan listrik tidak tersambung secara utuh. Kondisi rangkaian yang terputus seperti ini disebut rangkaian terbuka. Karena rangkaian terbuka, arus listrik belum dapat mengalir sehingga lampu tidak menyala. Kondisi ini bukan rangkaian tertutup, bukan kelebihan tegangan, dan bukan kekurangan isolator.\n\n**Kesimpulan:** Rangkaian Tina disebut rangkaian terbuka karena ujung kabel yang terlepas membuat jalur listrik terputus dan arus tidak dapat mengalir.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -147,7 +147,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Di mana letak gaya tarik terbesar sebuah magnet batang?',
-      solution: 'Gaya magnet paling kuat berada pada **kedua ujung kutubnya** (kutub utara dan selatan), sehingga serbuk besi paling banyak menempel di kedua ujung tersebut. Jawaban: **A**.'
+      solution: '**Konsep:** Gaya tarik magnet paling kuat berada pada kedua ujung kutubnya, yaitu kutub utara dan kutub selatan.\n\n**Analisis:** Ketika batang magnet dicelupkan ke dalam serbuk besi lalu diangkat, serbuk besi paling banyak menempel pada kedua ujung magnet karena di bagian itulah garis-garis gaya magnet paling rapat dan gaya tariknya paling besar. Di bagian tengah batang magnet, gaya magnetnya paling lemah sehingga serbuk besi yang menempel paling sedikit. Serbuk besi tidak menempel hanya pada satu sisi maupun merata di seluruh permukaan.\n\n**Kesimpulan:** Serbuk besi paling banyak menempel pada kedua ujung kutub magnet.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -155,7 +155,7 @@ export default bab({
       options: ['menggosok searah', 'induksi magnet tetap', 'pendinginan logam', 'elektromagnet'],
       answer: 'D',
       hint: 'Cara ini memanfaatkan aliran arus listrik untuk menimbulkan sifat magnet sementara.',
-      solution: 'Membuat magnet dengan mengalirkan arus listrik melalui lilitan kawat berinti besi disebut **elektromagnet**. Sifat kemagnetannya bersifat sementara selama arus listrik mengalir. Jawaban: **D**.'
+      solution: '**Konsep:** Elektromagnet adalah magnet yang dibuat dengan mengalirkan arus listrik melalui kumparan kawat yang dililitkan pada inti besi atau baja.\n\n**Analisis:** Bayu melilitkan kawat tembaga berisolasi pada paku besi lalu menghubungkan kedua ujung kawat ke baterai. Ketika arus listrik mengalir melalui lilitan, paku berubah menjadi magnet dan dapat menarik jarum pentul. Saat kawat dilepas dari baterai, arus berhenti mengalir sehingga sifat kemagnetannya hilang dan jarum berjatuhan. Sifat magnet sementara yang ditimbulkan oleh arus listrik ini merupakan ciri elektromagnet, bukan menggosok, induksi magnet tetap, atau pendinginan logam.\n\n**Kesimpulan:** Cara pembuatan magnet yang dilakukan Bayu disebut elektromagnet.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -163,7 +163,7 @@ export default bab({
       options: ['kipas angin', 'setrika listrik', 'penanak nasi', 'lampu pijar'],
       answer: 'A',
       hint: 'Alat manakah yang memiliki bagian berputar untuk menghasilkan hembusan angin?',
-      solution: '**Kipas angin** menggunakan motor listrik yang memanfaatkan interaksi listrik dan magnet untuk memutar baling-baling (energi listrik → gerak). Setrika dan penanak nasi menghasilkan panas, sedangkan lampu menghasilkan cahaya. Jawaban: **A**.'
+      solution: '**Konsep:** Motor listrik mengubah energi listrik menjadi energi gerak dengan memanfaatkan interaksi antara arus listrik pada kumparan dan medan magnet.\n\n**Analisis:** Kipas angin memiliki motor listrik berisi magnet dan kumparan. Ketika dialiri arus listrik, kumparan berputar karena gaya magnet sehingga baling-baling kipas ikut berputar dan menghasilkan hembusan angin. Perubahan energinya adalah dari energi listrik menjadi energi gerak. Setrika listrik dan penanak nasi mengubah energi listrik menjadi energi panas, sedangkan lampu pijar mengubah energi listrik menjadi energi cahaya dan panas.\n\n**Kesimpulan:** Peralatan rumah tangga yang bekerja dengan mengubah energi listrik menjadi energi gerak menggunakan magnet dan kumparan adalah kipas angin.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -176,7 +176,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Perhatikan bahwa setiap lampu tersambung pada jalurnya masing-masing ke baterai.',
-      solution: 'Ketiga lampu disusun **paralel**, sehingga masing-masing mempunyai jalur cabang tersendiri menuju baterai 3 V. Putusnya L₂ tidak memutus aliran listrik ke **L₁ dan L₃**, jadi keduanya tetap menyala. Jawaban: **D**.',
+      solution: '**Konsep:** Pada rangkaian paralel, setiap komponen listrik terhubung pada cabang tersendiri sehingga memiliki jalur arus yang terpisah dari komponen lain.\n\n**Analisis:** Skema menunjukkan lampu L₁, L₂, dan L₃ disusun paralel dan masing-masing terhubung ke baterai 3 V melalui cabangnya sendiri. Arus listrik terbagi ke setiap cabang. Jika lampu L₂ putus dan tidak dapat mengalirkan arus, hanya cabang L₂ yang terputus, sedangkan cabang L₁ dan L₃ tetap tersambung membentuk rangkaian tertutup. Oleh karena itu, L₁ dan L₃ tetap menyala, berbeda dengan rangkaian seri yang semua lampunya akan padam bila satu lampu putus.\n\n**Kesimpulan:** Karena tersusun paralel dengan cabang masing-masing, L₁ dan L₃ tetap menyala ketika L₂ putus.\n\nJawaban: **D**.',
       visual: {
         type: 'circuit',
         props: {
@@ -199,7 +199,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Jika digosok bolak-balik, arah magnet elementer di dalam paku tetap berantakan.',
-      solution: 'Membuat magnet dengan cara menggosok harus dilakukan **searah secara berulang-ulang** dari satu ujung ke ujung lain agar bagian-bagian magnet kecil di dalam baja tersusun rapi. Jawaban: **C**.'
+      solution: '**Konsep:** Membuat magnet dengan cara menggosok dilakukan dengan menggosokkan satu kutub magnet pada batang logam secara searah dan berulang-ulang.\n\n**Analisis:** Paku baja dapat dijadikan magnet dengan menggosokkan salah satu kutub magnet tetap pada paku secara searah dari satu ujung ke ujung lain, kemudian diulang beberapa kali. Gosokan searah membuat susunan magnet elementer di dalam baja menjadi teratur dan sejajar, sehingga paku memiliki sifat kemagnetan. Menggosok bolak-balik justru membuat arah magnet elementer kembali berantakan, sedangkan membungkus dengan plastik atau merendam dalam air garam tidak menghasilkan magnet.\n\n**Kesimpulan:** Langkah yang tepat adalah menggosokkan satu kutub magnet pada paku secara searah dan berulang-ulang.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -212,7 +212,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Tidak ada magnet yang hanya memiliki satu kutub saja.',
-      solution: 'Setiap magnet selalu mempunyai dua kutub. Bila dipotong menjadi dua, **masing-masing potongan menjadi magnet baru yang tetap memiliki kutub utara dan kutub selatan**. Jawaban: **A**.'
+      solution: '**Konsep:** Setiap magnet selalu memiliki dua kutub, yaitu kutub utara dan kutub selatan. Tidak ada magnet yang hanya memiliki satu kutub.\n\n**Analisis:** Magnet tersusun atas magnet-magnet elementer yang memiliki kutub utara dan selatan. Ketika magnet batang patah menjadi dua bagian yang sama panjang, masing-masing potongan tetap tersusun dari magnet elementer yang teratur sehingga menjadi magnet baru yang lengkap. Potongan kiri maupun potongan kanan sama-sama memiliki kutub utara dan kutub selatan. Kedua potongan tidak kehilangan sifat kemagnetannya dan tidak berubah menjadi kutub selatan semua.\n\n**Kesimpulan:** Masing-masing potongan magnet yang patah tetap memiliki kutub utara dan kutub selatan.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -225,7 +225,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Karton berada di antara magnet dan klip, namun tarikannya tetap bekerja.',
-      solution: 'Meskipun terhalang kertas karton, magnet tetap menarik dan menggerakkan klip besi. Ini membuktikan **gaya magnet dapat menembus benda tipis yang nonmagnetik**. Jawaban: **B**.'
+      solution: '**Konsep:** Gaya magnet dapat menembus benda tipis yang bersifat nonmagnetik, seperti kertas, plastik, atau kain, tanpa kehilangan kemampuannya menarik benda magnetik.\n\n**Analisis:** Klip kertas besi diletakkan di atas kertas karton tipis, sedangkan magnet digerakkan di bawah karton. Karton adalah benda nonmagnetik yang tipis sehingga tidak menghalangi gaya magnet. Magnet masih dapat menarik klip kertas besi dan membuatnya bergerak mengikuti gerakan magnet di bawahnya. Percobaan ini membuktikan bahwa gaya magnet dapat menembus benda tipis nonmagnetik, bukan karena angin atau perubahan karton menjadi logam.\n\n**Kesimpulan:** Percobaan Dina membuktikan bahwa gaya magnet dapat menembus benda tipis yang bersifat nonmagnetik.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -238,7 +238,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bandingkan terangnya nyala dan kemudahan mematikan ruangan secara mandiri.',
-      solution: 'Pada rangkaian paralel, tiap lampu menerima penuh dorongan baterai sehingga **menyala lebih terang**, dan di rumah tiap ruangan dapat **dikendalikan sakelarnya masing-masing** sehingga listrik dapat dihemat. Jawaban: **C**.'
+      solution: '**Konsep:** Rangkaian seri menghubungkan lampu dalam satu jalur, sedangkan rangkaian paralel menghubungkan setiap lampu pada cabang tersendiri dengan tegangan sumber yang sama.\n\n**Analisis:** Pada rangkaian seri yang dibuat Andi, kedua lampu berbagi tegangan baterai dan arus yang mengalir melalui keduanya sama, sehingga nyala lampu cenderung lebih redup. Jika satu lampu putus, lampu lain ikut padam. Pada rangkaian paralel yang dibuat Budi, setiap lampu mendapat tegangan penuh dari baterai sehingga menyala lebih terang, dan masing-masing lampu memiliki jalur terpisah. Di rumah, pemasangan paralel memungkinkan setiap lampu dimatikan dengan sakelarnya sendiri tanpa memengaruhi ruangan lain sehingga penggunaan listrik lebih hemat.\n\n**Kesimpulan:** Lampu pada rangkaian paralel menyala lebih terang dan pemasangan paralel di rumah memungkinkan tiap lampu dimatikan terpisah untuk menghemat listrik.\n\nJawaban: **C**.'
     })
   ]
 });

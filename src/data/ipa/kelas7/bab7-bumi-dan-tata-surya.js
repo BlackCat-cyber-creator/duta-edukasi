@@ -52,7 +52,7 @@ export default bab({
       options: ['Venus', 'Saturnus', 'Mars', 'Merkurius'],
       answer: 'C',
       hint: 'Urutkan planet dari matahari.',
-      solution: 'Urutan: Merkurius, Venus, Bumi, **Mars**, Jupiter, ... Jadi planet di antara Bumi dan Jupiter adalah **Mars**. Jawaban: **C**.'
+      solution: '**Konsep:** Planet-planet dalam tata surya mengelilingi Matahari dengan urutan orbit dari yang terdekat ke terjauh, yaitu Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, dan Neptunus.\n\n**Analisis:** Berdasarkan urutan tersebut, planet yang berada di antara orbit Bumi dan orbit Jupiter adalah Mars. Venus dan Merkurius berada lebih dekat ke Matahari daripada Bumi, sedangkan Saturnus berada lebih jauh daripada Jupiter. Jadi planet yang tepat mengisi celah antara Bumi dan Jupiter adalah Mars.\n\n**Kesimpulan:** Planet yang orbitnya terletak di antara orbit Bumi dan Jupiter adalah Mars.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -60,7 +60,7 @@ export default bab({
       options: ['revolusi bumi', 'rotasi bumi', 'revolusi bulan', 'rotasi matahari'],
       answer: 'B',
       hint: 'Peristiwa ini berlangsung setiap 24 jam.',
-      solution: 'Bumi berputar pada porosnya (**rotasi**) sehingga bagian bumi yang menghadap matahari mengalami siang dan yang membelakangi mengalami malam. Jawaban: **B**.'
+      solution: '**Konsep:** Rotasi Bumi adalah gerakan Bumi berputar pada porosnya dari barat ke timur dengan periode sekitar 24 jam. Revolusi Bumi adalah gerakan Bumi mengelilingi Matahari dengan periode sekitar satu tahun.\n\n**Analisis:** Karena Bumi berotasi, bagian Bumi yang menghadap Matahari bergantian mengalami siang dan bagian yang membelakangi mengalami malam. Peristiwa lain akibat rotasi Bumi antara lain gerak semu harian Matahari dan perbedaan waktu antardaerah. Revolusi Bumi menyebabkan perubahan posisi bintang, pergantian musim, dan perbedaan lama siang-malam sepanjang tahun. Rotasi Matahari dan revolusi Bulan tidak menyebabkan pergantian siang dan malam di Bumi.\n\n**Kesimpulan:** Pergantian siang dan malam disebabkan oleh rotasi Bumi.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -68,7 +68,7 @@ export default bab({
       options: ['komet', 'asteroid', 'meteorit', 'satelit'],
       answer: 'A',
       hint: 'Ekornya terbentuk dari es dan debu yang menguap ketika mendekati matahari.',
-      solution: '**Komet** tersusun dari es dan debu. Saat mendekati matahari, materialnya menguap membentuk ekor yang terdorong menjauhi matahari. Jawaban: **A**.'
+      solution: '**Konsep:** Komet adalah benda langit yang tersusun dari es, debu, dan batuan. Asteroid adalah benda langit kecil berbatu yang banyak berada di sabuk asteroid antara Mars dan Jupiter. Meteorit adalah meteor yang sampai ke permukaan Bumi, sedangkan satelit adalah benda langit yang mengelilingi planet.\n\n**Analisis:** Ketika komet mendekati Matahari, es dan debu pada komet menguap dan membentuk koma serta ekor. Angin dan radiasi Matahari mendorong material ekor sehingga ekor komet selalu mengarah menjauhi Matahari. Ciri memiliki ekor yang menjauhi Matahari ini tidak dimiliki asteroid, meteorit, maupun satelit.\n\n**Kesimpulan:** Benda langit yang memiliki ekor dan ekornya selalu menjauhi Matahari adalah komet.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -81,7 +81,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bulan masuk ke bayangan bumi.',
-      solution: 'Pada gerhana bulan, **bumi berada di antara matahari dan bulan** sehingga bayangan bumi menutupi bulan. Ini terjadi saat fase purnama. Jawaban: **C**.'
+      solution: '**Konsep:** Gerhana Bulan terjadi ketika Bulan masuk ke dalam bayangan Bumi. Posisi sejajar ketiga benda langit saat gerhana Bulan adalah Matahari – Bumi – Bulan, sehingga Bumi berada di antara Matahari dan Bulan. Peristiwa ini terjadi ketika fase Bulan purnama.\n\n**Analisis:** Jika Bulan berada di antara Matahari dan Bumi, bayangan Bulan jatuh ke Bumi dan terjadi gerhana Matahari, bukan gerhana Bulan. Posisi Matahari di antara Bumi dan Bulan tidak mungkin terjadi karena Bulan mengelilingi Bumi. Fase kuartal pertama tidak membuat Bulan masuk ke bayangan Bumi. Oleh sebab itu, gerhana Bulan terjadi saat Bumi berada di antara Matahari dan Bulan.\n\n**Kesimpulan:** Gerhana Bulan terjadi ketika Bumi berada di antara Matahari dan Bulan.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -89,7 +89,7 @@ export default bab({
       options: ['24 jam', '29,5 hari', '27,3 hari', '365¼ hari'],
       answer: 'D',
       hint: 'Periode revolusi bumi menjadi dasar satu tahun.',
-      solution: 'Satu kali revolusi bumi memerlukan sekitar **365¼ hari**, yang menjadi dasar kalender Masehi (sisa ¼ hari membentuk tahun kabisat). Jawaban: **D**.'
+      solution: '**Konsep:** Revolusi Bumi adalah gerakan Bumi mengelilingi Matahari. Satu kali revolusi Bumi memerlukan waktu sekitar 365¼ hari dan dijadikan dasar perhitungan satu tahun dalam kalender Masehi.\n\n**Analisis:** Sisa ¼ hari setiap tahun dikumpulkan selama empat tahun menjadi satu hari tambahan pada tahun kabisat. Angka 24 jam adalah periode rotasi Bumi, 29,5 hari adalah periode sinodis fase Bulan (bulan baru ke bulan baru berikutnya), dan 27,3 hari adalah periode revolusi sideris Bulan mengelilingi Bumi. Jadi waktu satu kali revolusi Bumi adalah sekitar 365¼ hari.\n\n**Kesimpulan:** Waktu yang diperlukan Bumi untuk satu kali mengelilingi Matahari adalah sekitar 365¼ hari.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -97,7 +97,7 @@ export default bab({
       options: ['08.00', '10.00', '09.15', '11.00'],
       answer: 'B',
       hint: 'Setiap 15° bujur berbeda 1 jam; kota yang lebih timur lebih dahulu.',
-      solution: 'Selisih bujur = 125° − 110° = 15° → selisih 1 jam. Kota Q lebih timur, jadi waktunya lebih dahulu: 09.00 + 1 jam = **10.00**. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Kota P pada $110^\\circ$ BT, pukul $09.00$\n- Kota Q pada $125^\\circ$ BT\n\n**Ditanya:** Waktu di kota Q.\n\n**Langkah Penyelesaian:**\n1. Hitung selisih bujur kedua kota:\n\n$$\\Delta \\lambda = 125^\\circ - 110^\\circ = 15^\\circ$$\n\n2. Bumi berputar $360^\\circ$ dalam 24 jam sehingga setiap $15^\\circ$ bujur setara selisih waktu 1 jam:\n\n$$\\Delta t = \\frac{15^\\circ}{15^\\circ/\\text{jam}} = 1\\text{ jam}$$\n\n3. Kota Q terletak lebih ke timur (bujur lebih besar), sehingga waktunya lebih dahulu daripada kota P. Tambahkan selisih waktu ke waktu kota P:\n\n$$09.00 + 1\\text{ jam} = 10.00$$\n\n**Kesimpulan:** Waktu di kota Q adalah pukul $10.00$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -105,7 +105,7 @@ export default bab({
       options: ['19.00', '21.00', '18.00', '22.00'],
       answer: 'A',
       hint: 'WIB = WITA − 1 jam.',
-      solution: 'WITA lebih cepat 1 jam daripada WIB, sehingga 20.00 WITA = 20.00 − 1 jam = **19.00 WIB**. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Acara disiarkan dari Makassar pukul $20.00$ WITA\n- Penonton berada di Medan dengan zona waktu WIB\n\n**Ditanya:** Waktu penayangan menurut WIB.\n\n**Langkah Penyelesaian:**\n1. Kenali selisih zona waktu Indonesia. WIB adalah UTC+7 dan WITA adalah UTC+8, sehingga WITA lebih cepat 1 jam daripada WIB atau $\\text{WIB} = \\text{WITA} - 1\\text{ jam}$.\n2. Karena Medan berada di zona WIB yang lebih lambat, kurangi waktu siaran dengan selisih 1 jam:\n\n$$20.00 - 1\\text{ jam} = 19.00\\text{ WIB}$$\n\n3. Periksa kewajaran hasil: wilayah yang lebih ke barat (Medan) memang mengalami waktu lebih lambat dibanding Makassar yang berada lebih ke timur.\n\n**Kesimpulan:** Penonton di Medan menyaksikan acara tersebut pukul $19.00$ WIB.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -118,7 +118,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bulan berputar tepat satu kali setiap kali mengelilingi bumi.',
-      solution: 'Bulan berotasi satu kali dalam waktu yang **sama dengan satu kali revolusinya** (sekitar 27,3 hari), sehingga sisi yang menghadap bumi selalu sama. Jawaban: **C**.'
+      solution: '**Konsep:** Bulan bergerak mengelilingi Bumi (revolusi) sekaligus berputar pada porosnya (rotasi). Kala rotasi Bulan sama dengan kala revolusinya mengelilingi Bumi, yaitu sekitar 27,3 hari. Akibatnya, Bulan selalu memperlihatkan sisi yang sama kepada Bumi.\n\n**Analisis:** Bulan sebenarnya berotasi, sehingga pernyataan bahwa Bulan tidak berotasi salah. Bulan juga tidak hanya mengelilingi Matahari, tetapi mengelilingi Bumi. Rotasi Bumi tidak memengaruhi sisi Bulan yang terlihat. Karena rotasi dan revolusi Bulan berlangsung dalam waktu yang sama, satu sisi Bulan selalu menghadap Bumi dan sisi lainnya tidak pernah terlihat dari Bumi.\n\n**Kesimpulan:** Kita selalu melihat sisi Bulan yang sama karena kala rotasi Bulan sama dengan kala revolusinya mengelilingi Bumi.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -131,7 +131,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Poros bumi miring 23,5° saat mengelilingi matahari.',
-      solution: 'Selama **revolusi**, poros bumi yang **miring 23,5°** membuat belahan bumi utara dan selatan bergantian lebih banyak menerima sinar matahari. Hal ini menggeser angin muson dan memicu pergantian musim. Jawaban: **B**.'
+      solution: '**Konsep:** Poros Bumi miring sekitar $23{,}5^\\circ$ terhadap garis tegak lurus bidang orbitnya. Selama Bumi berevolusi mengelilingi Matahari, kemiringan poros ini membuat belahan Bumi utara dan selatan bergantian menerima sinar Matahari lebih banyak.\n\n**Analisis:** Ketika belahan Bumi utara condong ke Matahari, belahan utara mengalami musim panas dan belahan selatan musim dingin. Setengah tahun kemudian keadaannya terbalik. Pergeseran posisi Matahari terhadap belahan Bumi juga menggeser angin muson sehingga di Indonesia terjadi pergantian musim hujan dan kemarau. Rotasi Bumi menyebabkan pergantian siang dan malam, bukan pergantian musim. Gravitasi Bulan terutama menyebabkan pasang surut, dan jarak Bumi–Matahari tidak berubah setiap hari.\n\n**Kesimpulan:** Pergantian musim terutama disebabkan oleh revolusi Bumi dengan poros yang miring.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -144,7 +144,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Gaya tarik bulan dan matahari saling menguatkan saat ketiganya segaris.',
-      solution: 'Saat **bulan baru dan purnama**, matahari, bumi, dan bulan segaris sehingga gaya tarik bulan dan matahari saling menguatkan dan terjadi pasang tertinggi. Jawaban: **A**.'
+      solution: '**Konsep:** Pasang surut air laut terutama disebabkan oleh gaya gravitasi Bulan dan Matahari. Pasang purnama (pasang tertinggi) terjadi ketika gaya tarik Bulan dan Matahari saling menguatkan, yaitu saat Matahari, Bumi, dan Bulan berada segaris.\n\n**Analisis:** Posisi segaris terjadi pada saat bulan baru dan bulan purnama. Pada saat itu gaya tarik gravitasi Bulan dan Matahari bekerja searah sehingga air laut di bagian yang menghadap dan membelakangi Bulan mengalami pasang naik tertinggi. Sebaliknya, pada bulan kuartal pertama dan kuartal akhir, posisi Bulan membentuk sudut $90^\\circ$ terhadap Matahari sehingga gaya tariknya saling melemahkan dan terjadi pasang perbani yang lebih rendah. Pasang surut tidak hanya terjadi pada siang hari karena Bulan juga menarik air laut pada malam hari.\n\n**Kesimpulan:** Pasang naik tertinggi terjadi pada saat bulan baru dan bulan purnama.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -152,7 +152,7 @@ export default bab({
       options: ['07.00', '08.00', '09.00', '13.00'],
       answer: 'C',
       hint: 'Hitung selisih jam dari selisih bujur 120°.',
-      solution: 'Selisih waktu = 120° : 15° = 8 jam. Kota berada di timur Greenwich, jadi lebih dahulu: 01.00 + 8 jam = **09.00**. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Kota berada pada bujur $120^\\circ$ BT\n- Waktu di Greenwich ($0^\\circ$) pukul $01.00$\n\n**Ditanya:** Waktu di kota tersebut.\n\n**Langkah Penyelesaian:**\n1. Hitung selisih bujur kota terhadap Greenwich:\n\n$$\\Delta \\lambda = 120^\\circ - 0^\\circ = 120^\\circ$$\n\n2. Setiap $15^\\circ$ bujur setara dengan 1 jam, sehingga selisih waktunya:\n\n$$\\Delta t = \\frac{120^\\circ}{15^\\circ/\\text{jam}} = 8\\text{ jam}$$\n\n3. Kota berada di bujur timur (120° BT), sehingga waktunya lebih dahulu daripada Greenwich. Tambahkan selisih waktu:\n\n$$01.00 + 8\\text{ jam} = 09.00$$\n\n**Kesimpulan:** Waktu di kota tersebut adalah pukul $09.00$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -160,7 +160,7 @@ export default bab({
       options: ['10 Maret', '17 Maret', '1 April', '30 Maret'],
       answer: 'C',
       hint: 'Satu siklus fase bulan sekitar 29,5 hari.',
-      solution: 'Purnama berulang sekitar **29,5 hari** kemudian. Dari 3 Maret ditambah sekitar 29–30 hari (Maret memiliki 31 hari) diperoleh sekitar **1 April**. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Bulan purnama diamati tanggal 3 Maret\n- Satu siklus fase Bulan (sinodis) sekitar $29{,}5$ hari\n\n**Ditanya:** Perkiraan tanggal bulan purnama berikutnya.\n\n**Langkah Penyelesaian:**\n1. Purnama berikutnya terjadi satu siklus sinodis setelah purnama sebelumnya, yaitu sekitar 29,5 hari kemudian.\n2. Tambahkan 29,5 hari ke tanggal 3 Maret. Bulan Maret memiliki 31 hari, sehingga dari 3 Maret menuju 31 Maret adalah 28 hari, lalu sisanya sekitar 1,5 hari masuk ke bulan April.\n3. Tanggal 3 Maret + 29,5 hari berada sekitar tanggal 1 April. Pilihan 10 Maret hanya berselisih 7 hari (sekitar kuartal), 17 Maret berselisih 14 hari (sekitar setengah siklus), dan 30 Maret berselisih 27 hari (mendekati periode sideris, bukan periode fase purnama ke purnama).\n\n**Kesimpulan:** Perkiraan bulan purnama berikutnya adalah sekitar 1 April.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -173,7 +173,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Gerhana memerlukan posisi yang benar-benar segaris.',
-      solution: 'Orbit bulan **miring sekitar 5°** terhadap orbit bumi. Pada sebagian besar bulan baru, bayangan bulan lewat di atas atau di bawah bumi, sehingga gerhana hanya terjadi jika ketiganya tepat segaris. Jawaban: **B**.'
+      solution: '**Konsep:** Gerhana Matahari terjadi ketika Bulan berada di antara Matahari dan Bumi sehingga bayangan Bulan jatuh ke permukaan Bumi. Peristiwa ini hanya terjadi pada fase bulan baru, tetapi tidak setiap bulan baru menghasilkan gerhana.\n\n**Analisis:** Bidang orbit Bulan mengelilingi Bumi miring sekitar $5^\\circ$ terhadap bidang orbit Bumi mengelilingi Matahari (bidang ekliptika). Akibat kemiringan ini, pada sebagian besar bulan baru posisi Bulan berada di atas atau di bawah bidang ekliptika, sehingga bayangannya tidak mengenai Bumi. Gerhana Matahari baru terjadi ketika bulan baru bertepatan dengan posisi Bulan di dekat titik simpul orbitnya sehingga Matahari, Bulan, dan Bumi tepat segaris. Ukuran Bulan cukup untuk menutupi Matahari saat posisinya segaris, dan Bulan tetap memantulkan cahaya Matahari.\n\n**Kesimpulan:** Gerhana Matahari tidak terjadi setiap bulan baru karena bidang orbit Bulan miring sekitar 5° terhadap bidang orbit Bumi sehingga ketiganya jarang tepat segaris.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -186,7 +186,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Atmosfer berperan seperti selimut.',
-      solution: 'Atmosfer bumi menahan sebagian panas pada malam hari dan menyaring sinar matahari pada siang hari. Tanpa atmosfer, permukaan bulan sangat panas saat siang dan sangat dingin saat malam, sehingga **perbedaan suhunya jauh lebih besar**. Jawaban: **D**.'
+      solution: '**Konsep:** Atmosfer berfungsi menahan sebagian panas permukaan pada malam hari melalui efek rumah kaca alami, menyebarkan panas ke seluruh permukaan, dan menyaring radiasi Matahari pada siang hari. Bulan hampir tidak memiliki atmosfer.\n\n**Analisis:** Tanpa atmosfer, siang di Bulan sinar Matahari mengenai permukaan secara langsung sehingga suhu sangat tinggi, dan malam hari panas cepat terlepas ke angkasa sehingga suhu sangat rendah. Akibatnya perbedaan suhu siang dan malam di Bulan jauh lebih besar daripada di Bumi. Pernyataan bahwa perbedaannya lebih kecil, sama, atau tidak ada bertentangan dengan fakta tersebut. Bulan tetap berotasi sehingga tetap mengalami siang dan malam.\n\n**Kesimpulan:** Perbedaan suhu siang dan malam di Bulan jauh lebih besar karena tidak ada atmosfer yang menahan dan menyebarkan panas.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -199,7 +199,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Gas rumah kaca utama adalah karbon dioksida.',
-      solution: 'Pembakaran **bahan bakar fosil** (bensin, solar, batu bara) menghasilkan banyak **karbon dioksida**, gas rumah kaca utama yang menahan panas di atmosfer. Pilihan lain justru mengurangi emisi. Jawaban: **B**.'
+      solution: '**Konsep:** Gas rumah kaca adalah gas di atmosfer yang menahan radiasi panas dari Bumi, misalnya karbon dioksida ($\\text{CO}_2$), metana, dan uap air. Kegiatan yang melepaskan gas rumah kaca dalam jumlah besar memperkuat pemanasan global.\n\n**Analisis:** Membakar bahan bakar fosil seperti bensin, solar, dan batu bara untuk kendaraan serta pembangkit listrik menghasilkan karbon dioksida dalam jumlah besar. Karbon dioksida yang meningkat di atmosfer menahan lebih banyak panas sehingga pemanasan global menguat. Menanam pohon di lahan kosong menyerap karbon dioksida, penggunaan panel surya mengurangi pembakaran bahan bakar fosil, dan mendaur ulang sampah plastik mengurangi emisi serta pencemaran. Kegiatan-kegiatan itu justru membantu mengurangi pemanasan global.\n\n**Kesimpulan:** Kegiatan yang paling berperan menambah gas rumah kaca adalah membakar bahan bakar fosil untuk kendaraan dan pembangkit listrik.\n\nJawaban: **B**.'
     })
   ]
 });

@@ -51,7 +51,7 @@ export default bab({
       options: ['bergetar', 'memanas', 'memantulkan cahaya', 'mengubah warna'],
       answer: 'A',
       hint: 'Sentuhlah tenggorokanmu saat sedang berbicara atau bersenandung.',
-      solution: 'Bunyi hanya dihasilkan oleh benda yang **bergetar**. Saat berbicara, pita suara di tenggorokan terasa bergetar. Jawaban: **A**.'
+      solution: '**Konsep:** Bunyi dihasilkan oleh benda yang bergetar, dan getaran tersebut merambat ke pendengaran melalui medium.\n\n**Analisis:** Senar gitar yang dipetik bergetar, peluit yang ditiup membuat udara di dalamnya bergetar, dan pita suara bergetar ketika kita berbicara atau bernyanyi. Semua sumber bunyi tersebut memiliki kesamaan berupa adanya getaran. Memanas, memantulkan cahaya, atau mengubah warna bukan syarat terbentuknya bunyi. Jika tenggorokan disentuh saat berbicara, getaran pita suara dapat dirasakan.\n\n**Kesimpulan:** Semua sumber bunyi menghasilkan bunyi karena bergetar.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -59,7 +59,7 @@ export default bab({
       options: ['batang besi', 'air di kolam renang', 'ruang hampa', 'udara terbuka'],
       answer: 'C',
       hint: 'Bunyi membutuhkan partikel zat perantara agar getarannya dapat diteruskan.',
-      solution: 'Bunyi dapat merambat melalui zat padat (besi), zat cair (air), dan gas (udara), tetapi tidak dapat merambat di **ruang hampa** karena tidak ada partikel penghantar getaran. Jawaban: **C**.'
+      solution: '**Konsep:** Bunyi merupakan gelombang mekanik yang memerlukan medium atau zat perantara untuk merambat.\n\n**Analisis:** Bunyi dapat merambat melalui zat padat seperti batang besi, zat cair seperti air kolam renang, dan gas seperti udara terbuka. Pada ruang hampa tidak terdapat partikel zat yang dapat bergetar dan meneruskan getaran bunyi, sehingga bunyi tidak dapat merambat di ruang hampa. Oleh sebab itu, suara tidak dapat terdengar di luar angkasa.\n\n**Kesimpulan:** Medium yang tidak dapat dilalui bunyi untuk merambat adalah ruang hampa.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -67,7 +67,7 @@ export default bab({
       options: ['daun telinga', 'rumah siput', 'saluran setengah lingkaran', 'gendang telinga'],
       answer: 'D',
       hint: 'Namanya mirip dengan alat musik pukul yang memiliki selaput tipis.',
-      solution: '**Gendang telinga** adalah selaput tipis di perbatasan telinga luar dan telinga tengah yang bergetar saat gelombang bunyi datang. Jawaban: **D**.'
+      solution: '**Konsep:** Telinga terdiri atas telinga luar, telinga tengah, dan telinga dalam yang masing-masing memiliki bagian dengan fungsi khusus.\n\n**Analisis:** Gelombang bunyi yang masuk melalui saluran telinga pertama kali menggetarkan gendang telinga. Gendang telinga adalah selaput tipis di perbatasan telinga luar dan telinga tengah yang berfungsi mengubah getaran udara menjadi getaran mekanis. Daun telinga berfungsi menangkap dan mengarahkan bunyi, rumah siput mengubah getaran menjadi impuls saraf, sedangkan saluran setengah lingkaran berperan menjaga keseimbangan tubuh.\n\n**Kesimpulan:** Selaput tipis di telinga tengah yang pertama kali bergetar saat menerima gelombang bunyi adalah gendang telinga.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -75,7 +75,7 @@ export default bab({
       options: ['lempeng kaca tebal', 'busa dan karpet tebal', 'pelat besi mengilap', 'keramik lantai licin'],
       answer: 'B',
       hint: 'Pilih bahan yang empuk dan berpori sehingga dapat meredam getaran suara.',
-      solution: 'Benda lunak dan berpori seperti **busa dan karpet tebal** mampu menyerap bunyi dengan baik, sedangkan kaca, besi, dan keramik justru memantulkan bunyi. Jawaban: **B**.'
+      solution: '**Konsep:** Bunyi dapat diserap oleh bahan tertentu, terutama bahan yang lunak dan berpori.\n\n**Analisis:** Untuk mengurangi pantulan bunyi di dalam studio musik, dinding perlu dilapisi bahan yang mampu menyerap energi bunyi. Busa dan karpet tebal bersifat lunak dan berpori sehingga getaran udara dapat masuk ke pori-porinya dan berubah menjadi energi panas yang lemah. Sebaliknya, lempeng kaca tebal, pelat besi mengilap, dan keramik lantai licin memiliki permukaan keras dan rata sehingga justru memantulkan bunyi dengan baik.\n\n**Kesimpulan:** Bahan lunak penyerap bunyi yang tepat untuk dinding studio adalah busa dan karpet tebal.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -88,7 +88,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Pagar besi termasuk benda berwujud padat.',
-      solution: 'Terdengarnya ketukan melalui pagar besi membuktikan bahwa **bunyi dapat merambat melalui benda padat**, bahkan lebih cepat dan jelas daripada melalui udara. Jawaban: **C**.'
+      solution: '**Konsep:** Bunyi dapat merambat melalui tiga wujud zat, yaitu zat padat, zat cair, dan gas.\n\n**Analisis:** Reno mendengar ketukan yang jelas ketika menempelkan telinganya pada pagar besi, padahal temannya mengetuk ujung pagar yang lain dengan pelan. Pagar besi adalah zat padat yang partikel-partikelnya tersusun rapat dan mudah meneruskan getaran. Bahkan, bunyi merambat lebih cepat melalui zat padat dibandingkan melalui udara. Peristiwa ini membuktikan bahwa bunyi dapat merambat melalui benda padat.\n\n**Kesimpulan:** Terdengarnya ketukan melalui pagar besi menunjukkan bahwa bunyi dapat merambat melalui benda padat.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -101,7 +101,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Rapatan dan renggangan hanya dapat terbentuk jika ada partikel zat di sepanjang lintasan bunyi.',
-      solution: 'Pola rapatan dan renggangan hanya dapat terbentuk dan merambat bila ada partikel zat yang ikut bergetar, sehingga bunyi memerlukan **medium atau zat perantara**. Jawaban: **C**.',
+      solution: '**Konsep:** Bunyi memerlukan medium atau zat perantara berupa partikel-partikel yang dapat bergetar untuk merambat.\n\n**Analisis:** Ketika garpu tala bergetar, partikel udara di sekitarnya membentuk rapatan dan renggangan secara bergantian. Rapat dan renggangnya partikel tersebut kemudian merambat sampai ke telinga. Pola ini hanya dapat terjadi jika ada partikel zat di sepanjang lintasan bunyi. Tanpa partikel zat, seperti di ruang hampa, getaran tidak dapat diteruskan. Cahaya dan suhu dingin bukan syarat perambatan bunyi.\n\n**Kesimpulan:** Pola rapatan dan renggangan menunjukkan bahwa bunyi memerlukan medium atau zat perantara yang partikelnya dapat bergetar.\n\nJawaban: **C**.',
       visual: {
         type: 'wave',
         props: {
@@ -118,7 +118,7 @@ export default bab({
       options: ['gema', 'gaung', 'pembiasan', 'resonansi'],
       answer: 'B',
       hint: 'Pantulan ini datang terlalu cepat sehingga menumpuk bunyi aslinya.',
-      solution: '**Gaung** (kerdam) adalah bunyi pantul yang datang hampir bersamaan dengan bunyi asli sehingga membuat suara terdengar tidak jelas. Jawaban: **B**.'
+      solution: '**Konsep:** Pemantulan bunyi dapat berupa gema atau gaung tergantung jeda waktu datangnya bunyi pantul.\n\n**Analisis:** Di gedung pertemuan yang dindingnya polos tanpa tirai atau karpet, bunyi pantul datang sangat cepat sehingga tumpang tindih dengan bunyi asli. Akibatnya suara pembicara terdengar tidak jelas dan sulit dimengerti. Peristiwa ini disebut gaung atau kerdam. Gema terjadi ketika bunyi pantul datang setelah bunyi asli selesai, misalnya di lereng bukit yang jauh. Pembiasan dan resonansi adalah peristiwa bunyi yang berbeda.\n\n**Kesimpulan:** Pantulan bunyi yang datang tumpang tindih dan membuat suara tidak jelas disebut gaung.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -131,7 +131,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Ketiga tulang ini tersambung tepat di belakang gendang telinga hingga ke telinga dalam.',
-      solution: 'Tulang martil, landasan, dan sanggurdi berfungsi **meneruskan dan memperkuat getaran** mekanis dari gendang telinga menuju rumah siput (koklea). Jawaban: **D**.'
+      solution: '**Konsep:** Telinga tengah memiliki tiga tulang pendengaran kecil, yaitu tulang martil, landasan, dan sanggurdi.\n\n**Analisis:** Ketiga tulang tersebut tersusun berurutan dan tersambung di belakang gendang telinga. Ketika gendang telinga bergetar, getaran diteruskan ke tulang martil, landasan, lalu sanggurdi. Rangkaian tulang ini memperkuat getaran dan meneruskannya ke jendela oval pada rumah siput di telinga dalam. Dengan demikian fungsi utamanya adalah meneruskan dan memperkuat getaran menuju rumah siput, bukan menghasilkan kotoran, mengubah bunyi menjadi warna, atau menjaga keseimbangan.\n\n**Kesimpulan:** Fungsi utama ketiga tulang pendengaran adalah meneruskan dan memperkuat getaran dari gendang telinga menuju rumah siput.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -144,7 +144,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Ingat hubungan antara cepat-lambatnya getaran dengan tinggi-rendahnya nada.',
-      solution: 'Bagian senar yang lebih pendek **bergetar lebih cepat** (frekuensi lebih tinggi), sehingga menghasilkan **nada yang lebih tinggi**. Jawaban: **A**.'
+      solution: '**Konsep:** Tinggi rendahnya nada bunyi bergantung pada frekuensi getaran; semakin cepat getaran, semakin tinggi nadanya.\n\n**Analisis:** Saat pemain gitar menekan senar pada titik tertentu, bagian senar yang bergetar menjadi lebih pendek. Bagian senar yang lebih pendek bergetar lebih cepat sehingga frekuensinya lebih tinggi. Dengan kekuatan petikan yang sama, bunyi yang dihasilkan memiliki nada yang lebih tinggi. Sebaliknya, simpangan getar yang besar berkaitan dengan kuat lemahnya bunyi, bukan tinggi rendahnya nada, dan udara di sekitar gitar tidak berubah menjadi lebih berat.\n\n**Kesimpulan:** Nada menjadi lebih tinggi karena bagian senar yang lebih pendek bergetar lebih cepat.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -157,7 +157,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Alat tersebut menunggu bunyi kembali setelah mengenai gerombolan ikan.',
-      solution: 'Gelombang bunyi merambat di dalam air dan **dipantulkan kembali** saat mengenai benda keras seperti tubuh ikan atau dasar laut. Jawaban: **B**.'
+      solution: '**Konsep:** Salah satu sifat bunyi adalah dapat dipantulkan ketika mengenai permukaan benda, termasuk di dalam air.\n\n**Analisis:** Kapal nelayan modern menggunakan alat pemantul bunyi untuk mendeteksi kumpulan ikan di bawah air. Bunyi dipancarkan ke dalam air laut, merambat melalui air, lalu dipantulkan kembali ketika mengenai ikan atau dasar laut. Pantulan tersebut diterima kembali oleh alat dan diukur waktu tempuhnya untuk memperkirakan posisi kumpulan ikan. Peristiwa ini memanfaatkan sifat bunyi dapat dipantulkan di dalam air, bukan dibelokkan angin atau merambat di ruang hampa.\n\n**Kesimpulan:** Alat pada kapal memanfaatkan sifat bunyi dapat dipantulkan ketika mengenai benda atau dasar laut.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -170,7 +170,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Simpangan terjauh disebut amplitudo; hubungkan amplitudo dengan kuat-lemah bunyi.',
-      solution: 'Jarak X dari posisi diam ke puncak adalah **amplitudo**. Makin kuat senar dipetik, makin besar amplitudo getarannya sehingga bunyi yang dihasilkan terdengar **lebih keras**. Jawaban: **B**.',
+      solution: '**Konsep:** Amplitudo adalah simpangan terjauh getaran dari posisi diam. Amplitudo menentukan kuat lemahnya bunyi, sedangkan frekuensi menentukan tinggi rendahnya nada.\n\n**Analisis:** Jarak X pada ilustrasi menunjukkan simpangan terjauh dari posisi diam ke puncak gelombang, sehingga Jarak X adalah amplitudo. Ketika senar gitar dipetik lebih kuat, energi getaran bertambah sehingga simpangan terjauhnya makin besar. Amplitudo yang makin besar membuat bunyi yang terdengar makin keras. Jumlah gelombang dan tinggi nada tidak berubah hanya karena kekuatan petikan bertambah.\n\n**Kesimpulan:** Karena amplitudo getarannya makin besar, bunyi yang dihasilkan terdengar lebih keras.\n\nJawaban: **B**.',
       visual: {
         type: 'wave',
         props: {
@@ -193,7 +193,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Selain mendengar, telinga dalam memiliki bagian khusus yang mengatur posisi tubuh.',
-      solution: 'Tiga saluran setengah lingkaran di telinga dalam berfungsi sebagai **alat keseimbangan tubuh**, sehingga gangguannya membuat seseorang pusing dan kehilangan keseimbangan. Jawaban: **D**.'
+      solution: '**Konsep:** Telinga dalam memiliki rumah siput untuk pendengaran dan tiga saluran setengah lingkaran untuk keseimbangan tubuh.\n\n**Analisis:** Tiga saluran setengah lingkaran berisi cairan dan ujung saraf yang peka terhadap perubahan posisi dan gerakan kepala. Bagian ini berfungsi sebagai alat keseimbangan tubuh. Jika terjadi peradangan atau gangguan pada ketiga saluran tersebut, seseorang akan sering merasa pusing berputar, sempoyongan, dan kehilangan keseimbangan. Gangguan pendengaran berkaitan dengan rumah siput atau saraf pendengaran, sedangkan kemampuan membedakan warna tidak berhubungan dengan telinga dalam.\n\n**Kesimpulan:** Gangguan pada tiga saluran setengah lingkaran menyebabkan pusing berputar dan hilangnya keseimbangan tubuh.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -206,7 +206,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Saluran ini terbuka singkat ketika kita menguap atau menelan sehingga udara dapat masuk atau keluar.',
-      solution: '**Saluran Eustachius** menghubungkan rongga telinga tengah dengan tenggorokan dan terbuka saat kita menelan atau menguap agar tekanan udara di kedua sisi gendang telinga kembali seimbang. Jawaban: **A**.'
+      solution: '**Konsep:** Tekanan udara di telinga tengah harus seimbang dengan tekanan udara luar agar gendang telinga dapat bergetar dengan nyaman.\n\n**Analisis:** Saluran Eustachius menghubungkan rongga telinga tengah dengan tenggorokan. Ketika kita menelan atau menguap, saluran ini terbuka sebentar sehingga udara dapat masuk atau keluar dari telinga tengah. Dengan demikian tekanan udara di kedua sisi gendang telinga menjadi seimbang dan rasa tertekan atau nyeri saat naik pesawat atau mendaki gunung berkurang. Daun telinga, saraf pendengaran, dan gendang telinga tidak mengatur penyeimbangan tekanan dengan cara tersebut.\n\n**Kesimpulan:** Bagian telinga yang membantu menyeimbangkan tekanan udara di telinga tengah saat menelan adalah saluran Eustachius.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -219,7 +219,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Memukul lebih keras mengubah kekuatan getaran (amplitudo), bukan jenis nada dasar drum.',
-      solution: 'Karena ukuran dan ketegangan drum tetap sama, **tinggi nadanya sama**, namun pukulan yang lebih kuat menghasilkan simpangan getaran (amplitudo) lebih besar sehingga bunyi terdengar **lebih keras**. Jawaban: **C**.'
+      solution: '**Konsep:** Kuat lemahnya bunyi ditentukan oleh amplitudo getaran, sedangkan tinggi rendahnya nada ditentukan oleh frekuensi getaran.\n\n**Analisis:** Drum yang sama dipukul dengan kekuatan berbeda tanpa mengubah ketegangan kulit drum. Karena ukuran dan ketegangan kulit drum tetap, frekuensi getarannya juga tetap sehingga tinggi nadanya sama. Pukulan yang lebih keras memberikan energi lebih besar sehingga kulit drum bergetar dengan simpangan (amplitudo) yang lebih besar. Amplitudo yang lebih besar membuat bunyi terdengar lebih keras, bukan lebih pelan atau lebih tinggi nadanya.\n\n**Kesimpulan:** Tinggi nadanya sama, tetapi pukulan kedua terdengar lebih keras karena amplitudo getarannya lebih besar.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -232,7 +232,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Pilih bahan bertekstur lunak atau berpori yang banyak menyerap energi bunyi.',
-      solution: 'Tirai kain tebal, papan gabus, dan karpet merupakan bahan lunak berpori yang **menyerap bunyi** sehingga dapat meredam pantulan dan mengurangi kebisingan ruang. Jawaban: **D**.'
+      solution: '**Konsep:** Pantulan bunyi di dalam ruangan dapat dikurangi dengan bahan-bahan lunak dan berpori yang mampu menyerap energi bunyi.\n\n**Analisis:** Dinding beton rata dan lantai keramik memantulkan bunyi dengan kuat sehingga langkah kaki dan obrolan terdengar bergema. Untuk meredam pantulan tersebut, perlu dipasang bahan yang menyerap bunyi seperti tirai kain tebal, papan gabus, dan karpet. Bahan-bahan ini lunak dan berpori sehingga getaran bunyi diserap dan suasana ruangan menjadi lebih nyaman. Lembaran aluminium dan kursi logam justru memantulkan bunyi, sedangkan membuka jendela tidak mengubah bunyi menjadi cahaya.\n\n**Kesimpulan:** Usulan yang tepat adalah memasang tirai kain tebal, papan gabus di dinding, dan karpet pada area baca untuk menyerap bunyi.\n\nJawaban: **D**.'
     })
   ]
 });

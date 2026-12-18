@@ -53,7 +53,7 @@ export default bab({
       options: ['$5 \\times 10^{-5}\\ \\text{T}$', '$2{,}5 \\times 10^{-5}\\ \\text{T}$', '$1 \\times 10^{-4}\\ \\text{T}$', '$5 \\times 10^{-7}\\ \\text{T}$'],
       answer: 'A',
       hint: 'Ubah $4\\ \\text{cm}$ menjadi $4 \\times 10^{-2}\\ \\text{m}$, lalu gunakan $B = \\mu_0 I / (2\\pi a)$.',
-      solution: '$B = \\dfrac{4\\pi \\times 10^{-7} \\times 10}{2\\pi \\times 4 \\times 10^{-2}} = \\dfrac{20 \\times 10^{-7}}{4 \\times 10^{-2}} = 5 \\times 10^{-5}\\ \\text{T}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Kuat arus kawat lurus panjang $I = 10\\ \\text{A}$.\n- Jarak tegak lurus titik ke kawat $a = 4\\ \\text{cm} = 4 \\times 10^{-2}\\ \\text{m}$.\n- Permeabilitas vakum $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{Wb/(A}\\cdot\\text{m)}$.\n\n**Ditanya:** Besar induksi magnetik di titik tersebut ($B$).\n\n**Langkah Penyelesaian:**\n1. Induksi magnetik di sekitar kawat lurus panjang berarus:\n$$B = \\frac{\\mu_0 I}{2\\pi a}$$\n2. Substitusi nilai besaran:\n$$B = \\frac{4\\pi \\times 10^{-7} \\times 10}{2\\pi \\times 4 \\times 10^{-2}}$$\n$$B = \\frac{20 \\times 10^{-7}}{4 \\times 10^{-2}} = 5 \\times 10^{-5}\\ \\text{T}$$\n\n**Kesimpulan:** Induksi magnetik pada jarak $4\\ \\text{cm}$ dari kawat adalah $5 \\times 10^{-5}\\ \\text{T}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -61,7 +61,7 @@ export default bab({
       options: ['ke selatan', 'ke atas', 'ke utara', 'ke barat'],
       answer: 'C',
       hint: 'Gunakan kaidah tangan kanan: ibu jari ke timur (arah arus), keempat jari ke bawah (arah medan magnet).',
-      solution: 'Dengan kaidah tangan kanan, ibu jari ke timur dan keempat jari menunjuk ke bawah menyebabkan telapak tangan menghadap **ke utara**. Jawaban: **C**.'
+      solution: '**Konsep:** Gaya Lorentz pada kawat berarus dalam medan magnet dirumuskan $\\vec{F} = I\\vec{\\ell} \\times \\vec{B}$. Arahnya ditentukan dengan kaidah tangan kanan: ibu jari menyatakan arah arus, keempat jari menyatakan arah medan magnet, dan telapak tangan menunjukkan arah gaya Lorentz.\n\n**Analisis:** Arus mengarah ke timur (ibu jari ke timur) dan medan magnet mengarah vertikal ke bawah (keempat jari ke bawah). Dengan kaidah tangan kanan, telapak tangan menghadap ke utara, sehingga gaya Lorentz pada kawat berarah ke utara. Arah selatan berlawanan dengan hasil ini, sedangkan atas dan barat tidak sesuai dengan aturan perkalian silang tersebut.\n\n**Kesimpulan:** Gaya Lorentz yang dialami kawat berarah ke utara.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -69,7 +69,7 @@ export default bab({
       options: ['$0\\ \\text{Wb}$', '$2 \\times 10^{-2}\\ \\text{Wb}$', '$2 \\times 10^{-1}\\ \\text{Wb}$', '$8 \\times 10^{-2}\\ \\text{Wb}$'],
       answer: 'B',
       hint: 'Bidang tegak lurus medan berarti garis normal sejajar medan ($\\theta = 0^\\circ$).',
-      solution: '$\\Phi = B A \\cos 0^\\circ = 0{,}5 \\times 0{,}04 \\times 1 = 0{,}02\\ \\text{Wb} = 2 \\times 10^{-2}\\ \\text{Wb}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Luas loop $A = 0{,}04\\ \\text{m}^2$.\n- Medan magnet homogen $B = 0{,}5\\ \\text{T}$.\n- Bidang loop tegak lurus terhadap arah medan magnet, sehingga garis normal loop sejajar medan ($\\theta = 0^\\circ$).\n\n**Ditanya:** Fluks magnetik yang menembus loop ($\\Phi$).\n\n**Langkah Penyelesaian:**\n1. Fluks magnetik dirumuskan:\n$$\\Phi = BA\\cos\\theta$$\n2. Substitusi nilai dengan $\\theta = 0^\\circ$ dan $\\cos 0^\\circ = 1$:\n$$\\Phi = 0{,}5 \\times 0{,}04 \\times \\cos 0^\\circ$$\n$$\\Phi = 0{,}02 \\times 1 = 0{,}02\\ \\text{Wb} = 2 \\times 10^{-2}\\ \\text{Wb}$$\n\n**Kesimpulan:** Fluks magnetik yang menembus loop adalah $2 \\times 10^{-2}\\ \\text{Wb}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -77,7 +77,7 @@ export default bab({
       options: ['hukum Coulomb', 'hukum Biot–Savart', 'hukum Gauss', 'hukum Lenz'],
       answer: 'D',
       hint: 'Hukum ini menjelaskan arah arus induksi yang selalu melawan perubahan fluks penyebabnya.',
-      solution: 'Arah arus induksi yang menimbulkan medan magnet berlawanan dengan perubahan fluks magnetik penyebabnya dinyatakan oleh **hukum Lenz**. Jawaban: **D**.'
+      solution: '**Konsep:** Hukum Lenz menyatakan bahwa arah arus induksi selalu sedemikian rupa sehingga medan magnet induksinya melawan perubahan fluks magnetik yang menyebabkan arus tersebut. Secara matematis, GGL induksi memenuhi $\\varepsilon = -N\\dfrac{\\Delta \\Phi}{\\Delta t}$; tanda negatif menunjukkan sifat melawan perubahan fluks.\n\n**Analisis:** Ketika kutub utara magnet didorong masuk kumparan, fluks magnetik yang menembus kumparan bertambah. Menurut hukum Lenz, kumparan menginduksi medan magnet yang arahnya berlawanan, sehingga ujung kumparan yang menghadap magnet menjadi kutub utara dan menolak magnet yang mendekat. Hukum Coulomb berkaitan dengan gaya antarmuatan listrik, hukum Biot–Savart membahas medan magnet oleh arus, dan hukum Gauss membahas fluks listrik akibat muatan.\n\n**Kesimpulan:** Prinsip arah arus induksi yang menolak perubahan fluks tersebut adalah hukum Lenz.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -85,7 +85,7 @@ export default bab({
       options: ['$44\\ \\text{V}$', '$1.100\\ \\text{V}$', '$110\\ \\text{V}$', '$22\\ \\text{V}$'],
       answer: 'A',
       hint: 'Gunakan perbandingan $V_s / V_p = N_s / N_p$.',
-      solution: '$V_s = \\dfrac{N_s}{N_p} V_p = \\dfrac{200}{1.000} \\times 220 = 44\\ \\text{V}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Jumlah lilitan primer $N_p = 1.000$ lilitan.\n- Jumlah lilitan sekunder $N_s = 200$ lilitan.\n- Tegangan primer $V_p = 220\\ \\text{V}$.\n\n**Ditanya:** Tegangan sekunder ($V_s$).\n\n**Langkah Penyelesaian:**\n1. Untuk transformator ideal berlaku:\n$$\\frac{V_s}{V_p} = \\frac{N_s}{N_p}$$\n2. Substitusi nilai:\n$$V_s = \\frac{N_s}{N_p} V_p = \\frac{200}{1.000} \\times 220$$\n$$V_s = 0{,}2 \\times 220 = 44\\ \\text{V}$$\n\n**Kesimpulan:** Tegangan keluaran pada kumparan sekunder adalah $44\\ \\text{V}$ (transformator step-down).\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -98,7 +98,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Gunakan rumus medan magnet di pusat solenoida $B = \\mu_0 I N / \\ell$ dengan $\\ell = 0{,}4\\ \\text{m}$.',
-      solution: '$B = \\dfrac{4\\pi \\times 10^{-7} \\times 2 \\times 800}{0{,}4} = 4\\pi \\times 10^{-7} \\times 4.000 = 1{,}6\\pi \\times 10^{-3}\\ \\text{T}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Panjang solenoida $\\ell = 40\\ \\text{cm} = 0{,}4\\ \\text{m}$.\n- Jumlah lilitan $N = 800$ lilitan.\n- Arus listrik $I = 2\\ \\text{A}$.\n- $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{Wb/(A}\\cdot\\text{m)}$.\n\n**Ditanya:** Induksi magnetik di pusat solenoida ($B$).\n\n**Langkah Penyelesaian:**\n1. Induksi magnetik di pusat solenoida dirumuskan:\n$$B = \\frac{\\mu_0 N I}{\\ell}$$\n2. Substitusi nilai:\n$$B = \\frac{4\\pi \\times 10^{-7} \\times 800 \\times 2}{0{,}4}$$\n$$B = \\frac{4\\pi \\times 10^{-7} \\times 1600}{0{,}4} = 4\\pi \\times 10^{-7} \\times 4000$$\n$$B = 1{,}6\\pi \\times 10^{-3}\\ \\text{T}$$\n\n**Kesimpulan:** Induksi magnetik di pusat solenoida adalah $1{,}6\\pi \\times 10^{-3}\\ \\text{T}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -111,7 +111,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Gunakan $F = |q| v B \\sin\\theta$ dengan $\\sin 30^\\circ = 0{,}5$.',
-      solution: '$F = 1{,}6 \\times 10^{-19} \\times 4 \\times 10^6 \\times 0{,}25 \\times \\sin 30^\\circ = 1{,}6 \\times 10^{-13} \\times 0{,}5 = 8 \\times 10^{-14}\\ \\text{N}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Besar muatan elektron $|q| = 1{,}6 \\times 10^{-19}\\ \\text{C}$.\n- Kecepatan elektron $v = 4 \\times 10^6\\ \\text{m/s}$.\n- Medan magnet $B = 0{,}25\\ \\text{T}$.\n- Sudut antara kecepatan dan medan magnet $\\theta = 30^\\circ$.\n\n**Ditanya:** Besar gaya Lorentz pada elektron ($F$).\n\n**Langkah Penyelesaian:**\n1. Gaya Lorentz pada muatan yang bergerak dalam medan magnet:\n$$F = |q|vB\\sin\\theta$$\n2. Substitusi nilai dengan $\\sin 30^\\circ = 0{,}5$:\n$$F = 1{,}6 \\times 10^{-19} \\times 4 \\times 10^6 \\times 0{,}25 \\times 0{,}5$$\n$$F = 1{,}6 \\times 10^{-19} \\times 4 \\times 10^6 \\times 0{,}125$$\n$$F = 0{,}8 \\times 10^{-13} = 8 \\times 10^{-14}\\ \\text{N}$$\n\n**Kesimpulan:** Besar gaya Lorentz yang dialami elektron adalah $8 \\times 10^{-14}\\ \\text{N}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -119,7 +119,7 @@ export default bab({
       options: ['$15\\ \\text{V}$', '$40\\ \\text{V}$', '$10\\ \\text{V}$', '$30\\ \\text{V}$'],
       answer: 'D',
       hint: 'Gunakan $|\\varepsilon| = N |\\Delta \\Phi| / \\Delta t$.',
-      solution: '$|\\varepsilon| = 250 \\times \\dfrac{8 \\times 10^{-3} - 2 \\times 10^{-3}}{0{,}05} = 250 \\times \\dfrac{6 \\times 10^{-3}}{0{,}05} = 250 \\times 0{,}12 = 30\\ \\text{V}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Jumlah lilitan kumparan $N = 250$ lilitan.\n- Fluks magnetik mula-mula $\\Phi_1 = 8 \\times 10^{-3}\\ \\text{Wb}$.\n- Fluks magnetik akhir $\\Phi_2 = 2 \\times 10^{-3}\\ \\text{Wb}$.\n- Selang waktu $\\Delta t = 0{,}05\\ \\text{s}$.\n\n**Ditanya:** Besar GGL induksi yang timbul ($|\\varepsilon|$).\n\n**Langkah Penyelesaian:**\n1. Perubahan fluks magnetik:\n$$|\\Delta \\Phi| = \\Phi_1 - \\Phi_2 = 8 \\times 10^{-3} - 2 \\times 10^{-3} = 6 \\times 10^{-3}\\ \\text{Wb}$$\n2. Hukum Faraday untuk kumparan $N$ lilitan:\n$$|\\varepsilon| = N\\frac{|\\Delta \\Phi|}{\\Delta t}$$\n$$|\\varepsilon| = 250 \\times \\frac{6 \\times 10^{-3}}{0{,}05} = 250 \\times 0{,}12$$\n$$|\\varepsilon| = 30\\ \\text{V}$$\n\n**Kesimpulan:** Besar GGL induksi yang timbul pada kumparan adalah $30\\ \\text{V}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -127,7 +127,7 @@ export default bab({
       options: ['$0{,}4\\ \\text{A}$', '$1{,}2\\ \\text{A}$', '$3{,}6\\ \\text{A}$', '$0{,}8\\ \\text{A}$'],
       answer: 'A',
       hint: 'Hitung GGL gerak $\\varepsilon = B\\ell v$, lalu bagi dengan hambatan $R$.',
-      solution: '$\\varepsilon = B\\ell v = 0{,}4 \\times 0{,}5 \\times 6 = 1{,}2\\ \\text{V}$.\n$I = \\dfrac{\\varepsilon}{R} = \\dfrac{1{,}2}{3} = 0{,}4\\ \\text{A}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Panjang batang konduktor $\\ell = 50\\ \\text{cm} = 0{,}5\\ \\text{m}$.\n- Kelajuan batang $v = 6\\ \\text{m/s}$.\n- Medan magnet homogen $B = 0{,}4\\ \\text{T}$, tegak lurus gerak batang.\n- Hambatan resistor $R = 3\\ \\Omega$.\n\n**Ditanya:** Kuat arus induksi yang mengalir melalui resistor ($I$).\n\n**Langkah Penyelesaian:**\n1. GGL induksi gerak pada batang konduktor:\n$$\\varepsilon = B\\ell v$$\n$$\\varepsilon = 0{,}4 \\times 0{,}5 \\times 6 = 1{,}2\\ \\text{V}$$\n2. Kuat arus induksi menurut hukum Ohm:\n$$I = \\frac{\\varepsilon}{R} = \\frac{1{,}2}{3} = 0{,}4\\ \\text{A}$$\n\n**Kesimpulan:** Kuat arus induksi yang mengalir melalui resistor adalah $0{,}4\\ \\text{A}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -135,7 +135,7 @@ export default bab({
       options: ['$20\\ \\text{V}$', '$40\\ \\text{V}$', '$80\\ \\text{V}$', '$400\\ \\text{V}$'],
       answer: 'B',
       hint: 'GGL maksimum generator memenuhi $\\varepsilon_{\\text{maks}} = N B A \\omega$.',
-      solution: '$\\varepsilon_{\\text{maks}} = 100 \\times 0{,}4 \\times 0{,}02 \\times 50 = 40\\ \\text{V}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Jumlah lilitan $N = 100$ lilitan.\n- Luas penampang kumparan $A = 0{,}02\\ \\text{m}^2$.\n- Kecepatan sudut putaran $\\omega = 50\\ \\text{rad/s}$.\n- Medan magnet homogen $B = 0{,}4\\ \\text{T}$.\n\n**Ditanya:** Besar GGL maksimum generator ($\\varepsilon_{\\text{maks}}$).\n\n**Langkah Penyelesaian:**\n1. GGL maksimum generator AC dirumuskan:\n$$\\varepsilon_{\\text{maks}} = NBA\\omega$$\n2. Substitusi nilai:\n$$\\varepsilon_{\\text{maks}} = 100 \\times 0{,}4 \\times 0{,}02 \\times 50$$\n$$\\varepsilon_{\\text{maks}} = 40 \\times 0{,}02 \\times 50 = 0{,}8 \\times 50 = 40\\ \\text{V}$$\n\n**Kesimpulan:** Besar GGL maksimum yang dihasilkan generator adalah $40\\ \\text{V}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -148,7 +148,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Karena kedua arus searah, titik bermedan nol terletak di antara kedua kawat dan memenuhi $I_A / x = I_B / (15 - x)$.',
-      solution: 'Di antara kedua kawat, arah medan $B_A$ dan $B_B$ berlawanan sehingga dapat saling meniadakan. Misalkan jarak ke kawat A adalah $x$ cm:\n$\\dfrac{6}{x} = \\dfrac{9}{15 - x} \\implies 6(15 - x) = 9x \\implies 90 = 15x \\implies x = 6\\ \\text{cm}$ dari kawat A. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Dua kawat sejajar berarus searah: $I_A = 6\\ \\text{A}$ dan $I_B = 9\\ \\text{A}$.\n- Jarak antara kedua kawat $d = 15\\ \\text{cm}$.\n\n**Ditanya:** Letak titik yang induksi magnetik totalnya nol.\n\n**Langkah Penyelesaian:**\n1. Karena kedua arus searah, medan magnet di antara kedua kawat berarah berlawanan sehingga dapat saling meniadakan. Misalkan titik berjarak $x$ dari kawat A, maka jaraknya dari kawat B adalah $(15 - x)$ cm.\n2. Syarat medan total nol: $B_A = B_B$, dengan $B = \\dfrac{\\mu_0 I}{2\\pi a}$:\n$$\\frac{\\mu_0 I_A}{2\\pi x} = \\frac{\\mu_0 I_B}{2\\pi (15 - x)} \\implies \\frac{I_A}{x} = \\frac{I_B}{15 - x}$$\n3. Substitusi nilai arus (satuan cm dapat langsung digunakan):\n$$\\frac{6}{x} = \\frac{9}{15 - x}$$\n$$6(15 - x) = 9x \\implies 90 - 6x = 9x \\implies 90 = 15x \\implies x = 6\\ \\text{cm}$$\nTitik tersebut berada $6\\ \\text{cm}$ dari kawat A dan $9\\ \\text{cm}$ dari kawat B, jadi berada di antara kedua kawat.\n\n**Kesimpulan:** Induksi magnetik total nol di titik yang berjarak $6\\ \\text{cm}$ dari kawat A di antara kedua kawat.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -156,7 +156,7 @@ export default bab({
       options: ['$2R$', '$\\sqrt{2} R$', '$\\dfrac{1}{2} R$', '$\\dfrac{1}{2}\\sqrt{2} R$'],
       answer: 'D',
       hint: 'Nyatakan momentum dalam energi kinetik ($p = mv = \\sqrt{2mE_k}$) pada rumus $R = mv / (qB)$.',
-      solution: '$R = \\dfrac{mv}{qB} = \\dfrac{\\sqrt{2mE_k}}{qB}$. Untuk partikel kedua ($q\' = 2q$, $E_k\' = 2E_k$):\n$R\' = \\dfrac{\\sqrt{2m(2E_k)}}{(2q)B} = \\dfrac{\\sqrt{2}}{2}\\dfrac{\\sqrt{2mE_k}}{qB} = \\dfrac{1}{2}\\sqrt{2}R$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Partikel 1: massa $m$, muatan $q$, energi kinetik $E_k$, jari-jari lintasan $R$.\n- Partikel 2: massa $m$, muatan $2q$, energi kinetik $2E_k$, gerak tegak lurus medan magnet $B$ yang sama.\n\n**Ditanya:** Jari-jari lintasan partikel kedua ($R\'$).\n\n**Langkah Penyelesaian:**\n1. Gaya Lorentz berperan sebagai gaya sentripetal:\n$$qvB = \\frac{mv^2}{R} \\implies R = \\frac{mv}{qB}$$\n2. Momentum $p = mv$ dinyatakan melalui energi kinetik $E_k = \\dfrac{p^2}{2m}$, sehingga $p = \\sqrt{2mE_k}$:\n$$R = \\frac{\\sqrt{2mE_k}}{qB}$$\n3. Untuk partikel kedua ($q\' = 2q$ dan $E_k\' = 2E_k$):\n$$R\' = \\frac{\\sqrt{2m(2E_k)}}{(2q)B} = \\frac{\\sqrt{2}\\sqrt{2mE_k}}{2qB}$$\n$$R\' = \\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{2mE_k}}{qB} = \\frac{1}{2}\\sqrt{2}R$$\n\n**Kesimpulan:** Jari-jari lintasan partikel kedua adalah $\\dfrac{1}{2}\\sqrt{2}R$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -164,7 +164,7 @@ export default bab({
       options: ['$0{,}25\\ \\text{A}$', '$0{,}20\\ \\text{A}$', '$0{,}16\\ \\text{A}$', '$2{,}0\\ \\text{A}$'],
       answer: 'A',
       hint: 'Hitung daya primer $P_p = P_s / \\eta$, lalu cari $I_p = P_p / V_p$.',
-      solution: 'Daya sekunder $P_s = 44\\ \\text{W}$. Dari $\\eta = \\dfrac{P_s}{P_p}$, diperoleh $P_p = \\dfrac{44}{0{,}8} = 55\\ \\text{W}$.\nKuat arus primer: $I_p = \\dfrac{P_p}{V_p} = \\dfrac{55}{220} = 0{,}25\\ \\text{A}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Efisiensi transformator $\\eta = 80\\% = 0{,}8$.\n- Tegangan primer $V_p = 220\\ \\text{V}$, tegangan sekunder $V_s = 22\\ \\text{V}$.\n- Daya sekunder (beban) $P_s = 44\\ \\text{W}$.\n\n**Ditanya:** Kuat arus pada kumparan primer ($I_p$).\n\n**Langkah Penyelesaian:**\n1. Efisiensi transformator adalah perbandingan daya sekunder terhadap daya primer:\n$$\\eta = \\frac{P_s}{P_p} \\implies P_p = \\frac{P_s}{\\eta}$$\n$$P_p = \\frac{44}{0{,}8} = 55\\ \\text{W}$$\n2. Daya primer juga memenuhi $P_p = V_p I_p$, sehingga:\n$$I_p = \\frac{P_p}{V_p} = \\frac{55}{220} = 0{,}25\\ \\text{A}$$\n\n**Kesimpulan:** Kuat arus yang mengalir pada kumparan primer adalah $0{,}25\\ \\text{A}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -177,7 +177,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Arus searah tarik-menarik sedangkan berlawanan arah tolak-menolak; perhatikan arah gaya dari kawat 1 dan kawat 2 pada kawat 3.',
-      solution: 'Kawat 3 searah dengan kawat 1 (ditarik ke kawat 1) dan berlawanan dengan kawat 2 (ditolak menjauhi kawat 2, juga menuju kawat 1), sehingga kedua gaya searah dan dijumlahkan:\n$\\dfrac{F_{31}}{\\ell} = \\dfrac{4\\pi \\times 10^{-7} \\times 4 \\times 5}{2\\pi \\times 0{,}04} = 1{,}0 \\times 10^{-4}\\ \\text{N/m}$.\n$\\dfrac{F_{32}}{\\ell} = \\dfrac{4\\pi \\times 10^{-7} \\times 6 \\times 5}{2\\pi \\times 0{,}06} = 1{,}0 \\times 10^{-4}\\ \\text{N/m}$.\nTotal gaya per satuan panjang $= 2{,}0 \\times 10^{-4}\\ \\text{N/m}$ menuju kawat 1. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Kawat 1: $I_1 = 4\\ \\text{A}$ ke atas; kawat 2: $I_2 = 6\\ \\text{A}$ ke bawah; jarak kawat 1 dan 2 adalah $10\\ \\text{cm}$.\n- Kawat 3: $I_3 = 5\\ \\text{A}$ ke atas, terletak $4\\ \\text{cm} = 0{,}04\\ \\text{m}$ dari kawat 1 dan $6\\ \\text{cm} = 0{,}06\\ \\text{m}$ dari kawat 2.\n- $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{Wb/(A}\\cdot\\text{m)}$.\n\n**Ditanya:** Besar dan arah gaya magnetik per satuan panjang pada kawat 3.\n\n**Langkah Penyelesaian:**\n1. Kawat 3 searah dengan kawat 1 (keduanya ke atas), sehingga tarik-menarik: gaya oleh kawat 1 berarah menuju kawat 1.\n2. Kawat 3 berlawanan arah dengan kawat 2, sehingga tolak-menolak: gaya oleh kawat 2 menjauhi kawat 2, yang juga berarah menuju kawat 1. Kedua gaya searah sehingga dijumlahkan.\n3. Gaya per satuan panjang antara dua kawat sejajar berarus:\n$$\\frac{F}{\\ell} = \\frac{\\mu_0 I_1 I_3}{2\\pi d}$$\nGaya oleh kawat 1 pada kawat 3:\n$$\\frac{F_{31}}{\\ell} = \\frac{4\\pi \\times 10^{-7} \\times 4 \\times 5}{2\\pi \\times 0{,}04} = \\frac{2 \\times 10^{-7} \\times 20}{0{,}04} = 1{,}0 \\times 10^{-4}\\ \\text{N/m}$$\nGaya oleh kawat 2 pada kawat 3:\n$$\\frac{F_{32}}{\\ell} = \\frac{4\\pi \\times 10^{-7} \\times 6 \\times 5}{2\\pi \\times 0{,}06} = \\frac{2 \\times 10^{-7} \\times 30}{0{,}06} = 1{,}0 \\times 10^{-4}\\ \\text{N/m}$$\n4. Total gaya per satuan panjang (keduanya menuju kawat 1):\n$$\\frac{F_{\\text{total}}}{\\ell} = 1{,}0 \\times 10^{-4} + 1{,}0 \\times 10^{-4} = 2{,}0 \\times 10^{-4}\\ \\text{N/m}$$\n\n**Kesimpulan:** Gaya magnetik per satuan panjang pada kawat 3 adalah $2{,}0 \\times 10^{-4}\\ \\text{N/m}$ menuju kawat 1.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -185,7 +185,7 @@ export default bab({
       options: ['$0{,}50\\ \\text{N}$', '$1{,}00\\ \\text{N}$', '$0{,}25\\ \\text{N}$', '$0{,}125\\ \\text{N}$'],
       answer: 'C',
       hint: 'Gaya luar harus mengimbangi gaya Lorentz pengereman $F_L = B I \\ell$ dari arus induksi.',
-      solution: 'GGL gerak: $\\varepsilon = B\\ell v = 0{,}5 \\times 0{,}5 \\times 8 = 2\\ \\text{V}$, sehingga arus induksi $I = \\dfrac{2}{2} = 1\\ \\text{A}$.\nGaya Lorentz yang melawan gerak: $F_L = B I \\ell = 0{,}5 \\times 1 \\times 0{,}5 = 0{,}25\\ \\text{N}$. Agar kelajuan konstan, gaya luar ke kanan harus sebesar $0{,}25\\ \\text{N}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Panjang batang $\\ell = 0{,}5\\ \\text{m}$.\n- Kelajuan batang $v = 8\\ \\text{m/s}$.\n- Medan magnet homogen $B = 0{,}5\\ \\text{T}$, tegak lurus bidang rel.\n- Hambatan resistor $R = 2\\ \\Omega$.\n\n**Ditanya:** Besar gaya luar ke kanan agar batang bergerak dengan kelajuan konstan ($F_{\\text{luar}}$).\n\n**Langkah Penyelesaian:**\n1. GGL induksi gerak pada batang:\n$$\\varepsilon = B\\ell v = 0{,}5 \\times 0{,}5 \\times 8 = 2\\ \\text{V}$$\n2. Arus induksi dalam rangkaian:\n$$I = \\frac{\\varepsilon}{R} = \\frac{2}{2} = 1\\ \\text{A}$$\n3. Gaya Lorentz pada batang berarus yang melawan gerak:\n$$F_L = BI\\ell = 0{,}5 \\times 1 \\times 0{,}5 = 0{,}25\\ \\text{N}$$\n4. Agar batang bergerak dengan kelajuan konstan (percepatan nol), gaya luar ke kanan harus mengimbangi gaya Lorentz pengereman:\n$$F_{\\text{luar}} = F_L = 0{,}25\\ \\text{N}$$\n\n**Kesimpulan:** Gaya luar ke kanan yang diperlukan agar batang tetap bergerak dengan kelajuan konstan adalah $0{,}25\\ \\text{N}$.\n\nJawaban: **C**.'
     })
   ]
 });

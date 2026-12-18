@@ -55,7 +55,7 @@ export default bab({
       options: ['1 s', '4 s', '8 s', '0,5 s'],
       answer: 'B',
       hint: 'Gunakan hubungan periode pegas $T = 2\\pi\\sqrt{m/k}$, sehingga $T \\propto \\sqrt{m}$.',
-      solution: 'Karena $T \\propto \\sqrt{m}$, saat massa menjadi $4$ kali semula, periode menjadi $\\sqrt{4} = 2$ kali semula: $T\' = 2 \\times 2 = 4\\text{ s}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Periode getaran awal $T_1 = 2\\text{ s}$ dengan massa $m_1 = m$\n- Massa beban diganti $m_2 = 4m$\n- Konstanta pegas $k$ tetap karena pegas yang sama\n\n**Ditanya:** Periode getaran setelah massa diganti ($T_2$).\n\n**Langkah Penyelesaian:**\n1. Periode getaran harmonik pada pegas:\n$$T = 2\\pi\\sqrt{\\frac{m}{k}} \\quad\\Rightarrow\\quad T \\propto \\sqrt{m}$$\n2. Bandingkan periode kedua terhadap periode awal:\n$$\\frac{T_2}{T_1} = \\sqrt{\\frac{m_2}{m_1}} = \\sqrt{\\frac{4m}{m}} = \\sqrt{4} = 2$$\n3. Hitung periode baru:\n$$T_2 = 2 T_1 = 2(2\\text{ s}) = 4\\text{ s}$$\n\n**Kesimpulan:** Karena massa menjadi empat kali lipat, periode getaran menjadi dua kali semula, yaitu $4\\text{ s}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -68,7 +68,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Di titik setimbang simpangan $y = 0$ dan ketinggian bandul paling rendah.',
-      solution: 'Di titik setimbang B, simpangan nol sehingga **gaya pemulih bernilai nol**, sementara energi potensial minimum berubah seluruhnya menjadi energi kinetik sehingga **kelajuan dan energi kinetiknya mencapai maksimum**. Jawaban: **D**.',
+      solution: '**Konsep:** Pada ayunan bandul harmonik sederhana, simpangan $y$ diukur dari titik setimbang B. Gaya pemulih besarnya $F = -mg\\sin\\theta$ dan berbanding lurus dengan simpangan, sedangkan energi mekanik total bernilai tetap (kekal) selama tidak ada redaman.\n\n**Analisis:** Titik B adalah titik setimbang dengan simpangan $y = 0$ dan posisi paling rendah. Pada titik ini gaya pemulih bernilai nol dan percepatan tangensial nol. Sebaliknya, energi potensial gravitasi berada pada nilai minimum karena ketinggiannya paling rendah, sehingga seluruh energi mekanik berubah bentuk menjadi energi kinetik. Akibatnya, kelajuan bandul dan energi kinetiknya mencapai nilai maksimum. Pada titik balik A dan C, keadaan justru berkebalikan: simpangan, energi potensial, dan gaya pemulih maksimum, sedangkan kelajuan sesaat nol.\n\n**Kesimpulan:** Saat melewati titik setimbang B, kelajuan dan energi kinetik bandul maksimum sedangkan gaya pemulihnya nol.\n\nJawaban: **D**.',
       visual: {
         type: 'pendulum',
         props: {
@@ -88,7 +88,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Identifikasi $\\omega = 10\\pi$ dan $k = 2\\pi$, lalu hitung $v = \\omega / k$ dan perhatikan tanda di depan $kx$.',
-      solution: '$v = \\dfrac{\\omega}{k} = \\dfrac{10\\pi}{2\\pi} = 5\\text{ m/s}$. Karena tanda di depan $kx$ negatif ($-2\\pi x$), gelombang merambat **ke arah sumbu-$x$ positif**. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Persamaan gelombang berjalan $y = 0{,}05\\sin(10\\pi t - 2\\pi x)$\n- $x$, $y$ dalam meter dan $t$ dalam sekon\n\n**Ditanya:** Cepat rambat dan arah rambat gelombang.\n\n**Langkah Penyelesaian:**\n1. Bandingkan dengan bentuk umum $y = A\\sin(\\omega t - kx)$, sehingga diperoleh:\n$$\\omega = 10\\pi\\text{ rad/s}, \\qquad k = 2\\pi\\text{ rad/m}$$\n2. Cepat rambat gelombang dihitung dengan:\n$$v = \\frac{\\omega}{k} = \\frac{10\\pi\\text{ rad/s}}{2\\pi\\text{ rad/m}} = 5\\text{ m/s}$$\n3. Tanda di dalam sinus adalah $\\omega t - kx$ (tanda $kx$ negatif). Bentuk ini menunjukkan gelombang merambat ke arah sumbu-$x$ positif, karena fase bertanda tetap bergerak ke $x$ yang bertambah.\n\n**Kesimpulan:** Cepat rambat gelombang adalah $5\\text{ m/s}$ dan arah rambatnya ke sumbu-$x$ positif. Pilihan yang menyebut arah sumbu-$x$ negatif akan sesuai bila persamaannya berbentuk $\\omega t + kx$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -101,7 +101,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Laju bunyi di zat padat bergantung pada modulus Young terhadap massa jenis $\\sqrt{E/\\rho}$, dan di gas sebanding dengan $\\sqrt{T}$.',
-      solution: 'Zat padat seperti baja memiliki **modulus elastisitas sangat besar** sehingga interaksi antarpartikelnya cepat, sedangkan kenaikan suhu pada gas memperbesar energi kinetik molekul sehingga **laju bunyi di udara meningkat**. Jawaban: **C**.'
+      solution: '**Konsep:** Cepat rambat bunyi bergantung pada sifat elastis dan inersia medium. Di zat padat, laju bunyi memenuhi $v \\approx \\sqrt{E/\\rho}$ dengan $E$ modulus elastisitas (Young) dan $\\rho$ massa jenis. Di gas, laju bunyi memenuhi $v = \\sqrt{\\gamma R T / M}$, sehingga sebanding dengan akar suhu mutlak $T$.\n\n**Analisis:** Baja memiliki modulus elastisitas yang jauh lebih besar daripada udara, sehingga gaya ikatan antaratom sangat kuat dan gangguan mekanis dapat diteruskan sangat cepat. Massa jenis baja memang lebih besar, tetapi pengaruh modulus elastisitas yang sangat besar jauh lebih dominan sehingga bunyi merambat lebih cepat di baja. Di udara, kenaikan suhu memperbesar energi kinetik rata-rata molekul; molekul bergerak lebih laku dan tumbukan antarmolekul berlangsung lebih cepat, sehingga laju bunyi meningkat pada siang hari yang panas. Bunyi adalah gelombang longitudinal, dan frekuensi tidak berubah hanya karena memasuki medium berbeda (yang berubah adalah panjang gelombang dan lajunya).\n\n**Kesimpulan:** Cepat rambat bunyi besar di baja karena modulus elastisitasnya sangat besar, dan meningkat di udara panas karena suhu tinggi memperbesar laju gerak termal molekul.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -109,7 +109,7 @@ export default bab({
       options: ['1 : 2', '2 : 1', '1 : 4', '4 : 1'],
       answer: 'B',
       hint: 'Gunakan $f_{0,\\text{terbuka}} = \\dfrac{v}{2L}$ dan $f_{0,\\text{tertutup}} = \\dfrac{v}{4L}$.',
-      solution: '$\\dfrac{f_{0,P}}{f_{0,Q}} = \\dfrac{v/(2L)}{v/(4L)} = \\dfrac{4}{2} = 2 : 1$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Pipa P terbuka di kedua ujungnya dengan panjang $L$\n- Pipa Q tertutup di salah satu ujungnya dengan panjang $L$\n- Cepat rambat bunyi $v$ sama pada suhu udara yang sama\n\n**Ditanya:** Perbandingan frekuensi nada dasar pipa P terhadap pipa Q ($f_{0,P} : f_{0,Q}$).\n\n**Langkah Penyelesaian:**\n1. Nada dasar pipa organa terbuka terjadi saat panjang pipa sama dengan setengah panjang gelombang:\n$$f_{0,P} = \\frac{v}{2L}$$\n2. Nada dasar pipa organa tertutup terjadi saat panjang pipa sama dengan seperempat panjang gelombang:\n$$f_{0,Q} = \\frac{v}{4L}$$\n3. Bandingkan kedua frekuensi:\n$$\\frac{f_{0,P}}{f_{0,Q}} = \\frac{v/(2L)}{v/(4L)} = \\frac{v}{2L} \\cdot \\frac{4L}{v} = \\frac{4}{2} = \\frac{2}{1}$$\n\n**Kesimpulan:** Frekuensi nada dasar pipa terbuka dua kali frekuensi nada dasar pipa tertutup dengan panjang yang sama, sehingga perbandingannya $2 : 1$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -117,7 +117,7 @@ export default bab({
       options: ['0,40 m/s', '0,24 m/s', '0,16 m/s', '0,32 m/s'],
       answer: 'D',
       hint: 'Gunakan $v = \\omega\\sqrt{A^2 - y^2}$ lalu konversikan cm/s ke m/s.',
-      solution: 'Dari persamaan: $A = 10\\text{ cm}$ dan $\\omega = 4\\text{ rad/s}$.\n$v = 4\\sqrt{10^2 - 6^2} = 4 \\times 8 = 32\\text{ cm/s} = 0{,}32\\text{ m/s}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Persamaan simpangan $y = 10\\sin(4t)\\text{ cm}$, dengan $t$ dalam sekon\n- Amplitudo $A = 10\\text{ cm} = 0{,}1\\text{ m}$\n- Frekuensi sudut $\\omega = 4\\text{ rad/s}$\n- Simpangan saat ditanya $y = 6\\text{ cm} = 0{,}06\\text{ m}$\n\n**Ditanya:** Besar kelajuan benda saat simpangan $y = 6\\text{ cm}$.\n\n**Langkah Penyelesaian:**\n1. Pada gerak harmonik sederhana, hubungan kelajuan dan simpangan adalah:\n$$v = \\omega\\sqrt{A^2 - y^2}$$\n2. Substitusikan nilai dalam cm agar mudah dihitung:\n$$v = (4\\text{ rad/s})\\sqrt{(10\\text{ cm})^2 - (6\\text{ cm})^2} = (4\\text{ rad/s})\\sqrt{100 - 36}\\text{ cm}$$\n$$v = (4\\text{ rad/s})(8\\text{ cm}) = 32\\text{ cm/s}$$\n3. Konversikan satuan ke meter per sekon:\n$$v = 32\\text{ cm/s} = \\frac{32}{100}\\text{ m/s} = 0{,}32\\text{ m/s}$$\n\n**Kesimpulan:** Saat simpangannya $6\\text{ cm}$, benda bergerak dengan kelajuan $32\\text{ cm/s}$ atau $0{,}32\\text{ m/s}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -130,7 +130,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Tentukan panjang gelombang $\\lambda = 12\\text{ m} / 2$, lalu hitung $v = \\lambda f$ dan $k = 2\\pi / \\lambda$.',
-      solution: '$\\lambda = \\dfrac{12}{2} = 6\\text{ m}$.\n$v = \\lambda f = 6 \\times 5 = 30\\text{ m/s}$ dan $k = \\dfrac{2\\pi}{6} = \\dfrac{\\pi}{3}\\text{ m}^{-1}$. Jawaban: **A**.',
+      solution: '**Diketahui:**\n- Panjang total untuk 2 gelombang penuh $= 12\\text{ m}$\n- Amplitudo $A = 0{,}2\\text{ m}$\n- Frekuensi $f = 5\\text{ Hz}$\n\n**Ditanya:** Cepat rambat gelombang ($v$) dan bilangan gelombang ($k$).\n\n**Langkah Penyelesaian:**\n1. Panjang satu gelombang penuh:\n$$\\lambda = \\frac{12\\text{ m}}{2} = 6\\text{ m}$$\n2. Cepat rambat gelombang:\n$$v = \\lambda f = (6\\text{ m})(5\\text{ Hz}) = 30\\text{ m/s}$$\n3. Bilangan gelombang:\n$$k = \\frac{2\\pi}{\\lambda} = \\frac{2\\pi}{6\\text{ m}} = \\frac{\\pi}{3}\\text{ m}^{-1}$$\n\n**Kesimpulan:** Cepat rambat gelombang adalah $30\\text{ m/s}$ dan bilangan gelombangnya $\\frac{\\pi}{3}\\text{ m}^{-1}$.\n\nJawaban: **A**.',
       visual: {
         type: 'wave',
         props: {
@@ -148,7 +148,7 @@ export default bab({
       options: ['40 m/s', '64 m/s', '80 m/s', '160 m/s'],
       answer: 'C',
       hint: 'Ubah massa dawai menjadi kilogram ($0{,}01\\text{ kg}$), lalu gunakan hukum Melde $v = \\sqrt{FL/m}$.',
-      solution: '$\\mu = \\dfrac{m}{L} = \\dfrac{0{,}01}{1} = 0{,}01\\text{ kg/m}$.\n$v = \\sqrt{\\dfrac{F}{\\mu}} = \\sqrt{\\dfrac{64}{0{,}01}} = \\sqrt{6.400} = 80\\text{ m/s}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Panjang dawai $L = 1\\text{ m}$\n- Massa dawai $m = 10\\text{ g} = 0{,}01\\text{ kg}$\n- Tegangan dawai $F = 64\\text{ N}$\n\n**Ditanya:** Cepat rambat gelombang transversal pada dawai ($v$).\n\n**Langkah Penyelesaian:**\n1. Massa per satuan panjang dawai:\n$$\\mu = \\frac{m}{L} = \\frac{0{,}01\\text{ kg}}{1\\text{ m}} = 0{,}01\\text{ kg/m}$$\n2. Menurut hukum Melde, cepat rambat gelombang transversal pada dawai:\n$$v = \\sqrt{\\frac{F}{\\mu}}$$\n3. Substitusikan angka dengan satuan:\n$$v = \\sqrt{\\frac{64\\text{ N}}{0{,}01\\text{ kg/m}}} = \\sqrt{6.400}\\text{ m/s} = 80\\text{ m/s}$$\n\n**Kesimpulan:** Cepat rambat gelombang transversal pada dawai tersebut adalah $80\\text{ m/s}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -156,7 +156,7 @@ export default bab({
       options: ['0,50', '0,25', '0,75', '1,00'],
       answer: 'B',
       hint: 'Cari panjang gelombang dulu dengan $\\lambda = v / f$.',
-      solution: '$\\lambda = \\dfrac{100}{25} = 4\\text{ m}$.\nBeda fase $\\Delta\\varphi = \\dfrac{\\Delta x}{\\lambda} = \\dfrac{1}{4} = 0{,}25$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Frekuensi gelombang $f = 25\\text{ Hz}$\n- Cepat rambat gelombang $v = 100\\text{ m/s}$\n- Jarak dua titik $\\Delta x = 1\\text{ m}$\n\n**Ditanya:** Beda fase antara dua titik tersebut ($\\Delta\\varphi$).\n\n**Langkah Penyelesaian:**\n1. Hitung panjang gelombang:\n$$\\lambda = \\frac{v}{f} = \\frac{100\\text{ m/s}}{25\\text{ Hz}} = 4\\text{ m}$$\n2. Beda fase dua titik yang berjarak $\\Delta x$ dirumuskan:\n$$\\Delta\\varphi = \\frac{\\Delta x}{\\lambda}$$\n3. Substitusikan nilai:\n$$\\Delta\\varphi = \\frac{1\\text{ m}}{4\\text{ m}} = 0{,}25$$\n\n**Kesimpulan:** Beda fase antara dua titik yang berjarak $1\\text{ m}$ adalah $0{,}25$ (atau seperempat siklus).\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -164,7 +164,7 @@ export default bab({
       options: ['500 dB', '60 dB', '150 dB', '70 dB'],
       answer: 'D',
       hint: 'Gunakan $TI_n = TI_1 + 10\\log n$ dengan $n = 100$.',
-      solution: '$TI_{100} = 50 + 10\\log(100) = 50 + 10(2) = 70\\text{ dB}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Taraf intensitas satu mesin $TI_1 = 50\\text{ dB}$\n- Jumlah mesin identik $n = 100$\n- Semua mesin dinyalakan bersamaan pada jarak yang sama\n\n**Ditanya:** Taraf intensitas total ($TI_n$).\n\n**Langkah Penyelesaian:**\n1. Bila $n$ sumber bunyi identik dibunyikan bersamaan, intensitas totalnya menjadi $n$ kali intensitas satu sumber ($I_n = n I_1$). Dalam skala desibel berlaku:\n$$TI_n = TI_1 + 10\\log n$$\n2. Substitusikan nilai:\n$$TI_{100} = 50\\text{ dB} + 10\\log(100) = 50\\text{ dB} + 10(2)\\text{ dB} = 50\\text{ dB} + 20\\text{ dB} = 70\\text{ dB}$$\n\n**Kesimpulan:** Taraf intensitas total 100 mesin jahit adalah $70\\text{ dB}$. Taraf intensitas tidak dikalikan 100 karena berskala logaritmik.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -177,7 +177,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Dari $k = 0{,}5\\pi$ dan $\\omega = 40\\pi$, cari $\\lambda$ serta $v = \\omega/k$, lalu gunakan $x_n = (n-1)\\tfrac{\\lambda}{2}$.',
-      solution: '$k = 0{,}5\\pi \\Rightarrow \\lambda = \\dfrac{2\\pi}{0{,}5\\pi} = 4\\text{ m}$, dan $v = \\dfrac{\\omega}{k} = \\dfrac{40\\pi}{0{,}5\\pi} = 80\\text{ m/s}$.\nSimpul ke-3 ($n = 3$): $x_3 = (3 - 1)\\dfrac{4}{2} = 4\\text{ m}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Persamaan gelombang stasioner ujung terikat: $y = 0{,}06\\sin(0{,}5\\pi x)\\cos(40\\pi t)$\n- $x$, $y$ dalam meter dan $t$ dalam sekon\n- Simpul ke-1 berada di $x = 0$\n\n**Ditanya:** Letak simpul ke-3 ($x_3$) dan cepat rambat gelombang asal ($v$).\n\n**Langkah Penyelesaian:**\n1. Dari bentuk $y = 2A\\sin(kx)\\cos(\\omega t)$ diperoleh:\n$$k = 0{,}5\\pi\\text{ rad/m}, \\qquad \\omega = 40\\pi\\text{ rad/s}$$\n2. Hitung panjang gelombang dan cepat rambat:\n$$\\lambda = \\frac{2\\pi}{k} = \\frac{2\\pi}{0{,}5\\pi}\\text{ m} = 4\\text{ m}$$\n$$v = \\frac{\\omega}{k} = \\frac{40\\pi}{0{,}5\\pi}\\text{ m/s} = 80\\text{ m/s}$$\n3. Letak simpul gelombang stasioner ujung terikat diukur dari ujung pantul:\n$$x_n = (n - 1)\\frac{\\lambda}{2}$$\nUntuk simpul ke-3 ($n = 3$):\n$$x_3 = (3 - 1)\\frac{4\\text{ m}}{2} = 2(2\\text{ m}) = 4\\text{ m}$$\n\n**Kesimpulan:** Simpul ke-3 terletak pada $x = 4\\text{ m}$ dari ujung pantul dan cepat rambat gelombang asalnya $80\\text{ m/s}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -185,7 +185,7 @@ export default bab({
       options: ['660 Hz', '620 Hz', '700 Hz', '600 Hz'],
       answer: 'A',
       hint: 'Sumber (polisi) mendekati pendengar ($-v_s$), sedangkan pendengar (motor) menjauhi sumber ($-v_p$).',
-      solution: '$f_p = \\dfrac{v - v_p}{v - v_s}f_s = \\dfrac{340 - 10}{340 - 20} \\times 640 = \\dfrac{330}{320} \\times 640 = 660\\text{ Hz}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Kecepatan mobil polisi (sumber) $v_s = 20\\text{ m/s}$ mengejar motor di depannya\n- Kecepatan pengendara motor (pendengar) $v_p = 10\\text{ m/s}$ searah menjauhi sumber\n- Frekuensi sirine sumber $f_s = 640\\text{ Hz}$\n- Cepat rambat bunyi di udara $v = 340\\text{ m/s}$\n\n**Ditanya:** Frekuensi sirine yang didengar pengendara motor ($f_p$).\n\n**Langkah Penyelesaian:**\n1. Gunakan efek Doppler. Karena sumber mendekati pendengar, $v_s$ bertanda negatif; karena pendengar menjauhi sumber, $v_p$ bertanda negatif:\n$$f_p = \\frac{v - v_p}{v - v_s} f_s$$\n2. Substitusikan angka:\n$$f_p = \\frac{340\\text{ m/s} - 10\\text{ m/s}}{340\\text{ m/s} - 20\\text{ m/s}} (640\\text{ Hz}) = \\frac{330}{320}(640\\text{ Hz})$$\n$$f_p = \\frac{33}{32}(640\\text{ Hz}) = 33(20\\text{ Hz}) = 660\\text{ Hz}$$\n\n**Kesimpulan:** Pengendara motor mendengar frekuensi sirine $660\\text{ Hz}$, lebih tinggi daripada frekuensi sumber karena sumber bergerak mendekat.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -193,7 +193,7 @@ export default bab({
       options: ['32 cm', '50 cm', '60 cm', '25 cm'],
       answer: 'B',
       hint: 'Nada atas pertama pipa terbuka memiliki $f = \\dfrac{2v}{2L_1}$, sedangkan nada atas kedua pipa tertutup memiliki $f = \\dfrac{5v}{4L_2}$.',
-      solution: 'Samakan kedua frekuensi: $\\dfrac{2v}{2(40)} = \\dfrac{5v}{4L_2} \\Rightarrow \\dfrac{1}{40} = \\dfrac{5}{4L_2} \\Rightarrow 4L_2 = 200 \\Rightarrow L_2 = 50\\text{ cm}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Pipa organa terbuka panjang $L_1 = 40\\text{ cm}$\n- Pipa organa terbuka menghasilkan nada atas pertama\n- Pipa organa tertutup menghasilkan nada atas kedua dengan frekuensi sama\n- Cepat rambat bunyi $v$ sama\n\n**Ditanya:** Panjang pipa organa tertutup ($L_2$).\n\n**Langkah Penyelesaian:**\n1. Frekuensi nada atas pertama pipa organa terbuka ($n = 2$ dalam urutan harmonik):\n$$f_{\\text{terbuka, atas 1}} = \\frac{2v}{2L_1} = \\frac{v}{L_1}$$\n2. Frekuensi nada atas kedua pipa organa tertutup (harmonik ke-5):\n$$f_{\\text{tertutup, atas 2}} = \\frac{5v}{4L_2}$$\n3. Samakan kedua frekuensi, lalu substitusikan $L_1 = 40\\text{ cm}$:\n$$\\frac{v}{L_1} = \\frac{5v}{4L_2} \\quad\\Rightarrow\\quad \\frac{1}{40\\text{ cm}} = \\frac{5}{4L_2}$$\n$$4L_2 = 5(40\\text{ cm}) = 200\\text{ cm} \\quad\\Rightarrow\\quad L_2 = 50\\text{ cm}$$\n\n**Kesimpulan:** Panjang pipa organa tertutup tersebut adalah $50\\text{ cm}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -201,7 +201,7 @@ export default bab({
       options: ['8 dB', '40 dB', '70 dB', '60 dB'],
       answer: 'D',
       hint: 'Gunakan $TI_2 = TI_1 - 20\\log(r_2 / r_1)$.',
-      solution: '$TI_2 = 80 - 20\\log\\left(\\dfrac{100}{10}\\right) = 80 - 20(1) = 60\\text{ dB}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Taraf intensitas pada jarak awal $r_1 = 10\\text{ m}$ adalah $TI_1 = 80\\text{ dB}$\n- Pengamat menjauh ke jarak $r_2 = 100\\text{ m}$\n- Intensitas acuan $I_0 = 10^{-12}\\text{ W/m}^2$\n\n**Ditanya:** Taraf intensitas bunyi yang didengar pengamat pada jarak $100\\text{ m}$ ($TI_2$).\n\n**Langkah Penyelesaian:**\n1. Untuk sumber bunyi yang memancar ke segala arah, intensitas berbanding terbalik dengan kuadrat jarak, sehingga taraf intensitas berubah menurut:\n$$TI_2 = TI_1 - 20\\log\\left(\\frac{r_2}{r_1}\\right)$$\n2. Substitusikan nilai jarak dan taraf intensitas awal:\n$$TI_2 = 80\\text{ dB} - 20\\log\\left(\\frac{100\\text{ m}}{10\\text{ m}}\\right) = 80\\text{ dB} - 20\\log(10)$$\n$$TI_2 = 80\\text{ dB} - 20(1)\\text{ dB} = 60\\text{ dB}$$\n\n**Kesimpulan:** Karena jarak menjadi 10 kali lebih jauh, taraf intensitas turun 20 dB menjadi $60\\text{ dB}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -209,7 +209,7 @@ export default bab({
       options: ['0,5 J', '0,25 J', '1,0 J', '2,0 J'],
       answer: 'A',
       hint: 'Di posisi setimbang, energi kinetik bernilai maksimum sama dengan energi mekanik total $\\tfrac{1}{2}k_{\\text{paralel}}A^2$.',
-      solution: '$k_p = 200 + 200 = 400\\text{ N/m}$ dan $A = 0{,}05\\text{ m}$.\n$E_{k,\\text{maks}} = \\tfrac{1}{2} k_p A^2 = \\tfrac{1}{2}(400)(0{,}05)^2 = 200 \\times 0{,}0025 = 0{,}5\\text{ J}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Dua pegas identik dipasang paralel, masing-masing $k = 200\\text{ N/m}$\n- Massa beban $m = 1\\text{ kg}$\n- Amplitudo simpangan $A = 5\\text{ cm} = 0{,}05\\text{ m}$\n\n**Ditanya:** Energi kinetik beban saat melewati posisi setimbang.\n\n**Langkah Penyelesaian:**\n1. Konstanta pegas pengganti untuk rangkaian paralel:\n$$k_p = k + k = 200\\text{ N/m} + 200\\text{ N/m} = 400\\text{ N/m}$$\n2. Pada getaran harmonik, energi mekanik total bernilai tetap:\n$$E_m = \\frac{1}{2}k_p A^2$$\nDi posisi setimbang simpangan nol sehingga energi potensial pegas nol dan seluruh energi mekanik berubah menjadi energi kinetik maksimum:\n$$E_{k,\\text{maks}} = E_m = \\frac{1}{2}k_p A^2$$\n3. Substitusikan angka dengan satuan:\n$$E_{k,\\text{maks}} = \\frac{1}{2}(400\\text{ N/m})(0{,}05\\text{ m})^2 = (200)(0{,}0025)\\text{ J} = 0{,}5\\text{ J}$$\n\n**Kesimpulan:** Energi kinetik beban saat melewati posisi setimbang adalah $0{,}5\\text{ J}$.\n\nJawaban: **A**.'
     })
   ]
 });

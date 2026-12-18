@@ -58,7 +58,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Variabel terikat adalah besaran yang diukur sebagai akibat perubahan variabel bebas.',
-      solution: 'Suhu air adalah variabel bebas karena sengaja diubah-ubah, volume air ($100\\text{ mL}$) serta alat adalah variabel kontrol karena dijaga tetap, sedangkan massa maksimum $\\text{NaCl}$ yang larut merupakan hasil yang diukur (variabel terikat). Jawaban: **B**'
+      solution: '**Konsep:** Dalam percobaan, variabel bebas sengaja diubah, variabel terikat diukur sebagai akibatnya, dan variabel kontrol dijaga tetap.\n\n**Analisis:** Suhu air divariasikan sehingga merupakan variabel bebas. Volume air $100\\text{ mL}$ serta jenis pengaduk dan gelas kimia dijaga tetap sehingga merupakan variabel kontrol. Massa maksimum $\\text{NaCl}$ yang dapat larut diukur setelah suhu diubah, sehingga besaran ini merupakan variabel terikat.\n\n**Kesimpulan:** Variabel terikatnya adalah massa maksimum $\\text{NaCl}$ yang dapat larut.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -71,7 +71,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Partikel alfa bermuatan positif; sebagian besar lolos karena ruang kosong, dan sebagian kecil terpantul ketika menumbuk pusat bermuatan positif.',
-      solution: 'Sebagian besar partikel alfa menembus lurus menandakan atom didominasi ruang hampa, sedangkan pantulan kecil menunjukkan adanya inti atom yang sangat kecil, padat, dan bermuatan positif di pusat atom. Jawaban: **A**'
+      solution: '**Konsep:** Percobaan hamburan sinar alfa Rutherford menguji model atom Thomson dan menghasilkan model atom inti.\n\n**Analisis:** Sebagian besar partikel alfa lolos tanpa dibelokkan, menandakan atom sebagian besar berupa ruang hampa. Sebagian kecil partikel dipantulkan atau dibelokkan sangat kuat saat mendekati pusat atom yang bermuatan positif, padat, dan sangat kecil, yaitu inti atom. Model roti kismis Thomson tidak mampu menjelaskan pantulan balik ini.\n\n**Kesimpulan:** Atom memiliki inti positif yang sangat kecil dan padat di pusat, dengan sebagian besar volumenya berupa ruang hampa.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -84,7 +84,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Nomor atom menunjukkan jumlah proton; muatan $+3$ berarti atom telah melepas $3$ elektron.',
-      solution: 'Nomor atom $Z = 26$ sehingga jumlah proton $p = 26$. Jumlah neutron $n = A - Z = 56 - 26 = 30$. Karena bermuatan $+3$, jumlah elektron $e = 26 - 3 = 23$. Jadi komposisinya adalah $26$, $23$, dan $30$. Jawaban: **C**'
+      solution: '**Diketahui:** Notasi ion $^{56}_{26}\\text{Fe}^{3+}$, sehingga nomor massa $A = 56$, nomor atom $Z = 26$, dan muatan $= +3$.\n\n**Ditanya:** Jumlah proton, elektron, dan neutron dalam ion tersebut.\n\n**Langkah Penyelesaian:**\n1. Jumlah proton sama dengan nomor atom: $p = Z = 26$.\n2. Jumlah neutron dihitung dari nomor massa: $n = A - Z = 56 - 26 = 30$.\n3. Ion bermuatan $+3$ berarti atom kehilangan $3$ elektron, sehingga $e = Z - 3 = 26 - 3 = 23$.\n\n**Kesimpulan:** Berturut-turut jumlah proton, elektron, dan neutron adalah $26$, $23$, dan $30$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -97,7 +97,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Isoton adalah atom-atom berbeda yang memiliki jumlah neutron ($A - Z$) sama.',
-      solution: 'Pada $^{31}_{15}\\text{P}$ jumlah neutronnya $31 - 15 = 16$, dan pada $^{32}_{16}\\text{S}$ jumlah neutronnya $32 - 16 = 16$. Pilihan A merupakan isotop ($Z$ sama), B merupakan isobar ($A$ sama), sedangkan C memiliki neutron $12$ dan $14$. Jawaban: **D**'
+      solution: '**Konsep:** Isoton adalah nuklida berbeda yang memiliki jumlah neutron sama, dengan $n = A - Z$.\n\n**Analisis:**\n- $^{12}_{6}\\text{C}$ dan $^{14}_{6}\\text{C}$ memiliki $Z$ sama sehingga merupakan isotop, bukan isoton.\n- $^{14}_{6}\\text{C}$ ($n = 8$) dan $^{14}_{7}\\text{N}$ ($n = 7$) memiliki $A$ sama sehingga merupakan isobar.\n- $^{23}_{11}\\text{Na}$ ($n = 12$) dan $^{27}_{13}\\text{Al}$ ($n = 14$) jumlah neutronnya berbeda.\n- $^{31}_{15}\\text{P}$ memiliki $n = 31 - 15 = 16$ dan $^{32}_{16}\\text{S}$ memiliki $n = 32 - 16 = 16$, sehingga keduanya isoton.\n\n**Kesimpulan:** Pasangan $^{31}_{15}\\text{P}$ dan $^{32}_{16}\\text{S}$ merupakan isoton karena sama-sama memiliki $16$ neutron.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -110,7 +110,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Setelah kulit $L$ terisi $8$, kulit $M$ diisi $8$ terlebih dahulu sebelum sisa elektron masuk ke kulit $N$.',
-      solution: 'Kulit $K$ ($n=1$) maksimum berisi $2$ elektron, kulit $L$ ($n=2$) berisi $8$ elektron. Sisa $9$ elektron tidak boleh langsung memenuhi kulit $M$, melainkan kulit $M$ diisi $8$ elektron dan $1$ elektron sisanya masuk ke kulit $N$, menghasilkan $2, 8, 8, 1$. Jawaban: **A**'
+      solution: '**Konsep:** Dalam model atom Bohr, elektron menempati kulit $K, L, M, N, \\dots$ dengan kapasitas maksimum $2, 8, 18, 32$; kulit $M$ diisi $8$ elektron terlebih dahulu sebelum sisa elektron masuk ke kulit $N$.\n\n**Analisis:** Atom $_{19}\\text{K}$ memiliki $19$ elektron. Kulit $K$ terisi $2$ elektron dan kulit $L$ terisi $8$ elektron, menyisakan $9$ elektron. Kulit $M$ diisi $8$ elektron terlebih dahulu, lalu $1$ elektron terakhir masuk ke kulit $N$. Susunannya menjadi $2, 8, 8, 1$, bukan $2, 8, 9$.\n\n**Kesimpulan:** Konfigurasi elektron atom kalium menurut model Bohr adalah $2, 8, 8, 1$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -123,7 +123,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Subkulit $3d$ yang terisi tepat setengah penuh ($3d^5$) memberikan kestabilan energi lebih tinggi.',
-      solution: 'Nomor atom $_{24}\\text{Cr}$ memiliki $18$ elektron pada $[\\text{Ar}]$ ditambah $6$ elektron valensi. Agar lebih stabil dengan subkulit $d$ setengah penuh dan $s$ setengah penuh, satu elektron dari $4s$ berpindah ke $3d$ sehingga konfigurasinya menjadi $[\\text{Ar}]\\,3d^5\\,4s^1$. Jawaban: **C**'
+      solution: '**Diketahui:** Atom $_{24}\\text{Cr}$ dengan $Z = 24$.\n\n**Langkah Penyelesaian:**\n1. Konfigurasi dasar menurut prinsip aufbau: $[\\text{Ar}]\\,3d^4\\,4s^2$.\n2. Subkulit $3d$ yang terisi tepat setengah penuh ($3d^5$) dan $4s^1$ memberikan kestabilan energi lebih besar karena pertukaran elektron sejajar.\n3. Satu elektron dari $4s^2$ berpindah ke $3d$, sehingga konfigurasi menjadi $[\\text{Ar}]\\,3d^5\\,4s^1$.\n\n**Kesimpulan:** Konfigurasi elektron paling tepat untuk $_{24}\\text{Cr}$ adalah $[\\text{Ar}]\\,3d^5\\,4s^1$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -136,7 +136,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Tuliskan konfigurasi $_{26}\\text{Fe}$, lalu lepaskan $2$ elektron dari subkulit terluar ($4s$) sebelum menerapkan kaidah Hund pada $3d$.',
-      solution: 'Atom $_{26}\\text{Fe}$ berkonfigurasi $[\\text{Ar}]\\,3d^6\\,4s^2$. Saat membentuk $\\text{Fe}^{2+}$, dua elektron pada $4s^2$ dilepaskan sehingga menjadi $[\\text{Ar}]\\,3d^6$. Kelima orbital $3d$ diisi $5$ elektron tunggal dahulu lalu elektron ke-6 berpasangan di satu orbital, menyisakan $4$ elektron tidak berpasangan. Jawaban: **B**'
+      solution: '**Diketahui:** Atom $_{26}\\text{Fe}$ memiliki $26$ elektron; ion $\\text{Fe}^{2+}$ terbentuk dengan melepaskan $2$ elektron.\n\n**Langkah Penyelesaian:**\n1. Konfigurasi atom netral: $[\\text{Ar}]\\,3d^6\\,4s^2$.\n2. Saat membentuk $\\text{Fe}^{2+}$, dua elektron pertama dilepas dari subkulit terluar $4s$, sehingga konfigurasi ion menjadi $[\\text{Ar}]\\,3d^6$.\n3. Subkulit $3d^6$ memiliki $5$ orbital: elektron pertama mengisi masing-masing orbital secara tunggal ($5$ elektron tidak berpasangan), lalu elektron ke-6 berpasangan dengan salah satu elektron tersebut, sehingga tersisa $4$ elektron tidak berpasangan.\n\n**Kesimpulan:** Ion $\\text{Fe}^{2+}$ memiliki $4$ elektron tidak berpasangan.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -149,7 +149,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Elektron terakhir $_{17}\\text{Cl}$ menempati subkulit $3p^5$.',
-      solution: 'Konfigurasi $_{17}\\text{Cl}$ adalah $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^5$. Pada subkulit $3p^5$ ($n = 3, l = 1$), tiga elektron pertama mengisi $m = -1, 0, +1$ ($s = +\\frac{1}{2}$), elektron keempat berpasangan di $m = -1$ ($s = -\\frac{1}{2}$), dan elektron kelima menempati $m = 0$ dengan $s = -\\frac{1}{2}$. Jawaban: **D**'
+      solution: '**Diketahui:** Atom $_{17}\\text{Cl}$ memiliki $17$ elektron; aturan pengisian orbital dari $m = -l$ ke $+l$.\n\n**Langkah Penyelesaian:**\n1. Konfigurasi elektron $_{17}\\text{Cl}$: $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^5$.\n2. Elektron terakhir berada pada subkulit $3p$, sehingga $n = 3$ dan $l = 1$ dengan nilai $m = -1, 0, +1$.\n3. Pengisian $3p^5$: elektron ke-1 sampai ke-3 mengisi $m = -1, 0, +1$ dengan spin $s = +\\frac{1}{2}$; elektron ke-4 berpasangan di $m = -1$ dengan spin $s = -\\frac{1}{2}$; elektron ke-5 menempati $m = 0$ dengan spin $s = -\\frac{1}{2}$.\n\n**Kesimpulan:** Bilangan kuantum elektron terakhir adalah $n = 3$, $l = 1$, $m = 0$, $s = -\\frac{1}{2}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -162,7 +162,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Misalkan fraksi $^{35}\\text{Cl}$ adalah $x$ dan fraksi $^{37}\\text{Cl}$ adalah $(1 - x)$, lalu gunakan rumus $A_r$ rata-rata.',
-      solution: '$35x + 37(1 - x) = 35{,}5 \\implies 37 - 2x = 35{,}5 \\implies 2x = 1{,}5 \\implies x = 0{,}75$. Jadi kelimpahan $^{35}\\text{Cl}$ adalah $75\\%$ dan $^{37}\\text{Cl}$ adalah $25\\%$. Jawaban: **A**'
+      solution: '**Diketahui:** $A_r$ rata-rata $\\text{Cl} = 35{,}5$; isotop $^{35}\\text{Cl}$ bermassa $35$ dan $^{37}\\text{Cl}$ bermassa $37$.\n\n**Ditanya:** Persentase kelimpahan $^{35}\\text{Cl}$ dan $^{37}\\text{Cl}$.\n\n**Langkah Penyelesaian:**\n1. Misalkan fraksi $^{35}\\text{Cl} = x$, maka fraksi $^{37}\\text{Cl} = 1 - x$.\n2. Gunakan rumus massa atom relatif rata-rata:\n$$A_r = 35x + 37(1 - x)$$\n$$35{,}5 = 37 - 2x$$\n$$2x = 1{,}5 \\Rightarrow x = 0{,}75$$\n3. Kelimpahan $^{35}\\text{Cl} = 0{,}75 \\times 100\\% = 75\\%$, sehingga kelimpahan $^{37}\\text{Cl} = 25\\%$.\n\n**Kesimpulan:** Kelimpahan $^{35}\\text{Cl}$ dan $^{37}\\text{Cl}$ berturut-turut adalah $75\\%$ dan $25\\%$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -175,7 +175,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Periksa syarat batas nilai $l$ terhadap $n$ ($0 \\le l \\le n - 1$) dan $m$ terhadap $l$ ($-l \\le m \\le +l$).',
-      solution: 'Untuk kulit $n = 2$, nilai bilangan kuantum azimut $l$ yang diizinkan hanyalah $0$ dan $1$ (maksimal $n - 1 = 1$). Oleh karena itu, kombinasi $n = 2, l = 2$ tidak mungkin ada. Jawaban: **C**'
+      solution: '**Konsep:** Bilangan kuantum yang diizinkan harus memenuhi $n \\ge 1$, $0 \\le l \\le n - 1$, $-l \\le m \\le +l$, dan $s = \\pm\\frac{1}{2}$.\n\n**Analisis:**\n- $n = 3, l = 2, m = -1, s = +\\frac{1}{2}$: memenuhi $0 \\le 2 \\le 2$ dan $-2 \\le -1 \\le 2$, diizinkan.\n- $n = 4, l = 0, m = 0, s = -\\frac{1}{2}$: memenuhi $l = 0$ dan $m = 0$, diizinkan.\n- $n = 2, l = 2$: nilai $l$ maksimum untuk $n = 2$ adalah $n - 1 = 1$, sehingga $l = 2$ tidak diizinkan.\n- $n = 3, l = 1, m = +1, s = -\\frac{1}{2}$: memenuhi $-1 \\le +1 \\le +1$, diizinkan.\n\n**Kesimpulan:** Himpunan bilangan kuantum yang tidak diizinkan adalah $n = 2, l = 2, m = 0, s = +\\frac{1}{2}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -188,7 +188,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Tentukan konfigurasi lengkap ion $\\text{X}^{2-}$ dari bilangan kuantum elektron terakhirnya, lalu kurangi $2$ elektron untuk memperoleh atom netral $\\text{X}$.',
-      solution: 'Bilangan kuantum $n = 3, l = 1, m = +1, s = -\\frac{1}{2}$ adalah elektron terakhir pada subkulit $3p^6$, sehingga ion $\\text{X}^{2-}$ memiliki $18$ elektron. Atom netral $\\text{X}$ mempunyai $18 - 2 = 16$ elektron dengan konfigurasi $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^4$. Pada $3p^4$, satu orbital berpasangan dan dua orbital terisi tunggal, sehingga ada $2$ elektron tidak berpasangan. Jawaban: **B**'
+      solution: '**Diketahui:** Ion $\\text{X}^{2-}$ memiliki elektron terakhir dengan $n = 3$, $l = 1$, $m = +1$, $s = -\\frac{1}{2}$.\n\n**Langkah Penyelesaian:**\n1. Elektron terakhir berada pada subkulit $3p$ dengan $m = +1$ dan spin $-\\frac{1}{2}$, yaitu pasangan elektron pada orbital $m = +1$ yang melengkapi $3p^6$. Jadi ion $\\text{X}^{2-}$ berkonfigurasi $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^6$ dengan total $18$ elektron.\n2. Atom netral $\\text{X}$ memiliki $18 - 2 = 16$ elektron, dengan konfigurasi $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^4$.\n3. Pada $3p^4$, tiga elektron mengisi orbital $m = -1, 0, +1$ secara tunggal, lalu elektron keempat berpasangan di salah satu orbital; tersisa $2$ elektron tidak berpasangan.\n\n**Kesimpulan:** Atom netral $\\text{X}$ memiliki $2$ elektron tidak berpasangan.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -201,7 +201,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Tambahkan kembali $3$ elektron ke ion $\\text{M}^{3+}$ untuk menemukan nomor atom $Z$ sebelum menghitung $A - Z$.',
-      solution: 'Ion $\\text{M}^{3+}$ dengan konfigurasi $[\\text{Ar}]\\,3d^5$ memiliki $18 + 5 = 23$ elektron. Karena ion bermuatan $+3$ terbentuk dengan melepas $3$ elektron dari atom netral, atom $\\text{M}$ memiliki $23 + 3 = 26$ elektron sehingga nomor atom $Z = 26$. Jumlah neutron $n = A - Z = 56 - 26 = 30$. Jawaban: **D**'
+      solution: '**Diketahui:** Ion $\\text{M}^{3+}$ berkonfigurasi $[\\text{Ar}]\\,3d^5$ dengan elektron terakhir $n = 3$, $l = 2$, $m = +2$, $s = +\\frac{1}{2}$; nomor massa atom netral $\\text{M}$ adalah $56$.\n\n**Langkah Penyelesaian:**\n1. Ion $\\text{M}^{3+}$ memiliki elektron sebanyak $18 + 5 = 23$.\n2. Ion bermuatan $+3$ terbentuk setelah atom netral melepaskan $3$ elektron, sehingga jumlah elektron dan proton atom netral $\\text{M}$ adalah $Z = 23 + 3 = 26$.\n3. Jumlah neutron dihitung dari $n = A - Z = 56 - 26 = 30$.\n\n**Kesimpulan:** Jumlah neutron dalam inti atom $\\text{M}$ adalah $30$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -214,7 +214,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Ingat aturan keselamatan pengenceran asam kuat pekat ("asam ke air", bukan sebaliknya) dan bedakan penyebab (bebas) dengan hasil ukur (terikat).',
-      solution: 'Konsentrasi $\\text{HCl}$ sengaja divariasikan sehingga menjadi variabel bebas, sedangkan waktu habisnya pita $\\text{Mg}$ yang diukur adalah variabel terikat. Menuangkan air ke asam pekat berbahaya karena pelarutan bersifat sangat eksotermik dan air di lapisan atas dapat mendidih serta memercikkan asam; seharusnya asam pekat dituang perlahan ke dalam air sambil diaduk. Jawaban: **A**'
+      solution: '**Konsep:** Variabel bebas adalah faktor yang sengaja diubah, sedangkan variabel terikat adalah besaran yang diukur sebagai akibatnya. Pengenceran asam pekat dilakukan dengan menuangkan asam pekat ke dalam air, bukan air ke dalam asam pekat.\n\n**Analisis:** Konsentrasi $\\text{HCl}$ divariasikan sehingga menjadi variabel bebas, sedangkan waktu hingga pita $\\text{Mg}$ habis bereaksi diukur sebagai akibat perubahan konsentrasi sehingga menjadi variabel terikat. Massa dan ukuran pita $\\text{Mg}$ serta suhu dijaga tetap sebagai variabel kontrol. Menuangkan akuades ke dalam $\\text{HCl}$ pekat berbahaya karena pelarutan sangat eksotermik; panas yang timbul dapat membuat lapisan air di atas mendidih dan memercikkan asam. Prosedur yang benar adalah menuangkan $\\text{HCl}$ pekat perlahan ke dalam air sambil diaduk.\n\n**Kesimpulan:** Konsentrasi $\\text{HCl}$ adalah variabel bebas dan waktu reaksi adalah variabel terikat; pengenceran yang dilakukan siswa keliru karena seharusnya asam pekat dituang ke dalam air.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -227,7 +227,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Perhatikan pengecualian kestabilan subkulit penuh $3d^{10}$ pada konfigurasi elektron atom tembaga.',
-      solution: 'Atom $_{29}\\text{Cu}$ mengalami penataan elektron menjadi $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^6\\,3d^{10}\\,4s^1$ karena subkulit $3d^{10}$ penuh lebih stabil. Seluruh subkulit pada kulit $M$ ($n = 3$) adalah $3s^2\\,3p^6\\,3d^{10}$ yang menampung $2 + 6 + 10 = 18$ elektron, sedangkan elektron tidak berpasangan hanya terdapat $1$ buah di orbital $4s^1$. Jawaban: **C**'
+      solution: '**Diketahui:** Atom netral $_{29}\\text{Cu}$ memiliki $29$ elektron pada keadaan dasar.\n\n**Langkah Penyelesaian:**\n1. Konfigurasi elektron $_{29}\\text{Cu}$: $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^6\\,3d^{10}\\,4s^1$, yaitu pengecualian karena subkulit $3d^{10}$ penuh lebih stabil.\n2. Kulit $M$ ($n = 3$) terdiri atas subkulit $3s^2\\,3p^6\\,3d^{10}$, sehingga jumlah elektronnya $2 + 6 + 10 = 18$.\n3. Elektron tidak berpasangan hanya terdapat pada $4s^1$, yaitu $1$ elektron.\n\n**Kesimpulan:** Kulit $M$ ditempati $18$ elektron dan terdapat $1$ elektron tidak berpasangan.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -240,7 +240,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Orbital dengan $l = 0$ adalah subkulit $s$ ($1s, 2s, 3s$), sedangkan $l = 1$ adalah subkulit $p$ ($2p, 3p$).',
-      solution: 'Sebanyak $6$ elektron dengan $l = 0$ mengisi $1s^2, 2s^2, 3s^2$, sedangkan $10$ elektron dengan $l = 1$ mengisi $2p^6$ dan $3p^4$, sehingga konfigurasinya adalah $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^4$ ($Z = 16$). Pada $3p^4$, tiga elektron mengisi $m = -1, 0, +1$ ($s = +\\frac{1}{2}$) dan elektron keempat berpasangan di $m = -1$ ($s = -\\frac{1}{2}$), menyisakan $2$ elektron tidak berpasangan. Jawaban: **B**'
+      solution: '**Diketahui:** Atom netral $\\text{Y}$ memiliki $6$ elektron pada orbital dengan $l = 0$ dan $10$ elektron pada orbital dengan $l = 1$.\n\n**Langkah Penyelesaian:**\n1. Orbital $l = 0$ adalah subkulit $s$; $6$ elektron mengisi $1s^2\\,2s^2\\,3s^2$. Orbital $l = 1$ adalah subkulit $p$; $10$ elektron mengisi $2p^6\\,3p^4$.\n2. Konfigurasi lengkap: $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^4$, sehingga $Z = 16$.\n3. Subkulit $3p^4$: elektron pertama mengisi $m = -1, 0, +1$ dengan spin $+\\frac{1}{2}$; elektron keempat berpasangan di $m = -1$ dengan spin $-\\frac{1}{2}$. Dengan aturan pengisian dari $m = -l$ ke $+l$, elektron terakhir memiliki $n = 3$, $l = 1$, $m = -1$, $s = -\\frac{1}{2}$. Tersisa $2$ elektron tidak berpasangan.\n\n**Kesimpulan:** Atom $\\text{Y}$ memiliki $2$ elektron tidak berpasangan dengan bilangan kuantum elektron terakhir $n = 3$, $l = 1$, $m = -1$, $s = -\\frac{1}{2}$.\n\nJawaban: **B**.'
     })
   ]
 });

@@ -58,7 +58,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Moseley menemukan keteraturan sifat unsur melalui spektrum sinar-X yang berbanding lurus dengan muatan inti.',
-      solution: 'Mendeleev menyusun unsur berdasarkan kenaikan massa atom sehingga ada beberapa pasangan unsur yang posisinya terbalik terhadap sifat kimianya. Moseley membuktikan bahwa sifat periodik unsur merupakan fungsi dari kenaikan nomor atom ($Z$). Jawaban: **C**'
+      solution: '**Konsep:** Sistem periodik modern disusun berdasarkan kenaikan nomor atom (jumlah proton) setelah Henry Moseley menemukan hubungan antara spektrum sinar-X dan muatan inti.\n\n**Analisis:** Mendeleev menyusun unsur berdasarkan kenaikan massa atom, sehingga beberapa pasangan unsur posisinya tidak sesuai dengan sifat kimianya. Moseley membuktikan bahwa sifat periodik unsur merupakan fungsi dari nomor atom $Z$, bukan massa atom. Dengan dasar nomor atom, penempatan unsur seperti $\\text{Ar}$ dan $\\text{K}$ serta $\\text{Te}$ dan $\\text{I}$ menjadi sesuai dengan sifat kimianya.\n\n**Kesimpulan:** Dasar penyusunan sistem periodik unsur modern adalah kenaikan nomor atom (jumlah proton).\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -71,7 +71,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Tuliskan konfigurasi elektron $_{16}\\text{S}$, lalu perhatikan kulit terluar ($n$) dan jumlah elektron pada subkulit $s$ dan $p$ terluar.',
-      solution: 'Konfigurasi elektron $_{16}\\text{S}$ adalah $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^4$. Kulit terluar adalah $n = 3$ sehingga berada pada periode $3$. Elektron valensinya menempati $3s^2\\,3p^4$ (blok $p$) sebanyak $2 + 4 = 6$ elektron, sehingga termasuk golongan VIA. Jawaban: **A**'
+      solution: '**Diketahui:** Unsur belerang $_{16}\\text{S}$ dengan $Z = 16$.\n\n**Langkah Penyelesaian:**\n1. Konfigurasi elektron: $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^4$.\n2. Kulit terluar $n = 3$, sehingga terletak pada periode $3$.\n3. Elektron valensi menempati $3s^2\\,3p^4$ (blok $p$) sebanyak $2 + 4 = 6$ elektron, sehingga berada di golongan VIA.\n\n**Kesimpulan:** Unsur belerang terletak pada golongan VIA periode 3.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -84,7 +84,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Bandingkan konfigurasi kulit unsur periode 2, periode 3, dan periode 4 dalam satu golongan yang sama.',
-      solution: 'Setiap turun satu periode dalam satu golongan, jumlah kulit atom bertambah satu lapis. Bertambahnya kulit elektron serta efek perisai dari elektron kulit dalam membuat ukuran atom membesar dari atas ke bawah. Jawaban: **D**'
+      solution: '**Konsep:** Dalam satu golongan, dari atas ke bawah jari-jari atom meningkat karena jumlah kulit elektron bertambah.\n\n**Analisis:** Setiap turun satu periode, atom unsur dalam golongan yang sama memiliki satu kulit elektron tambahan. Kulit yang lebih banyak membuat elektron terluar semakin jauh dari inti dan meningkatkan efek perisai elektron kulit dalam terhadap tarikan inti. Akibatnya ukuran atom makin besar dari atas ke bawah. Pilihan yang menyebut muatan inti berkurang atau jumlah elektron valensi bertambah tidak tepat karena dalam satu golongan jumlah elektron valensi relatif sama dan muatan inti justru bertambah.\n\n**Kesimpulan:** Jari-jari atom makin besar ke bawah karena jumlah kulit elektron bertambah sehingga jarak inti ke elektron terluar makin jauh.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -97,7 +97,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Dalam satu periode, proton bertambah satu per satu sementara kulit utama elektronnya tidak bertambah.',
-      solution: 'Dari kiri ke kanan dalam satu periode, jumlah kulit tetap sedangkan jumlah proton di inti bertambah sehingga muatan inti efektif meningkat dan jari-jari mengecil. Akibatnya tarikan inti atom terhadap pasangan elektron ikatan semakin kuat. Jawaban: **B**'
+      solution: '**Konsep:** Keelektronegatifan adalah kecenderungan atom menarik pasangan elektron ikatan; nilainya dipengaruhi muatan inti efektif dan jari-jari atom.\n\n**Analisis:** Dalam satu periode dari kiri ke kanan, jumlah kulit tetap sedangkan jumlah proton bertambah. Muatan inti efektif makin besar sehingga tarikan inti terhadap elektron valensi makin kuat dan jari-jari atom mengecil. Dengan jari-jari lebih kecil dan tarikan inti lebih kuat, atom makin mudah menarik pasangan elektron ikatan sehingga keelektronegatifannya meningkat. Gas mulia dikecualikan karena kulit terluarnya sudah penuh dan stabil.\n\n**Kesimpulan:** Peningkatan keelektronegatifan dari kiri ke kanan disebabkan bertambahnya muatan inti efektif pada jumlah kulit yang sama sehingga tarikan inti menguat.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -110,7 +110,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Unsur paling mudah membentuk kation berada di golongan IA bagian bawah karena jari-jarinya besar dan energi ionisasinya rendah.',
-      solution: '$_{3}\\text{Li}$, $_{11}\\text{Na}$, dan $_{19}\\text{K}$ berada pada golongan IA berturut-turut di periode 2, 3, dan 4, sedangkan $_{12}\\text{Mg}$ berada di golongan IIA periode 3. Unsur $_{19}\\text{K}$ memiliki jumlah kulit terbanyak ($4$ kulit) sehingga jari-jarinya paling besar dan elektron valensinya paling mudah dilepaskan. Jawaban: **C**'
+      solution: '**Diketahui:** Unsur $_{3}\\text{Li}$, $_{11}\\text{Na}$, $_{12}\\text{Mg}$, dan $_{19}\\text{K}$.\n\n**Langkah Penyelesaian:**\n1. Tentukan posisi: $_{3}\\text{Li}$ (IA, periode 2), $_{11}\\text{Na}$ (IA, periode 3), $_{12}\\text{Mg}$ (IIA, periode 3), dan $_{19}\\text{K}$ (IA, periode 4).\n2. Dalam satu golongan (IA), jari-jari atom meningkat dari atas ke bawah karena jumlah kulit bertambah: $\\text{Li} < \\text{Na} < \\text{K}$. Atom $\\text{Mg}$ berada di kanan $\\text{Na}$ pada periode yang sama sehingga jari-jarinya lebih kecil daripada $\\text{Na}$.\n3. Unsur dengan jari-jari terbesar cenderung paling mudah melepaskan elektron valensinya (energi ionisasi terkecil) sehingga paling mudah membentuk ion positif. $\\text{K}$ memiliki $4$ kulit dan elektron valensi $4s^1$ yang paling jauh dari inti.\n\n**Kesimpulan:** Unsur yang memiliki jari-jari atom paling besar sekaligus paling mudah membentuk ion positif adalah $_{19}\\text{K}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -123,7 +123,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Tuliskan konfigurasi elektron $_{25}\\text{Mn}$ dan jumlahkan elektron pada subkulit $4s$ dan $3d$.',
-      solution: 'Konfigurasi elektron $_{25}\\text{Mn}$ adalah $[\\text{Ar}]\\,3d^5\\,4s^2$. Kulit terluar adalah $n = 4$ (periode 4), sedangkan elektron valensinya menempati $4s^2\\,3d^5$ (blok $d$) dengan jumlah $2 + 5 = 7$, sehingga terletak pada golongan VIIB. Jawaban: **D**'
+      solution: '**Diketahui:** Unsur mangan $_{25}\\text{Mn}$ dengan $Z = 25$.\n\n**Langkah Penyelesaian:**\n1. Konfigurasi elektron: $[\\text{Ar}]\\,3d^5\\,4s^2$ (total $18 + 5 + 2 = 25$).\n2. Kulit terluar $n = 4$, sehingga terletak pada periode $4$.\n3. Elektron valensi menempati $4s^2\\,3d^5$ (blok $d$). Jumlah elektron valensi $2 + 5 = 7$, sehingga termasuk golongan VIIB.\n\n**Kesimpulan:** Mangan terletak pada golongan VIIB periode 4.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -136,7 +136,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Golongan VB periode 4 berarti blok $d$ dengan konfigurasi valensi $4s^2\\,3d^3$.',
-      solution: 'Unsur golongan VB periode 4 memiliki konfigurasi elektron $[\\text{Ar}]\\,3d^3\\,4s^2$, sehingga jumlah elektron dan protonnya ($Z$) adalah $18 + 3 + 2 = 23$. Nomor massa atom $A = Z + n = 23 + 28 = 51$. Jawaban: **B**'
+      solution: '**Diketahui:** Unsur $\\text{X}$ terletak pada golongan VB periode 4 dan intinya mengandung $28$ neutron.\n\n**Langkah Penyelesaian:**\n1. Golongan VB periode 4 menempati blok $d$ dengan konfigurasi valensi $4s^2\\,3d^3$, sehingga konfigurasi lengkapnya $[\\text{Ar}]\\,3d^3\\,4s^2$.\n2. Nomor atom $Z = 18 + 3 + 2 = 23$.\n3. Nomor massa $A = Z + n = 23 + 28 = 51$.\n\n**Kesimpulan:** Nomor massa atom $\\text{X}$ adalah $51$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -149,7 +149,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Keempat ion memiliki $10$ elektron. Bandingkan jumlah proton di inti masing-masing ion.',
-      solution: 'Seluruh ion memiliki jumlah elektron sama ($10$ elektron). Semakin besar nomor atom, semakin banyak proton yang menarik awan elektron ke arah inti sehingga jari-jari makin kecil. Urutan nomor atom terbalik dengan ukuran jari-jari: $\\text{Mg}^{2+}$ ($12$ proton) paling kecil, diikuti $\\text{Na}^+$ ($11$), $\\text{F}^-$ ($9$), dan $\\text{O}^{2-}$ ($8$) paling besar. Jawaban: **A**'
+      solution: '**Diketahui:** Ion isoelektronik $_{8}\\text{O}^{2-}$, $_{9}\\text{F}^-$, $_{11}\\text{Na}^+$, dan $_{12}\\text{Mg}^{2+}$.\n\n**Langkah Penyelesaian:**\n1. Semua ion memiliki jumlah elektron sama, yaitu $10$ elektron dengan konfigurasi $1s^2\\,2s^2\\,2p^6$.\n2. Untuk ion isoelektronik, jari-jari ditentukan oleh jumlah proton: semakin banyak proton, semakin kuat tarikan inti terhadap awan elektron sehingga jari-jari makin kecil.\n3. Urutan jumlah proton: $\\text{Mg}^{2+}$ ($12$ proton) $>$ $\\text{Na}^+$ ($11$) $>$ $\\text{F}^-$ ($9$) $>$ $\\text{O}^{2-}$ ($8$). Maka urutan jari-jari dari terkecil ke terbesar adalah $\\text{Mg}^{2+} < \\text{Na}^+ < \\text{F}^- < \\text{O}^{2-}$.\n\n**Kesimpulan:** Urutan jari-jari ion dari paling kecil ke paling besar adalah $\\text{Mg}^{2+} < \\text{Na}^+ < \\text{F}^- < \\text{O}^{2-}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -162,7 +162,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Cari lompatan nilai energi ionisasi yang jauh lebih besar (lebih dari 3–4 kali nilai sebelumnya).',
-      solution: 'Lonjakan terbesar terjadi dari $EI_3 = 2.745\\text{ kJ/mol}$ ke $EI_4 = 11.577\\text{ kJ/mol}$. Ini menunjukkan pelepasan elektron ke-4 sudah menyentuh kulit dalam yang sangat stabil, sehingga atom hanya memiliki $3$ elektron valensi (golongan IIIA) dan stabil sebagai ion $\\text{X}^{3+}$. Jawaban: **C**'
+      solution: '**Diketahui:** $EI_1 = 578$, $EI_2 = 1.817$, $EI_3 = 2.745$, $EI_4 = 11.577$, dan $EI_5 = 14.842$ (dalam $\\text{kJ/mol}$).\n\n**Langkah Penyelesaian:**\n1. Bandingkan kenaikan energi ionisasi: $EI_1$ sampai $EI_3$ meningkat wajar, tetapi dari $EI_3 = 2.745\\text{ kJ/mol}$ ke $EI_4 = 11.577\\text{ kJ/mol}$ terjadi lonjakan sangat besar (lebih dari $4$ kali).\n2. Lonjakan ini menandakan elektron keempat dilepaskan dari kulit dalam yang lebih dekat ke inti dan sangat stabil, setelah tiga elektron valensi terluar dilepaskan.\n3. Jadi unsur tersebut memiliki $3$ elektron valensi dan berada di golongan IIIA; ia cenderung melepaskan $3$ elektron membentuk ion $\\text{X}^{3+}$.\n\n**Kesimpulan:** Unsur berada pada golongan IIIA dan cenderung membentuk ion stabil $\\text{X}^{3+}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -175,7 +175,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Pertimbangkan kerapatan muatan negatif pada kulit kedua ($2p$) dibandingkan kulit ketiga ($3p$).',
-      solution: 'Atom fluorin berukuran sangat kecil sehingga $7$ elektron valensinya berdesakan pada kulit $n = 2$. Ketika satu elektron tambahan masuk ke subkulit $2p$, tolakan antarelektron sangat kuat dan mengurangi energi yang dilepaskan dibandingkan saat elektron masuk ke subkulit $3p$ klorin yang lebih lapang. Jawaban: **D**'
+      solution: '**Konsep:** Afinitas elektron adalah perubahan energi ketika atom netral menangkap elektron; nilai yang lebih negatif berarti lebih eksotermik.\n\n**Analisis:** Fluorin ($2, 7$) dan klorin ($2, 8, 7$) sama-sama berada di golongan VIIA. Fluorin memang lebih elektronegatif, tetapi atomnya sangat kecil sehingga $7$ elektron valensinya menempati subkulit $2p$ yang sempit. Ketika menerima elektron tambahan, tolakan antarelektron di subkulit $2p$ sangat besar sehingga energi yang dilepaskan lebih kecil (afinitas elektron $-328\\text{ kJ/mol}$). Pada klorin, elektron tambahan masuk ke subkulit $3p$ yang lebih besar dan lapang, sehingga tolakan antarelektron lebih kecil dan afinitas elektronnya lebih eksotermik ($-349\\text{ kJ/mol}$).\n\n**Kesimpulan:** Fenomena ini terjadi karena ukuran orbital $2p$ fluorin sangat sempit sehingga tolakan antarelektron lebih besar saat menerima elektron baru.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -188,7 +188,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Bandingkan diagram orbital subkulit $2p$ pada $_{7}\\text{N}$ ($2p^3$) dan $_{8}\\text{O}$ ($2p^4$).',
-      solution: 'Konfigurasi $_{7}\\text{N}$ adalah $1s^2\\,2s^2\\,2p^3$ di mana ketiga orbital $2p$ terisi tepat setengah penuh ($1$ elektron tiap orbital) sehingga sangat stabil. Pada $_{8}\\text{O}$ ($1s^2\\,2s^2\\,2p^4$), elektron keempat harus berpasangan dalam satu orbital $2p$, menimbulkan tolakan antarelektron yang mempermudah pelepasan satu elektron tersebut. Jawaban: **A**'
+      solution: '**Konsep:** Stabilitas subkulit setengah penuh ($p^3$) dan konfigurasi elektron memengaruhi energi ionisasi pertama.\n\n**Analisis:** Konfigurasi $_{7}\\text{N}$ adalah $1s^2\\,2s^2\\,2p^3$, dengan ketiga orbital $2p$ terisi satu elektron secara simetris (setengah penuh) sehingga konfigurasi ini relatif stabil. Konfigurasi $_{8}\\text{O}$ adalah $1s^2\\,2s^2\\,2p^4$, sehingga satu orbital $2p$ terisi berpasangan; tolakan antarelektron pasangan tersebut memudahkan pelepasan satu elektron. Akibatnya energi ionisasi pertama oksigen lebih rendah daripada nitrogen meskipun oksigen berada di sebelah kanannya.\n\n**Kesimpulan:** Nitrogen memiliki $2p^3$ setengah penuh yang stabil, sedangkan oksigen pada $2p^4$ memiliki pasangan elektron yang saling bertolakan sehingga elektronnya lebih mudah dilepaskan.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -201,7 +201,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Tentukan dahulu konfigurasi lengkap dan nomor atom masing-masing dari bilangan kuantumnya ($3s^2$ vs $3p^5$).',
-      solution: 'Elektron terakhir $\\text{P}$ ($3, 0, 0, -\\frac{1}{2}$) berakhir di $3s^2$ ($_{12}\\text{Mg}$, golongan IIA periode 3), sedangkan $\\text{Q}$ ($3, 1, 0, -\\frac{1}{2}$) berakhir di $3p^5$ ($_{17}\\text{Cl}$, golongan VIIA periode 3). Karena sama-sama di periode 3 dan $\\text{Q}$ di kanan $\\text{P}$, jari-jari $\\text{P} > \\text{Q}$, sedangkan energi ionisasi dan keelektronegatifan $\\text{Q} > \\text{P}$. Jawaban: **B**'
+      solution: '**Diketahui:** Elektron terakhir $\\text{P}$: $n = 3$, $l = 0$, $m = 0$, $s = -\\frac{1}{2}$; elektron terakhir $\\text{Q}$: $n = 3$, $l = 1$, $m = 0$, $s = -\\frac{1}{2}$.\n\n**Langkah Penyelesaian:**\n1. Elektron terakhir $\\text{P}$ berada di subkulit $3s$ ($l = 0$) yang mengisi $3s^2$, sehingga konfigurasi $[\\text{Ne}]\\,3s^2$. Maka $\\text{P}$ adalah $_{12}\\text{Mg}$ (golongan IIA, periode 3).\n2. Elektron terakhir $\\text{Q}$ berada di subkulit $3p$ ($l = 1$). Dengan $m = 0$ dan spin $-\\frac{1}{2}$, elektron tersebut melengkapi $3p^5$, sehingga $\\text{Q}$ adalah $_{17}\\text{Cl}$ (golongan VIIA, periode 3).\n3. Keduanya di periode 3; $\\text{Q}$ berada lebih ke kanan sehingga jari-jari atom $\\text{P} > \\text{Q}$, sedangkan energi ionisasi pertama dan keelektronegatifan $\\text{Q} > \\text{P}$.\n\n**Kesimpulan:** Jari-jari atom $\\text{P}$ lebih besar daripada $\\text{Q}$, sedangkan energi ionisasi pertama $\\text{Q}$ lebih besar daripada $\\text{P}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -214,7 +214,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Kembalikan $1$ elektron ke kulit terluar ion $\\text{M}^+$ untuk menemukan konfigurasi atom netral $\\text{M}$ ($_{29}\\text{Cu}$).',
-      solution: 'Ion $\\text{M}^+$ memiliki $18 + 10 = 28$ elektron, sehingga atom netral $\\text{M}$ memiliki $29$ elektron dengan konfigurasi $[\\text{Ar}]\\,3d^{10}\\,4s^1$ (tembaga). Jumlah elektron pada $4s + 3d = 1 + 10 = 11$, yang dalam sistem periodik termasuk **golongan IB** dan **periode 4**. Jawaban: **D**'
+      solution: '**Diketahui:** Ion $\\text{M}^+$ berkonfigurasi $[\\text{Ar}]\\,3d^{10}$ dan unsur $\\text{M}$ berada pada periode 4.\n\n**Langkah Penyelesaian:**\n1. Ion $\\text{M}^+$ memiliki $18 + 10 = 28$ elektron.\n2. Atom netral $\\text{M}$ memiliki $28 + 1 = 29$ elektron, sehingga $Z = 29$. Konfigurasinya $[\\text{Ar}]\\,3d^{10}\\,4s^1$ (tembaga).\n3. Elektron valensi $4s^1\\,3d^{10}$ berjumlah $1 + 10 = 11$ (blok $d$), sehingga unsur terletak pada golongan IB periode 4.\n\n**Kesimpulan:** Unsur $\\text{M}$ terletak pada golongan IB periode 4.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -227,7 +227,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Perhatikan kedua anomali energi ionisasi periode 3 pada pasangan $\\text{IIA}$–$\\text{IIIA}$ ($\\text{Mg}$ vs $\\text{Al}$) dan $\\text{VA}$–$\\text{VIA}$ ($\\text{P}$ vs $\\text{S}$).',
-      solution: 'Secara umum $EI_1$ periode 3 naik ke kanan, sehingga pasangan $(\\text{Mg}, \\text{Al})$ lebih rendah daripada $(\\text{P}, \\text{S})$. Namun $\\text{Mg}$ ($3s^2$) lebih stabil daripada $\\text{Al}$ ($3s^2\\,3p^1$) sehingga $EI_1(\\text{Al}) < EI_1(\\text{Mg})$, dan $\\text{P}$ ($3p^3$ setengah penuh) lebih stabil daripada $\\text{S}$ ($3p^4$) sehingga $EI_1(\\text{S}) < EI_1(\\text{P})$. Urutan naiknya menjadi $\\text{Al} < \\text{Mg} < \\text{S} < \\text{P}$. Jawaban: **C**'
+      solution: '**Diketahui:** Empat unsur periode 3: $_{12}\\text{Mg}$, $_{13}\\text{Al}$, $_{15}\\text{P}$, dan $_{16}\\text{S}$.\n\n**Langkah Penyelesaian:**\n1. Secara umum dalam satu periode, energi ionisasi pertama meningkat dari kiri ke kanan, sehingga kelompok kiri ($\\text{Mg}, \\text{Al}$) lebih rendah daripada kelompok kanan ($\\text{P}, \\text{S}$).\n2. Anomali pertama: $\\text{Mg}$ ($3s^2$ penuh) lebih stabil daripada $\\text{Al}$ ($3s^2\\,3p^1$), sehingga $EI_1(\\text{Al}) < EI_1(\\text{Mg})$.\n3. Anomali kedua: $\\text{P}$ ($3p^3$ setengah penuh) lebih stabil daripada $\\text{S}$ ($3p^4$ dengan pasangan elektron yang saling menolak), sehingga $EI_1(\\text{S}) < EI_1(\\text{P})$.\n4. Menggabungkan keduanya: $\\text{Al} < \\text{Mg} < \\text{S} < \\text{P}$.\n\n**Kesimpulan:** Urutan kenaikan energi ionisasi pertama yang tepat adalah $\\text{Al} < \\text{Mg} < \\text{S} < \\text{P}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -240,7 +240,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Identifikasi nomor atom $\\text{A}$ (periode 2, IVA = $_{6}\\text{C}$), lalu tentukan letak $\\text{B}$ (periode 3, VIA).',
-      solution: 'Unsur $\\text{A}$ di periode 2 golongan IVA adalah $_{6}\\text{C}$, sedangkan $\\text{B}$ di periode 3 golongan VIA adalah $_{16}\\text{S}$ ($[\\text{Ne}]\\,3s^2\\,3p^4$). $\\text{B}$ berada pada blok $p$ dengan $6$ elektron valensi sehingga cenderung menangkap $2$ elektron membentuk ion $\\text{B}^{2-}$. Jari-jari $\\text{B}$ lebih besar daripada $\\text{A}$ karena memiliki $3$ kulit, dan energi ionisasi pertamanya lebih kecil daripada $\\text{A}$. Jawaban: **B**'
+      solution: '**Diketahui:** Unsur $\\text{A}$ terletak pada periode 2 golongan IVA; unsur $\\text{B}$ berada satu periode di bawah $\\text{A}$ dan dua golongan di kanan $\\text{A}$.\n\n**Langkah Penyelesaian:**\n1. Periode 2 golongan IVA adalah $_{6}\\text{C}$ dengan konfigurasi $1s^2\\,2s^2\\,2p^2$.\n2. Unsur $\\text{B}$ berada di periode 3 golongan VIA, yaitu $_{16}\\text{S}$ dengan konfigurasi $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^4$ atau $[\\text{Ne}]\\,3s^2\\,3p^4$.\n3. $\\text{B}$ berada di blok $p$ dengan $6$ elektron valensi, sehingga cenderung menangkap $2$ elektron membentuk ion $\\text{B}^{2-}$. Karena $\\text{B}$ memiliki $3$ kulit sedangkan $\\text{A}$ memiliki $2$ kulit, jari-jari $\\text{B}$ lebih besar dan energi ionisasi pertamanya lebih kecil daripada $\\text{A}$.\n\n**Kesimpulan:** Unsur $\\text{B}$ bernomor atom $16$, menempati blok $p$, dan cenderung menangkap $2$ elektron membentuk ion $\\text{B}^{2-}$.\n\nJawaban: **B**.'
     })
   ]
 });

@@ -78,7 +78,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Ubah $-(-5)$ menjadi $+5$, lalu operasikan dari kiri: $-12 + 7 + 5$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. $-12 + 7 = -5$\n2. $-5 - (-5) = -5 + 5 = 0$\nHasilnya adalah **0** (Opsi D).",
+          "bestSolution": "**Diketahui:**\n- Operasi yang akan dihitung adalah $-12 + 7 - (-5)$.\n\n**Ditanya:** Hasil operasi tersebut.\n\n**Langkah Penyelesaian:**\n1. Ubah bentuk pengurangan bilangan negatif menjadi penjumlahan. Karena $-(-5) = +5$, soal menjadi:\n$$-12 + 7 + 5$$\n2. Kerjakan operasi dari kiri ke kanan. Hitung $-12 + 7$: selisih $12$ dan $7$ adalah $5$, dan karena bilangan dengan nilai mutlak lebih besar bertanda negatif, hasilnya:\n$$-12 + 7 = -5$$\n3. Tambahkan $5$ pada hasil sebelumnya:\n$$-5 + 5 = 0$$\n\n**Jawaban:** Hasil operasi adalah $0$ (Opsi D).",
           "visual": {
             "type": "number-line",
             "props": {
@@ -122,7 +122,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Perhatikan aturan tanda pada operasi perkalian dan pembagian bilangan bulat: perkalian atau pembagian dua bilangan dengan tanda berbeda menghasilkan negatif, sedangkan tanda yang sama menghasilkan positif. Lakukan operasi secara berurutan dari kiri ke kanan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. $(-6) \\times 4 = -24$\n2. $-24 : (-2) = 12$\nHasilnya adalah **12** (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Operasi yang akan dihitung adalah $(-6) \\times 4 : (-2)$.\n\n**Ditanya:** Hasil operasi campuran perkalian dan pembagian tersebut.\n\n**Langkah Penyelesaian:**\n1. Kerjakan perkalian terlebih dahulu sesuai urutan operasi. Perkalian bilangan negatif dengan bilangan positif menghasilkan bilangan negatif:\n$$(-6) \\times 4 = -24$$\n2. Lanjutkan dengan pembagian oleh $-2$. Pembagian dua bilangan bertanda sama (negatif dibagi negatif) menghasilkan bilangan positif:\n$$-24 : (-2) = \\frac{-24}{-2} = 12$$\n3. Jadi hasil akhir dari operasi tersebut adalah $12$.\n\n**Jawaban:** Hasilnya adalah $12$ (Opsi C)."
         },
         {
           "id": "smp7-b1-3",
@@ -149,7 +149,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Diturunkan artinya dikurangi: $-4 - 7$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Suhu} = -4 - 7 = -11^\\circ\\text{C}$$\nSuhu ruangan sekarang adalah **$-11^\\circ\\text{C}$** (Opsi A).",
+          "bestSolution": "**Diketahui:**\n- Suhu mula-mula ruangan pendingin: $-4^\\circ\\text{C}$.\n- Suhu diturunkan sebesar $7^\\circ\\text{C}$.\n\n**Ditanya:** Suhu ruangan pendingin sekarang.\n\n**Langkah Penyelesaian:**\n1. \"Diturunkan sebesar $7^\\circ\\text{C}$\" berarti suhu dikurangi $7$, sehingga operasinya adalah:\n$$-4 - 7$$\n2. Pengurangan oleh bilangan positif setara dengan penjumlahan dua bilangan negatif. Jumlahkan nilai mutlaknya, lalu beri tanda negatif:\n$$-4 - 7 = -(4 + 7) = -11$$\n3. Jadi suhu ruangan pendingin sekarang adalah $-11^\\circ\\text{C}$.\n\n**Jawaban:** Suhu ruangan sekarang adalah $-11^\\circ\\text{C}$ (Opsi A).",
           "visual": {
             "type": "number-line",
             "props": {
@@ -193,7 +193,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Tentukan terlebih dahulu jumlah soal yang dijawab salah dengan mengurangkan total soal dengan jumlah soal yang dijawab benar dan soal yang tidak dijawab. Gunakan skor masing-masing kategori untuk menghitung total skor.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Soal salah: $40 - (31 + 3) = 40 - 34 = 6$ soal.\n2. Hitung skor perolehan:\n- Benar: $31 \\times 4 = 124$\n- Salah: $6 \\times (-2) = -12$\n- Tidak dijawab: $3 \\times (-1) = -3$\n3. Total skor:\n$$\\text{Total} = 124 + (-12) + (-3) = 124 - 15 = 109$$\nTotal skor yang diperoleh adalah **109** (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Total soal: $40$.\n- Jawaban benar: $31$ soal dengan skor $4$.\n- Tidak dijawab: $3$ soal dengan skor $-1$.\n- Jawaban salah: skor $-2$.\n\n**Ditanya:** Total skor yang diperoleh peserta.\n\n**Langkah Penyelesaian:**\n1. Hitung banyak soal yang dijawab salah dengan mengurangi total soal dengan soal benar dan soal yang tidak dijawab:\n$$40 - (31 + 3) = 40 - 34 = 6\\text{ soal}$$\n2. Hitung skor untuk setiap kategori:\n- Jawaban benar: $31 \\times 4 = 124$\n- Jawaban salah: $6 \\times (-2) = -12$\n- Tidak dijawab: $3 \\times (-1) = -3$\n3. Jumlahkan seluruh skor:\n$$\\text{Total} = 124 + (-12) + (-3) = 124 - 15 = 109$$\n\n**Jawaban:** Total skor yang diperoleh peserta adalah $109$ (Opsi D)."
         },
         {
           "id": "smp7-b1-5",
@@ -220,7 +220,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Penjumlahan dua bilangan negatif menghasilkan bilangan negatif dengan menjumlahkan nilai mutlaknya: $-(15 + 28)$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$-15 + (-28) = -(15 + 28) = -43$$ (Opsi B).",
+          "bestSolution": "**Diketahui:**\n- Operasi yang akan dihitung adalah $-15 + (-28)$.\n\n**Ditanya:** Hasil operasi tersebut.\n\n**Langkah Penyelesaian:**\n1. Penjumlahan dua bilangan negatif menghasilkan bilangan negatif. Nilai mutlak kedua bilangan dijumlahkan terlebih dahulu:\n$$-15 + (-28) = -(15 + 28)$$\n2. Hitung jumlah di dalam tanda kurung:\n$$15 + 28 = 43$$\n3. Beri tanda negatif pada hasil penjumlahan tersebut:\n$$-15 + (-28) = -43$$\n\n**Jawaban:** Hasil operasi adalah $-43$ (Opsi B).",
           "visual": {
             "type": "number-line",
             "props": {
@@ -264,7 +264,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Perkalian dua bilangan bulat bertanda sama (negatif kali negatif) menghasilkan bilangan positif: $(-a) \\times (-b) = a \\times b$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$(-8) \\times (-12) = 96$$ (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Operasi yang akan dihitung adalah $(-8) \\times (-12)$.\n\n**Ditanya:** Hasil perkalian tersebut.\n\n**Langkah Penyelesaian:**\n1. Perhatikan tanda kedua bilangan. Keduanya negatif, sehingga hasil perkaliannya bertanda positif:\n$$(-8) \\times (-12) = +(8 \\times 12)$$\n2. Hitung hasil perkalian bilangan positifnya:\n$$8 \\times 12 = 96$$\n3. Jadi hasil akhirnya adalah bilangan positif $96$.\n\n**Jawaban:** Hasilnya adalah $96$ (Opsi D)."
         },
         {
           "id": "smp7-b1-7",
@@ -291,7 +291,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Pembagian bilangan berbeda tanda (negatif dibagi positif) menghasilkan bilangan negatif.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$(-72) : 8 = -9$$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Operasi yang akan dihitung adalah $(-72) : 8$.\n\n**Ditanya:** Hasil pembagian tersebut.\n\n**Langkah Penyelesaian:**\n1. Bilangan yang dibagi bertanda negatif sedangkan pembaginya positif (tanda berbeda), sehingga hasil pembagian bertanda negatif:\n$$(-72) : 8 = -\\frac{72}{8}$$\n2. Hitung pembagian nilai mutlaknya:\n$$72 : 8 = 9$$\n3. Beri tanda negatif pada hasil tersebut:\n$$(-72) : 8 = -9$$\n\n**Jawaban:** Hasilnya adalah $-9$ (Opsi B)."
         },
         {
           "id": "smp7-b1-8",
@@ -318,7 +318,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Gunakan urutan operasi hitung (koidabaku): selesaikan perkalian terlebih dahulu sebelum penjumlahan dan pengurangan dari kiri ke kanan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. $(-6) \\times 4 = -24$\n2. $18 - (-24) + (-10) = 18 + 24 - 10 = 32$ (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Operasi hitung campuran yang akan dihitung adalah $18 - (-6) \\times 4 + (-10)$.\n\n**Ditanya:** Hasil operasi hitung campuran tersebut.\n\n**Langkah Penyelesaian:**\n1. Kerjakan perkalian terlebih dahulu sebelum penjumlahan dan pengurangan:\n$$(-6) \\times 4 = -24$$\n2. Substitusikan hasil perkalian ke dalam operasi:\n$$18 - (-24) + (-10)$$\n3. Ubah pengurangan bilangan negatif menjadi penjumlahan, lalu hitung dari kiri ke kanan:\n$$18 + 24 + (-10) = 42 - 10 = 32$$\n4. Jadi hasil akhirnya adalah $32$.\n\n**Jawaban:** Hasil operasi adalah $32$ (Opsi A)."
         },
         {
           "id": "smp7-b1-9",
@@ -345,7 +345,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Catat perubahan suhu secara bertahap: mulai dari suhu pagi hari, tambahkan besar kenaikan suhu pada siang hari, lalu kurangi dengan besar penurunan suhu pada malam hari.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$-3 + 8 - 6 = -1^\\circ\\text{C}$$ (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Suhu pagi hari: $-3^\\circ\\text{C}$.\n- Suhu siang naik $8^\\circ\\text{C}$.\n- Suhu malam turun $6^\\circ\\text{C}$.\n\n**Ditanya:** Suhu udara pada malam hari.\n\n**Langkah Penyelesaian:**\n1. Nyatakan perubahan suhu sebagai operasi: kenaikan ditambahkan, penurunan dikurangi.\n$$-3 + 8 - 6$$\n2. Hitung dari kiri ke kanan. Pertama, $-3 + 8 = 5$.\n3. Kemudian kurangi dengan $6$:\n$$5 - 6 = -1$$\n4. Jadi suhu udara pada malam hari adalah $-1^\\circ\\text{C}$.\n\n**Jawaban:** Suhu malam hari adalah $-1^\\circ\\text{C}$ (Opsi D)."
         },
         {
           "id": "smp7-b1-10",
@@ -372,7 +372,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Nyatakan kedalaman di bawah permukaan laut sebagai bilangan negatif, gerakan naik sebagai penambahan bilangan positif, dan penyelaman kembali sebagai pengurangan. Lakukan penjumlahan dan pengurangan secara berurutan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$-18 + 7 - 4 = -15\\text{ meter}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Posisi awal penyelam: $18$ meter di bawah permukaan laut, ditulis $-18$ meter.\n- Penyelam naik $7$ meter.\n- Penyelam menyelam lagi $4$ meter.\n\n**Ditanya:** Posisi penyelam sekarang.\n\n**Langkah Penyelesaian:**\n1. Nyatakan gerakan naik sebagai penambahan dan gerakan menyelam lagi sebagai pengurangan:\n$$-18 + 7 - 4$$\n2. Hitung dari kiri ke kanan. Setelah naik $7$ meter:\n$$-18 + 7 = -11\\text{ meter}$$\n3. Setelah menyelam lagi $4$ meter:\n$$-11 - 4 = -15\\text{ meter}$$\n4. Tanda negatif menunjukkan posisi $15$ meter di bawah permukaan laut.\n\n**Jawaban:** Penyelam berada $15$ meter di bawah permukaan laut (Opsi B)."
         },
         {
           "id": "smp7-b1-11",
@@ -399,7 +399,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Hitung banyak soal yang salah dari total soal dikurangi soal benar dan tidak dijawab. Kalikan banyak soal pada masing-masing kategori dengan skornya, lalu jumlahkan hasilnya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Skor} = (31 \\times 4) + (6 \\times (-2)) = 124 - 12 = 112$$ (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Total soal: $40$.\n- Jawaban benar: $31$ soal dengan skor $4$.\n- Tidak dijawab: $3$ soal dengan skor $0$.\n- Jawaban salah: skor $-2$.\n\n**Ditanya:** Skor yang diperoleh Ahmad.\n\n**Langkah Penyelesaian:**\n1. Hitung banyak soal yang dijawab salah:\n$$40 - 31 - 3 = 6\\text{ soal}$$\n2. Hitung skor tiap kategori:\n- Benar: $31 \\times 4 = 124$\n- Salah: $6 \\times (-2) = -12$\n- Tidak dijawab: $3 \\times 0 = 0$\n3. Jumlahkan seluruh skor:\n$$\\text{Skor} = 124 + (-12) + 0 = 112$$\n\n**Jawaban:** Skor yang diperoleh Ahmad adalah $112$ (Opsi C)."
         },
         {
           "id": "smp7-b1-12",
@@ -426,7 +426,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Tentukan berapa banyak periode waktu 5 menit yang berlalu dalam total waktu tersebut. Kalikan jumlah periode dengan besar kenaikan suhu setiap periode, lalu tambahkan ke suhu awal.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$-12 + \\left(\\frac{25}{5} \\times 3\\right) = -12 + 15 = 3^\\circ\\text{C}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Suhu awal daging: $-12^\\circ\\text{C}$.\n- Kenaikan suhu rata-rata: $3^\\circ\\text{C}$ setiap $5$ menit.\n- Lama waktu: $25$ menit.\n\n**Ditanya:** Suhu daging setelah $25$ menit.\n\n**Langkah Penyelesaian:**\n1. Tentukan banyak periode $5$ menit dalam $25$ menit:\n$$\\frac{25}{5} = 5\\text{ periode}$$\n2. Hitung total kenaikan suhu selama $5$ periode:\n$$5 \\times 3^\\circ\\text{C} = 15^\\circ\\text{C}$$\n3. Tambahkan kenaikan suhu ke suhu awal:\n$$-12 + 15 = 3^\\circ\\text{C}$$\n\n**Jawaban:** Suhu daging setelah $25$ menit adalah $3^\\circ\\text{C}$ (Opsi B)."
         },
         {
           "id": "smp7-b1-13",
@@ -453,7 +453,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Ingat bahwa nilai mutlak suatu bilangan selalu bernilai non-negatif ($|x| \\ge 0$). Ubah setiap bentuk nilai mutlak menjadi bilangan tak negatif, lalu hitung operasi penjumlahan dan pengurangannya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$25 - 14 + 8 = 19$$ (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Bentuk yang akan dihitung adalah $|-25| - |14| + |-8|$.\n\n**Ditanya:** Nilai dari bentuk tersebut.\n\n**Langkah Penyelesaian:**\n1. Nilai mutlak selalu berupa bilangan tak negatif. Hitung masing-masing nilai mutlak:\n$$|-25| = 25, \\quad |14| = 14, \\quad |-8| = 8$$\n2. Substitusikan nilai-nilai tersebut ke bentuk semula:\n$$25 - 14 + 8$$\n3. Hitung dari kiri ke kanan:\n$$25 - 14 = 11$$\n$$11 + 8 = 19$$\n\n**Jawaban:** Nilai dari bentuk tersebut adalah $19$ (Opsi A)."
         },
         {
           "id": "smp7-b1-14",
@@ -480,7 +480,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan faktorisasi prima dari kedua bilangan. FPB diperoleh dari perkalian faktor-faktor prima yang sama dengan pangkat terkecil.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{FPB} = 2^3 \\times 3 = 24$$ (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Bilangan yang dicari FPB-nya adalah $48$ dan $72$.\n\n**Ditanya:** FPB dari $48$ dan $72$.\n\n**Langkah Penyelesaian:**\n1. Tentukan faktorisasi prima kedua bilangan:\n$$48 = 2^4 \\times 3$$\n$$72 = 2^3 \\times 3^2$$\n2. FPB diambil dari faktor prima yang sama dengan pangkat terkecil. Faktor prima yang sama adalah $2$ dan $3$, dengan pangkat terkecil $2^3$ dan $3^1$:\n$$\\text{FPB} = 2^3 \\times 3$$\n3. Hitung hasilnya:\n$$\\text{FPB} = 8 \\times 3 = 24$$\n\n**Jawaban:** FPB dari $48$ dan $72$ adalah $24$ (Opsi C)."
         },
         {
           "id": "smp7-b1-15",
@@ -507,7 +507,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Tentukan $\\text{KPK}(24, 36)$ dan $\\text{FPB}(24, 36)$ menggunakan faktorisasi prima, lalu kurangkan keduanya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Faktorisasi prima: $24 = 2^3 \\times 3$ dan $36 = 2^2 \\times 3^2$.\n2. $\\text{KPK}(24, 36) = 2^3 \\times 3^2 = 72$ dan $\\text{FPB}(24, 36) = 2^2 \\times 3 = 12$.\n3. Selisih $= 72 - 12 = 60$ (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Pasangan bilangan $24$ dan $36$.\n\n**Ditanya:** Selisih antara KPK dan FPB dari kedua bilangan tersebut.\n\n**Langkah Penyelesaian:**\n1. Tentukan faktorisasi prima kedua bilangan:\n$$24 = 2^3 \\times 3$$\n$$36 = 2^2 \\times 3^2$$\n2. Hitung KPK menggunakan faktor prima dengan pangkat terbesar:\n$$\\text{KPK}(24, 36) = 2^3 \\times 3^2 = 8 \\times 9 = 72$$\n3. Hitung FPB menggunakan faktor prima sama dengan pangkat terkecil:\n$$\\text{FPB}(24, 36) = 2^2 \\times 3 = 4 \\times 3 = 12$$\n4. Hitung selisih KPK dan FPB:\n$$72 - 12 = 60$$\n\n**Jawaban:** Selisih KPK dan FPB adalah $60$ (Opsi A)."
         },
         {
           "id": "smp7-b1-16",
@@ -534,7 +534,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Tentukan KPK dari ketiga interval waktu menyala lampu tersebut untuk menemukan waktu nyala bersamaan berikutnya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{KPK}(6, 8, 12) = 24\\text{ detik}$$ (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Lampu merah menyala setiap $6$ detik.\n- Lampu kuning menyala setiap $8$ detik.\n- Lampu hijau menyala setiap $12$ detik.\n\n**Ditanya:** Waktu ketiga lampu menyala bersamaan untuk kedua kalinya.\n\n**Langkah Penyelesaian:**\n1. Ketiga lampu menyala bersamaan lagi setelah waktu yang merupakan kelipatan persekutuan dari $6$, $8$, dan $12$. Waktu tercepat adalah KPK ketiganya.\n2. Faktorkan setiap bilangan:\n$$6 = 2 \\times 3, \\quad 8 = 2^3, \\quad 12 = 2^2 \\times 3$$\n3. Ambil faktor prima dengan pangkat terbesar:\n$$\\text{KPK}(6, 8, 12) = 2^3 \\times 3 = 8 \\times 3 = 24$$\n4. Jadi ketiga lampu akan menyala bersamaan lagi setelah $24$ detik.\n\n**Jawaban:** Ketiga lampu menyala bersamaan lagi setelah $24$ detik (Opsi D)."
         },
         {
           "id": "smp7-b1-17",
@@ -561,7 +561,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Substitusikan nilai $a$, $b$, dan $c$ ke dalam pembilang dan penyebut secara terpisah, lalu selesaikan operasi hitung dengan memperhatikan aturan tanda bilangan bulat.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{(-3)^2 - 2(2)(-4)}{-3 + 2 - 4} = \\frac{9 + 16}{-5} = \\frac{25}{-5} = -5$$ (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- $a = -3$, $b = 2$, dan $c = -4$.\n- Bentuk yang akan dihitung adalah $\\frac{a^2 - 2bc}{a + b + c}$.\n\n**Ditanya:** Nilai dari bentuk tersebut.\n\n**Langkah Penyelesaian:**\n1. Hitung pembilang dengan substitusi nilai $a$, $b$, dan $c$:\n$$a^2 - 2bc = (-3)^2 - 2(2)(-4)$$\n$$(-3)^2 = 9, \\quad 2(2)(-4) = -16$$\n$$9 - (-16) = 9 + 16 = 25$$\n2. Hitung penyebut dengan substitusi nilai $a$, $b$, dan $c$:\n$$a + b + c = -3 + 2 + (-4) = -1 - 4 = -5$$\n3. Bagi pembilang dengan penyebut:\n$$\\frac{25}{-5} = -5$$\n\n**Jawaban:** Nilai dari bentuk tersebut adalah $-5$ (Opsi A)."
         },
         {
           "id": "smp7-b1-18",
@@ -588,7 +588,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Hitung total penurunan suhu dari suhu awal ke suhu akhir. Bagilah dengan besar penurunan suhu per satuan waktu untuk mengetahui berapa banyak interval waktu yang terjadi, lalu kalikan dengan durasi setiap interval.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Penurunan suhu: $25 - (-7) = 32^\\circ\\text{C}$\n2. Waktu: $\\frac{32}{2} \\times 3 = 48\\text{ menit}$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Suhu mula-mula: $25^\\circ\\text{C}$.\n- Suhu turun $2^\\circ\\text{C}$ setiap $3$ menit.\n- Suhu akhir: $-7^\\circ\\text{C}$.\n\n**Ditanya:** Lama mesin pendingin beroperasi.\n\n**Langkah Penyelesaian:**\n1. Hitung total penurunan suhu dari suhu awal ke suhu akhir:\n$$25 - (-7) = 25 + 7 = 32^\\circ\\text{C}$$\n2. Banyak interval penurunan $2^\\circ\\text{C}$ yang terjadi:\n$$\\frac{32}{2} = 16\\text{ interval}$$\n3. Setiap interval berlangsung $3$ menit, sehingga total waktu:\n$$16 \\times 3 = 48\\text{ menit}$$\n\n**Jawaban:** Lama mesin pendingin beroperasi adalah $48$ menit (Opsi B)."
         },
         {
           "id": "smp7-b1-19",
@@ -615,7 +615,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Tentukan jumlah bilangan kelipatan suatu angka dalam rentang tertentu, lalu kurangi dengan jumlah kelipatan persekutuannya (KPK dari kedua pembagi) pada rentang yang sama menggunakan prinsip inklusi-eksklusi.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Kelipatan 4: $12 + 12 = 24$\n2. Kelipatan 12: $4 + 4 = 8$\n3. Banyak bilangan: $24 - 8 = 16$ (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Bilangan bulat antara $-50$ dan $50$.\n\n**Ditanya:** Banyak bilangan yang habis dibagi $4$ tetapi tidak habis dibagi $6$.\n\n**Langkah Penyelesaian:**\n1. Bilangan kelipatan $4$ antara $-50$ dan $50$ adalah $-48, -44, \\dots, 0, \\dots, 44, 48$. Banyaknya:\n$$\\frac{48 - (-48)}{4} + 1 = \\frac{96}{4} + 1 = 25$$\n2. Bilangan yang habis dibagi $4$ dan $6$ sekaligus adalah kelipatan KPK dari $4$ dan $6$. Karena $\\text{KPK}(4, 6) = 12$, kelipatannya adalah $-48, -36, \\dots, 0, \\dots, 36, 48$. Banyaknya:\n$$\\frac{48 - (-48)}{12} + 1 = \\frac{96}{12} + 1 = 9$$\n3. Gunakan prinsip inklusi-eksklusi dengan mengurangi kelipatan $12$ dari kelipatan $4$:\n$$25 - 9 = 16$$\n\n**Jawaban:** Banyak bilangan yang dimaksud adalah $16$ (Opsi C)."
         },
         {
           "id": "smp7-b1-20",
@@ -642,7 +642,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Cari dua bilangan yang jika dikalikan menghasilkan $-36$ dan jika dijumlahkan menghasilkan $-5$. Perhatikan syarat bahwa $p > q$, lalu hitung nilai $p - q$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. $p = 4$ dan $q = -9$\n2. $p - q = 4 - (-9) = 13$ (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Dua bilangan bulat $p$ dan $q$ memenuhi $p + q = -5$ dan $p \\times q = -36$.\n- $p > q$.\n\n**Ditanya:** Nilai dari $p - q$.\n\n**Langkah Penyelesaian:**\n1. Karena hasil kali $p \\times q = -36$ negatif, satu bilangan positif dan satu bilangan negatif. Cari pasangan faktor $-36$ yang jumlahnya $-5$. Pasangan yang sesuai adalah $4$ dan $-9$ karena:\n$$4 + (-9) = -5, \\quad 4 \\times (-9) = -36$$\n2. Karena $p > q$, maka $p = 4$ dan $q = -9$.\n3. Hitung $p - q$:\n$$p - q = 4 - (-9) = 4 + 9 = 13$$\n\n**Jawaban:** Nilai dari $p - q$ adalah $13$ (Opsi C)."
         }
       ]
     },
@@ -711,7 +711,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Samakan penyebut dengan KPK dari 3 dan 4, yaitu 12.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{2}{3} + \\frac{1}{4} = \\frac{8}{12} + \\frac{3}{12} = \\frac{11}{12}$$\nHasilnya adalah **$\\frac{11}{12}$** (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Operasi penjumlahan pecahan $\\frac{2}{3} + \\frac{1}{4}$.\n\n**Ditanya:** Hasil penjumlahan tersebut.\n\n**Langkah Penyelesaian:**\n1. Samakan penyebut kedua pecahan. KPK dari $3$ dan $4$ adalah $12$, sehingga:\n$$\\frac{2}{3} = \\frac{2 \\times 4}{3 \\times 4} = \\frac{8}{12}$$\n$$\\frac{1}{4} = \\frac{1 \\times 3}{4 \\times 3} = \\frac{3}{12}$$\n2. Jumlahkan pembilang kedua pecahan dengan penyebut yang sama:\n$$\\frac{8}{12} + \\frac{3}{12} = \\frac{8 + 3}{12} = \\frac{11}{12}$$\n3. Pecahan $\\frac{11}{12}$ sudah paling sederhana karena $11$ dan $12$ tidak memiliki faktor persekutuan selain $1$.\n\n**Jawaban:** Hasilnya adalah $\\frac{11}{12}$ (Opsi C)."
         },
         {
           "id": "smp7-b2-2",
@@ -738,7 +738,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Lakukan penyederhanaan silang: 10 dibagi 5 menjadi 2, dan 9 dibagi 3 menjadi 3.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{3}{5} \\times \\frac{10}{9} = \\frac{30}{45} = \\frac{30 : 15}{45 : 15} = \\frac{2}{3}$$\nBentuk sederhananya adalah **$\\frac{2}{3}$** (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Operasi perkalian pecahan $\\frac{3}{5} \\times \\frac{10}{9}$.\n\n**Ditanya:** Hasil perkalian dalam bentuk paling sederhana.\n\n**Langkah Penyelesaian:**\n1. Kalikan pembilang dengan pembilang dan penyebut dengan penyebut:\n$$\\frac{3}{5} \\times \\frac{10}{9} = \\frac{3 \\times 10}{5 \\times 9} = \\frac{30}{45}$$\n2. Sederhanakan pecahan dengan membagi pembilang dan penyebut dengan FPB-nya, yaitu $15$:\n$$\\frac{30 : 15}{45 : 15} = \\frac{2}{3}$$\n3. Cara lain adalah menyederhanakan silang: $3$ dan $9$ dibagi $3$ menjadi $1$ dan $3$, sedangkan $10$ dan $5$ dibagi $5$ menjadi $2$ dan $1$, sehingga hasilnya $\\frac{1 \\times 2}{1 \\times 3} = \\frac{2}{3}$.\n\n**Jawaban:** Bentuk paling sederhananya adalah $\\frac{2}{3}$ (Opsi A)."
         },
         {
           "id": "smp7-b2-3",
@@ -765,7 +765,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Ubah seluruh bilangan menjadi bentuk desimal (minimal tiga angka di belakang koma) agar mudah dibandingkan secara berurutan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. $60\\% = 0{,}600$\n2. $\\frac{5}{8} = 0{,}625$\n3. $0{,}65 = 0{,}650$\n4. $\\frac{2}{3} \\approx 0{,}667$\nUrutan dari terkecil: **$60\\%$; $\\frac{5}{8}$; $0{,}65$; $\\frac{2}{3}$** (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Empat bilangan rasional: $0{,}65$; $\\frac{5}{8}$; $60\\%$; dan $\\frac{2}{3}$.\n\n**Ditanya:** Urutan keempat bilangan dari terkecil ke terbesar.\n\n**Langkah Penyelesaian:**\n1. Ubah semua bilangan menjadi bentuk desimal agar mudah dibandingkan:\n$$60\\% = \\frac{60}{100} = 0{,}600$$\n$$\\frac{5}{8} = 0{,}625$$\n$$0{,}65 = 0{,}650$$\n$$\\frac{2}{3} \\approx 0{,}667$$\n2. Bandingkan nilai desimalnya: $0{,}600 < 0{,}625 < 0{,}650 < 0{,}667$.\n3. Kembalikan ke bentuk semula, sehingga urutan dari terkecil ke terbesar adalah $60\\%$; $\\frac{5}{8}$; $0{,}65$; $\\frac{2}{3}$.\n\n**Jawaban:** Urutan yang benar adalah $60\\%$; $\\frac{5}{8}$; $0{,}65$; $\\frac{2}{3}$ (Opsi A)."
         },
         {
           "id": "smp7-b2-4",
@@ -792,7 +792,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Ubah pecahan campuran menjadi pecahan biasa, kemudian lakukan operasi pembagian dengan pecahan pembagi.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Banyak botol} = \\frac{25}{2} : \\frac{1}{4} = \\frac{25}{2} \\times \\frac{4}{1} = \\frac{100}{2} = 50$$\nBanyak botol yang diperlukan adalah **50 botol** (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Persediaan minyak goreng: $12\\frac{1}{2}$ liter.\n- Volume setiap botol: $\\frac{1}{4}$ liter.\n\n**Ditanya:** Banyak botol yang diperlukan.\n\n**Langkah Penyelesaian:**\n1. Ubah pecahan campuran menjadi pecahan biasa:\n$$12\\frac{1}{2} = \\frac{12 \\times 2 + 1}{2} = \\frac{25}{2}\\text{ liter}$$\n2. Bagi total volume minyak dengan volume setiap botol:\n$$\\text{Banyak botol} = \\frac{25}{2} : \\frac{1}{4}$$\n3. Ubah pembagian menjadi perkalian dengan kebalikan pecahan pembagi:\n$$\\frac{25}{2} \\times \\frac{4}{1} = \\frac{100}{2} = 50$$\n4. Jadi diperlukan $50$ botol.\n\n**Jawaban:** Banyak botol yang diperlukan adalah $50$ botol (Opsi C)."
         },
         {
           "id": "smp7-b2-5",
@@ -819,7 +819,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Definisi formal bilangan rasional $\\mathbb{Q} = \\{\\frac{a}{b} \\mid a, b \\in \\mathbb{Z}, b \\neq 0\\}$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nSyaratnya adalah **$a, b \\in \\mathbb{Z}$ dan $b \\neq 0$** (Opsi B)."
+          "bestSolution": "**Konsep:** Bilangan rasional adalah bilangan yang dapat dinyatakan dalam bentuk $\\frac{a}{b}$, dengan $a$ dan $b$ bilangan bulat dan $b \\neq 0$.\n\n**Analisis:** Syarat $a$ dan $b$ bilangan bulat berarti pembilang dan penyebut boleh berupa bilangan positif, nol, atau negatif. Namun penyebut $b$ tidak boleh sama dengan nol karena pembagian dengan nol tidak terdefinisi. Syarat \"bilangan asli\" atau \"bilangan cacah\" terlalu sempit karena bilangan rasional juga mencakup bilangan negatif, sedangkan membolehkan $b = 0$ akan membuat bentuk pecahan tidak bermakna. Jadi syarat yang tepat adalah $a$ dan $b$ bilangan bulat serta $b \\neq 0$.\n\n**Jawaban:** $a$ dan $b$ bilangan bulat serta $b \\neq 0$ (Opsi B)."
         },
         {
           "id": "smp7-b2-6",
@@ -846,7 +846,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Misalkan $x$ adalah bilangan desimal berulang, kalikan dengan perpangkatan 10 yang sesuai, lalu kurangi untuk mengubahnya menjadi pecahan biasa.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$9x = 3 \\implies x = \\frac{1}{3}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Bilangan desimal berulang $0{,}333\\dots$\n\n**Ditanya:** Bentuk pecahan biasa paling sederhana dari bilangan tersebut.\n\n**Langkah Penyelesaian:**\n1. Misalkan $x = 0{,}333\\dots$\n2. Karena ada satu angka yang berulang, kalikan kedua ruas dengan $10$:\n$$10x = 3{,}333\\dots$$\n3. Kurangkan persamaan $x = 0{,}333\\dots$ dari persamaan $10x = 3{,}333\\dots$ agar bagian desimal berulangnya hilang:\n$$10x - x = 3{,}333\\dots - 0{,}333\\dots$$\n$$9x = 3$$\n4. Selesaikan untuk $x$:\n$$x = \\frac{3}{9} = \\frac{1}{3}$$\n\n**Jawaban:** Bentuk pecahan paling sederhananya adalah $\\frac{1}{3}$ (Opsi B)."
         },
         {
           "id": "smp7-b2-7",
@@ -873,7 +873,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Samakan terlebih dahulu penyebut kedua pecahan sebelum melakukan penjumlahan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$-\\frac{4}{6} + \\frac{5}{6} = \\frac{1}{6}$$ (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Operasi penjumlahan $-\\frac{2}{3} + \\frac{5}{6}$.\n\n**Ditanya:** Hasil operasi tersebut.\n\n**Langkah Penyelesaian:**\n1. Samakan penyebut kedua pecahan. KPK dari $3$ dan $6$ adalah $6$, sehingga:\n$$-\\frac{2}{3} = -\\frac{2 \\times 2}{3 \\times 2} = -\\frac{4}{6}$$\n2. Jumlahkan pembilang dengan penyebut yang sama:\n$$-\\frac{4}{6} + \\frac{5}{6} = \\frac{-4 + 5}{6} = \\frac{1}{6}$$\n3. Pecahan $\\frac{1}{6}$ sudah paling sederhana.\n\n**Jawaban:** Hasilnya adalah $\\frac{1}{6}$ (Opsi D)."
         },
         {
           "id": "smp7-b2-8",
@@ -900,7 +900,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan sifat perkalian tanda negatif, lalu kalikan pembilang dengan pembilang dan penyebut dengan penyebut.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{3 \\times 8}{4 \\times 9} = \\frac{24}{36} = \\frac{2}{3}$$ (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Operasi perkalian $-\\frac{3}{4} \\times \\left(-\\frac{8}{9}\\right)$.\n\n**Ditanya:** Hasil perkalian tersebut.\n\n**Langkah Penyelesaian:**\n1. Perhatikan tanda: negatif dikali negatif menghasilkan bilangan positif, sehingga:\n$$-\\frac{3}{4} \\times \\left(-\\frac{8}{9}\\right) = +\\left(\\frac{3}{4} \\times \\frac{8}{9}\\right)$$\n2. Kalikan pembilang dengan pembilang dan penyebut dengan penyebut:\n$$\\frac{3 \\times 8}{4 \\times 9} = \\frac{24}{36}$$\n3. Sederhanakan dengan membagi pembilang dan penyebut dengan $12$:\n$$\\frac{24 : 12}{36 : 12} = \\frac{2}{3}$$\n\n**Jawaban:** Hasilnya adalah $\\frac{2}{3}$ (Opsi C)."
         },
         {
           "id": "smp7-b2-9",
@@ -927,7 +927,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Ubah operasi pembagian pecahan menjadi perkalian dengan kebalikan pecahan pembagi.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$-\\frac{5}{8} \\times \\frac{16}{15} = -\\frac{2}{3}$$ (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Operasi pembagian $-\\frac{5}{8} : \\frac{15}{16}$.\n\n**Ditanya:** Hasil pembagian tersebut.\n\n**Langkah Penyelesaian:**\n1. Pembagian oleh suatu pecahan sama dengan perkalian dengan kebalikan pecahan tersebut. Kebalikan dari $\\frac{15}{16}$ adalah $\\frac{16}{15}$, sehingga:\n$$-\\frac{5}{8} : \\frac{15}{16} = -\\frac{5}{8} \\times \\frac{16}{15}$$\n2. Sederhanakan silang sebelum mengalikan: $16$ dibagi $8$ menjadi $2$, dan $5$ dibagi $15$ menjadi $1$ dan $3$:\n$$-\\frac{1 \\times 2}{1 \\times 3} = -\\frac{2}{3}$$\n3. Jadi hasil akhirnya adalah $-\\frac{2}{3}$.\n\n**Jawaban:** Hasilnya adalah $-\\frac{2}{3}$ (Opsi A)."
         },
         {
           "id": "smp7-b2-10",
@@ -954,7 +954,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Lakukan pembagian pembilang dengan penyebut secara bersusun atau ubah penyebut menjadi kelipatan 10.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$-\\frac{7}{8} = -0{,}875$$ (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Pecahan $-\\frac{7}{8}$.\n\n**Ditanya:** Bentuk desimal dari pecahan tersebut.\n\n**Langkah Penyelesaian:**\n1. Tentukan bentuk desimal dari $\\frac{7}{8}$ dengan membagi $7$ oleh $8$. Kalikan pembilang dan penyebut dengan $125$ agar penyebutnya menjadi $1.000$:\n$$\\frac{7}{8} = \\frac{7 \\times 125}{8 \\times 125} = \\frac{875}{1.000} = 0{,}875$$\n2. Karena pecahan asalnya negatif, beri tanda negatif pada hasil desimalnya:\n$$-\\frac{7}{8} = -0{,}875$$\n3. Jadi bentuk desimal dari $-\\frac{7}{8}$ adalah $-0{,}875$.\n\n**Jawaban:** Bentuk desimalnya adalah $-0{,}875$ (Opsi D)."
         },
         {
           "id": "smp7-b2-11",
@@ -981,7 +981,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Ubah semua bentuk bilangan (pecahan dan desimal) ke dalam bentuk yang seragam (misalnya desimal) agar mudah dibandingkan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nUrutan naik: **-4/5; -0,75; -0,6; -1/2** (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Empat bilangan: $-0{,}75$; $-\\frac{4}{5}$; $-0{,}6$; dan $-\\frac{1}{2}$.\n\n**Ditanya:** Urutan bilangan dari terkecil ke terbesar.\n\n**Langkah Penyelesaian:**\n1. Ubah semua bilangan menjadi bentuk desimal:\n$$-0{,}75 = -0{,}75$$\n$$-\\frac{4}{5} = -0{,}8$$\n$$-0{,}6 = -0{,}6$$\n$$-\\frac{1}{2} = -0{,}5$$\n2. Untuk bilangan negatif, semakin besar nilai mutlaknya maka semakin kecil nilainya. Urutan nilai mutlak dari terbesar ke terkecil adalah $0{,}8 > 0{,}75 > 0{,}6 > 0{,}5$, sehingga urutan bilangan dari terkecil ke terbesar adalah:\n$$-0{,}8 < -0{,}75 < -0{,}6 < -0{,}5$$\n3. Kembalikan ke bentuk semula: $-\\frac{4}{5}$; $-0{,}75$; $-0{,}6$; $-\\frac{1}{2}$.\n\n**Jawaban:** Urutan yang benar adalah $-\\frac{4}{5}$; $-0{,}75$; $-0{,}6$; $-\\frac{1}{2}$ (Opsi A)."
         },
         {
           "id": "smp7-b2-12",
@@ -1008,7 +1008,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Selesaikan operasi di dalam tanda kurung terlebih dahulu, ikuti urutan operasi hitung campuran pada bilangan pecahan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{1}{4} : \\left(-\\frac{1}{4}\\right) = -1$$ (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Operasi hitung campuran $\\left(-\\frac{1}{2} + 0{,}75\\right) : \\left(-\\frac{1}{4}\\right)$.\n\n**Ditanya:** Hasil operasi tersebut.\n\n**Langkah Penyelesaian:**\n1. Kerjakan operasi di dalam kurung terlebih dahulu. Ubah $0{,}75$ menjadi pecahan $\\frac{3}{4}$, lalu samakan penyebut dengan $\\frac{1}{2}$:\n$$-\\frac{1}{2} + \\frac{3}{4} = -\\frac{2}{4} + \\frac{3}{4} = \\frac{1}{4}$$\n2. Substitusikan hasil tersebut ke operasi pembagian:\n$$\\frac{1}{4} : \\left(-\\frac{1}{4}\\right)$$\n3. Ubah pembagian menjadi perkalian dengan kebalikan $-\\frac{1}{4}$, yaitu $-\\frac{4}{1}$:\n$$\\frac{1}{4} \\times \\left(-\\frac{4}{1}\\right) = -\\frac{4}{4} = -1$$\n\n**Jawaban:** Hasilnya adalah $-1$ (Opsi D)."
         },
         {
           "id": "smp7-b2-13",
@@ -1035,7 +1035,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Kurangi persediaan awal dengan total bagian yang digunakan untuk masing-masing keperluan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$3{,}5 - 1{,}75 - 0{,}8 = 0{,}95\\text{ kg}$$ (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Persediaan terigu Ibu: $3\\frac{1}{2}$ kg.\n- Terigu untuk kue bolu: $1\\frac{3}{4}$ kg.\n- Terigu untuk kue nastar: $0{,}8$ kg.\n\n**Ditanya:** Sisa terigu Ibu.\n\n**Langkah Penyelesaian:**\n1. Ubah pecahan campuran menjadi bentuk desimal:\n$$3\\frac{1}{2} = 3{,}5\\text{ kg}$$\n$$1\\frac{3}{4} = 1{,}75\\text{ kg}$$\n2. Kurangi persediaan awal dengan kedua bagian yang digunakan secara berurutan:\n$$3{,}5 - 1{,}75 = 1{,}75\\text{ kg}$$\n3. Kurangi lagi dengan terigu untuk kue nastar:\n$$1{,}75 - 0{,}8 = 0{,}95\\text{ kg}$$\n\n**Jawaban:** Sisa terigu Ibu adalah $0{,}95$ kg (Opsi C)."
         },
         {
           "id": "smp7-b2-14",
@@ -1062,7 +1062,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Gunakan pemisalan variabel untuk desimal berulang, kalikan dengan kelipatan 10, lalu eliminasi bagian berulangnya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$x = \\frac{45}{99} = \\frac{5}{11}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Bilangan desimal berulang $0{,}454545\\dots$\n\n**Ditanya:** Bentuk pecahan biasa paling sederhana dari bilangan tersebut.\n\n**Langkah Penyelesaian:**\n1. Misalkan $x = 0{,}454545\\dots$\n2. Pola yang berulang terdiri atas dua angka, yaitu $45$, sehingga kalikan kedua ruas dengan $100$:\n$$100x = 45{,}454545\\dots$$\n3. Kurangkan persamaan $x = 0{,}454545\\dots$ dari persamaan tersebut:\n$$100x - x = 45{,}454545\\dots - 0{,}454545\\dots$$\n$$99x = 45$$\n4. Selesaikan untuk $x$, lalu sederhanakan dengan membagi pembilang dan penyebut dengan $9$:\n$$x = \\frac{45}{99} = \\frac{5}{11}$$\n\n**Jawaban:** Bentuk pecahan paling sederhananya adalah $\\frac{5}{11}$ (Opsi B)."
         },
         {
           "id": "smp7-b2-15",
@@ -1089,7 +1089,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Cari nilai rata-rata dari kedua bilangan tersebut dengan menjumlahkannya lalu membaginya dengan dua.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{\\frac{1}{3} + \\frac{1}{2}}{2} = \\frac{5}{12}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Dua bilangan rasional $\\frac{1}{3}$ dan $\\frac{1}{2}$.\n\n**Ditanya:** Bilangan rasional yang terletak tepat di tengah-tengah keduanya.\n\n**Langkah Penyelesaian:**\n1. Bilangan yang tepat berada di tengah-tengah dua bilangan adalah rata-rata keduanya:\n$$x = \\frac{\\frac{1}{3} + \\frac{1}{2}}{2}$$\n2. Samakan penyebut pecahan di pembilang. KPK dari $3$ dan $2$ adalah $6$:\n$$\\frac{1}{3} + \\frac{1}{2} = \\frac{2}{6} + \\frac{3}{6} = \\frac{5}{6}$$\n3. Bagi hasil penjumlahan dengan $2$:\n$$x = \\frac{\\frac{5}{6}}{2} = \\frac{5}{6} \\times \\frac{1}{2} = \\frac{5}{12}$$\n4. Jadi bilangan yang tepat di tengah-tengah adalah $\\frac{5}{12}$.\n\n**Jawaban:** Bilangan tersebut adalah $\\frac{5}{12}$ (Opsi B)."
         },
         {
           "id": "smp7-b2-16",
@@ -1116,7 +1116,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Selesaikan perhitungan penyebut bertingkat dari bagian paling bawah terlebih dahulu secara bertahap.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$1 - \\frac{2}{3} = \\frac{1}{3}$$ (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Bentuk pecahan bertingkat $1 - \\frac{1}{1 + \\frac{1}{2}}$.\n\n**Ditanya:** Nilai dari bentuk tersebut.\n\n**Langkah Penyelesaian:**\n1. Selesaikan penyebut bertingkat dari bagian paling bawah terlebih dahulu:\n$$1 + \\frac{1}{2} = \\frac{2}{2} + \\frac{1}{2} = \\frac{3}{2}$$\n2. Substitusikan hasil tersebut ke pecahan utama:\n$$\\frac{1}{1 + \\frac{1}{2}} = \\frac{1}{\\frac{3}{2}} = 1 \\times \\frac{2}{3} = \\frac{2}{3}$$\n3. Kurangkan hasil tersebut dari $1$:\n$$1 - \\frac{2}{3} = \\frac{3}{3} - \\frac{2}{3} = \\frac{1}{3}$$\n\n**Jawaban:** Nilai dari bentuk tersebut adalah $\\frac{1}{3}$ (Opsi D)."
         },
         {
           "id": "smp7-b2-17",
@@ -1143,7 +1143,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Sederhanakan masing-masing faktor di dalam kurung untuk melihat pola perkalian teleskopik yang terjadi.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{1}{2} \\times \\frac{2}{3} \\times \\frac{3}{4} \\times \\dots \\times \\frac{9}{10} = \\frac{1}{10}$$ (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Operasi beruntun $\\left(1 - \\frac{1}{2}\\right)\\left(1 - \\frac{1}{3}\\right)\\left(1 - \\frac{1}{4}\\right)\\dots\\left(1 - \\frac{1}{10}\\right)$.\n\n**Ditanya:** Hasil operasi tersebut.\n\n**Langkah Penyelesaian:**\n1. Sederhanakan setiap faktor di dalam kurung:\n$$1 - \\frac{1}{2} = \\frac{1}{2}, \\quad 1 - \\frac{1}{3} = \\frac{2}{3}, \\quad 1 - \\frac{1}{4} = \\frac{3}{4}, \\dots, \\quad 1 - \\frac{1}{10} = \\frac{9}{10}$$\n2. Tuliskan perkaliannya:\n$$\\frac{1}{2} \\times \\frac{2}{3} \\times \\frac{3}{4} \\times \\dots \\times \\frac{9}{10}$$\n3. Perkalian ini bersifat teleskopik: pembilang suatu pecahan saling menghapus dengan penyebut pecahan berikutnya, sehingga hanya pembilang pertama dan penyebut terakhir yang tersisa:\n$$\\frac{1 \\times 2 \\times 3 \\times \\dots \\times 9}{2 \\times 3 \\times 4 \\times \\dots \\times 10} = \\frac{1}{10}$$\n\n**Jawaban:** Hasilnya adalah $\\frac{1}{10}$ (Opsi C)."
         },
         {
           "id": "smp7-b2-18",
@@ -1170,7 +1170,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Tentukan selisih pecahan bagian sebelum dan sesudah penambahan untuk mengetahui nilai dari penambahan tersebut.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Kapasitas} = 15 : \\frac{3}{8} = 40\\text{ liter}$$ (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Tangki terisi $\\frac{3}{8}$ bagian.\n- Ditambahkan $15$ liter bensin.\n- Tangki menjadi terisi $\\frac{3}{4}$ bagian.\n\n**Ditanya:** Kapasitas penuh tangki.\n\n**Langkah Penyelesaian:**\n1. Tentukan kenaikan bagian tangki akibat penambahan $15$ liter:\n$$\\frac{3}{4} - \\frac{3}{8} = \\frac{6}{8} - \\frac{3}{8} = \\frac{3}{8}\\text{ bagian}$$\n2. Bagian $\\frac{3}{8}$ dari kapasitas tangki setara dengan $15$ liter. Misalkan kapasitas penuh tangki adalah $K$, maka:\n$$\\frac{3}{8} \\times K = 15$$\n3. Selesaikan untuk $K$:\n$$K = 15 : \\frac{3}{8} = 15 \\times \\frac{8}{3} = 5 \\times 8 = 40\\text{ liter}$$\n\n**Jawaban:** Kapasitas penuh tangki adalah $40$ liter (Opsi A)."
         },
         {
           "id": "smp7-b2-19",
@@ -1197,7 +1197,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Bilangan rasional dapat dinyatakan sebagai pecahan $\\frac{a}{b}$ atau desimal berhenti/berulang; periksa bentuk akar mana yang tidak menghasilkan bilangan bulat atau desimal berhenti.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\sqrt{5} \\text{ adalah bilangan irasional}$$ (Opsi D)."
+          "bestSolution": "**Konsep:** Bilangan rasional adalah bilangan yang dapat dinyatakan sebagai $\\frac{a}{b}$ dengan $a, b$ bilangan bulat dan $b \\neq 0$. Bentuk desimalnya berhenti atau berulang.\n\n**Analisis:** Periksa setiap pilihan. $-\\frac{22}{7}$ jelas berbentuk pecahan bilangan bulat, jadi rasional. $0{,}121212\\dots$ adalah desimal berulang sehingga rasional, nilainya sama dengan $\\frac{12}{99} = \\frac{4}{33}$. $\\sqrt{0{,}25} = 0{,}5 = \\frac{1}{2}$ juga rasional karena $0{,}25$ merupakan kuadrat sempurna dari $0{,}5$. Sementara itu, $\\sqrt{5}$ tidak dapat dinyatakan sebagai pecahan bilangan bulat dan desimalnya tidak berhenti maupun berulang, sehingga $\\sqrt{5}$ adalah bilangan irasional.\n\n**Jawaban:** Bilangan yang BUKAN rasional adalah $\\sqrt{5}$ (Opsi D)."
         },
         {
           "id": "smp7-b2-20",
@@ -1224,7 +1224,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Kalikan kedua ruas persamaan dengan KPK dari semua penyebutnya untuk menghilangkan bentuk pecahan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$8x - 3 = 6x + 2 \\implies 2x = 5 \\implies x = \\frac{5}{2}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Persamaan $\\frac{2}{3}x - \\frac{1}{4} = \\frac{1}{2}x + \\frac{1}{6}$.\n\n**Ditanya:** Nilai $x$ yang memenuhi persamaan.\n\n**Langkah Penyelesaian:**\n1. Kalikan kedua ruas dengan KPK dari semua penyebut, yaitu $12$, untuk menghilangkan bentuk pecahan:\n$$12\\left(\\frac{2}{3}x - \\frac{1}{4}\\right) = 12\\left(\\frac{1}{2}x + \\frac{1}{6}\\right)$$\n$$8x - 3 = 6x + 2$$\n2. Kelompokkan suku yang memuat $x$ di ruas kiri dan konstanta di ruas kanan:\n$$8x - 6x = 2 + 3$$\n$$2x = 5$$\n3. Bagi kedua ruas dengan $2$:\n$$x = \\frac{5}{2}$$\n\n**Jawaban:** Nilai $x$ adalah $\\frac{5}{2}$ (Opsi B)."
         }
       ]
     },
@@ -1297,7 +1297,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Samakan satuan massa terlebih dahulu, lalu sederhanakan perbandingannya dengan membagi kedua nilai dengan FPB-nya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Samakan satuan: 250 gram : 1.000 gram\n2. Sederhanakan:\n$$\\frac{250}{1.000} = \\frac{1}{4} = 1 : 4$$\nBentuk sederhananya adalah **1 : 4** (Opsi A).",
+          "bestSolution": "**Diketahui:**\n- Perbandingan $250$ gram terhadap $1$ kg.\n\n**Ditanya:** Bentuk paling sederhana dari perbandingan tersebut.\n\n**Langkah Penyelesaian:**\n1. Samakan satuan massa terlebih dahulu. Karena $1\\text{ kg} = 1.000\\text{ gram}$, perbandingannya menjadi:\n$$250\\text{ gram} : 1.000\\text{ gram}$$\n2. Sederhanakan perbandingan dengan membagi kedua nilai dengan FPB dari $250$ dan $1.000$, yaitu $250$:\n$$\\frac{250}{1.000} = \\frac{250 : 250}{1.000 : 250} = \\frac{1}{4}$$\n3. Jadi bentuk paling sederhananya adalah $1 : 4$.\n\n**Jawaban:** Bentuk sederhananya adalah $1 : 4$ (Opsi A).",
           "visual": {
             "type": "bar-model",
             "props": {
@@ -1355,7 +1355,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan konsep perbandingan senilai antara volume bensin dan jarak tempuh.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Perbandingan senilai:\n$$x = 5 \\times \\frac{180}{60} = 5 \\times 3 = 15\\text{ liter}$$\nBensin yang dibutuhkan adalah **15 liter** (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Mobil membutuhkan $5$ liter bensin untuk menempuh $60$ km.\n- Jarak yang akan ditempuh: $180$ km.\n\n**Ditanya:** Banyak bensin yang dibutuhkan untuk menempuh $180$ km.\n\n**Langkah Penyelesaian:**\n1. Volume bensin dan jarak tempuh adalah perbandingan senilai, sehingga semakin jauh jarak, semakin banyak bensin yang dibutuhkan. Hitung berapa kali lipat jarak yang ditempuh:\n$$\\frac{180}{60} = 3\\text{ kali}$$\n2. Kalikan kebutuhan bensin untuk $60$ km dengan faktor tersebut:\n$$x = 5 \\times 3 = 15\\text{ liter}$$\n3. Cara perbandingan: $\\frac{x}{5} = \\frac{180}{60}$, sehingga $x = 5 \\times \\frac{180}{60} = 15$.\n\n**Jawaban:** Bensin yang dibutuhkan adalah $15$ liter (Opsi C)."
         },
         {
           "id": "smp7-b3-3",
@@ -1382,7 +1382,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Kalikan jarak pada peta dengan penyebut skala, lalu konversikan hasilnya dari centimeter ke kilometer.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$J_s = 4 \\times 2.000.000 = 8.000.000\\text{ cm} = \\frac{8.000.000}{100.000} = 80\\text{ km}$$\nJarak sebenarnya adalah **80 km** (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Jarak dua kota pada peta: $4$ cm.\n- Skala peta: $1 : 2.000.000$.\n\n**Ditanya:** Jarak sebenarnya antara kedua kota.\n\n**Langkah Penyelesaian:**\n1. Pada skala $1 : 2.000.000$, $1$ cm pada peta mewakili $2.000.000$ cm pada jarak sebenarnya. Kalikan jarak peta dengan penyebut skala:\n$$\\text{Jarak sebenarnya} = 4 \\times 2.000.000 = 8.000.000\\text{ cm}$$\n2. Konversi dari centimeter ke kilometer. Karena $1\\text{ km} = 100.000\\text{ cm}$:\n$$\\frac{8.000.000}{100.000} = 80\\text{ km}$$\n3. Jadi jarak sebenarnya kedua kota adalah $80$ km.\n\n**Jawaban:** Jarak sebenarnya adalah $80$ km (Opsi D)."
         },
         {
           "id": "smp7-b3-4",
@@ -1409,7 +1409,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Gunakan konsep perbandingan berbalik nilai untuk menentukan total pekerja yang diperlukan, lalu hitung selisihnya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Hitung total pekerja yang dibutuhkan ($x$):\n$$15 \\times 24 = x \\times 18$$\n$$360 = 18x \\implies x = 20\\text{ pekerja}$$\n2. Hitung tambahan pekerja:\n$$\\text{Tambahan} = 20 - 15 = 5\\text{ orang}$$\nTambahan pekerja yang diperlukan adalah **5 orang** (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- $15$ orang menyelesaikan pekerjaan dalam $24$ hari.\n- Pekerjaan ingin diselesaikan dalam $18$ hari.\n\n**Ditanya:** Banyak tambahan pekerja yang diperlukan.\n\n**Langkah Penyelesaian:**\n1. Banyak pekerja dan waktu pengerjaan berbanding berbalik nilai, sehingga hasil kali keduanya tetap:\n$$15 \\times 24 = x \\times 18$$\n2. Hitung total beban kerja dan tentukan banyak pekerja $x$:\n$$360 = 18x$$\n$$x = \\frac{360}{18} = 20\\text{ orang}$$\n3. Banyak tambahan pekerja adalah selisih pekerja yang dibutuhkan dengan pekerja awal:\n$$20 - 15 = 5\\text{ orang}$$\n\n**Jawaban:** Tambahan pekerja yang diperlukan adalah $5$ orang (Opsi A)."
         },
         {
           "id": "smp7-b3-5",
@@ -1436,7 +1436,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Bagi kedua suku rasio dengan FPB dari kedua bilangan tersebut.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$24 : 36 = 2 : 3$$ (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Rasio $24 : 36$.\n\n**Ditanya:** Bentuk paling sederhana dari rasio tersebut.\n\n**Langkah Penyelesaian:**\n1. Tentukan FPB dari $24$ dan $36$. Faktorisasi prima keduanya adalah $24 = 2^3 \\times 3$ dan $36 = 2^2 \\times 3^2$, sehingga:\n$$\\text{FPB}(24, 36) = 2^2 \\times 3 = 12$$\n2. Bagi kedua suku rasio dengan FPB, yaitu $12$:\n$$24 : 36 = (24 : 12) : (36 : 12) = 2 : 3$$\n3. Rasio $2 : 3$ sudah paling sederhana karena $2$ dan $3$ tidak memiliki faktor persekutuan selain $1$.\n\n**Jawaban:** Bentuk paling sederhananya adalah $2 : 3$ (Opsi D)."
         },
         {
           "id": "smp7-b3-6",
@@ -1463,7 +1463,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Gunakan nilai perbandingan Budi untuk mencari nilai satu bagian, lalu kalikan dengan perbandingan Caca.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Uang Caca} = \\frac{5}{4} \\times 24.000 = 30.000\\text{ rupiah}$$ (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Perbandingan uang jajan Budi dan Caca adalah $4 : 5$.\n- Uang jajan Budi: Rp24.000,00.\n\n**Ditanya:** Uang jajan Caca.\n\n**Langkah Penyelesaian:**\n1. Uang Budi mewakili $4$ bagian dari perbandingan, sehingga nilai satu bagian adalah:\n$$\\text{Satu bagian} = \\frac{24.000}{4} = 6.000$$\n2. Uang Caca mewakili $5$ bagian, sehingga:\n$$\\text{Uang Caca} = 5 \\times 6.000 = 30.000$$\n3. Dengan perbandingan senilai: $\\frac{\\text{Uang Caca}}{24.000} = \\frac{5}{4}$, sehingga $\\text{Uang Caca} = \\frac{5}{4} \\times 24.000 = 30.000$.\n\n**Jawaban:** Uang jajan Caca adalah Rp30.000,00 (Opsi D)."
         },
         {
           "id": "smp7-b3-7",
@@ -1490,7 +1490,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Gunakan rumus kecepatan rata-rata yaitu jarak total dibagi dengan waktu tempuh.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$v = \\frac{180}{3} = 60\\text{ km/jam}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Jarak yang ditempuh mobil: $180$ km.\n- Waktu tempuh: $3$ jam.\n\n**Ditanya:** Laju kecepatan rata-rata mobil.\n\n**Langkah Penyelesaian:**\n1. Kecepatan rata-rata dihitung dengan membagi jarak tempuh dengan waktu tempuh:\n$$v = \\frac{s}{t}$$\n2. Substitusikan nilai jarak dan waktu ke dalam rumus:\n$$v = \\frac{180\\text{ km}}{3\\text{ jam}}$$\n3. Hitung hasil pembagiannya:\n$$v = 60\\text{ km/jam}$$\n\n**Jawaban:** Kecepatan rata-rata mobil adalah $60$ km/jam (Opsi B)."
         },
         {
           "id": "smp7-b3-8",
@@ -1517,7 +1517,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Tentukan harga per satuan berat terlebih dahulu sebelum mengalikan dengan berat yang ditanyakan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$8 \\times 13.000 = 104.000\\text{ rupiah}$$ (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Harga $5$ kg beras: Rp65.000,00.\n\n**Ditanya:** Harga $8$ kg beras yang sama.\n\n**Langkah Penyelesaian:**\n1. Tentukan harga beras per kilogram terlebih dahulu:\n$$\\text{Harga per kg} = \\frac{65.000}{5} = 13.000$$\n2. Kalikan harga per kilogram dengan berat yang ditanyakan:\n$$\\text{Harga } 8\\text{ kg} = 8 \\times 13.000 = 104.000$$\n3. Jadi harga $8$ kg beras adalah Rp104.000,00.\n\n**Jawaban:** Harga $8$ kg beras adalah Rp104.000,00 (Opsi A)."
         },
         {
           "id": "smp7-b3-9",
@@ -1544,7 +1544,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Samakan satuan jarak pada peta dan jarak sebenarnya dalam centimeter, lalu sederhanakan perbandingannya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Skala} = 5 : 2.500.000 = 1 : 500.000$$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Jarak pada peta: $5$ cm.\n- Jarak sebenarnya: $25$ km.\n\n**Ditanya:** Skala peta tersebut.\n\n**Langkah Penyelesaian:**\n1. Samakan satuan jarak sebenarnya ke centimeter. Karena $1\\text{ km} = 100.000\\text{ cm}$:\n$$25\\text{ km} = 25 \\times 100.000 = 2.500.000\\text{ cm}$$\n2. Tuliskan perbandingan jarak peta terhadap jarak sebenarnya:\n$$\\text{Skala} = 5 : 2.500.000$$\n3. Sederhanakan dengan membagi kedua suku dengan $5$:\n$$5 : 2.500.000 = 1 : 500.000$$\n\n**Jawaban:** Skala peta tersebut adalah $1 : 500.000$ (Opsi B)."
         },
         {
           "id": "smp7-b3-10",
@@ -1571,7 +1571,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Bagi jarak total perjalanan dengan jarak tempuh per satuan bahan bakar.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$135 : 45 = 3\\text{ liter}$$ (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Rasio bahan bakar terhadap jarak tempuh: $1$ liter : $45$ km.\n- Jarak perjalanan: $135$ km.\n\n**Ditanya:** Bahan bakar yang dibutuhkan untuk perjalanan tersebut.\n\n**Langkah Penyelesaian:**\n1. Tentukan banyak sepakatan jarak $45$ km dalam $135$ km:\n$$\\frac{135}{45} = 3$$\n2. Setiap $45$ km membutuhkan $1$ liter bahan bakar, sehingga kebutuhan bahan bakar adalah:\n$$3 \\times 1 = 3\\text{ liter}$$\n3. Dengan perbandingan senilai: $\\frac{x}{1} = \\frac{135}{45} = 3$, sehingga $x = 3$ liter.\n\n**Jawaban:** Bahan bakar yang dibutuhkan adalah $3$ liter (Opsi C)."
         },
         {
           "id": "smp7-b3-11",
@@ -1598,7 +1598,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Gunakan perbandingan berbalik nilai dengan total pekerja setelah penambahan orang.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$H = \\frac{12 \\times 30}{15} = 24\\text{ hari}$$ (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Proyek direncanakan selesai oleh $12$ orang dalam $30$ hari.\n- Pekerja ditambah $3$ orang.\n\n**Ditanya:** Waktu yang diperlukan untuk menyelesaikan proyek.\n\n**Langkah Penyelesaian:**\n1. Banyak pekerja setelah penambahan:\n$$12 + 3 = 15\\text{ orang}$$\n2. Banyak pekerja dan waktu berbanding berbalik nilai, sehingga total beban kerja tetap:\n$$12 \\times 30 = 15 \\times H$$\n$$360 = 15H$$\n3. Selesaikan untuk $H$:\n$$H = \\frac{360}{15} = 24\\text{ hari}$$\n\n**Jawaban:** Proyek dapat diselesaikan dalam waktu $24$ hari (Opsi A)."
         },
         {
           "id": "smp7-b3-12",
@@ -1625,7 +1625,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Tentukan faktor skala perbesaran dari sisi panjang, hitung ukuran sisi lainnya, lalu hitung luas baru.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Luas} = 9 \\times 12 = 108\\text{ cm}^2$$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Ukuran foto mula-mula: $3\\text{ cm} \\times 4\\text{ cm}$.\n- Foto diperbesar sehingga sisi panjangnya menjadi $12$ cm.\n\n**Ditanya:** Luas foto setelah diperbesar.\n\n**Langkah Penyelesaian:**\n1. Sisi panjang mula-mula $4$ cm menjadi $12$ cm, sehingga faktor perbesarannya:\n$$k = \\frac{12}{4} = 3$$\n2. Hitung ukuran sisi pendek setelah diperbesar dengan faktor yang sama:\n$$3 \\times 3 = 9\\text{ cm}$$\n3. Hitung luas foto yang baru:\n$$\\text{Luas} = 9 \\times 12 = 108\\text{ cm}^2$$\n4. Jadi luas foto setelah diperbesar adalah $108\\text{ cm}^2$.\n\n**Jawaban:** Luas foto setelah diperbesar adalah $108\\text{ cm}^2$ (Opsi B)."
         },
         {
           "id": "smp7-b3-13",
@@ -1652,7 +1652,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Gunakan rumus waktu sama dengan volume dibagi debit air.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$t = \\frac{240}{15} = 16\\text{ menit}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Debit air keran: $15$ liter/menit.\n- Volume bak mandi: $240$ liter.\n\n**Ditanya:** Waktu yang diperlukan untuk mengisi bak mandi sampai penuh.\n\n**Langkah Penyelesaian:**\n1. Debit adalah volume air yang mengalir per satuan waktu, sehingga waktu pengisian dihitung dengan:\n$$t = \\frac{V}{Q}$$\n2. Substitusikan nilai volume dan debit ke dalam rumus:\n$$t = \\frac{240\\text{ liter}}{15\\text{ liter/menit}}$$\n3. Hitung hasil pembagiannya:\n$$t = 16\\text{ menit}$$\n\n**Jawaban:** Waktu yang diperlukan adalah $16$ menit (Opsi B)."
         },
         {
           "id": "smp7-b3-14",
@@ -1679,7 +1679,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan jumlah perbandingan Amir dan Candra untuk mencari nilai satu bagian perbandingan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Kelereng Budi} = \\frac{3}{2 + 5} \\times 42 = 18\\text{ butir}$$ (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Perbandingan kelereng Amir, Budi, dan Candra adalah $2 : 3 : 5$.\n- Jumlah kelereng Amir dan Candra: $42$ butir.\n\n**Ditanya:** Banyak kelereng Budi.\n\n**Langkah Penyelesaian:**\n1. Jumlah perbandingan kelereng Amir dan Candra:\n$$2 + 5 = 7\\text{ bagian}$$\n2. Tujuh bagian setara dengan $42$ butir, sehingga nilai satu bagian adalah:\n$$\\text{Satu bagian} = \\frac{42}{7} = 6\\text{ butir}$$\n3. Kelereng Budi mewakili $3$ bagian, sehingga:\n$$\\text{Kelereng Budi} = 3 \\times 6 = 18\\text{ butir}$$\n4. Jadi banyak kelereng Budi adalah $18$ butir.\n\n**Jawaban:** Banyak kelereng Budi adalah $18$ butir (Opsi C)."
         },
         {
           "id": "smp7-b3-15",
@@ -1706,7 +1706,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Hitung kecepatan cetak per satuan waktu terlebih dahulu sebelum mengalikan dengan waktu yang ditanyakan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$15 \\times 60 = 900\\text{ lembar}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:**\n- Mesin mencetak $480$ lembar brosur dalam $8$ menit.\n- Waktu yang ditanyakan: $15$ menit.\n\n**Ditanya:** Banyak brosur yang dicetak dalam $15$ menit.\n\n**Langkah Penyelesaian:**\n1. Hitung kecepatan cetak per menit terlebih dahulu:\n$$\\text{Kecepatan} = \\frac{480}{8} = 60\\text{ lembar/menit}$$\n2. Kalikan kecepatan cetak dengan waktu yang ditanyakan:\n$$\\text{Banyak brosur} = 15 \\times 60 = 900\\text{ lembar}$$\n3. Jadi dalam $15$ menit mesin dapat mencetak $900$ lembar brosur.\n\n**Jawaban:** Banyak brosur yang dicetak adalah $900$ lembar (Opsi B)."
         },
         {
           "id": "smp7-b3-16",
@@ -1733,7 +1733,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Hitung total jumlah sapi setelah pembelian, lalu gunakan perbandingan berbalik nilai.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$H = \\frac{40 \\times 18}{60} = 12\\text{ hari}$$ (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Persediaan pakan cukup untuk $40$ ekor sapi selama $18$ hari.\n- Peternak membeli $20$ ekor sapi lagi.\n\n**Ditanya:** Waktu persediaan pakan akan habis.\n\n**Langkah Penyelesaian:**\n1. Total sapi setelah pembelian:\n$$40 + 20 = 60\\text{ ekor}$$\n2. Banyak sapi dan lama persediaan pakan berbanding berbalik nilai, sehingga total kebutuhan pakan tetap:\n$$40 \\times 18 = 60 \\times H$$\n$$720 = 60H$$\n3. Selesaikan untuk $H$:\n$$H = \\frac{720}{60} = 12\\text{ hari}$$\n\n**Jawaban:** Persediaan pakan akan habis dalam waktu $12$ hari (Opsi D)."
         },
         {
           "id": "smp7-b3-17",
@@ -1760,7 +1760,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Konversikan jarak kilometer ke centimeter, lalu bagi dengan penyebut skala peta.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Jarak peta} = \\frac{12.000.000}{1.500.000} = 8\\text{ cm}$$ (Opsi A)."
+          "bestSolution": "**Diketahui:**\n- Jarak sebenarnya dua kota: $120$ km.\n- Skala peta: $1 : 1.500.000$.\n\n**Ditanya:** Jarak kedua kota pada peta.\n\n**Langkah Penyelesaian:**\n1. Samakan satuan jarak sebenarnya ke centimeter. Karena $1\\text{ km} = 100.000\\text{ cm}$:\n$$120\\text{ km} = 120 \\times 100.000 = 12.000.000\\text{ cm}$$\n2. Bagi jarak sebenarnya dengan penyebut skala untuk memperoleh jarak pada peta:\n$$\\text{Jarak peta} = \\frac{12.000.000}{1.500.000}$$\n3. Hitung hasil pembagiannya:\n$$\\frac{12.000.000}{1.500.000} = 8\\text{ cm}$$\n\n**Jawaban:** Jarak kedua kota pada peta adalah $8$ cm (Opsi A)."
         },
         {
           "id": "smp7-b3-18",
@@ -1787,7 +1787,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Hitung sisa beban kerja dalam orang-hari dan sisa waktu efektif setelah proyek dihentikan sementara.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Sisa beban kerja: $16 \\times (30 - 10) = 320\\text{ orang-hari}$\n2. Sisa hari riil: $20 - 4 = 16\\text{ hari}$\n3. Pekerja total: $320 : 16 = 20\\text{ orang}$\n4. Tambahan pekerja: $20 - 16 = 4\\text{ orang}$ (Opsi D)."
+          "bestSolution": "**Diketahui:**\n- Rencana: $16$ pekerja menyelesaikan proyek dalam $30$ hari.\n- Setelah bekerja $10$ hari, proyek berhenti selama $4$ hari.\n\n**Ditanya:** Banyak pekerja tambahan agar proyek selesai tepat waktu dalam $30$ hari.\n\n**Langkah Penyelesaian:**\n1. Hitung sisa beban kerja setelah $10$ hari pertama. Dalam $10$ hari, pekerja yang telah diselesaikan setara $16 \\times 10 = 160$ orang-hari, sehingga sisa beban kerja:\n$$16 \\times (30 - 10) = 16 \\times 20 = 320\\text{ orang-hari}$$\n2. Sisa waktu efektif sampai hari ke-$30$ setelah proyek dihentikan $4$ hari:\n$$30 - 10 - 4 = 16\\text{ hari}$$\n3. Banyak pekerja total yang dibutuhkan untuk menyelesaikan sisa pekerjaan:\n$$\\text{Pekerja} = \\frac{320}{16} = 20\\text{ orang}$$\n4. Tambahan pekerja yang diperlukan:\n$$20 - 16 = 4\\text{ orang}$$\n\n**Jawaban:** Tambahan pekerja yang diperlukan adalah $4$ orang (Opsi D)."
         },
         {
           "id": "smp7-b3-19",
@@ -1814,7 +1814,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Ingat kembali hubungan antara perbandingan keliling lingkaran dan perbandingan luasnya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Rasio luas} = 3^2 : 5^2 = 9 : 25$$ (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- Perbandingan keliling dua lingkaran adalah $3 : 5$.\n\n**Ditanya:** Perbandingan luas kedua lingkaran tersebut.\n\n**Langkah Penyelesaian:**\n1. Keliling lingkaran dirumuskan $K = 2\\pi r$, sehingga perbandingan keliling sama dengan perbandingan jari-jarinya:\n$$r_1 : r_2 = K_1 : K_2 = 3 : 5$$\n2. Luas lingkaran dirumuskan $L = \\pi r^2$, sehingga perbandingan luas sama dengan perbandingan kuadrat jari-jarinya:\n$$L_1 : L_2 = r_1^2 : r_2^2 = 3^2 : 5^2$$\n3. Hitung kuadrat masing-masing bilangan:\n$$3^2 : 5^2 = 9 : 25$$\n\n**Jawaban:** Perbandingan luas kedua lingkaran adalah $9 : 25$ (Opsi C)."
         },
         {
           "id": "smp7-b3-20",
@@ -1841,7 +1841,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan selisih antara kecepatan kerja gabungan dan kecepatan kerja individu A per hari.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{1}{B} = \\frac{1}{6} - \\frac{1}{10} = \\frac{1}{15} \\implies B = 15\\text{ hari}$$ (Opsi C)."
+          "bestSolution": "**Diketahui:**\n- A dan B bekerja bersama menyelesaikan pekerjaan dalam $6$ hari.\n- A bekerja sendiri menyelesaikan pekerjaan dalam $10$ hari.\n\n**Ditanya:** Waktu yang dibutuhkan B jika bekerja sendiri.\n\n**Langkah Penyelesaian:**\n1. Dalam satu hari, pekerjaan bersama A dan B yang selesai adalah:\n$$\\text{Kecepatan bersama} = \\frac{1}{6}\\text{ bagian/hari}$$\n2. Dalam satu hari, A sendiri menyelesaikan:\n$$\\text{Kecepatan A} = \\frac{1}{10}\\text{ bagian/hari}$$\n3. Kecepatan kerja B adalah selisih kecepatan bersama dan kecepatan A:\n$$\\frac{1}{B} = \\frac{1}{6} - \\frac{1}{10} = \\frac{5}{30} - \\frac{3}{30} = \\frac{2}{30} = \\frac{1}{15}$$\n4. Jika $\\frac{1}{B} = \\frac{1}{15}$, maka B membutuhkan waktu $15$ hari untuk menyelesaikan pekerjaan sendirian.\n\n**Jawaban:** B membutuhkan waktu $15$ hari jika bekerja sendiri (Opsi C)."
         }
       ]
     },
@@ -1910,7 +1910,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Perhatikan tanda pada suku yang memuat variabel $x$ beserta koefisiennya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nBentuk aljabar $3x^2 - 7x + 9$ memiliki koefisien untuk variabel $x$ sebesar **-7** (Opsi B)."
+          "bestSolution": "**Konsep:** Koefisien adalah bilangan yang mengalikan variabel pada suatu suku, termasuk tanda positif atau negatif di depannya.\n\n**Analisis:** Bentuk aljabar $3x^2 - 7x + 9$ terdiri atas tiga suku, yaitu $3x^2$, $-7x$, dan $9$. Suku yang memuat variabel $x$ berpangkat satu adalah $-7x$, sehingga bilangan yang mengalikannya adalah $-7$. Angka $3$ adalah koefisien $x^2$, sedangkan $9$ adalah konstanta.\n\n**Jawaban:** Koefisien variabel $x$ adalah $-7$ (Opsi B)."
         },
         {
           "id": "smp7-b4-2",
@@ -1937,7 +1937,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Kelompokkan suku-suku yang sejenis (suku yang memiliki variabel yang sama) terlebih dahulu.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Suku $a$: $4a - 2a = 2a$\n2. Suku $b$: $7b + 3b = 10b$\nHasilnya adalah **$2a + 10b$** (Opsi D)."
+          "bestSolution": "**Diketahui:** Bentuk aljabar $4a + 7b - 2a + 3b$.\n\n**Ditanya:** Bentuk sederhana setelah suku-suku sejenis digabungkan.\n\n**Langkah Penyelesaian:**\n1. Kelompokkan suku-suku yang memiliki variabel sama, yaitu suku $a$ dengan suku $a$ dan suku $b$ dengan suku $b$:\n$$(4a - 2a) + (7b + 3b)$$\n2. Kurangkan koefisien suku $a$ dan jumlahkan koefisien suku $b$:\n$$4a - 2a = (4 - 2)a = 2a$$\n$$7b + 3b = (7 + 3)b = 10b$$\n3. Gabungkan kembali kedua hasilnya:\n$$2a + 10b$$\n\n**Jawaban:** Bentuk sederhananya adalah $2a + 10b$ (Opsi D)."
         },
         {
           "id": "smp7-b4-3",
@@ -1964,7 +1964,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Gunakan sifat distributif perkalian bentuk aljabar (mengalikan setiap suku pada kurung pertama dengan setiap suku pada kurung kedua).",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. $2x(x + 5) - 3(x + 5) = 2x^2 + 10x - 3x - 15$\n2. Gabungkan suku tengah: $10x - 3x = 7x$\nHasilnya adalah **$2x^2 + 7x - 15$** (Opsi A)."
+          "bestSolution": "**Diketahui:** Bentuk aljabar $(2x - 3)(x + 5)$.\n\n**Ditanya:** Hasil penjabaran bentuk tersebut.\n\n**Langkah Penyelesaian:**\n1. Gunakan sifat distributif dengan mengalikan setiap suku pada kurung pertama ke setiap suku kurung kedua:\n$$(2x - 3)(x + 5) = 2x(x + 5) - 3(x + 5)$$\n2. Kalikan masing-masing bagian:\n$$2x(x + 5) = 2x^2 + 10x$$\n$$-3(x + 5) = -3x - 15$$\n3. Gabungkan suku sejenis $10x - 3x = 7x$:\n$$2x^2 + 10x - 3x - 15 = 2x^2 + 7x - 15$$\n\n**Jawaban:** Hasil penjabarannya adalah $2x^2 + 7x - 15$ (Opsi A)."
         },
         {
           "id": "smp7-b4-4",
@@ -1991,7 +1991,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Jabarkan bentuk aljabar keliling terlebih dahulu, sederhanakan suku-suku sejenis, kemudian substitusikan nilai $x$ yang diketahui.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Sederhanakan bentuk aljabar keliling:\n$$K = 6x + 4 + 4x - 2 = 10x + 2$$\n2. Substitusikan nilai $x = 4$:\n$$K = 10(4) + 2 = 40 + 2 = 42\\text{ cm}$$\nKeliling persegi panjang adalah **42 cm** (Opsi B)."
+          "bestSolution": "**Diketahui:** Keliling persegi panjang $K = 2(3x + 2) + 2(2x - 1)$ dan nilai $x = 4$.\n\n**Ditanya:** Keliling persegi panjang tersebut.\n\n**Langkah Penyelesaian:**\n1. Jabarkan bentuk keliling dengan sifat distributif:\n$$K = 2(3x + 2) + 2(2x - 1) = (6x + 4) + (4x - 2)$$\n2. Gabungkan suku-suku sejenis:\n$$K = 6x + 4x + 4 - 2 = 10x + 2$$\n3. Substitusikan $x = 4$ ke bentuk sederhana tersebut:\n$$K = 10(4) + 2 = 40 + 2 = 42\\text{ cm}$$\n\n**Jawaban:** Keliling persegi panjang tersebut adalah $42\\text{ cm}$ (Opsi B)."
         },
         {
           "id": "smp7-b4-5",
@@ -2018,7 +2018,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Hitung semua suku yang dipisahkan tanda tambah atau kurang, dan perhatikan tanda di depan bilangan yang tidak memuat variabel.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nBentuk aljabar $4x^3 - 2x^2 + 5x - 11$ memiliki **4 suku** ($4x^3$, $-2x^2$, $5x$, $-11$) dan **konstanta $-11$** (Opsi B)."
+          "bestSolution": "**Konsep:** Suku pada bentuk aljabar dipisahkan oleh tanda $+$ atau $-$, sedangkan konstanta adalah suku yang tidak memuat variabel.\n\n**Analisis:** Bentuk $4x^3 - 2x^2 + 5x - 11$ dapat ditulis sebagai $4x^3 + (-2x^2) + 5x + (-11)$. Terdapat empat suku, yaitu $4x^3$, $-2x^2$, $5x$, dan $-11$. Suku yang tidak memiliki variabel adalah $-11$, sehingga konstantanya adalah $-11$ karena tanda negatif ikut menjadi bagian dari suku tersebut.\n\n**Jawaban:** Banyak sukunya 4 dan konstantanya $-11$ (Opsi B)."
         },
         {
           "id": "smp7-b4-6",
@@ -2045,7 +2045,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Kelompokkan suku-suku yang sejenis untuk variabel $x$ dan variabel $y$ secara terpisah.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$(4x + 3x) + (-5y + 8y) = 7x + 3y$$ (Opsi A)."
+          "bestSolution": "**Diketahui:** Bentuk aljabar $4x - 5y + 3x + 8y$.\n\n**Ditanya:** Bentuk sederhananya.\n\n**Langkah Penyelesaian:**\n1. Kelompokkan suku-suku yang sejenis:\n$$(4x + 3x) + (-5y + 8y)$$\n2. Jumlahkan koefisien masing-masing variabel:\n$$4x + 3x = (4 + 3)x = 7x$$\n$$-5y + 8y = (-5 + 8)y = 3y$$\n3. Gabungkan kembali hasilnya:\n$$7x + 3y$$\n\n**Jawaban:** Bentuk sederhananya adalah $7x + 3y$ (Opsi A)."
         },
         {
           "id": "smp7-b4-7",
@@ -2072,7 +2072,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Gunakan sifat distributif untuk mengalikan suku di luar kurung dengan masing-masing suku di dalam kurung.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$3a(2a - 5b) = 6a^2 - 15ab$$ (Opsi D)."
+          "bestSolution": "**Diketahui:** Bentuk perkalian $3a(2a - 5b)$.\n\n**Ditanya:** Hasil perkalian suku tunggal dengan dua suku.\n\n**Langkah Penyelesaian:**\n1. Gunakan sifat distributif, yaitu kalikan $3a$ ke setiap suku di dalam kurung:\n$$3a(2a - 5b) = 3a \\cdot 2a - 3a \\cdot 5b$$\n2. Hitung masing-masing hasil kali dengan mengalikan koefisien dan variabelnya:\n$$3a \\cdot 2a = 6a^2$$\n$$3a \\cdot 5b = 15ab$$\n3. Tuliskan hasil akhirnya:\n$$6a^2 - 15ab$$\n\n**Jawaban:** Hasilnya adalah $6a^2 - 15ab$ (Opsi D)."
         },
         {
           "id": "smp7-b4-8",
@@ -2099,7 +2099,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Gunakan metode perkalian pelangi (FOIL) untuk mengalikan dua bentuk aljabar berderajat satu.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$2x^2 - 8x + 3x - 12 = 2x^2 - 5x - 12$$ (Opsi B)."
+          "bestSolution": "**Diketahui:** Bentuk aljabar $(2x + 3)(x - 4)$.\n\n**Ditanya:** Hasil penjabarannya.\n\n**Langkah Penyelesaian:**\n1. Kalikan setiap suku kurung pertama dengan setiap suku kurung kedua:\n$$(2x + 3)(x - 4) = 2x \\cdot x + 2x \\cdot (-4) + 3 \\cdot x + 3 \\cdot (-4)$$\n2. Hitung tiap suku hasil perkalian:\n$$2x^2 - 8x + 3x - 12$$\n3. Gabungkan suku sejenis $-8x + 3x = -5x$:\n$$2x^2 - 5x - 12$$\n\n**Jawaban:** Hasil penjabarannya adalah $2x^2 - 5x - 12$ (Opsi B)."
         },
         {
           "id": "smp7-b4-9",
@@ -2126,7 +2126,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Ingat bahwa pengurangan bentuk $A$ oleh $B$ berarti $A - B$. Hati-hati dengan tanda negatif saat membuka tanda kurung.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$(3x - 2y) - (5x + 4y) = -2x - 6y$$ (Opsi C)."
+          "bestSolution": "**Diketahui:** Bentuk $3x - 2y$ dikurangi oleh $5x + 4y$.\n\n**Ditanya:** Hasil pengurangannya.\n\n**Langkah Penyelesaian:**\n1. Pengurangan bentuk $A$ oleh $B$ berarti $A - B$, sehingga ditulis:\n$$(3x - 2y) - (5x + 4y)$$\n2. Buka kurung dengan mengubah tanda semua suku di dalam kurung yang didahului tanda minus:\n$$3x - 2y - 5x - 4y$$\n3. Kelompokkan suku sejenis lalu hitung:\n$$(3x - 5x) + (-2y - 4y) = -2x - 6y$$\n\n**Jawaban:** Hasil pengurangannya adalah $-2x - 6y$ (Opsi C)."
         },
         {
           "id": "smp7-b4-10",
@@ -2153,7 +2153,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Substitusikan nilai $x = 3$ dan $y = -2$ dengan teliti ke setiap suku aljabar, lalu hitung hasilnya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$2(9) + 18 + 4 = 40$$ (Opsi A)."
+          "bestSolution": "**Diketahui:** Nilai $x = 3$, $y = -2$, dan bentuk aljabar $2x^2 - 3xy + y^2$.\n\n**Ditanya:** Nilai bentuk aljabar tersebut.\n\n**Langkah Penyelesaian:**\n1. Substitusikan $x = 3$ dan $y = -2$ ke setiap suku:\n$$2(3)^2 - 3(3)(-2) + (-2)^2$$\n2. Hitung pangkat dan perkalian dengan teliti:\n$$2(9) - 3(-6) + 4 = 18 + 18 + 4$$\n3. Jumlahkan seluruh hasilnya:\n$$18 + 18 + 4 = 40$$\n\n**Jawaban:** Nilai dari $2x^2 - 3xy + y^2$ adalah $40$ (Opsi A)."
         },
         {
           "id": "smp7-b4-11",
@@ -2180,7 +2180,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan rumus selisih dua kuadrat $a^2 - b^2 = (a - b)(a + b)$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$x^2 - 9 = (x - 3)(x + 3)$$ (Opsi C)."
+          "bestSolution": "**Diketahui:** Bentuk aljabar $x^2 - 9$.\n\n**Ditanya:** Bentuk pemfaktorannya.\n\n**Langkah Penyelesaian:**\n1. Kenali bahwa $9 = 3^2$, sehingga bentuk tersebut merupakan selisih dua kuadrat:\n$$x^2 - 9 = x^2 - 3^2$$\n2. Gunakan rumus $a^2 - b^2 = (a - b)(a + b)$ dengan $a = x$ dan $b = 3$:\n$$x^2 - 3^2 = (x - 3)(x + 3)$$\n3. Periksa dengan menjabarkan kembali:\n$$(x - 3)(x + 3) = x^2 + 3x - 3x - 9 = x^2 - 9$$\nHasil ini sesuai dengan bentuk semula.\n\n**Jawaban:** Bentuk pemfaktorannya adalah $(x - 3)(x + 3)$ (Opsi C)."
         },
         {
           "id": "smp7-b4-12",
@@ -2207,7 +2207,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Masukkan bentuk aljabar panjang dan lebar ke dalam rumus keliling persegi panjang, lalu sederhanakan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$K = 2(4x + 6) = 8x + 12\\text{ cm}$$ (Opsi C)."
+          "bestSolution": "**Diketahui:** Rumus keliling $K = 2(p + l)$, panjang $p = 3x + 2$ cm, dan lebar $l = x + 4$ cm.\n\n**Ditanya:** Rumus keliling dalam bentuk aljabar paling sederhana.\n\n**Langkah Penyelesaian:**\n1. Substitusikan $p$ dan $l$ ke rumus keliling:\n$$K = 2((3x + 2) + (x + 4))$$\n2. Gabungkan suku sejenis di dalam kurung:\n$$(3x + x) + (2 + 4) = 4x + 6$$\n3. Kalikan hasilnya dengan 2:\n$$K = 2(4x + 6) = 8x + 12\\text{ cm}$$\n\n**Jawaban:** Rumus kelilingnya adalah $8x + 12$ cm (Opsi C)."
         },
         {
           "id": "smp7-b4-13",
@@ -2234,7 +2234,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Sederhanakan koefisien angka terlebih dahulu, kemudian gunakan sifat eksponen pada variabel pembilang dan penyebut.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{6x^2 y}{9xy^2} = \\frac{2x}{3y}$$ (Opsi A)."
+          "bestSolution": "**Diketahui:** Pecahan aljabar $\\frac{6x^2 y}{9xy^2}$.\n\n**Ditanya:** Bentuk paling sederhananya.\n\n**Langkah Penyelesaian:**\n1. Sederhanakan koefisien angka dengan membagi pembilang dan penyebut oleh FPB 3:\n$$\\frac{6}{9} = \\frac{2}{3}$$\n2. Sederhanakan variabel $x$ menggunakan sifat $\\frac{x^2}{x} = x$:\n$$\\frac{x^2}{x} = x$$\n3. Sederhanakan variabel $y$ menggunakan sifat $\\frac{y}{y^2} = \\frac{1}{y}$:\n$$\\frac{y}{y^2} = \\frac{1}{y}$$\n4. Gabungkan ketiga hasilnya:\n$$\\frac{6x^2 y}{9xy^2} = \\frac{2}{3} \\cdot x \\cdot \\frac{1}{y} = \\frac{2x}{3y}$$\n\n**Jawaban:** Bentuk paling sederhananya adalah $\\frac{2x}{3y}$ (Opsi A)."
         },
         {
           "id": "smp7-b4-14",
@@ -2261,7 +2261,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Samakan penyebut kedua pecahan aljabar dengan menentukan KPK dari penyebutnya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{2}{x} + \\frac{3}{y} = \\frac{2y + 3x}{xy}$$ (Opsi D)."
+          "bestSolution": "**Diketahui:** Pecahan aljabar $\\frac{2}{x} + \\frac{3}{y}$ dengan $x \\neq 0$ dan $y \\neq 0$.\n\n**Ditanya:** Hasil penjumlahannya.\n\n**Langkah Penyelesaian:**\n1. Tentukan penyebut bersama kedua pecahan, yaitu $xy$.\n2. Ubah setiap pecahan agar penyebutnya $xy$:\n$$\\frac{2}{x} = \\frac{2y}{xy}, \\quad \\frac{3}{y} = \\frac{3x}{xy}$$\n3. Jumlahkan pembilangnya dengan penyebut yang sudah sama:\n$$\\frac{2y}{xy} + \\frac{3x}{xy} = \\frac{2y + 3x}{xy}$$\n\n**Jawaban:** Hasil penjumlahannya adalah $\\frac{2y + 3x}{xy}$ (Opsi D)."
         },
         {
           "id": "smp7-b4-15",
@@ -2288,7 +2288,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Faktorkan bentuk kuadrat di pembilang atau gunakan pembagian bersusun bentuk aljabar.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{(2x + 5)(3x - 4)}{2x + 5} = 3x - 4$$ (Opsi D)."
+          "bestSolution": "**Diketahui:** Bentuk pembagian $(6x^2 + 7x - 20) : (2x + 5)$.\n\n**Ditanya:** Hasil bagi bentuk aljabar tersebut.\n\n**Langkah Penyelesaian:**\n1. Faktorkan pembilang $6x^2 + 7x - 20$. Cari dua bilangan yang hasil kalinya $6 \\times (-20) = -120$ dan jumlahnya $7$, yaitu $15$ dan $-8$.\n2. Tuliskan pemfaktorannya:\n$$6x^2 + 7x - 20 = 6x^2 + 15x - 8x - 20$$\n$$= 3x(2x + 5) - 4(2x + 5) = (2x + 5)(3x - 4)$$\n3. Bagi dengan $2x + 5$ untuk $x \\neq -\\frac{5}{2}$, sehingga faktor yang sama saling menghapus:\n$$\\frac{(2x + 5)(3x - 4)}{2x + 5} = 3x - 4$$\n\n**Jawaban:** Hasil baginya adalah $3x - 4$ (Opsi D)."
         },
         {
           "id": "smp7-b4-16",
@@ -2315,7 +2315,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan rumus kuadrat binomial $(a - b)^2 = a^2 - 2ab + b^2$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$(2x - 3)^2 = 4x^2 - 12x + 9$$ (Opsi C)."
+          "bestSolution": "**Diketahui:** Bentuk kuadrat $(2x - 3)^2$.\n\n**Ditanya:** Hasil penjabarannya.\n\n**Langkah Penyelesaian:**\n1. Gunakan rumus kuadrat binomial $(a - b)^2 = a^2 - 2ab + b^2$ dengan $a = 2x$ dan $b = 3$:\n$$(2x - 3)^2 = (2x)^2 - 2(2x)(3) + 3^2$$\n2. Hitung setiap suku:\n$$(2x)^2 = 4x^2$$\n$$2(2x)(3) = 12x$$\n$$3^2 = 9$$\n3. Susun hasilnya:\n$$4x^2 - 12x + 9$$\n\n**Jawaban:** Hasil penjabarannya adalah $4x^2 - 12x + 9$ (Opsi C)."
         },
         {
           "id": "smp7-b4-17",
@@ -2342,7 +2342,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Gunakan bentuk kuadrat dari jumlah dua bilangan: $(a + b)^2 = a^2 + b^2 + 2ab$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$a^2 + b^2 = (a + b)^2 - 2ab = 49 - 20 = 29$$ (Opsi A)."
+          "bestSolution": "**Diketahui:** $a + b = 7$ dan $ab = 10$.\n\n**Ditanya:** Nilai dari $a^2 + b^2$.\n\n**Langkah Penyelesaian:**\n1. Gunakan identitas $(a + b)^2 = a^2 + 2ab + b^2$, lalu susun ulang untuk memperoleh $a^2 + b^2$:\n$$a^2 + b^2 = (a + b)^2 - 2ab$$\n2. Substitusikan $a + b = 7$ dan $ab = 10$:\n$$a^2 + b^2 = 7^2 - 2(10)$$\n3. Hitung hasilnya:\n$$a^2 + b^2 = 49 - 20 = 29$$\n\n**Jawaban:** Nilai dari $a^2 + b^2$ adalah $29$ (Opsi A)."
         },
         {
           "id": "smp7-b4-18",
@@ -2369,7 +2369,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Faktorkan bentuk kuadrat pada pembilang dan penyebut terlebih dahulu sebelum menyederhanakan.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{(x - 2)(x - 3)}{(x - 2)(x + 2)} = \\frac{x - 3}{x + 2}$$ (Opsi D)."
+          "bestSolution": "**Diketahui:** Pecahan aljabar $\\frac{x^2 - 5x + 6}{x^2 - 4}$ untuk $x \\neq \\pm 2$.\n\n**Ditanya:** Bentuk sederhananya.\n\n**Langkah Penyelesaian:**\n1. Faktorkan pembilang $x^2 - 5x + 6$. Cari dua bilangan yang hasil kalinya $6$ dan jumlahnya $-5$, yaitu $-2$ dan $-3$:\n$$x^2 - 5x + 6 = (x - 2)(x - 3)$$\n2. Faktorkan penyebut $x^2 - 4$ sebagai selisih dua kuadrat:\n$$x^2 - 4 = (x - 2)(x + 2)$$\n3. Tuliskan pecahannya lalu coret faktor bersama $(x - 2)$ yang boleh dilakukan karena $x \\neq 2$:\n$$\\frac{(x - 2)(x - 3)}{(x - 2)(x + 2)} = \\frac{x - 3}{x + 2}$$\n\n**Jawaban:** Bentuk sederhananya adalah $\\frac{x - 3}{x + 2}$ (Opsi D)."
         },
         {
           "id": "smp7-b4-19",
@@ -2396,7 +2396,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Kuadratkan kedua ruas dari persamaan yang diketahui: $(x + \\frac{1}{x})^2$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$x^2 + \\frac{1}{x^2} = 4^2 - 2 = 14$$ (Opsi C)."
+          "bestSolution": "**Diketahui:** Persamaan $x + \\frac{1}{x} = 4$.\n\n**Ditanya:** Nilai dari $x^2 + \\frac{1}{x^2}$.\n\n**Langkah Penyelesaian:**\n1. Kuadratkan kedua ruas persamaan yang diketahui:\n$$\\left(x + \\frac{1}{x}\\right)^2 = 4^2$$\n2. Jabarkan ruas kiri:\n$$x^2 + 2 \\cdot x \\cdot \\frac{1}{x} + \\frac{1}{x^2} = 16$$\n3. Karena $x \\cdot \\frac{1}{x} = 1$, persamaan menjadi:\n$$x^2 + 2 + \\frac{1}{x^2} = 16$$\n4. Kurangi kedua ruas dengan 2:\n$$x^2 + \\frac{1}{x^2} = 16 - 2 = 14$$\n\n**Jawaban:** Nilai dari $x^2 + \\frac{1}{x^2}$ adalah $14$ (Opsi C)."
         },
         {
           "id": "smp7-b4-20",
@@ -2423,7 +2423,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Ingat bahwa selisih umur antara dua orang selalu tetap dari waktu ke waktu, lalu kurangkan bentuk aljabar umur Ayah dan Anak.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Selisih} = (5x + 2) - (2x - 1) = 3x + 3\\text{ tahun}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:** Umur Ayah saat ini $= 5x + 2$ tahun dan umur Anak $= 2x - 1$ tahun.\n\n**Ditanya:** Selisih umur Ayah dan Anak setelah 5 tahun mendatang.\n\n**Langkah Penyelesaian:**\n1. Tuliskan umur masing-masing 5 tahun mendatang dengan menambahkan 5:\n$$\\text{Ayah} = (5x + 2) + 5 = 5x + 7$$\n$$\\text{Anak} = (2x - 1) + 5 = 2x + 4$$\n2. Kurangkan umur Ayah dengan umur Anak:\n$$\\text{Selisih} = (5x + 7) - (2x + 4)$$\n3. Gabungkan suku sejenis:\n$$\\text{Selisih} = 5x - 2x + 7 - 4 = 3x + 3$$\nHasil ini sama dengan selisih umur saat ini karena kedua umur bertambah dengan jumlah yang sama.\n\n**Jawaban:** Selisih umur mereka setelah 5 tahun adalah $3x + 3$ tahun (Opsi B)."
         }
       ]
     },
@@ -2492,7 +2492,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Persegi selalu memiliki 4 sudut siku-siku ($90^\\circ$) dan keempat sisinya selalu sama panjang (perbandingan sisi seletak selalu 1:1).",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nSetiap persegi memiliki keempat sudut yang sama besar ($90^\\circ$) dan perbandingan sisi-sisinya selalu sama, sehingga **dua buah persegi** sudah pasti sebangun (Opsi D)."
+          "bestSolution": "**Konsep:** Dua bangun sebangun jika sudut-sudut yang bersesuaian sama besar dan sisi-sisi yang bersesuaian sebanding. Bangun yang selalu memenuhi syarat ini untuk setiap ukuran adalah bangun yang bentuknya pasti sama.\n\n**Analisis:** Dua persegi selalu memiliki empat sudut siku-siku yang sama besar dan perbandingan sisi yang bersesuaian selalu $1 : 1$, sehingga pasti sebangun. Sebaliknya, dua persegi panjang bisa berbeda perbandingan panjang dan lebarnya, dua segitiga sama kaki bisa berbeda sudut puncaknya, dan dua belah ketupat bisa berbeda besar sudutnya.\n\n**Jawaban:** Pasangan yang sudah pasti sebangun adalah dua buah persegi (Opsi D)."
         },
         {
           "id": "smp7-b5-2",
@@ -2519,7 +2519,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Tentukan faktor perbesaran dengan membagi ukuran sisi terpendek setelah perbesaran dengan ukuran semula, lalu kalikan faktor tersebut dengan sisi panjang foto.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Faktor skala: $k = \\frac{9}{3} = 3$\n2. Sisi panjang baru: $4 \\times 3 = 12\\text{ cm}$\nUkuran sisi terpanjangnya adalah **12 cm** (Opsi A)."
+          "bestSolution": "**Diketahui:** Ukuran foto mula-mula $3\\text{ cm} \\times 4\\text{ cm}$; sisi terpendek setelah diperbesar menjadi $9\\text{ cm}$.\n\n**Ditanya:** Panjang sisi terpanjang setelah diperbesar.\n\n**Langkah Penyelesaian:**\n1. Hitung faktor skala dari perbandingan sisi terpendek:\n$$k = \\frac{\\text{sisi terpendek baru}}{\\text{sisi terpendek mula-mula}} = \\frac{9}{3} = 3$$\n2. Kalikan sisi terpanjang mula-mula dengan faktor skala:\n$$\\text{sisi terpanjang baru} = 4 \\times 3 = 12\\text{ cm}$$\n\n**Jawaban:** Sisi terpanjang foto setelah diperbesar adalah $12\\text{ cm}$ (Opsi A)."
         },
         {
           "id": "smp7-b5-3",
@@ -2546,7 +2546,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Gunakan perbandingan kesebangunan antara tinggi benda dan panjang bayangannya: $\\frac{\\text{Tinggi gedung}}{\\text{Tinggi tiang}} = \\frac{\\text{Bayangan gedung}}{\\text{Bayangan tiang}}$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Perbandingan senilai:\n$$\\frac{T}{6} = \\frac{24}{4} = 6$$\n$$T = 6 \\times 6 = 36\\text{ meter}$$\nTinggi gedung tersebut adalah **36 meter** (Opsi B)."
+          "bestSolution": "**Diketahui:** Tiang setinggi $6\\text{ m}$ memiliki bayangan $4\\text{ m}$; bayangan gedung $24\\text{ m}$ pada saat yang sama.\n\n**Ditanya:** Tinggi gedung.\n\n**Langkah Penyelesaian:**\n1. Pada saat yang sama, tinggi benda dan panjang bayangannya sebangun sehingga berlaku perbandingan senilai:\n$$\\frac{\\text{tinggi gedung}}{\\text{tinggi tiang}} = \\frac{\\text{bayangan gedung}}{\\text{bayangan tiang}}$$\n2. Substitusikan nilai yang diketahui dengan tinggi gedung $= T$:\n$$\\frac{T}{6} = \\frac{24}{4}$$\n3. Hitung ruas kanan lalu kalikan silang:\n$$\\frac{T}{6} = 6 \\Rightarrow T = 6 \\times 6 = 36\\text{ m}$$\n\n**Jawaban:** Tinggi gedung tersebut adalah $36$ meter (Opsi B)."
         },
         {
           "id": "smp7-b5-4",
@@ -2573,7 +2573,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Gunakan perbandingan senilai antara panjang dan lebar bingkai dengan panjang dan lebar foto, lalu hitung luasnya dengan rumus panjang kali lebar foto.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Cari panjang foto dalam ($p$):\n$$\\frac{p}{40} = \\frac{24}{30} = \\frac{4}{5} \\implies p = 40 \\times \\frac{4}{5} = 32\\text{ cm}$$\n2. Hitung luas foto:\n$$\\text{Luas} = 32 \\times 24 = 768\\text{ cm}^2$$\nLuas foto bagian dalam adalah **$768\\text{ cm}^2$** (Opsi B)."
+          "bestSolution": "**Diketahui:** Bingkai berukuran $30\\text{ cm} \\times 40\\text{ cm}$; foto di dalamnya sebangun dengan bingkai; lebar foto bagian dalam $24\\text{ cm}$.\n\n**Ditanya:** Luas daerah foto bagian dalam.\n\n**Langkah Penyelesaian:**\n1. Karena foto sebangun dengan bingkai, perbandingan ukurannya sama. Hitung faktor skala dari lebar:\n$$k = \\frac{24}{30} = \\frac{4}{5}$$\n2. Tentukan panjang foto bagian dalam:\n$$p = 40 \\times \\frac{4}{5} = 32\\text{ cm}$$\n3. Hitung luas foto dengan rumus panjang kali lebar:\n$$\\text{Luas} = 32 \\times 24 = 768\\text{ cm}^2$$\n\n**Jawaban:** Luas daerah foto bagian dalam adalah $768\\text{ cm}^2$ (Opsi B)."
         },
         {
           "id": "smp7-b5-5",
@@ -2600,7 +2600,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Kongruen berarti bentuk dan ukuran identik sama persis.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nKongruen berarti **bentuk dan ukuran sama persis** (Opsi D)."
+          "bestSolution": "**Konsep:** Kongruen berarti dua bangun memiliki bentuk dan ukuran yang sama persis. Akibatnya, semua sisi dan sudut yang bersesuaian sama besar, tetapi posisi atau arah bangun boleh berbeda.\n\n**Analisis:** Dua bangun yang hanya sama bentuk tetapi berbeda ukuran belum tentu kongruen karena itu baru sebangun. Kesamaan sudut saja atau kesamaan luas saja juga tidak menjamin bentuk dan ukuran sama persis. Kongruen menuntut bentuk sekaligus ukuran identik.\n\n**Jawaban:** Dua bangun kongruen jika bentuk dan ukurannya sama persis (Opsi D)."
         },
         {
           "id": "smp7-b5-6",
@@ -2627,7 +2627,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Syarat kesebangunan: sudut bersesuaian sama besar dan sisi bersesuaian sebanding.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nSyarat kesebangunan adalah **sudut sama besar dan sisi sebanding** (Opsi C)."
+          "bestSolution": "**Konsep:** Kesebangunan mensyaratkan dua hal sekaligus, yaitu sudut-sudut yang bersesuaian sama besar dan panjang sisi-sisi yang bersesuaian sebanding.\n\n**Analisis:** Jika hanya sudut yang sama besar, bangun bisa berbeda ukuran sehingga belum tentu sebangun. Jika hanya sisi yang sebanding tanpa sudut yang sama, bentuknya belum tentu sama. Kesamaan luas dan keliling juga tidak menjamin bentuk yang sama. Jadi kedua syarat harus dipenuhi bersama-sama.\n\n**Jawaban:** Dua bangun sebangun jika sudut-sudut bersesuaian sama besar dan sisi-sisi bersesuaian sebanding (Opsi C)."
         },
         {
           "id": "smp7-b5-7",
@@ -2654,7 +2654,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Tentukan rasio perbandingan panjang kedua persegi panjang yang sebangun, lalu gunakan rasio tersebut untuk menentukan lebar persegi panjang kedua.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$l_2 = 4 \\times \\frac{18}{6} = 12\\text{ cm}$$ (Opsi A)."
+          "bestSolution": "**Diketahui:** Persegi panjang I berukuran $6\\text{ cm} \\times 4\\text{ cm}$; persegi panjang II sebangun dengan panjang $18\\text{ cm}$.\n\n**Ditanya:** Lebar persegi panjang II.\n\n**Langkah Penyelesaian:**\n1. Hitung faktor skala dari perbandingan panjang kedua persegi panjang:\n$$k = \\frac{18}{6} = 3$$\n2. Karena sebangun, lebar juga diperbesar dengan faktor yang sama:\n$$l_2 = 4 \\times 3 = 12\\text{ cm}$$\nSebagai pemeriksaan, $\\frac{l_2}{18} = \\frac{4}{6}$, sehingga $l_2 = 18 \\times \\frac{4}{6} = 12\\text{ cm}$.\n\n**Jawaban:** Lebar persegi panjang II adalah $12\\text{ cm}$ (Opsi A)."
         },
         {
           "id": "smp7-b5-8",
@@ -2681,7 +2681,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan perbandingan senilai antara tinggi benda dan panjang bayangannya yang sebangun pada saat yang sama.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$T = \\frac{12}{2} \\times 1{,}5 = 9\\text{ meter}$$ (Opsi C)."
+          "bestSolution": "**Diketahui:** Tongkat setinggi $1{,}5\\text{ m}$ memiliki bayangan $2\\text{ m}$; bayangan pohon $12\\text{ m}$ pada saat yang sama.\n\n**Ditanya:** Tinggi pohon.\n\n**Langkah Penyelesaian:**\n1. Tinggi benda sebanding dengan panjang bayangannya pada saat yang sama:\n$$\\frac{\\text{tinggi pohon}}{\\text{tinggi tongkat}} = \\frac{\\text{bayangan pohon}}{\\text{bayangan tongkat}}$$\n2. Substitusikan nilai yang diketahui:\n$$\\frac{T}{1{,}5} = \\frac{12}{2}$$\n3. Hitung perbandingan bayangan $12 : 2 = 6$, lalu kalikan dengan tinggi tongkat:\n$$T = 1{,}5 \\times 6 = 9\\text{ m}$$\n\n**Jawaban:** Tinggi pohon tersebut adalah $9$ meter (Opsi C)."
         },
         {
           "id": "smp7-b5-9",
@@ -2708,7 +2708,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Tentukan faktor skala dari perbandingan sisi-sisi yang bersesuaian (sisi terpendek), lalu kalikan faktor tersebut dengan panjang sisi terpanjang segitiga pertama.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Sisi terpanjang} = 10 \\times 1{,}5 = 15\\text{ cm}$$ (Opsi D)."
+          "bestSolution": "**Diketahui:** Segitiga $ABC$ sebangun dengan $DEF$; $AB = 6$ cm, $BC = 8$ cm, $AC = 10$ cm; sisi terpendek $DEF$ adalah 9 cm.\n\n**Ditanya:** Panjang sisi terpanjang segitiga $DEF$.\n\n**Langkah Penyelesaian:**\n1. Pada segitiga $ABC$, sisi terpendek adalah $AB = 6$ cm dan sisi terpanjang adalah $AC = 10$ cm.\n2. Hitung faktor skala dari sisi terpendek yang bersesuaian:\n$$k = \\frac{\\text{sisi terpendek } DEF}{\\text{sisi terpendek } ABC} = \\frac{9}{6} = 1{,}5$$\n3. Kalikan sisi terpanjang $ABC$ dengan faktor skala:\n$$\\text{sisi terpanjang } DEF = 10 \\times 1{,}5 = 15\\text{ cm}$$\n\n**Jawaban:** Panjang sisi terpanjang segitiga $DEF$ adalah $15\\text{ cm}$ (Opsi D)."
         },
         {
           "id": "smp7-b5-10",
@@ -2735,7 +2735,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Dua persegi selalu memiliki sudut-sudut $90^\\circ$ dan perbandingan sisi $1 : 1$, sehingga pasti sebangun.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nPasangan yang pasti sebangun adalah **dua buah persegi** (Opsi D)."
+          "bestSolution": "**Konsep:** Dua bangun dikatakan selalu sebangun jika untuk setiap ukuran, sudut-sudut bersesuaiannya sama besar dan sisi-sisinya sebanding.\n\n**Analisis:** Dua persegi panjang belum tentu sebangun karena perbandingan sisinya bisa berbeda. Dua belah ketupat belum tentu sebangun karena sudutnya bisa berbeda, demikian pula dua segitiga sama kaki. Dua persegi selalu memiliki sudut $90^\\circ$ dan perbandingan sisi $1 : 1$, sehingga pasti sebangun.\n\n**Jawaban:** Pasangan yang pasti selalu sebangun adalah dua buah persegi (Opsi D)."
         },
         {
           "id": "smp7-b5-11",
@@ -2762,7 +2762,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan sifat kesebangunan antara foto dan karton untuk mencari panjang foto terlebih dahulu dengan memperhatikan sisa karton di sisi kiri, kanan, dan atas.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Lebar foto $= 32\\text{ cm}$\n2. Tinggi foto $= \\frac{32}{40} \\times 50 = 40\\text{ cm}$\n3. Sisa bawah $= 50 - 4 - 40 = 6\\text{ cm}$ (Opsi C)."
+          "bestSolution": "**Diketahui:** Karton berukuran $40\\text{ cm} \\times 50\\text{ cm}$; foto menempel dengan sisa karton 4 cm di kiri, kanan, dan atas; foto sebangun dengan karton.\n\n**Ditanya:** Lebar sisa karton di bagian bawah foto.\n\n**Langkah Penyelesaian:**\n1. Hitung lebar foto dari lebar karton dikurangi sisa kiri dan kanan:\n$$\\text{lebar foto} = 40 - 4 - 4 = 32\\text{ cm}$$\n2. Hitung tinggi foto menggunakan kesebangunan foto dan karton:\n$$\\frac{\\text{tinggi foto}}{50} = \\frac{32}{40} \\Rightarrow \\text{tinggi foto} = 50 \\times \\frac{32}{40} = 40\\text{ cm}$$\n3. Hitung sisa karton di bagian bawah:\n$$\\text{sisa bawah} = 50 - 4 - 40 = 6\\text{ cm}$$\n\n**Jawaban:** Lebar sisa karton di bagian bawah foto adalah 6 cm (Opsi C)."
         },
         {
           "id": "smp7-b5-12",
@@ -2789,7 +2789,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan kesebangunan segitiga $ADE$ dan $ABC$ dengan perbandingan sisi yang bersesuaian: $\\frac{DE}{BC} = \\frac{AD}{AB}$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$BC = \\frac{8 \\times 10}{4} = 20\\text{ cm}$$ (Opsi C)."
+          "bestSolution": "**Diketahui:** $DE \\parallel BC$; $AD = 4$ cm, $DB = 6$ cm, dan $DE = 8$ cm.\n\n**Ditanya:** Panjang sisi $BC$.\n\n**Langkah Penyelesaian:**\n1. Hitung panjang $AB$:\n$$AB = AD + DB = 4 + 6 = 10\\text{ cm}$$\n2. Karena $DE \\parallel BC$, segitiga $ADE$ sebangun dengan segitiga $ABC$, sehingga perbandingan sisi bersesuaiannya:\n$$\\frac{DE}{BC} = \\frac{AD}{AB}$$\n3. Substitusikan nilai yang diketahui:\n$$\\frac{8}{BC} = \\frac{4}{10}$$\n4. Kalikan silang untuk mencari $BC$:\n$$4 \\cdot BC = 8 \\times 10 \\Rightarrow BC = \\frac{80}{4} = 20\\text{ cm}$$\n\n**Jawaban:** Panjang sisi $BC$ adalah $20\\text{ cm}$ (Opsi C)."
         },
         {
           "id": "smp7-b5-13",
@@ -2816,7 +2816,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Perbandingan luas dua bangun yang sebangun sama dengan kuadrat dari perbandingan panjang sisi atau kelilingnya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Rasio luas} = 2^2 : 5^2 = 4 : 25$$ (Opsi B)."
+          "bestSolution": "**Diketahui:** Perbandingan keliling dua bangun yang sebangun adalah $2 : 5$.\n\n**Ditanya:** Perbandingan luas kedua bangun.\n\n**Langkah Penyelesaian:**\n1. Pada bangun sebangun, perbandingan keliling sama dengan perbandingan panjang sisi yang bersesuaian, jadi perbandingan sisinya $2 : 5$.\n2. Perbandingan luas sama dengan kuadrat perbandingan panjang sisinya:\n$$\\text{rasio luas} = (2)^2 : (5)^2$$\n3. Hitung kuadrat masing-masing:\n$$\\text{rasio luas} = 4 : 25$$\n\n**Jawaban:** Perbandingan luas kedua bangun adalah $4 : 25$ (Opsi B)."
         },
         {
           "id": "smp7-b5-14",
@@ -2843,7 +2843,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Cari dahulu panjang sisi miring segitiga siku-siku dengan menyamakan perbandingan luas atau sifat kesebangunan dua segitiga siku-siku sebangun, lalu hitung garis tingginya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$BD = \\frac{8 \\times 6}{10} = 4{,}8\\text{ cm}$$ (Opsi A)."
+          "bestSolution": "**Diketahui:** Segitiga siku-siku di $B$ dengan $AB = 8$ cm dan $BC = 6$ cm; $BD$ adalah garis tinggi ke sisi miring $AC$.\n\n**Ditanya:** Panjang garis tinggi $BD$.\n\n**Langkah Penyelesaian:**\n1. Hitung panjang sisi miring $AC$ dengan teorema Pythagoras:\n$$AC = \\sqrt{AB^2 + BC^2} = \\sqrt{8^2 + 6^2} = \\sqrt{64 + 36} = \\sqrt{100} = 10\\text{ cm}$$\n2. Nyatakan luas segitiga dengan dua cara, yaitu $\\frac{1}{2} \\times AB \\times BC$ dan $\\frac{1}{2} \\times AC \\times BD$:\n$$AB \\times BC = AC \\times BD$$\n3. Substitusikan nilai dan selesaikan untuk $BD$:\n$$8 \\times 6 = 10 \\times BD \\Rightarrow BD = \\frac{48}{10} = 4{,}8\\text{ cm}$$\n\n**Jawaban:** Panjang garis tinggi $BD$ adalah $4{,}8$ cm (Opsi A)."
         },
         {
           "id": "smp7-b5-15",
@@ -2870,7 +2870,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Sederhanakan perbandingan panjang sisi kedua segitiga tersebut, lalu kuadratkan perbandingan sisinya untuk memperoleh rasio luas.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Rasio luas} = 2^2 : 3^2 = 4 : 9$$ (Opsi A)."
+          "bestSolution": "**Diketahui:** Dua segitiga sama sisi dengan panjang sisi 6 cm dan 9 cm.\n\n**Ditanya:** Perbandingan luas kedua segitiga.\n\n**Langkah Penyelesaian:**\n1. Sederhanakan perbandingan panjang sisi kedua segitiga:\n$$6 : 9 = 2 : 3$$\n2. Karena kedua segitiga sama sisi, keduanya sebangun. Perbandingan luas sama dengan kuadrat perbandingan sisinya:\n$$\\text{rasio luas} = 2^2 : 3^2$$\n3. Hitung hasilnya:\n$$\\text{rasio luas} = 4 : 9$$\n\n**Jawaban:** Perbandingan luas kedua segitiga adalah $4 : 9$ (Opsi A)."
         },
         {
           "id": "smp7-b5-16",
@@ -2897,7 +2897,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Gunakan rumus trapesium atau buat garis bantu sejajar untuk menghitung panjang segmen garis tengah pada trapesium berdasarkan perbandingan sisi yang diketahui.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$EF = \\frac{2(6) + 1(18)}{3} = \\frac{30}{3} = 10\\text{ cm}$$ (Opsi D)."
+          "bestSolution": "**Diketahui:** Trapesium $ABCD$ dengan $AB \\parallel CD$, $AB = 18$ cm, $CD = 6$ cm, $EF \\parallel AB$, dan $AE : ED = 2 : 1$.\n\n**Ditanya:** Panjang $EF$.\n\n**Langkah Penyelesaian:**\n1. Karena $EF$ sejajar kedua sisi sejajar trapesium, panjang $EF$ merupakan rata-rata berbobot dari $AB$ dan $CD$ sesuai perbandingan $AE : ED = 2 : 1$:\n$$EF = \\frac{AE \\cdot CD + ED \\cdot AB}{AE + ED}$$\n2. Substitusikan $AE = 2$, $ED = 1$, $AB = 18$, dan $CD = 6$:\n$$EF = \\frac{2 \\cdot 6 + 1 \\cdot 18}{2 + 1}$$\n3. Hitung pembilang dan penyebut:\n$$EF = \\frac{12 + 18}{3} = \\frac{30}{3} = 10\\text{ cm}$$\n\n**Jawaban:** Panjang $EF$ adalah $10\\text{ cm}$ (Opsi D)."
         },
         {
           "id": "smp7-b5-17",
@@ -2924,7 +2924,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Gunakan pangkat tiga dari faktor skala ($k^3$) untuk perbandingan volume bangun ruang sebangun, lalu konversikan satuannya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$V = 500 \\times 200^3\\text{ cm}^3 = 4.000\\text{ m}^3$$ (Opsi A)."
+          "bestSolution": "**Diketahui:** Skala miniatur $1 : 200$ dan volume miniatur $500\\text{ cm}^3$.\n\n**Ditanya:** Volume gedung sebenarnya.\n\n**Langkah Penyelesaian:**\n1. Faktor skala panjang $k = 200$, sehingga perbandingan volumenya adalah $k^3$:\n$$k^3 = 200^3 = 8.000.000$$\n2. Kalikan volume miniatur dengan $k^3$:\n$$V_{\\text{sebenarnya}} = 500 \\times 8.000.000 = 4.000.000.000\\text{ cm}^3$$\n3. Konversi ke meter kubik dengan $1\\text{ m}^3 = 1.000.000\\text{ cm}^3$:\n$$V_{\\text{sebenarnya}} = \\frac{4.000.000.000}{1.000.000} = 4.000\\text{ m}^3$$\n\n**Jawaban:** Volume sebenarnya gedung tersebut adalah $4.000\\text{ m}^3$ (Opsi A)."
         },
         {
           "id": "smp7-b5-18",
@@ -2951,7 +2951,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Gunakan teorema kesebangunan pada segitiga siku-siku (teorema garis tinggi / air mancur): kuadrat garis tinggi sama dengan hasil kali bagian sisi miring yang terbagi.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$AD = \\sqrt{4 \\times 9} = 6\\text{ cm}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:** Segitiga siku-siku di $A$, garis tinggi $AD \\perp BC$, $BD = 4$ cm, dan $CD = 9$ cm.\n\n**Ditanya:** Panjang garis tinggi $AD$.\n\n**Langkah Penyelesaian:**\n1. Pada segitiga siku-siku yang ditarik garis tinggi ke sisi miring berlaku hubungan:\n$$AD^2 = BD \\times CD$$\n2. Substitusikan nilai yang diketahui:\n$$AD^2 = 4 \\times 9 = 36$$\n3. Ambil akar kuadrat untuk mendapatkan panjang $AD$:\n$$AD = \\sqrt{36} = 6\\text{ cm}$$\n\n**Jawaban:** Panjang garis tinggi $AD$ adalah 6 cm (Opsi B)."
         },
         {
           "id": "smp7-b5-19",
@@ -2978,7 +2978,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan sifat kesebangunan dua segitiga siku-siku yang terbentuk oleh garis tinggi ke sisi miring ($AB^2 = BD \\times BC$).",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$AB = \\sqrt{4 \\times 13} = 2\\sqrt{13}\\text{ cm}$$ (Opsi C)."
+          "bestSolution": "**Diketahui:** Segitiga siku-siku di $A$, garis tinggi $AD \\perp BC$, $BD = 4$ cm, dan $CD = 9$ cm.\n\n**Ditanya:** Panjang sisi $AB$.\n\n**Langkah Penyelesaian:**\n1. Hitung panjang sisi miring $BC$:\n$$BC = BD + CD = 4 + 9 = 13\\text{ cm}$$\n2. Pada segitiga siku-siku dengan garis tinggi ke sisi miring berlaku:\n$$AB^2 = BD \\times BC$$\n3. Substitusikan nilai yang diketahui:\n$$AB^2 = 4 \\times 13 = 52$$\n4. Ambil akar kuadrat dan sederhanakan bentuknya:\n$$AB = \\sqrt{52} = \\sqrt{4 \\times 13} = 2\\sqrt{13}\\text{ cm}$$\n\n**Jawaban:** Panjang sisi $AB$ adalah $2\\sqrt{13}$ cm (Opsi C)."
         },
         {
           "id": "smp7-b5-20",
@@ -3005,7 +3005,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Gunakan hubungan kesebangunan pada dua tiang bersilang: $\\frac{1}{h} = \\frac{1}{h_1} + \\frac{1}{h_2}$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$h = \\frac{6 \\times 3}{6 + 3} = \\frac{18}{9} = 2\\text{ meter}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:** Dua tiang dengan tinggi $h_1 = 6$ meter dan $h_2 = 3$ meter; kawat menghubungkan puncak tiang pertama ke kaki tiang kedua dan sebaliknya.\n\n**Ditanya:** Ketinggian titik perpotongan kedua kawat.\n\n**Langkah Penyelesaian:**\n1. Pada konfigurasi dua tiang bersilang berlaku hubungan kesebangunan:\n$$\\frac{1}{h} = \\frac{1}{h_1} + \\frac{1}{h_2}$$\n2. Substitusikan $h_1 = 6$ dan $h_2 = 3$:\n$$\\frac{1}{h} = \\frac{1}{6} + \\frac{1}{3} = \\frac{1}{6} + \\frac{2}{6} = \\frac{3}{6} = \\frac{1}{2}$$\n3. Balikkan kedua ruas untuk memperoleh $h$:\n$$h = 2\\text{ meter}$$\n\n**Jawaban:** Titik perpotongan kedua kawat berada pada ketinggian 2 meter (Opsi B)."
         }
       ]
     },
@@ -3074,7 +3074,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Ingat besar sudut satu putaran penuh pada geometri lingkaran.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nSatu lingkaran penuh memiliki total sudut putaran sebesar **$360^\\circ$** (Opsi A)."
+          "bestSolution": "**Konsep:** Diagram lingkaran menyajikan bagian-bagian data sebagai juring-juring dari satu lingkaran penuh. Satu putaran penuh memiliki sudut pusat $360^\\circ$.\n\n**Analisis:** Karena seluruh data digambarkan sebagai satu lingkaran utuh, jumlah sudut pusat semua juringnya sama dengan besar sudut satu putaran penuh, yaitu $360^\\circ$. Besar sudut tiap juring dihitung dari proporsi datanya terhadap keseluruhan, misalnya $\\frac{1}{4} \\times 360^\\circ = 90^\\circ$.\n\n**Jawaban:** Total sudut pusat lingkaran penuh pada diagram lingkaran adalah $360^\\circ$ (Opsi A)."
         },
         {
           "id": "smp7-b6-2",
@@ -3101,7 +3101,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Pilih jenis diagram yang paling efektif menampilkan perubahan atau tren kenaikan dan penurunan data dari waktu ke waktu.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nUntuk melihat tren fluktuasi data yang berkembang menurut urutan waktu (time-series), jenis diagram yang paling representatif adalah **diagram garis** (Opsi D)."
+          "bestSolution": "**Konsep:** Diagram garis digunakan untuk menyajikan data yang berubah menurut waktu (data berkala) agar tren naik-turunnya terlihat jelas.\n\n**Analisis:** Data suhu tubuh pasien yang diukur setiap jam selama 24 jam merupakan data waktu berurutan. Diagram garis paling tepat karena menghubungkan titik-titik data sehingga perubahan suhu dari jam ke jam langsung terlihat. Diagram lingkaran dan piktogram lebih cocok untuk perbandingan kategori, sedangkan diagram batang bertingkat kurang menonjolkan tren waktu.\n\n**Jawaban:** Diagram yang paling tepat adalah diagram garis (Opsi D)."
         },
         {
           "id": "smp7-b6-3",
@@ -3128,7 +3128,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Hitung besar sudut juring dengan membagi bagian siswa dengan total siswa, lalu dikalikan dengan total sudut satu lingkaran penuh ($360^\\circ$).",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\text{Sudut} = \\frac{10}{40} \\times 360^\\circ = \\frac{1}{4} \\times 360^\\circ = 90^\\circ$$\nBesar sudut juringnya adalah **$90^\\circ$** (Opsi A)."
+          "bestSolution": "**Diketahui:** Total siswa 40 orang; siswa yang menyukai sains 10 orang.\n\n**Ditanya:** Besar sudut juring sains pada diagram lingkaran.\n\n**Langkah Penyelesaian:**\n1. Besar sudut juring sebanding dengan banyaknya siswa terhadap seluruh siswa, dengan satu lingkaran penuh $360^\\circ$:\n$$\\text{sudut} = \\frac{\\text{banyak siswa sains}}{\\text{total siswa}} \\times 360^\\circ$$\n2. Substitusikan nilai yang diketahui:\n$$\\text{sudut} = \\frac{10}{40} \\times 360^\\circ$$\n3. Sederhanakan pecahan lalu hitung:\n$$\\text{sudut} = \\frac{1}{4} \\times 360^\\circ = 90^\\circ$$\n\n**Jawaban:** Besar sudut juring untuk siswa yang menyukai sains adalah $90^\\circ$ (Opsi A)."
         },
         {
           "id": "smp7-b6-4",
@@ -3155,7 +3155,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Tentukan persentase hobi menggambar terlebih dahulu dengan mengurangkan total persentase dari 100%, lalu kalikan dengan total jumlah siswa.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. Persentase menggambar:\n$$100\\% - (30\\% + 25\\% + 20\\%) = 100\\% - 75\\% = 25\\%$$\n2. Jumlah siswa:\n$$25\\% \\times 200 = \\frac{25}{100} \\times 200 = 50\\text{ orang}$$\nJumlah siswa yang hobi menggambar adalah **50 orang** (Opsi A)."
+          "bestSolution": "**Diketahui:** Total 200 siswa; membaca 30%, olahraga 25%, musik 20%, dan sisanya menggambar.\n\n**Ditanya:** Jumlah siswa yang memiliki hobi menggambar.\n\n**Langkah Penyelesaian:**\n1. Hitung persentase hobi menggambar dengan mengurangkan persentase hobi lain dari 100%:\n$$100\\% - (30\\% + 25\\% + 20\\%) = 100\\% - 75\\% = 25\\%$$\n2. Hitung jumlah siswanya dengan mengalikan persentase dengan total siswa:\n$$\\text{jumlah} = 25\\% \\times 200 = \\frac{25}{100} \\times 200 = 50\\text{ orang}$$\n\n**Jawaban:** Jumlah siswa yang memiliki hobi menggambar adalah 50 orang (Opsi A)."
         },
         {
           "id": "smp7-b6-5",
@@ -3182,7 +3182,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Satu lingkaran penuh menyatakan keseluruhan data (satu kesatuan utuh dalam satuan persen).",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nTotal persentase adalah **100%** (atau $360^\\circ$) (Opsi D)."
+          "bestSolution": "**Konsep:** Diagram lingkaran memakai persentase atau derajat untuk menunjukkan bagian dari keseluruhan data. Keseluruhan data dinyatakan sebagai satu lingkaran penuh.\n\n**Analisis:** Karena setiap juring mewakili sebagian data dan seluruh juring bersama-sama membentuk satu kesatuan utuh, jumlah persentase semua juring harus sama dengan 100%. Angka 360% keliru karena 360 merupakan besar sudut dalam derajat, bukan persentase.\n\n**Jawaban:** Jumlah seluruh persentase juring-juring lingkaran adalah 100% (Opsi D)."
         },
         {
           "id": "smp7-b6-6",
@@ -3209,7 +3209,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Tentukan nilai yang memiliki frekuensi kemunculan terbanyak dalam kumpulan data tersebut.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nModus adalah **8** (frekuensi 4) (Opsi B)."
+          "bestSolution": "**Diketahui:** Data nilai 6, 7, 8, 8, 7, 9, 8, 7, 8, 10.\n\n**Ditanya:** Modus data.\n\n**Langkah Penyelesaian:**\n1. Hitung frekuensi kemunculan setiap nilai:\n- Nilai 6 muncul 1 kali\n- Nilai 7 muncul 3 kali\n- Nilai 8 muncul 4 kali\n- Nilai 9 muncul 1 kali\n- Nilai 10 muncul 1 kali\n2. Modus adalah nilai dengan frekuensi kemunculan terbanyak, yaitu nilai 8 yang muncul 4 kali.\n\n**Jawaban:** Modus dari data tersebut adalah 8 (Opsi B)."
         },
         {
           "id": "smp7-b6-7",
@@ -3236,7 +3236,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Urutkan data terlebih dahulu dari yang terkecil hingga terbesar, lalu tentukan nilai yang berada tepat di tengah.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nData terurut: 5, 6, 6, 7, **7**, 8, 8, 9, 9 $\\implies$ Median $= 7$ (Opsi B)."
+          "bestSolution": "**Diketahui:** Data 5, 8, 7, 9, 6, 8, 7, 6, 9.\n\n**Ditanya:** Median data.\n\n**Langkah Penyelesaian:**\n1. Urutkan data dari terkecil sampai terbesar:\n$$5, 6, 6, 7, 7, 8, 8, 9, 9$$\n2. Banyak data $n = 9$ (ganjil), sehingga median adalah data ke-$\\frac{9 + 1}{2} = 5$.\n3. Data ke-5 pada data terurut adalah 7.\n\n**Jawaban:** Median dari data tersebut adalah 7 (Opsi B)."
         },
         {
           "id": "smp7-b6-8",
@@ -3263,7 +3263,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Jumlahkan seluruh nilai data yang ada, kemudian bagi hasilnya dengan banyaknya data tersebut.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\bar{x} = \\frac{90}{5} = 18$$ (Opsi A)."
+          "bestSolution": "**Diketahui:** Data 12, 15, 18, 20, 25.\n\n**Ditanya:** Rata-rata (mean) data.\n\n**Langkah Penyelesaian:**\n1. Gunakan rumus rata-rata:\n$$\\bar{x} = \\frac{\\text{jumlah seluruh data}}{\\text{banyak data}}$$\n2. Jumlahkan seluruh nilai data:\n$$12 + 15 + 18 + 20 + 25 = 90$$\n3. Banyak data $n = 5$, lalu bagi jumlah dengan banyak data:\n$$\\bar{x} = \\frac{90}{5} = 18$$\n\n**Jawaban:** Rata-rata dari data tersebut adalah 18 (Opsi A)."
         },
         {
           "id": "smp7-b6-9",
@@ -3290,7 +3290,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Bagi besar sudut pusat juring dengan total sudut satu lingkaran penuh ($360^\\circ$), lalu kalikan dengan $100\\%$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\frac{108}{360} \\times 100\\% = 30\\%$$ (Opsi C)."
+          "bestSolution": "**Diketahui:** Sudut pusat juring sepak bola $108^\\circ$; satu lingkaran penuh $360^\\circ$.\n\n**Ditanya:** Persentase siswa yang gemar sepak bola.\n\n**Langkah Penyelesaian:**\n1. Persentase juring sama dengan perbandingan sudut pusatnya terhadap $360^\\circ$ dikalikan 100%:\n$$\\text{persentase} = \\frac{\\text{sudut pusat}}{360^\\circ} \\times 100\\%$$\n2. Substitusikan sudut pusat $108^\\circ$:\n$$\\text{persentase} = \\frac{108}{360} \\times 100\\%$$\n3. Sederhanakan lalu hitung:\n$$\\frac{108}{360} = \\frac{3}{10} = 0{,}3 \\Rightarrow 0{,}3 \\times 100\\% = 30\\%$$\n\n**Jawaban:** Siswa yang gemar sepak bola sebanyak 30% (Opsi C)."
         },
         {
           "id": "smp7-b6-10",
@@ -3317,7 +3317,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Kurangi nilai maksimum dengan nilai minimum dari kumpulan data tersebut.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$R = 62 - 28 = 34$$ (Opsi D)."
+          "bestSolution": "**Diketahui:** Data 34, 45, 28, 56, 39, 62, 31.\n\n**Ditanya:** Jangkauan (range) data.\n\n**Langkah Penyelesaian:**\n1. Tentukan nilai maksimum dan minimum data:\n$$\\text{nilai maksimum} = 62, \\quad \\text{nilai minimum} = 28$$\n2. Gunakan rumus jangkauan:\n$$R = X_{\\text{maks}} - X_{\\text{min}}$$\n3. Substitusikan nilai dan hitung:\n$$R = 62 - 28 = 34$$\n\n**Jawaban:** Jangkauan data tersebut adalah 34 (Opsi D)."
         },
         {
           "id": "smp7-b6-11",
@@ -3344,7 +3344,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Hitung selisih antara total nilai seluruh siswa setelah digabung dengan total nilai kelompok semula.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$x = (30 \\times 76{,}5) - (29 \\times 76) = 2.295 - 2.204 = 91$$ (Opsi D)."
+          "bestSolution": "**Diketahui:** Rata-rata 29 siswa adalah 76; setelah 1 siswa susulan digabungkan, rata-rata 30 siswa menjadi 76,5.\n\n**Ditanya:** Nilai siswa susulan.\n\n**Langkah Penyelesaian:**\n1. Hitung total nilai 29 siswa:\n$$29 \\times 76 = 2.204$$\n2. Hitung total nilai 30 siswa setelah digabung:\n$$30 \\times 76{,}5 = 2.295$$\n3. Selisih kedua total merupakan nilai siswa susulan:\n$$x = 2.295 - 2.204 = 91$$\n\n**Jawaban:** Nilai siswa susulan tersebut adalah 91 (Opsi D)."
         },
         {
           "id": "smp7-b6-12",
@@ -3371,7 +3371,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Hitung jumlah total tinggi badan seluruh siswa dibagi dengan total keseluruhan jumlah siswa.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\bar{x} = \\frac{4.790}{30} \\approx 159{,}67\\text{ cm}$$ (Opsi B)."
+          "bestSolution": "**Diketahui:** 16 siswa perempuan rata-rata $155$ cm; 14 siswa laki-laki rata-rata $165$ cm.\n\n**Ditanya:** Rata-rata tinggi badan seluruh siswa.\n\n**Langkah Penyelesaian:**\n1. Hitung total tinggi badan siswa perempuan:\n$$16 \\times 155 = 2.480\\text{ cm}$$\n2. Hitung total tinggi badan siswa laki-laki:\n$$14 \\times 165 = 2.310\\text{ cm}$$\n3. Jumlahkan total tinggi dan bagi dengan total banyak siswa $16 + 14 = 30$:\n$$\\bar{x} = \\frac{2.480 + 2.310}{30} = \\frac{4.790}{30} \\approx 159{,}67\\text{ cm}$$\n\n**Jawaban:** Rata-rata tinggi badan seluruh siswa adalah $159{,}67$ cm (Opsi B)."
         },
         {
           "id": "smp7-b6-13",
@@ -3398,7 +3398,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Diagram garis digunakan untuk data kontinu yang berkembang secara kronologis (waktu).",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nDiagram garis untuk **perkembangan data dari waktu ke waktu** (Opsi C)."
+          "bestSolution": "**Konsep:** Diagram garis paling sesuai untuk menyajikan data yang dikumpulkan secara berkala dan menunjukkan perubahan atau perkembangan dari waktu ke waktu.\n\n**Analisis:** Dengan menghubungkan titik-titik data berurutan, diagram garis memperlihatkan naik turunnya nilai secara jelas. Data persentase pemilih lebih cocok dengan diagram lingkaran, sedangkan data perbandingan kategori tanpa urutan waktu lebih cocok dengan diagram batang. Jadi diagram garis digunakan untuk data berkala yang menunjukkan perkembangan dari waktu ke waktu.\n\n**Jawaban:** Diagram garis paling tepat untuk data berkala yang menunjukkan perkembangan dari waktu ke waktu (Opsi C)."
         },
         {
           "id": "smp7-b6-14",
@@ -3425,7 +3425,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Kalikan setiap nilai dengan frekuensinya, jumlahkan semuanya, lalu bagi dengan jumlah total siswa.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$\\bar{x} = \\frac{2.300}{30} \\approx 76{,}67$$ (Opsi B)."
+          "bestSolution": "**Diketahui:** Nilai 60 untuk 4 siswa, 70 untuk 8 siswa, 80 untuk 12 siswa, dan 90 untuk 6 siswa.\n\n**Ditanya:** Rata-rata nilai ujian.\n\n**Langkah Penyelesaian:**\n1. Hitung jumlah nilai dengan mengalikan setiap nilai dengan frekuensinya:\n$$60 \\times 4 = 240, \\quad 70 \\times 8 = 560$$\n$$80 \\times 12 = 960, \\quad 90 \\times 6 = 540$$\n2. Jumlahkan seluruh hasil perkalian:\n$$240 + 560 + 960 + 540 = 2.300$$\n3. Hitung total siswa $4 + 8 + 12 + 6 = 30$, lalu bagi:\n$$\\bar{x} = \\frac{2.300}{30} \\approx 76{,}67$$\n\n**Jawaban:** Rata-rata nilai ujian tersebut adalah $76{,}67$ (Opsi B)."
         },
         {
           "id": "smp7-b6-15",
@@ -3452,7 +3452,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Tentukan median keseluruhan data untuk membagi data menjadi dua bagian, lalu cari median dari bagian bawah.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$Q_1 = 4$$ (Opsi C)."
+          "bestSolution": "**Diketahui:** Data terurut 3, 4, 4, 5, 6, 7, 8, 8, 9.\n\n**Ditanya:** Kuartil bawah ($Q_1$).\n\n**Langkah Penyelesaian:**\n1. Banyak data $n = 9$ (ganjil). Median data adalah data ke-5, yaitu 6, yang membagi data menjadi dua bagian.\n2. Bagian bawah (sebelum median) terdiri atas 3, 4, 4, 5 (4 data).\n3. Kuartil bawah adalah median dari bagian bawah:\n$$Q_1 = \\frac{4 + 4}{2} = 4$$\n\n**Jawaban:** Kuartil bawah data tersebut adalah 4 (Opsi C)."
         },
         {
           "id": "smp7-b6-16",
@@ -3479,7 +3479,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan sifat rata-rata bilangan asli berurutan untuk menemukan bilangan tengah dan bilangan-bilangan lainnya.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$16 \\times 20 = 320$$ (Opsi C)."
+          "bestSolution": "**Diketahui:** Rata-rata 5 bilangan asli berurutan adalah 18.\n\n**Ditanya:** Hasil kali bilangan terkecil dan terbesar.\n\n**Langkah Penyelesaian:**\n1. Misalkan bilangan terkecil $a$, maka kelima bilangan berurutan adalah $a, a+1, a+2, a+3, a+4$. Rata-ratanya sama dengan bilangan tengah, yaitu $a + 2$.\n2. Karena rata-ratanya 18, bilangan tengahnya 18, sehingga bilangan-bilangannya:\n$$16, 17, 18, 19, 20$$\n3. Bilangan terkecil 16 dan terbesar 20, hasil kalinya:\n$$16 \\times 20 = 320$$\n\n**Jawaban:** Hasil kali bilangan terkecil dan terbesar adalah 320 (Opsi C)."
         },
         {
           "id": "smp7-b6-17",
@@ -3506,7 +3506,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "B",
           "hint": "Tentukan kuartil bawah dan kuartil atas dari data terurut, lalu hitung selisih keduanya untuk mendapatkan jangkauan interkuartil.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n1. $Q_1 = 4{,}5$\n2. $Q_3 = 9{,}5$\n3. $QR = 9{,}5 - 4{,}5 = 5$ (Opsi B)."
+          "bestSolution": "**Diketahui:** Data terurut 2, 4, 5, 6, 7, 8, 9, 10, 12.\n\n**Ditanya:** Kuartil atas ($Q_3$) dan jangkauan interkuartil ($QR$).\n\n**Langkah Penyelesaian:**\n1. Banyak data $n = 9$; median adalah data ke-5, yaitu 7.\n2. Bagian bawah: 2, 4, 5, 6, sehingga $Q_1 = \\frac{4 + 5}{2} = 4{,}5$.\n3. Bagian atas: 8, 9, 10, 12, sehingga $Q_3 = \\frac{9 + 10}{2} = 9{,}5$.\n4. Jangkauan interkuartil adalah selisih $Q_3$ dan $Q_1$:\n$$QR = Q_3 - Q_1 = 9{,}5 - 4{,}5 = 5$$\n\n**Jawaban:** $Q_3 = 9{,}5$ dan $QR = 5$ (Opsi B)."
         },
         {
           "id": "smp7-b6-18",
@@ -3533,7 +3533,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "C",
           "hint": "Gunakan selisih total nilai setelah nilai ekstrem dikeluarkan untuk menentukan nilai tertinggi dan terendah.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\n$$X_{\\text{maks}} - X_{\\text{min}} = 89 - 61 = 28$$ (Opsi C)."
+          "bestSolution": "**Diketahui:** 8 siswa rata-rata 75; jika nilai tertinggi dikeluarkan rata-rata 7 siswa menjadi 73; jika nilai terendah dikeluarkan rata-rata 7 siswa menjadi 77.\n\n**Ditanya:** Selisih nilai tertinggi dan terendah.\n\n**Langkah Penyelesaian:**\n1. Total nilai 8 siswa:\n$$8 \\times 75 = 600$$\n2. Nilai tertinggi adalah selisih total 8 siswa dengan total 7 siswa setelah nilai tertinggi dikeluarkan:\n$$X_{\\text{maks}} = 600 - (7 \\times 73) = 600 - 511 = 89$$\n3. Nilai terendah adalah selisih total 8 siswa dengan total 7 siswa setelah nilai terendah dikeluarkan:\n$$X_{\\text{min}} = 600 - (7 \\times 77) = 600 - 539 = 61$$\n4. Selisih nilai tertinggi dan terendah:\n$$X_{\\text{maks}} - X_{\\text{min}} = 89 - 61 = 28$$\n\n**Jawaban:** Selisih nilai tertinggi dan terendah adalah 28 (Opsi C)."
         },
         {
           "id": "smp7-b6-19",
@@ -3560,7 +3560,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "D",
           "hint": "Pada perubahan data linear $Y = aX + b$, mean ikut dikali $a$ dan ditambah $b$, sedangkan ukuran penyebaran hanya dipengaruhi faktor pengali $|a|$.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nUkuran penyebaran hanya terpengaruh pengali 20% (Opsi D)."
+          "bestSolution": "**Diketahui:** Data pendapatan 4, 5, 6, 7, 8, 9, 10 (ratusan ribu rupiah); setiap data dinaikkan 20% kemudian ditambah 1, sehingga terbentuk $Y = 1{,}2X + 1$.\n\n**Ditanya:** Perubahan rata-rata dan simpangan kuartil.\n\n**Langkah Penyelesaian:**\n1. Rata-rata data mula-mula:\n$$\\bar{X} = \\frac{4+5+6+7+8+9+10}{7} = \\frac{49}{7} = 7$$\n2. Rata-rata data baru mengikuti $Y = 1{,}2X + 1$:\n$$\\bar{Y} = 1{,}2(7) + 1 = 8{,}4 + 1 = 9{,}4$$\nJadi rata-rata bertambah dari 7 menjadi 9,4.\n3. Kuartil data mula-mula adalah $Q_1 = 5$ dan $Q_3 = 9$, sehingga simpangan kuartil $= \\frac{9 - 5}{2} = 2$.\n4. Pada data baru, $Q_1' = 1{,}2(5) + 1 = 7$ dan $Q_3' = 1{,}2(9) + 1 = 11{,}8$, sehingga simpangan kuartil baru:\n$$\\frac{11{,}8 - 7}{2} = 2{,}4 = 1{,}2 \\times 2$$\nSimpangan kuartil bertambah 20%.\n\n**Jawaban:** Rata-rata bertambah dan simpangan kuartil bertambah 20% (Opsi D)."
         },
         {
           "id": "smp7-b6-20",
@@ -3587,7 +3587,7 @@ export const grade7Data = {
           ],
           "correctAnswer": "A",
           "hint": "Diagram batang ganda menyandingkan dua kelompok data untuk perbandingan langsung.",
-          "bestSolution": "**Langkah Penyelesaian Terstruktur:**\nUntuk **membandingkan dua kelompok data pada kategori yang sama** (Opsi A)."
+          "bestSolution": "**Konsep:** Diagram batang ganda menampilkan dua kelompok data berdampingan pada kategori yang sama sehingga perbandingannya mudah dilihat.\n\n**Analisis:** Dengan menempatkan dua batang berbeda warna atau pola untuk setiap kategori, diagram batang ganda memudahkan pembandingan langsung antara dua kelompok data, misalnya jumlah siswa laki-laki dan perempuan per kelas. Diagram ini tidak dipakai untuk data kontinu tunggal, luas daerah di bawah kurva, atau menggantikan diagram lingkaran tunggal.\n\n**Jawaban:** Diagram batang ganda paling sesuai untuk membandingkan dua kelompok data berbeda pada kategori waktu atau aspek yang sama (Opsi A)."
         }
       ]
     }

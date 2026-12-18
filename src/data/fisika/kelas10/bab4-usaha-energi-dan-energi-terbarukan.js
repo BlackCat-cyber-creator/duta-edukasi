@@ -52,7 +52,7 @@ export default bab({
       options: ['200 J', '400 J', '$200\\sqrt{3}\\text{ J}$', '100 J'],
       answer: 'A',
       hint: 'Gunakan rumus usaha $W = F s\\cos\\theta$ dengan $\\cos 60^\\circ = 0{,}5$.',
-      solution: '$W = 50 \\times 8 \\times \\cos 60^\\circ = 400 \\times 0{,}5 = 200\\text{ J}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Gaya tarik $F = 50\\text{ N}$\n- Perpindahan $s = 8\\text{ m}$\n- Sudut gaya terhadap perpindahan $\\theta = 60^\\circ$\n- $\\cos 60^\\circ = 0{,}5$\n\n**Ditanya:** Usaha $W$ oleh gaya tarik tersebut.\n\n**Langkah Penyelesaian:**\n1. Usaha oleh gaya tetap yang membentuk sudut terhadap perpindahan dihitung dengan komponen gaya yang searah perpindahan:\n$$W = F\\,s\\cos\\theta$$\n2. Substitusi nilai besaran yang diketahui:\n$$W = 50\\text{ N} \\times 8\\text{ m} \\times \\cos 60^\\circ$$\n$$W = 400\\text{ N}\\cdot\\text{m} \\times 0{,}5 = 200\\text{ J}$$\n3. Nilai $400\\text{ J}$ akan diperoleh bila gaya dianggap sejajar perpindahan ($\\cos\\theta = 1$), sedangkan $200\\sqrt{3}\\text{ J}$ muncul bila tertukar dengan $\\sin 60^\\circ$. Karena sudutnya $60^\\circ$, hanya separuh gaya yang melakukan usaha.\n\n**Kesimpulan:** Usaha yang dilakukan gaya tersebut adalah $200\\text{ J}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -60,7 +60,7 @@ export default bab({
       options: ['300 J', '30 J', '3 J', '0 J'],
       answer: 'D',
       hint: 'Perhatikan sudut antara gaya angkat (vertikal ke atas) dan arah perpindahan (horizontal).',
-      solution: 'Arah gaya angkat ke atas membentuk sudut $90^\\circ$ terhadap perpindahan mendatar. Karena $\\cos 90^\\circ = 0$, usaha gaya tersebut adalah **$0\\text{ J}$**. Jawaban: **D**.'
+      solution: '**Konsep:** Usaha oleh gaya konstan dirumuskan $W = F s \\cos\\theta$, dengan $\\theta$ adalah sudut antara arah gaya dan arah perpindahan.\n\n**Analisis:** Gaya angkat tangan siswa berarah vertikal ke atas, sedangkan perpindahan tas saat berjalan mendatar berarah horizontal. Sudut antara keduanya adalah $\\theta = 90^\\circ$, sehingga:\n$$W = F s \\cos 90^\\circ = F \\times 10\\text{ m} \\times 0 = 0\\text{ J}$$\nSaat mengangkat tas dari posisi semula memang ada usaha, tetapi ketika berjalan mendatar dengan kecepatan tetap gaya angkat ke atas tidak searah dengan perpindahan. Berat $30\\text{ N}$ dan massa $3\\text{ kg}$ tidak boleh langsung dikalikan dengan jarak $10\\text{ m}$ karena arahnya tegak lurus terhadap perpindahan.\n\n**Kesimpulan:** Usaha gaya angkat tangan selama berjalan mendatar adalah $0\\text{ J}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -68,7 +68,7 @@ export default bab({
       options: ['2 J', '4 J', '20 J', '40 J'],
       answer: 'B',
       hint: 'Gunakan rumus energi potensial pegas $E_{pp} = \\tfrac{1}{2} k (\\Delta x)^2$.',
-      solution: '$E_{pp} = \\tfrac{1}{2} \\times 200 \\times (0{,}2)^2 = 100 \\times 0{,}04 = 4\\text{ J}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Konstanta pegas $k = 200\\text{ N/m}$\n- Pertambahan panjang pegas $\\Delta x = 0{,}2\\text{ m}$\n\n**Ditanya:** Energi potensial elastis pegas $E_{pp}$.\n\n**Langkah Penyelesaian:**\n1. Energi potensial elastis pegas yang ditarik atau dimampatkan sejauh $\\Delta x$ dirumuskan:\n$$E_{pp} = \\frac{1}{2}k(\\Delta x)^2$$\n2. Kuadratkan pertambahan panjang lalu substitusi nilai $k$ dan $\\Delta x$:\n$$E_{pp} = \\frac{1}{2} \\times 200\\text{ N/m} \\times (0{,}2\\text{ m})^2$$\n$$E_{pp} = 100\\text{ N/m} \\times 0{,}04\\text{ m}^2 = 4\\text{ J}$$\n3. Satuan $\\text{N/m}\\cdot\\text{m}^2 = \\text{N}\\cdot\\text{m} = \\text{J}$ sesuai satuan energi. Bila faktor $\\frac{1}{2}$ terlupa, hasilnya menjadi dua kali lipat, sehingga tidak sesuai rumus energi potensial elastis.\n\n**Kesimpulan:** Energi potensial elastis yang tersimpan dalam pegas adalah $4\\text{ J}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -81,7 +81,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Sel fotovoltaik menghasilkan arus listrik ketika terkena foton cahaya.',
-      solution: '**PLTS** memanfaatkan sel surya (fotovoltaik) yang mengubah energi cahaya matahari langsung menjadi energi listrik tanpa menggerakkan turbin mekanis. Jawaban: **C**.'
+      solution: '**Konsep:** Pembangkit Listrik Tenaga Surya (PLTS) memanfaatkan sel fotovoltaik yang mengubah energi foton cahaya matahari langsung menjadi energi listrik melalui efek fotovoltaik.\n\n**Analisis:** Pada sel surya, foton dengan energi cukup membebaskan elektron sehingga muncul beda potensial dan arus listrik searah. Proses ini tidak memerlukan air yang mengalir, angin yang memutar bilah turbin, ataupun uap panas bumi yang menggerakkan generator. PLTA memanfaatkan energi potensial air, PLTB memanfaatkan energi kinetik angin untuk memutar turbin, dan PLTP memanfaatkan uap panas bumi untuk memutar turbin. Hanya PLTS yang mengubah energi radiasi matahari secara langsung menjadi energi listrik tanpa melalui turbin dan generator mekanis.\n\n**Kesimpulan:** Pembangkit yang mengubah energi radiasi cahaya matahari langsung menjadi energi listrik adalah PLTS.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -94,7 +94,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Bandingkan kestabilan pasokan panas dari dalam bumi dengan intensitas matahari atau kecepatan angin.',
-      solution: 'Energi panas bumi tersedia secara kontinu di bawah permukaan bumi, sehingga **PLTP dapat beroperasi stabil 24 jam tanpa bergantung pada cuaca atau siang-malam**, menjadikannya pembangkit beban dasar yang andal. Jawaban: **B**.'
+      solution: '**Konsep:** Kestabilan pasokan energi menentukan keandalan pembangkit listrik. Energi panas bumi berasal dari panas internal Bumi sehingga tersedia terus-menerus.\n\n**Analisis:** PLTP memanfaatkan uap air panas dari reservoir geotermal yang dipanaskan oleh panas dalam Bumi. Pasokan uap ini tidak bergantung pada intensitas cahaya matahari seperti PLTS, kecepatan angin seperti PLTB, maupun curah hujan seperti PLTA, sehingga PLTP dapat beroperasi 24 jam stabil sebagai pembangkit beban dasar. PLTP tetap memerlukan jaringan transmisi untuk menyalurkan listrik dan tetap memakai turbin serta generator yang mengubah energi mekanik uap menjadi energi listrik, sehingga alasan tanpa transmisi atau tanpa perubahan energi mekanik tidak tepat.\n\n**Kesimpulan:** Keunggulan utama PLTP adalah pasokan energinya kontinu sehingga dapat beroperasi sepanjang hari tanpa bergantung pada cuaca dan waktu siang-malam.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -102,7 +102,7 @@ export default bab({
       options: ['60 J', '180 J', '210 J', '90 J'],
       answer: 'A',
       hint: 'Hitung resultan gaya sejajar bidang miring $\\Sigma F = F - m g\\sin 30^\\circ - f$, lalu kalikan dengan perpindahan $6\\text{ m}$.',
-      solution: 'Komponen gaya berat sejajar bidang miring: $w\\sin 30^\\circ = 4 \\times 10 \\times 0{,}5 = 20\\text{ N}$ (ke bawah bidang).\nResultan gaya ke atas bidang: $\\Sigma F = 35 - 20 - 5 = 10\\text{ N}$.\nUsaha total: $W_{\\text{total}} = \\Sigma F \\cdot s = 10 \\times 6 = 60\\text{ J}$. Jawaban: **A**.',
+      solution: '**Diketahui:**\n- Massa balok $m = 4\\text{ kg}$\n- Sudut bidang miring $\\theta = 30^\\circ$\n- Gaya sejajar bidang miring $F = 35\\text{ N}$\n- Gaya gesek kinetis $f = 5\\text{ N}$\n- Perpindahan sepanjang bidang $s = 6\\text{ m}$\n- Percepatan gravitasi $g = 10\\text{ m/s}^2$\n\n**Ditanya:** Usaha total yang bekerja pada balok $W_{\\text{total}}$.\n\n**Langkah Penyelesaian:**\n1. Komponen berat yang menahan balok sejajar bidang miring:\n$$w_{\\text{sejajar}} = m g \\sin\\theta$$\n$$w_{\\text{sejajar}} = 4\\text{ kg} \\times 10\\text{ m/s}^2 \\times \\sin 30^\\circ = 40\\text{ N} \\times 0{,}5 = 20\\text{ N}$$\n2. Resultan gaya sejajar bidang miring dengan arah ke atas bidang sebagai positif:\n$$\\Sigma F = F - w_{\\text{sejajar}} - f = 35\\text{ N} - 20\\text{ N} - 5\\text{ N} = 10\\text{ N}$$\n3. Usaha total adalah usaha resultan gaya sepanjang perpindahan:\n$$W_{\\text{total}} = \\Sigma F \\cdot s = 10\\text{ N} \\times 6\\text{ m} = 60\\text{ J}$$\n4. Bila dihitung per gaya: $W_F = 35\\text{ N} \\times 6\\text{ m} = 210\\text{ J}$, $W_{\\text{berat}} = -20\\text{ N} \\times 6\\text{ m} = -120\\text{ J}$, dan $W_{\\text{gesek}} = -5\\text{ N} \\times 6\\text{ m} = -30\\text{ J}$, sehingga totalnya $210 - 120 - 30 = 60\\text{ J}$.\n\n**Kesimpulan:** Usaha total yang bekerja pada balok adalah $60\\text{ J}$.\n\nJawaban: **A**.',
       visual: {
         type: 'inclined-plane',
         props: {
@@ -120,7 +120,7 @@ export default bab({
       options: ['16 J', '100 J', '36 J', '84 J'],
       answer: 'D',
       hint: 'Gunakan teorema usaha-energi $W_{\\text{total}} = \\tfrac{1}{2}m(v_2^2 - v_1^2)$.',
-      solution: '$W_{\\text{total}} = \\tfrac{1}{2} \\times 2 \\times (10^2 - 4^2) = 1 \\times (100 - 16) = 84\\text{ J}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Massa benda $m = 2\\text{ kg}$\n- Kelajuan awal $v_1 = 4\\text{ m/s}$\n- Kelajuan akhir $v_2 = 10\\text{ m/s}$\n\n**Ditanya:** Usaha total pada benda $W_{\\text{total}}$.\n\n**Langkah Penyelesaian:**\n1. Menurut teorema usaha-energi, usaha total sama dengan perubahan energi kinetik benda:\n$$W_{\\text{total}} = \\Delta E_k = \\frac{1}{2}m\\left(v_2^2 - v_1^2\\right)$$\n2. Substitusi massa dan kedua kelajuan:\n$$W_{\\text{total}} = \\frac{1}{2} \\times 2\\text{ kg} \\times \\left((10\\text{ m/s})^2 - (4\\text{ m/s})^2\\right)$$\n$$W_{\\text{total}} = 1\\text{ kg} \\times (100 - 16)\\text{ m}^2/\\text{s}^2 = 84\\text{ J}$$\n3. Jika hanya energi kinetik akhir yang dihitung, hasilnya $100\\text{ J}$, tetapi itu bukan usaha tambahan karena benda sudah memiliki energi kinetik awal $\\frac{1}{2} \\times 2 \\times 4^2 = 16\\text{ J}$.\n\n**Kesimpulan:** Usaha total yang dilakukan pada benda adalah $84\\text{ J}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -128,7 +128,7 @@ export default bab({
       options: ['75 J', '25 J', '100 J', '50 J'],
       answer: 'B',
       hint: 'Terapkan hukum kekekalan energi mekanik: $E_{k1} + 0 = E_{p2} + E_{k2}$.',
-      solution: 'Energi mekanik awal $= \\tfrac{1}{2}(0{,}5)(20)^2 = 100\\text{ J}$.\nPada ketinggian $15\\text{ m}$, $E_{p2} = 0{,}5 \\times 10 \\times 15 = 75\\text{ J}$.\nMaka $E_{k2} = 100 - 75 = 25\\text{ J}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Massa bola $m = 0{,}5\\text{ kg}$\n- Kelajuan awal $v_0 = 20\\text{ m/s}$\n- Ketinggian yang ditinjau $h = 15\\text{ m}$\n- Percepatan gravitasi $g = 10\\text{ m/s}^2$\n- Gesekan udara diabaikan\n\n**Ditanya:** Energi kinetik bola pada ketinggian $15\\text{ m}$, $E_k$.\n\n**Langkah Penyelesaian:**\n1. Energi mekanik awal di tanah seluruhnya berupa energi kinetik:\n$$E_{m1} = E_{k1} = \\frac{1}{2}m v_0^2 = \\frac{1}{2} \\times 0{,}5\\text{ kg} \\times (20\\text{ m/s})^2 = 100\\text{ J}$$\n2. Pada ketinggian $h = 15\\text{ m}$, energi potensial bola adalah:\n$$E_p = mgh = 0{,}5\\text{ kg} \\times 10\\text{ m/s}^2 \\times 15\\text{ m} = 75\\text{ J}$$\n3. Karena tidak ada gesekan udara, energi mekanik kekal:\n$$E_{m1} = E_p + E_k \\Rightarrow E_k = 100\\text{ J} - 75\\text{ J} = 25\\text{ J}$$\n\n**Kesimpulan:** Energi kinetik bola saat berada $15\\text{ m}$ di atas tanah adalah $25\\text{ J}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -136,7 +136,7 @@ export default bab({
       options: ['1.600 W', '160 W', '320 W', '640 W'],
       answer: 'C',
       hint: 'Hitung daya masukan $P_{\\text{in}} = I \\times A$, lalu kalikan dengan efisiensi $\\eta$.',
-      solution: '$P_{\\text{in}} = 800\\text{ W/m}^2 \\times 2\\text{ m}^2 = 1.600\\text{ W}$.\n$P_{\\text{out}} = 20\\% \\times 1.600\\text{ W} = 320\\text{ W}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Luas panel surya $A = 2\\text{ m}^2$\n- Intensitas cahaya matahari $I = 800\\text{ W/m}^2$\n- Efisiensi panel $\\eta = 20\\% = 0{,}2$\n\n**Ditanya:** Daya listrik keluaran panel $P_{\\text{out}}$.\n\n**Langkah Penyelesaian:**\n1. Daya radiasi matahari yang diterima panel adalah intensitas dikalikan luas:\n$$P_{\\text{in}} = I \\times A$$\n$$P_{\\text{in}} = 800\\text{ W/m}^2 \\times 2\\text{ m}^2 = 1.600\\text{ W}$$\n2. Daya listrik yang dihasilkan adalah daya masukan dikalikan efisiensi:\n$$P_{\\text{out}} = \\eta \\times P_{\\text{in}} = 0{,}2 \\times 1.600\\text{ W} = 320\\text{ W}$$\n3. Nilai $1.600\\text{ W}$ adalah daya masukan total, bukan daya listrik. Angka $640\\text{ W}$ akan muncul bila efisiensi dianggap $40\\%$, sehingga tidak sesuai dengan efisiensi $20\\%$.\n\n**Kesimpulan:** Daya listrik yang dihasilkan panel surya adalah $320\\text{ W}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -144,7 +144,7 @@ export default bab({
       options: ['3.000 W', '60.000 W', '300 W', '1.200 W'],
       answer: 'A',
       hint: 'Hitung usaha mengangkat beban $W = m g h$, lalu bagi dengan selang waktu $t$.',
-      solution: '$W = 400 \\times 10 \\times 15 = 60.000\\text{ J}$.\n$P = \\dfrac{W}{t} = \\dfrac{60.000}{20} = 3.000\\text{ W}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Massa beban $m = 400\\text{ kg}$\n- Ketinggian angkat $h = 15\\text{ m}$\n- Waktu $t = 20\\text{ s}$\n- Percepatan gravitasi $g = 10\\text{ m/s}^2$\n\n**Ditanya:** Daya keluaran rata-rata mesin derek $P$.\n\n**Langkah Penyelesaian:**\n1. Usaha untuk mengangkat beban setinggi $h$ sama dengan pertambahan energi potensialnya:\n$$W = mgh$$\n$$W = 400\\text{ kg} \\times 10\\text{ m/s}^2 \\times 15\\text{ m} = 60.000\\text{ J}$$\n2. Daya rata-rata adalah usaha dibagi selang waktu:\n$$P = \\frac{W}{t} = \\frac{60.000\\text{ J}}{20\\text{ s}} = 3.000\\text{ W}$$\n3. Angka $60.000\\text{ W}$ keliru karena usaha tidak dibagi waktu, sedangkan $300\\text{ W}$ muncul bila waktu atau massa salah dikonversi.\n\n**Kesimpulan:** Daya keluaran rata-rata mesin derek adalah $3.000\\text{ W}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -152,7 +152,7 @@ export default bab({
       options: ['200 J', '$100\\sqrt{3}\\text{ J}$', '50 J', '100 J'],
       answer: 'D',
       hint: 'Cari penurunan ketinggian vertikal $h = s\\sin 30^\\circ$, lalu gunakan kekekalan energi mekanik $E_k = m g h$.',
-      solution: 'Penurunan ketinggian vertikal $h = 10\\sin 30^\\circ = 10 \\times 0{,}5 = 5\\text{ m}$.\nKarena bidang licin dan benda dilepas dari diam, $E_k = m g h = 2 \\times 10 \\times 5 = 100\\text{ J}$. Jawaban: **D**.',
+      solution: '**Diketahui:**\n- Massa balok $m = 2\\text{ kg}$\n- Sudut kemiringan $\\theta = 30^\\circ$\n- Jarak tempuh sepanjang bidang $s = 10\\text{ m}$\n- Percepatan gravitasi $g = 10\\text{ m/s}^2$\n- Bidang licin dan balok dilepas dari keadaan diam\n\n**Ditanya:** Energi kinetik balok setelah menempuh $10\\text{ m}$, $E_k$.\n\n**Langkah Penyelesaian:**\n1. Penurunan ketinggian vertikal balok diperoleh dari proyeksi jarak sepanjang bidang miring:\n$$h = s \\sin\\theta = 10\\text{ m} \\times \\sin 30^\\circ = 10\\text{ m} \\times 0{,}5 = 5\\text{ m}$$\n2. Karena bidang licin, energi mekanik kekal. Energi kinetik di dasar sama dengan hilangnya energi potensial:\n$$E_k = mgh = 2\\text{ kg} \\times 10\\text{ m/s}^2 \\times 5\\text{ m} = 100\\text{ J}$$\n3. Jika jarak $10\\text{ m}$ keliru dianggap sebagai ketinggian vertikal, hasilnya $200\\text{ J}$. Padahal ketinggian vertikalnya hanya $5\\text{ m}$ karena lintasannya miring.\n\n**Kesimpulan:** Energi kinetik balok setelah menempuh $10\\text{ m}$ sepanjang bidang miring adalah $100\\text{ J}$.\n\nJawaban: **D**.',
       visual: {
         type: 'inclined-plane',
         props: {
@@ -168,7 +168,7 @@ export default bab({
       options: ['216 J', '84 J', '300 J', '156 J'],
       answer: 'B',
       hint: 'Hitung selisih antara energi mekanik awal di puncak dan energi mekanik akhir di dasar lintasan.',
-      solution: 'Di puncak: $E_{m1} = m g h = 3 \\times 10 \\times 10 = 300\\text{ J}$.\nDi dasar: $E_{m2} = \\tfrac{1}{2}m v^2 = \\tfrac{1}{2}(3)(12^2) = 216\\text{ J}$.\nEnergi yang berubah menjadi kalor $= 300 - 216 = 84\\text{ J}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Massa benda $m = 3\\text{ kg}$\n- Ketinggian awal $h = 10\\text{ m}$\n- Kelajuan di dasar lintasan $v = 12\\text{ m/s}$\n- Percepatan gravitasi $g = 10\\text{ m/s}^2$\n- Benda mulai meluncur dari keadaan diam\n\n**Ditanya:** Energi mekanik yang berubah menjadi kalor akibat gesekan, $Q$.\n\n**Langkah Penyelesaian:**\n1. Energi mekanik awal di puncak seluruhnya berupa energi potensial:\n$$E_{m1} = mgh = 3\\text{ kg} \\times 10\\text{ m/s}^2 \\times 10\\text{ m} = 300\\text{ J}$$\n2. Energi mekanik akhir di dasar seluruhnya berupa energi kinetik:\n$$E_{m2} = \\frac{1}{2}mv^2 = \\frac{1}{2} \\times 3\\text{ kg} \\times (12\\text{ m/s})^2 = \\frac{1}{2} \\times 3 \\times 144 = 216\\text{ J}$$\n3. Selisih energi mekanik berubah menjadi kalor karena adanya gaya gesek:\n$$Q = E_{m1} - E_{m2} = 300\\text{ J} - 216\\text{ J} = 84\\text{ J}$$\n\n**Kesimpulan:** Energi mekanik yang berubah menjadi kalor akibat gaya gesek adalah $84\\text{ J}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -176,7 +176,7 @@ export default bab({
       options: ['0,03 m', '0,09 m', '0,30 m', '0,60 m'],
       answer: 'C',
       hint: 'Seluruh energi kinetik balok diubah menjadi energi potensial pegas: $\\tfrac{1}{2}m v^2 = \\tfrac{1}{2}k(\\Delta x)^2$.',
-      solution: '$\\tfrac{1}{2}m v^2 = \\tfrac{1}{2}k(\\Delta x)^2 \\Rightarrow 1 \\times 6^2 = 400(\\Delta x)^2 \\Rightarrow (\\Delta x)^2 = \\dfrac{36}{400} = 0{,}09 \\Rightarrow \\Delta x = 0{,}30\\text{ m}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Massa balok $m = 1\\text{ kg}$\n- Kelajuan balok $v = 6\\text{ m/s}$\n- Konstanta pegas $k = 400\\text{ N/m}$\n- Lantai licin dan pegas mendatar\n\n**Ditanya:** Pemampatan maksimum pegas $\\Delta x$.\n\n**Langkah Penyelesaian:**\n1. Pada pemampatan maksimum, balok berhenti sesaat sehingga seluruh energi kinetiknya berubah menjadi energi potensial elastis pegas:\n$$\\frac{1}{2}mv^2 = \\frac{1}{2}k(\\Delta x)^2$$\n2. Faktor $\\frac{1}{2}$ dapat dihilangkan dari kedua ruas, lalu substitusi angka:\n$$mv^2 = k(\\Delta x)^2 \\Rightarrow (\\Delta x)^2 = \\frac{mv^2}{k}$$\n$$(\\Delta x)^2 = \\frac{1\\text{ kg} \\times (6\\text{ m/s})^2}{400\\text{ N/m}} = \\frac{36}{400}\\text{ m}^2 = 0{,}09\\text{ m}^2$$\n3. Tarik akar kuadrat untuk memperoleh pemampatan pegas:\n$$\\Delta x = \\sqrt{0{,}09\\text{ m}^2} = 0{,}30\\text{ m}$$\n\n**Kesimpulan:** Pemampatan maksimum pegas adalah $0{,}30\\text{ m}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -184,7 +184,7 @@ export default bab({
       options: ['1,5 MW', '2,0 MW', '150 kW', '2,67 MW'],
       answer: 'A',
       hint: 'Hitung daya potensial air masukan $P_{\\text{in}} = \\rho Q g h$, lalu kalikan dengan efisiensi $75\\%$.',
-      solution: '$P_{\\text{in}} = \\rho Q g h = 1.000 \\times 5 \\times 10 \\times 40 = 2.000.000\\text{ W} = 2{,}0\\text{ MW}$.\n$P_{\\text{out}} = 0{,}75 \\times 2{,}0\\text{ MW} = 1{,}5\\text{ MW}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Tinggi air terjun $h = 40\\text{ m}$\n- Debit aliran air $Q = 5\\text{ m}^3/\\text{s}$\n- Massa jenis air $\\rho = 1.000\\text{ kg/m}^3$\n- Percepatan gravitasi $g = 10\\text{ m/s}^2$\n- Efisiensi sistem turbin dan generator $\\eta = 75\\% = 0{,}75$\n\n**Ditanya:** Daya listrik yang dihasilkan PLTA $P_{\\text{out}}$.\n\n**Langkah Penyelesaian:**\n1. Daya potensial air yang masuk turbin adalah laju massa air ($\\rho Q$) dikalikan $g h$:\n$$P_{\\text{in}} = \\rho Q g h$$\n$$P_{\\text{in}} = 1.000\\text{ kg/m}^3 \\times 5\\text{ m}^3/\\text{s} \\times 10\\text{ m/s}^2 \\times 40\\text{ m}$$\n$$P_{\\text{in}} = 2.000.000\\text{ W} = 2{,}0\\text{ MW}$$\n2. Daya listrik keluaran memperhitungkan efisiensi sistem:\n$$P_{\\text{out}} = \\eta P_{\\text{in}} = 0{,}75 \\times 2{,}0\\text{ MW} = 1{,}5\\text{ MW}$$\n3. Nilai $2{,}0\\text{ MW}$ adalah daya masukan air sebelum dikurangi kerugian pada turbin dan generator, sehingga bukan daya listrik bersih.\n\n**Kesimpulan:** Daya listrik yang dihasilkan PLTA tersebut adalah $1{,}5\\text{ MW}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -197,7 +197,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Kalikan kapasitas panel dengan jam penyinaran efektif lalu kalikan efisiensi sistem $90\\%$, kemudian bandingkan dengan kebutuhan $6\\text{ kWh/hari}$.',
-      solution: 'Energi bruto harian $= 2\\text{ kW} \\times 4\\text{ jam} = 8\\text{ kWh}$.\nEnergi bersih setelah efisiensi $90\\%$ adalah $0{,}90 \\times 8 = 7{,}2\\text{ kWh/hari}$.\nNilai ini melebihi kebutuhan $6\\text{ kWh/hari}$ dengan sisa cadangan $7{,}2 - 6 = 1{,}2\\text{ kWh/hari}$ yang dapat disimpan di baterai untuk malam hari. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Kapasitas sistem PLTS atap $P = 2\\text{ kW}_\\text{p}$\n- Waktu penyinaran matahari efektif $t = 4\\text{ jam/hari}$\n- Efisiensi keseluruhan inverter dan baterai $\\eta = 90\\% = 0{,}90$\n- Kebutuhan listrik rumah $E_{\\text{butuh}} = 6\\text{ kWh/hari}$\n\n**Ditanya:** Kecukupan energi harian sistem PLTS atap tersebut.\n\n**Langkah Penyelesaian:**\n1. Energi bruto yang dihasilkan panel per hari:\n$$E_{\\text{bruto}} = P \\times t = 2\\text{ kW} \\times 4\\text{ jam} = 8\\text{ kWh/hari}$$\n2. Energi bersih setelah memperhitungkan efisiensi inverter dan baterai:\n$$E_{\\text{bersih}} = \\eta \\times E_{\\text{bruto}} = 0{,}90 \\times 8\\text{ kWh/hari} = 7{,}2\\text{ kWh/hari}$$\n3. Bandingkan dengan kebutuhan harian untuk melihat cadangannya:\n$$E_{\\text{cadangan}} = 7{,}2\\text{ kWh/hari} - 6\\text{ kWh/hari} = 1{,}2\\text{ kWh/hari}$$\nKarena $7{,}2 > 6$, sistem mencukupi kebutuhan dan menyisakan cadangan $1{,}2\\text{ kWh/hari}$ yang dapat disimpan di baterai untuk malam hari. Angka $5{,}4\\text{ kWh/hari}$ keliru karena faktor efisiensi dikenakan pada kebutuhan $6\\text{ kWh/hari}$, bukan pada energi bruto.\n\n**Kesimpulan:** Sistem mencukupi kebutuhan harian dengan keluaran bersih $7{,}2\\text{ kWh/hari}$ dan cadangan $1{,}2\\text{ kWh/hari}$.\n\nJawaban: **D**.'
     })
   ]
 });

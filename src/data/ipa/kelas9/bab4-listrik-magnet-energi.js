@@ -53,7 +53,7 @@ export default bab({
       options: ['tarik-menarik', 'tolak-menolak', 'tidak terjadi apa-apa', 'muatannya menjadi positif'],
       answer: 'B',
       hint: 'Muatan sejenis...',
-      solution: 'Muatan **sejenis tolak-menolak**. Dua benda bermuatan negatif akan saling menjauh. Jawaban: **B**.'
+      solution: '**Konsep:** Benda bermuatan listrik berinteraksi melalui gaya listrik. Muatan yang sejenis (sama-sama positif atau sama-sama negatif) akan tolak-menolak, sedangkan muatan yang tidak sejenis (positif dan negatif) akan tarik-menarik.\n\n**Analisis:** Kedua benda sama-sama bermuatan negatif sehingga termasuk muatan sejenis. Elektron-elektron pada kedua benda saling menolak, sehingga muncul gaya tolak-menolak yang membuat kedua benda saling menjauh. Muatan masing-masing benda tidak berubah menjadi positif.\n\n**Kesimpulan:** Dua benda bermuatan negatif yang didekatkan akan tolak-menolak.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -61,7 +61,7 @@ export default bab({
       options: ['voltmeter, dipasang paralel', 'ohmmeter, dipasang paralel', 'amperemeter, dipasang seri', 'voltmeter, dipasang seri'],
       answer: 'C',
       hint: 'Arus harus melewati alat ukurnya.',
-      solution: 'Kuat arus diukur dengan **amperemeter yang dipasang seri**, agar seluruh arus melewatinya. Voltmeter dipasang paralel untuk mengukur tegangan. Jawaban: **C**.'
+      solution: '**Konsep:** Alat ukur listrik meliputi amperemeter untuk mengukur kuat arus, voltmeter untuk mengukur beda potensial (tegangan), dan ohmmeter untuk mengukur hambatan. Cara pemasangan alat ukur harus sesuai fungsinya.\n\n**Analisis:** Untuk mengukur kuat arus, amperemeter dipasang seri dengan komponen yang akan diukur agar seluruh arus yang mengalir melalui komponen juga melewati amperemeter. Amperemeter memiliki hambatan dalam sangat kecil supaya tidak mengganggu arus. Voltmeter dipasang paralel dengan komponen agar mengukur beda potensial antara kedua ujung komponen tersebut.\n\n**Kesimpulan:** Alat untuk mengukur kuat arus listrik adalah amperemeter yang dipasang seri.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -69,7 +69,7 @@ export default bab({
       options: ['karet', 'tembaga', 'besi', 'aluminium'],
       answer: 'A',
       hint: 'Isolator sulit menghantarkan listrik.',
-      solution: '**Karet** adalah isolator, karena itu kabel listrik dibungkus karet atau plastik. Tembaga, besi, dan aluminium adalah konduktor. Jawaban: **A**.'
+      solution: '**Konsep:** Berdasarkan kemampuan menghantarkan listrik, bahan dibedakan menjadi konduktor, isolator, dan semikonduktor. Konduktor mudah menghantarkan listrik, sedangkan isolator sulit atau tidak dapat menghantarkan listrik.\n\n**Analisis:** Karet tidak memiliki elektron bebas yang cukup untuk menghantarkan arus listrik sehingga termasuk isolator. Karena sifatnya yang tidak menghantarkan listrik, karet dan plastik sering digunakan sebagai pembungkus kabel sebagai pengaman. Tembaga, besi, dan aluminium adalah logam yang memiliki banyak elektron bebas sehingga termasuk konduktor yang baik.\n\n**Kesimpulan:** Bahan yang termasuk isolator listrik adalah karet.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -77,7 +77,7 @@ export default bab({
       options: ['batu bara', 'minyak bumi', 'gas alam', 'panas bumi'],
       answer: 'D',
       hint: 'Sumber yang tidak habis dalam waktu singkat.',
-      solution: '**Panas bumi** terus tersedia dari dalam bumi, sehingga termasuk energi terbarukan. Batu bara, minyak bumi, dan gas alam adalah bahan bakar fosil yang tidak terbarukan. Jawaban: **D**.'
+      solution: '**Konsep:** Energi terbarukan adalah sumber energi yang dapat diperbarui secara alami dalam waktu relatif singkat dan tidak akan habis jika digunakan secara berkelanjutan. Energi tak terbarukan berasal dari bahan bakar fosil yang pembentukannya memerlukan waktu sangat lama.\n\n**Analisis:** Panas bumi berasal dari panas dalam inti bumi yang terus-menerus tersedia secara alami sehingga termasuk energi terbarukan. Panas bumi dimanfaatkan untuk pembangkit listrik tenaga panas bumi dan pemanas. Batu bara, minyak bumi, dan gas alam adalah bahan bakar fosil yang cadangannya terbatas dan akan habis jika terus ditambang.\n\n**Kesimpulan:** Sumber energi yang termasuk energi terbarukan adalah panas bumi.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -85,7 +85,7 @@ export default bab({
       options: ['jarum kompas terbuat dari plastik', 'bumi bersifat seperti magnet besar', 'kompas dipengaruhi angin', 'matahari menarik jarum kompas'],
       answer: 'B',
       hint: 'Jarum kompas adalah magnet kecil.',
-      solution: 'Jarum kompas adalah magnet yang dipengaruhi **medan magnet bumi**, sehingga selalu mengarah utara–selatan. Jawaban: **B**.'
+      solution: '**Konsep:** Bumi memiliki medan magnet besar yang dihasilkan oleh pergerakan cairan logam di inti bumi. Medan magnet bumi memiliki kutub-kutub magnet, yaitu kutub utara dan kutub selatan magnetik.\n\n**Analisis:** Jarum kompas adalah magnet kecil yang dapat berputar bebas. Karena berada dalam medan magnet bumi, kutub-kutub jarum kompas mengalami gaya magnet yang mengarahkannya sejajar dengan garis medan magnet bumi, yaitu ke arah utara dan selatan. Jarum kompas tidak terbuat dari plastik, tidak digerakkan oleh angin, dan matahari tidak menariknya secara magnetis.\n\n**Kesimpulan:** Jarum kompas selalu menunjuk arah utara-selatan karena bumi bersifat seperti magnet besar.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -93,7 +93,7 @@ export default bab({
       options: ['240 A', '1,67 A', '32 A', '0,6 A'],
       answer: 'D',
       hint: 'Gunakan Hukum Ohm yang menghubungkan beda potensial, hambatan, dan kuat arus listrik ($I = V : R$).',
-      solution: '$I = 12 : 20 = 0{,}6\\ \\text{A}$. Jawaban: **D**.'
+      solution: '**Diketahui:** Hambatan resistor $R = 20\\ \\Omega$ dan tegangan sumber $V = 12\\ \\text{V}$.\n\n**Ditanya:** Kuat arus listrik yang mengalir ($I$).\n\n**Langkah Penyelesaian:**\n1. Menurut hukum Ohm, kuat arus sebanding dengan tegangan dan berbanding terbalik dengan hambatan:\n$$I = \\frac{V}{R}$$\n2. Substitusi nilai tegangan dan hambatan, lalu hitung:\n$$I = \\frac{12\\ \\text{V}}{20\\ \\Omega} = 0{,}6\\ \\text{A}$$\n\n**Kesimpulan:** Kuat arus yang mengalir melalui resistor adalah 0,6 A.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -101,7 +101,7 @@ export default bab({
       options: ['2 A', '3 A', '6 A', '72 A'],
       answer: 'A',
       hint: 'Jumlahkan dulu hambatannya, lalu gunakan hukum Ohm.',
-      solution: '$R_s = 4 + 2 = 6\\ \\Omega$.\n$I = V : R = 12 : 6 = 2\\ \\text{A}$. Jawaban: **A**.',
+      solution: '**Diketahui:** Tegangan baterai $V = 12\\ \\text{V}$ dan dua hambatan disusun seri, yaitu $R_1 = 4\\ \\Omega$ dan $R_2 = 2\\ \\Omega$.\n\n**Ditanya:** Kuat arus pada rangkaian ($I$).\n\n**Langkah Penyelesaian:**\n1. Pada rangkaian seri, hambatan total adalah jumlah semua hambatan:\n$$R_s = R_1 + R_2 = 4\\ \\Omega + 2\\ \\Omega = 6\\ \\Omega$$\n2. Gunakan hukum Ohm untuk menghitung kuat arus total:\n$$I = \\frac{V}{R_s} = \\frac{12\\ \\text{V}}{6\\ \\Omega} = 2\\ \\text{A}$$\n3. Karena disusun seri, arus yang mengalir pada setiap hambatan sama dengan arus total, yaitu 2 A.\n\n**Kesimpulan:** Kuat arus pada rangkaian seri tersebut adalah 2 A.\n\nJawaban: **A**.',
       visual: {
         type: 'circuit',
         props: { title: 'Rangkaian Seri', mode: 'series', batteryLabel: '12 V', resistors: ['4 Ω', '2 Ω'] }
@@ -118,7 +118,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Setiap cabang paralel memiliki jalur sendiri.',
-      solution: 'Pada rangkaian paralel, setiap lampu memiliki cabang sendiri dengan **tegangan yang sama**, sehingga **jika satu padam, yang lain tetap menyala**. Jawaban: **A**.'
+      solution: '**Konsep:** Rangkaian listrik dapat disusun seri atau paralel. Pada rangkaian paralel, komponen-komponen dipasang bercabang sehingga masing-masing memiliki jalur arus sendiri.\n\n**Analisis:** Lampu-lampu di rumah dipasang paralel karena setiap lampu terhubung langsung dengan sumber tegangan melalui cabangnya sendiri. Akibatnya, setiap lampu mendapat tegangan yang sama, yaitu tegangan sumber, dan jika satu lampu padam atau dilepas, cabang lain tetap tersambung sehingga lampu lain tetap menyala. Kekurangan susunan paralel adalah memerlukan kabel lebih banyak dan arus total lebih besar, bukan lebih kecil.\n\n**Kesimpulan:** Keuntungan susunan paralel adalah jika satu lampu padam, lampu lain tetap menyala dan setiap lampu mendapat tegangan yang sama.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -131,7 +131,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Tiga hal: lilitan, arus, dan inti besi.',
-      solution: 'Elektromagnet makin kuat jika **jumlah lilitan diperbanyak dan arus diperbesar**, serta memakai inti besi. Jawaban: **C**.'
+      solution: '**Konsep:** Elektromagnet adalah kumparan berarus yang menghasilkan medan magnet, biasanya dengan inti besi di dalamnya. Kekuatan medan magnet elektromagnet dipengaruhi oleh jumlah lilitan, besar arus listrik, dan jenis inti yang digunakan.\n\n**Analisis:** Memperbanyak jumlah lilitan akan memperkuat medan magnet karena lebih banyak kawat berarus yang berkontribusi. Memperbesar arus listrik juga memperkuat medan magnet. Selain itu, penggunaan inti besi (bahan ferromagnetik) memperkuat medan magnet jauh lebih baik daripada inti plastik atau udara. Sebaliknya, mengurangi lilitan, memperkecil arus, atau mengganti inti besi dengan plastik justru melemahkan elektromagnet.\n\n**Kesimpulan:** Kekuatan elektromagnet dapat diperbesar dengan memperbanyak lilitan dan memperbesar arus listrik.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -139,7 +139,7 @@ export default bab({
       options: ['150 kWh', '0,6 kWh', '600 kWh', '6 kWh'],
       answer: 'B',
       hint: 'Ubah watt menjadi kilowatt.',
-      solution: '$W = 0{,}3\\ \\text{kW} \\times 2\\ \\text{jam} = 0{,}6\\ \\text{kWh}$. Jawaban: **B**.'
+      solution: '**Diketahui:** Daya setrika $P = 300\\ \\text{W}$ dan lama penggunaan $t = 2\\ \\text{jam}$.\n\n**Ditanya:** Energi listrik yang digunakan ($W$) dalam kWh.\n\n**Langkah Penyelesaian:**\n1. Ubah satuan daya dari watt ke kilowatt:\n$$P = 300\\ \\text{W} = 0{,}3\\ \\text{kW}$$\n2. Energi listrik adalah hasil kali daya dan waktu penggunaan:\n$$W = P \\times t = 0{,}3\\ \\text{kW} \\times 2\\ \\text{jam} = 0{,}6\\ \\text{kWh}$$\n\n**Kesimpulan:** Energi listrik yang digunakan setrika adalah 0,6 kWh.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -147,7 +147,7 @@ export default bab({
       options: ['0,67 A', '1 A', '2 A', '3 A'],
       answer: 'D',
       hint: 'Hitung hambatan pengganti paralel: $\\frac{1}{R_p} = \\frac{1}{6} + \\frac{1}{3}$.',
-      solution: '$\\dfrac{1}{R_p} = \\dfrac{1}{6} + \\dfrac{2}{6} = \\dfrac{3}{6} \\Rightarrow R_p = 2\\ \\Omega$.\n$I = 6 : 2 = 3\\ \\text{A}$. Jawaban: **D**.',
+      solution: '**Diketahui:** Dua hambatan disusun paralel, $R_1 = 6\\ \\Omega$ dan $R_2 = 3\\ \\Omega$, serta tegangan baterai $V = 6\\ \\text{V}$.\n\n**Ditanya:** Kuat arus total yang keluar dari baterai ($I$).\n\n**Langkah Penyelesaian:**\n1. Hitung hambatan pengganti rangkaian paralel:\n$$\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} = \\frac{1}{6} + \\frac{1}{3} = \\frac{1}{6} + \\frac{2}{6} = \\frac{3}{6}$$\n2. Dari persamaan tersebut diperoleh:\n$$R_p = \\frac{6}{3}\\ \\Omega = 2\\ \\Omega$$\n3. Gunakan hukum Ohm untuk menghitung arus total:\n$$I = \\frac{V}{R_p} = \\frac{6\\ \\text{V}}{2\\ \\Omega} = 3\\ \\text{A}$$\n\n**Kesimpulan:** Kuat arus total yang keluar dari baterai adalah 3 A.\n\nJawaban: **D**.',
       visual: {
         type: 'circuit',
         props: { title: 'Rangkaian Paralel', mode: 'parallel', batteryLabel: '6 V', resistors: ['6 Ω', '3 Ω'] }
@@ -159,7 +159,7 @@ export default bab({
       options: ['Rp4.500', 'Rp15.000', 'Rp45.000', 'Rp450.000'],
       answer: 'C',
       hint: 'Total daya × waktu → kWh, lalu kalikan tarif.',
-      solution: 'Daya total = 4 × 25 = 100 W = 0,1 kW. Energi per hari = 0,1 × 10 = 1 kWh. Selama 30 hari = 30 kWh. Biaya = 30 × Rp1.500 = **Rp45.000**. Jawaban: **C**.'
+      solution: '**Diketahui:** Empat lampu masing-masing berdaya $25\\ \\text{W}$ menyala $10\\ \\text{jam}$ setiap hari selama 30 hari, dengan tarif listrik Rp1.500 per kWh.\n\n**Ditanya:** Biaya pemakaian lampu selama 30 hari.\n\n**Langkah Penyelesaian:**\n1. Hitung daya total keempat lampu, lalu ubah ke kilowatt:\n$$P_{\\text{total}} = 4 \\times 25\\ \\text{W} = 100\\ \\text{W} = 0{,}1\\ \\text{kW}$$\n2. Hitung energi listrik per hari:\n$$W_{\\text{harian}} = P_{\\text{total}} \\times t = 0{,}1\\ \\text{kW} \\times 10\\ \\text{jam} = 1\\ \\text{kWh}$$\n3. Hitung energi listrik selama 30 hari:\n$$W_{30} = 1\\ \\text{kWh} \\times 30 = 30\\ \\text{kWh}$$\n4. Kalikan energi total dengan tarif listrik per kWh:\n$$\\text{Biaya} = 30\\ \\text{kWh} \\times \\text{Rp}1.500/\\text{kWh} = \\text{Rp}45.000$$\n\n**Kesimpulan:** Biaya pemakaian lampu selama 30 hari adalah Rp45.000.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -172,7 +172,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Perubahan medan magnet di sekitar kumparan.',
-      solution: 'Di dalam dinamo, magnet berputar di dekat kumparan sehingga medan magnet yang melewati kumparan berubah-ubah dan menimbulkan arus. Ini adalah **induksi elektromagnetik**, prinsip yang sama dengan generator pembangkit listrik. Jawaban: **B**.'
+      solution: '**Konsep:** Induksi elektromagnetik adalah timbulnya arus listrik pada suatu kumparan akibat perubahan medan magnet yang melewatinya. Prinsip ini digunakan pada generator dan dinamo.\n\n**Analisis:** Pada dinamo sepeda, magnet berputar karena roda sepeda berputar. Gerakan magnet di dekat kumparan menyebabkan medan magnet yang melalui kumparan berubah-ubah arah dan besarnya. Perubahan medan magnet ini menginduksi kumparan sehingga timbul beda potensial dan arus listrik yang menyalakan lampu. Dinamo tidak bekerja karena listrik statis gesekan, reaksi kimia seperti baterai, atau pemuaian logam.\n\n**Kesimpulan:** Prinsip kerja dinamo adalah induksi elektromagnetik, yaitu magnet yang berputar di dekat kumparan menghasilkan arus listrik.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -180,7 +180,7 @@ export default bab({
       options: ['0,25 A', '4 A', '12.100 A', '2,5 A'],
       answer: 'A',
       hint: '$P = V \\times I$.',
-      solution: '$I = P : V = 55 : 220 = 0{,}25\\ \\text{A}$. Jawaban: **A**.'
+      solution: '**Diketahui:** Tegangan operasi lampu $V = 220\\ \\text{V}$ dan daya lampu $P = 55\\ \\text{W}$.\n\n**Ditanya:** Kuat arus yang mengalir saat lampu menyala normal ($I$).\n\n**Langkah Penyelesaian:**\n1. Daya listrik dinyatakan sebagai hasil kali tegangan dan kuat arus:\n$$P = V \\times I$$\n2. Susun rumus untuk kuat arus, lalu substitusi nilai yang diketahui:\n$$I = \\frac{P}{V} = \\frac{55\\ \\text{W}}{220\\ \\text{V}}$$\n3. Hitung hasilnya:\n$$I = 0{,}25\\ \\text{A}$$\n\n**Kesimpulan:** Kuat arus yang mengalir saat lampu menyala normal adalah 0,25 A.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -193,7 +193,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Sesuaikan dengan sumber daya yang ada di lokasi.',
-      solution: 'Desa memiliki sungai berarus deras, sehingga **mikrohidro** paling sesuai: memanfaatkan energi air setempat, terbarukan, dan ramah lingkungan. Desa pegunungan tidak dekat laut, sedangkan batu bara dan diesel menghasilkan polusi (diesel tetap memerlukan bahan bakar). Jawaban: **C**.'
+      solution: '**Konsep:** Pemilihan sumber energi alternatif harus mempertimbangkan sumber daya alam yang tersedia di lokasi, ketersediaan teknologi, serta dampak terhadap lingkungan. Pembangkit listrik tenaga mikrohidro memanfaatkan energi kinetik dan potensial aliran air sungai berskala kecil.\n\n**Analisis:** Desa terpencil di pegunungan dekat sungai berarus deras memiliki sumber daya air yang melimpah dan medan yang mendukung. Mikrohidro mengubah aliran air tersebut menjadi energi listrik melalui turbin dan generator, sehingga sesuai dengan kondisi setempat, energinya terbarukan, dan ramah lingkungan. PLTU batu bara menimbulkan polusi dan memerlukan pengangkutan bahan bakar. Tenaga gelombang laut tidak cocok karena desa berada di pegunungan jauh dari laut. Generator diesel juga memerlukan bahan bakar yang harus diangkut dan menghasilkan polusi.\n\n**Kesimpulan:** Pilihan yang paling sesuai adalah pembangkit listrik tenaga mikrohidro karena memanfaatkan aliran sungai yang tersedia dan ramah lingkungan.\n\nJawaban: **C**.'
     })
   ]
 });

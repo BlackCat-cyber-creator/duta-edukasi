@@ -53,105 +53,105 @@ export default bab({
       ['individu', 'populasi', 'ekosistem', 'komunitas'],
       'D',
       'Populasi hanya terdiri atas satu spesies.',
-      'Komunitas adalah kumpulan populasi berbagai spesies di suatu tempat. Ekosistem mencakup komunitas bersama lingkungan abiotiknya.'
+      '**Konsep:** Dalam ekologi, individu adalah satu organisme, populasi adalah kumpulan individu sejenis di suatu tempat, komunitas adalah kumpulan berbagai populasi spesies berbeda pada waktu dan tempat yang sama, sedangkan ekosistem mencakup komunitas beserta lingkungan abiotiknya.\n\n**Analisis:** Kumpulan beberapa populasi spesies berbeda yang hidup bersama pada waktu dan tempat yang sama adalah komunitas. Populasi hanya terdiri atas satu spesies, sehingga tidak sesuai. Ekosistem memiliki cakupan lebih luas karena menyertakan komponen abiotik seperti cahaya, tanah, air, dan suhu. Individu adalah satu makhluk hidup tunggal.\n\n**Kesimpulan:** Kumpulan beberapa populasi spesies berbeda pada waktu dan tempat yang sama disebut komunitas.'
     ),
     dasar(
       'Dalam ekosistem, bakteri dan jamur pengurai berperan sebagai...',
       ['produsen yang mengubah energi cahaya menjadi energi kimia', 'dekomposer yang menguraikan bahan organik mati menjadi zat anorganik', 'konsumen tingkat pertama pemakan tumbuhan', 'konsumen puncak pemakan hewan'],
       'B',
       'Pengurai mengembalikan unsur hara ke tanah.',
-      'Pengurai (dekomposer) menguraikan sisa organisme menjadi unsur anorganik yang dapat dipakai kembali produsen, sehingga menutup daur materi.'
+      '**Konsep:** Dalam ekosistem, komponen biotik dibedakan menjadi produsen, konsumen, dan dekomposer (pengurai). Bakteri dan jamur banyak berperan sebagai dekomposer.\n\n**Analisis:** Dekomposer menguraikan sisa organisme, bangkai, dan bahan organik mati menjadi senyawa anorganik seperti karbon dioksida, air, amonia, dan garam mineral. Senyawa anorganik tersebut dikembalikan ke tanah atau air dan dapat dimanfaatkan kembali oleh produsen, sehingga daur materi tetap berlanjut. Produsen mengubah energi cahaya menjadi energi kimia melalui fotosintesis, konsumen tingkat pertama memakan tumbuhan, dan konsumen puncak memakan hewan lain.\n\n**Kesimpulan:** Bakteri dan jamur pengurai berperan sebagai dekomposer yang menguraikan bahan organik mati menjadi zat anorganik.'
     ),
     dasar(
       'Anggrek yang menempel pada batang pohon untuk memperoleh cahaya tanpa merugikan pohon inangnya menunjukkan hubungan...',
       ['mutualisme', 'parasitisme', 'komensalisme', 'kompetisi'],
       'C',
       'Satu pihak diuntungkan, pihak lain tidak dirugikan maupun diuntungkan.',
-      'Pada komensalisme satu pihak (anggrek) diuntungkan, pihak lain (pohon inang) tidak terpengaruh. Mutualisme saling menguntungkan, parasitisme merugikan inang.'
+      '**Konsep:** Interaksi antarpopulasi dibedakan menjadi mutualisme (kedua pihak untung), komensalisme (satu pihak untung, pihak lain tidak dirugikan), parasitisme (satu pihak untung, pihak lain dirugikan), dan kompetisi (kedua pihak dirugikan).\n\n**Analisis:** Anggrek menempel pada batang pohon untuk mendapatkan posisi yang lebih tinggi dan cahaya matahari. Anggrek memperoleh keuntungan berupa cahaya, sedangkan pohon inang tidak dirugikan karena anggrek tidak mengambil makanan dari jaringan pohon. Hubungan ini adalah komensalisme. Mutualisme mensyaratkan pohon juga memperoleh keuntungan, parasitisme mensyaratkan pohon dirugikan, dan kompetisi terjadi bila keduanya memperebutkan sumber daya yang sama.\n\n**Kesimpulan:** Hubungan antara anggrek dan pohon inang tersebut adalah komensalisme.'
     ),
     dasar(
       'Piramida ekologi yang selalu berbentuk tegak (tidak pernah terbalik) adalah piramida...',
       ['energi', 'jumlah', 'biomassa', 'jumlah dan biomassa'],
       'A',
       'Energi selalu berkurang di setiap tingkat trofik.',
-      'Karena energi yang diteruskan hanya sekitar 10 persen di setiap tingkat, piramida energi selalu tegak. Piramida jumlah dan biomassa dapat terbalik pada kasus tertentu.'
+      '**Konsep:** Piramida ekologi menggambarkan struktur trofik ekosistem. Piramida energi menunjukkan energi yang tersedia pada setiap tingkat trofik; karena sekitar 10% energi diteruskan ke tingkat berikutnya dan sebagian hilang sebagai panas serta respirasi, piramida energi selalu tegak.\n\n**Analisis:** Piramida jumlah dapat terbalik, misalnya satu pohon besar menampung banyak ulat. Piramida biomassa juga dapat terbalik, misalnya fitoplankton yang biomassanya lebih kecil daripada zooplankton tetapi produktivitasnya tinggi. Hanya piramida energi yang tidak pernah terbalik karena jumlah energi pada tingkat trofik yang lebih tinggi selalu lebih kecil daripada tingkat trofik di bawahnya.\n\n**Kesimpulan:** Piramida ekologi yang selalu berbentuk tegak adalah piramida energi.'
     ),
     dasar(
       'Gas rumah kaca utama yang dihasilkan pembakaran bahan bakar fosil dan memicu pemanasan global adalah...',
       ['oksigen (O₂)', 'karbon dioksida (CO₂)', 'nitrogen (N₂)', 'helium (He)'],
       'B',
       'Gas ini juga dipakai tumbuhan dalam fotosintesis.',
-      'Pembakaran bahan bakar fosil melepaskan CO₂ yang menahan radiasi inframerah dan meningkatkan suhu bumi. O₂, N₂, dan He bukan gas rumah kaca utama.'
+      '**Konsep:** Gas rumah kaca adalah gas atmosfer yang mampu menyerap dan memancarkan kembali radiasi inframerah, sehingga menahan panas di permukaan bumi. Gas rumah kaca utama hasil pembakaran bahan bakar fosil adalah karbon dioksida ($\\text{CO}_2$).\n\n**Analisis:** Pembakaran batu bara, minyak bumi, dan gas alam mengoksidasi karbon menjadi $\\text{CO}_2$. Gas ini menahan radiasi inframerah yang dipancarkan bumi sehingga meningkatkan suhu rata-rata bumi dan memicu pemanasan global. Oksigen ($\\text{O}_2$), nitrogen ($\\text{N}_2$), dan helium ($\\text{He}$) tidak menyerap radiasi inframerah secara signifikan dan bukan gas rumah kaca utama.\n\n**Kesimpulan:** Gas rumah kaca utama dari pembakaran bahan bakar fosil yang memicu pemanasan global adalah karbon dioksida ($\\text{CO}_2$).'
     ),
     sedang(
       'Pada rantai makanan rumput, belalang, katak, ular, elang, energi pada rumput 100.000 kJ. Dengan efisiensi 10 persen, energi yang tersedia bagi ular adalah...',
       ['100 kJ', '1.000 kJ', '10 kJ', '10.000 kJ'],
       'A',
       'Ular berada tiga tingkat di atas rumput.',
-      'Rumput 100.000, belalang 10.000, katak 1.000, ular 100 kJ. Dengan rumus: 100.000 × (0,1)³ = 100 kJ.'
+      '**Diketahui:** Rantai makanan: rumput $\\rightarrow$ belalang $\\rightarrow$ katak $\\rightarrow$ ular $\\rightarrow$ elang. Energi pada rumput $= 100.000\\text{ kJ}$. Efisiensi perpindahan antartingkat trofik $= 10\\% = 0{,}1$. Ular berada tiga tingkat trofik di atas rumput.\n\n**Ditanya:** Energi yang tersedia bagi ular.\n\n**Langkah Penyelesaian:**\n1. Rumput ke belalang (tingkat 1):\n$$100.000 \\times 0{,}1 = 10.000\\text{ kJ}$$\n2. Belalang ke katak (tingkat 2):\n$$10.000 \\times 0{,}1 = 1.000\\text{ kJ}$$\n3. Katak ke ular (tingkat 3):\n$$1.000 \\times 0{,}1 = 100\\text{ kJ}$$\nSecara ringkas: $100.000 \\times (0{,}1)^3 = 100.000 \\times 0{,}001 = 100\\text{ kJ}$.\n\n**Kesimpulan:** Energi yang tersedia bagi ular adalah 100 kJ.'
     ),
     sedang(
       'Proses kembalinya nitrogen ke atmosfer dalam bentuk gas N₂ dari nitrat oleh bakteri dalam tanah disebut...',
       ['nitrifikasi', 'fiksasi nitrogen', 'amonifikasi', 'denitrifikasi'],
       'D',
       'Proses ini mengubah nitrat menjadi nitrogen bebas.',
-      'Denitrifikasi mengubah nitrat menjadi gas N₂ yang dilepas ke udara. Nitrifikasi mengoksidasi amonia, fiksasi mengubah N₂ menjadi amonia, amonifikasi menguraikan protein menjadi amonia.'
+      '**Konsep:** Daur nitrogen meliputi fiksasi nitrogen (pengubahan $\\text{N}_2$ menjadi amonia), amonifikasi, nitrifikasi (amonia menjadi nitrit lalu nitrat), dan denitrifikasi (pengubahan nitrat menjadi gas $\\text{N}_2$).\n\n**Analisis:** Denitrifikasi dilakukan bakteri seperti Pseudomonas dan Paracoccus yang mengubah nitrat ($\\text{NO}_3^-$) menjadi gas nitrogen ($\\text{N}_2$) yang kembali ke atmosfer. Nitrifikasi adalah oksidasi amonia menjadi nitrat oleh Nitrosomonas dan Nitrobacter. Fiksasi nitrogen dilakukan Rhizobium dan Azotobacter yang mengubah $\\text{N}_2$ menjadi amonia. Amonifikasi adalah penguraian protein menjadi amonia.\n\n**Kesimpulan:** Proses kembalinya nitrogen ke atmosfer dalam bentuk gas $\\text{N}_2$ dari nitrat disebut denitrifikasi.'
     ),
     sedang(
       'Populasi serangga awal 400 ekor. Dalam sebulan lahir 120, mati 60, imigrasi 20, dan emigrasi 40. Ukuran populasi akhir adalah...',
       ['400 ekor', '420 ekor', '440 ekor', '460 ekor'],
       'C',
       'N akhir = N awal + lahir + imigrasi - mati - emigrasi.',
-      'N = 400 + 120 + 20 - 60 - 40 = 440 ekor.'
+      '**Diketahui:** Populasi awal $N_0 = 400$ ekor. Dalam sebulan: lahir $B = 120$, mati $M = 60$, imigrasi $I = 20$, emigrasi $E = 40$. Perubahan populasi dihitung dengan rumus $N = N_0 + B + I - M - E$.\n\n**Ditanya:** Ukuran populasi akhir setelah sebulan.\n\n**Langkah Penyelesaian:**\n1. Jumlahkan penambahan populasi (natalitas dan imigrasi):\n$$B + I = 120 + 20 = 140\\text{ ekor}$$\n2. Jumlahkan pengurangan populasi (mortalitas dan emigrasi):\n$$M + E = 60 + 40 = 100\\text{ ekor}$$\n3. Hitung populasi akhir:\n$$N = 400 + 140 - 100 = 440\\text{ ekor}$$\n\n**Kesimpulan:** Ukuran populasi serangga akhir adalah 440 ekor.'
     ),
     sedang(
       'Dampak langsung eutrofikasi di danau akibat limbah detergen dan pupuk yang kaya fosfat dan nitrat adalah...',
       ['ledakan populasi alga yang menurunkan oksigen terlarut sehingga organisme air mati', 'meningkatnya keanekaragaman ikan di danau', 'menurunnya suhu air secara drastis', 'meningkatnya penetrasi cahaya ke dasar danau'],
       'A',
       'Alga yang mati diuraikan oleh bakteri aerob yang menghabiskan oksigen.',
-      'Nutrien berlebih memicu blooming alga. Setelah mati, alga diuraikan bakteri aerob yang menghabiskan oksigen terlarut sehingga ikan dan organisme lain mati.'
+      '**Konsep:** Eutrofikasi adalah pengayaan unsur hara, terutama fosfat dan nitrat, di perairan akibat limbah detergen, pupuk, atau limbah organik. Unsur hara berlebih memicu ledakan pertumbuhan alga (blooming).\n\n**Analisis:** Ketika alga dan tumbuhan air berkembang pesat, permukaan air tertutup sehingga cahaya sulit menembus ke bawah. Setelah alga mati, bakteria aerob menguraikan bahan organik tersebut dan mengonsumsi oksigen terlarut dalam jumlah besar. Akibatnya, kadar oksigen terlarut turun drastis (hipoksia/anoksia) dan ikan serta organisme air lainnya mati. Eutrofikasi menurunkan keanekaragaman, bukan meningkatkannya, dan tidak menurunkan suhu air secara drastis.\n\n**Kesimpulan:** Dampak langsung eutrofikasi adalah ledakan populasi alga yang menurunkan oksigen terlarut sehingga organisme air mati.'
     ),
     sedang(
       'Pestisida DDT yang tidak mudah terurai menumpuk dengan konsentrasi paling tinggi pada...',
       ['produsen', 'konsumen puncak', 'pengurai', 'air tempat DDT dilarutkan'],
       'B',
       'Zat ini terakumulasi sepanjang rantai makanan.',
-      'Pada biomagnifikasi, zat beracun tidak terurai terkonsentrasi semakin tinggi pada tingkat trofik lebih atas sehingga konsentrasi tertinggi ada pada konsumen puncak seperti elang atau burung pemangsa.'
+      '**Konsep:** Biomagnifikasi adalah peningkatan konsentrasi zat pencemar yang tidak mudah terurai dan larut dalam lemak, seperti DDT dan merkuri, sepanjang rantai makanan. Zat tersebut disimpan di jaringan tubuh dan tidak dapat diekskresikan.\n\n**Analisis:** Produsen menyerap DDT dalam jumlah kecil dari lingkungan. Konsumen tingkat pertama memakan banyak produsen sehingga DDT terakumulasi di tubuhnya. Proses ini berulang di setiap tingkat trofik, sehingga konsentrasi DDT makin tinggi pada konsumen tingkat berikutnya. Konsumen puncak, seperti elang atau burung pemangsa, memakan banyak organisme dari tingkat di bawahnya dan tidak memiliki pemangsa lagi, sehingga konsentrasi DDT paling tinggi ada pada konsumen puncak. Pengurai dan air memiliki konsentrasi jauh lebih rendah.\n\n**Kesimpulan:** DDT menumpuk dengan konsentrasi paling tinggi pada konsumen puncak.'
     ),
     tantangan(
       'Pernyataan yang benar mengenai suksesi adalah...',
       ['suksesi sekunder dimulai dari batuan gundul tanpa tanah', 'pionir pada suksesi primer adalah pohon besar berkayu', 'suksesi primer dimulai pada habitat tanpa tanah dengan lumut kerak sebagai pionir, sedangkan suksesi sekunder terjadi di lahan yang tanahnya masih ada', 'suksesi primer dan sekunder selalu berlangsung dalam waktu yang sama'],
       'C',
       'Bandingkan kondisi awal lahan pada kedua jenis suksesi.',
-      'Suksesi primer dimulai pada substrat tanpa tanah (lava, batuan) dengan lumut kerak sebagai pionir, memakan waktu lama. Suksesi sekunder terjadi pada lahan yang tanah dan bijinya masih ada, sehingga lebih cepat.'
+      '**Konsep:** Suksesi adalah perubahan komunitas secara bertahap menuju komunitas klimaks. Suksesi primer dimulai pada substrat tanpa tanah, misalnya lava, batuan gundul, atau pasir pantai baru, dengan lumut kerak sebagai pionir. Suksesi sekunder terjadi pada lahan yang tanahnya masih ada, misalnya bekas kebakaran hutan atau lahan pertanian yang ditinggalkan.\n\n**Analisis:** Pada suksesi primer, pembentukan tanah memakan waktu sangat lama karena lumut kerak dan tumbuhan perintis harus melapukkan batuan terlebih dahulu. Pada suksesi sekunder, tanah, humus, dan bank biji masih tersedia sehingga proses berlangsung lebih cepat. Pionir suksesi primer bukan pohon besar berkayu, dan kedua jenis suksesi tidak berlangsung pada waktu yang sama karena kondisi awalnya berbeda.\n\n**Kesimpulan:** Suksesi primer dimulai pada habitat tanpa tanah dengan lumut kerak sebagai pionir, sedangkan suksesi sekunder terjadi di lahan yang tanahnya masih ada.'
     ),
     tantangan(
       'Suatu padang rumput memiliki produktivitas primer kotor (PPK) 1.200 g C/m²/tahun, dan tumbuhannya melepaskan 700 g C/m²/tahun melalui respirasi. Produktivitas primer bersih (PPN) padang rumput tersebut adalah...',
       ['1.900 g C/m²/tahun', '1.200 g C/m²/tahun', '700 g C/m²/tahun', '500 g C/m²/tahun'],
       'D',
       'PPN = PPK dikurangi respirasi autotrof.',
-      'PPN = PPK - R = 1.200 - 700 = 500 g C/m²/tahun, yaitu energi yang tersedia bagi konsumen.'
+      '**Diketahui:** Produktivitas primer kotor (PPK) $= 1.200\\text{ g C/m}^2\\text{/tahun}$. Respirasi autotrof ($R$) $= 700\\text{ g C/m}^2\\text{/tahun}$. Produktivitas primer bersih dirumuskan $PPN = PPK - R$.\n\n**Ditanya:** Produktivitas primer bersih (PPN) padang rumput tersebut.\n\n**Langkah Penyelesaian:**\n1. Tuliskan hubungan PPK, PPN, dan respirasi autotrof:\n$$PPN = PPK - R$$\n2. Substitusikan nilai yang diketahui:\n$$PPN = 1.200 - 700 = 500\\text{ g C/m}^2\\text{/tahun}$$\n3. Nilai 500 g C/m²/tahun adalah energi (biomassa) yang tersisa setelah respirasi dan tersedia bagi konsumen.\n\n**Kesimpulan:** Produktivitas primer bersih padang rumput tersebut adalah $500\\text{ g C/m}^2\\text{/tahun}$.'
     ),
     tantangan(
       'Pada sebuah pohon mangga terdapat 5.000 ulat yang dimakan 40 ekor burung. Piramida jumlah rantai pohon mangga, ulat, burung adalah...',
       ['tidak tegak, bagian tengah paling lebar karena produsen lebih sedikit daripada konsumen primer', 'tegak sempurna karena produsen paling banyak', 'berbentuk segitiga terbalik sempurna dengan produsen paling banyak', 'tidak dapat disusun karena burung bukan konsumen'],
       'A',
       'Bandingkan jumlah individu pada tiap tingkat trofik, bukan jumlah energinya.',
-      'Satu pohon (produsen) jauh lebih sedikit daripada 5.000 ulat, sedangkan burung hanya 40. Tingkat tengah terbanyak sehingga piramida jumlah tidak tegak dan bagian tengahnya paling lebar.'
+      '**Konsep:** Piramida jumlah menggambarkan jumlah individu pada setiap tingkat trofik. Berbeda dengan piramida energi, piramida jumlah dapat berbentuk tidak tegak atau terbalik pada tingkat tertentu jika jumlah individu produsen lebih sedikit daripada konsumen.\n\n**Analisis:** Rantai makanan pohon mangga $\\rightarrow$ ulat $\\rightarrow$ burung tersusun atas 1 pohon mangga (produsen), 5.000 ulat (konsumen primer), dan 40 burung (konsumen sekunder). Jumlah individu paling sedikit ada pada produsen, karena satu pohon dapat menopang ribuan ulat. Tingkat tengah (ulat) justru paling banyak, sedangkan burung lebih sedikit daripada ulat tetapi lebih banyak daripada pohon. Dengan demikian piramida jumlah tidak tegak dan bagian tengahnya paling lebar. Pohon tetap merupakan produsen dan burung merupakan konsumen.\n\n**Kesimpulan:** Piramida jumlah rantai tersebut tidak tegak, dengan bagian tengah paling lebar karena produsen lebih sedikit daripada konsumen primer.'
     ),
     tantangan(
       'Kolam ikan memiliki daya dukung (K) 1.000 ekor dan tumbuh mengikuti kurva logistik. Laju pertambahan populasi paling cepat terjadi saat jumlah ikan sekitar...',
       ['100 ekor', '1.000 ekor', '500 ekor', '0 ekor'],
       'C',
       'Pada kurva logistik, laju paling cepat terjadi di titik belok kurva S.',
-      'Laju pertumbuhan logistik dN/dt = rN(1 - N/K) maksimum pada N = K/2 = 500 ekor. Di N = K laju nol karena populasi mencapai daya dukung.'
+      '**Diketahui:** Daya dukung lingkungan $K = 1.000$ ekor. Pertumbuhan populasi mengikuti kurva logistik dengan laju $\\frac{dN}{dt} = rN\\left(1 - \\frac{N}{K}\\right)$.\n\n**Ditanya:** Jumlah ikan saat laju pertambahan populasi paling cepat.\n\n**Langkah Penyelesaian:**\n1. Laju pertumbuhan logistik mencapai maksimum pada titik belok kurva S, yaitu saat populasi setengah dari daya dukung:\n$$N = \\frac{K}{2}$$\n2. Substitusikan nilai $K = 1.000$:\n$$N = \\frac{1.000}{2} = 500\\text{ ekor}$$\n3. Di bawah 500 ekor, faktor $N$ masih kecil sehingga laju belum maksimal. Di sekitar 500 ekor, hasil kali $N$ dan $(1 - N/K)$ mencapai nilai terbesar. Mendekati $K = 1.000$, faktor $(1 - N/K)$ mendekati nol sehingga laju pertumbuhan menurun.\n\n**Kesimpulan:** Laju pertambahan populasi paling cepat terjadi saat jumlah ikan sekitar 500 ekor.'
     ),
     tantangan(
       'Pernyataan yang tepat mengenai pemanasan global dan penipisan ozon adalah...',
       ['keduanya disebabkan terutama oleh peningkatan CO₂ di stratosfer', 'penipisan ozon adalah penyebab utama efek rumah kaca', 'gas rumah kaca menyebabkan UV-B lebih banyak mencapai permukaan bumi', 'CFC menipiskan ozon sehingga UV-B meningkat, sedangkan pemanasan global terutama akibat peningkatan CO₂ dan CH₄ yang menahan radiasi inframerah'],
       'D',
       'Identifikasi gas penyebab dan lapisan atmosfer yang terdampak pada masing-masing masalah.',
-      'CFC merusak ozon stratosfer sehingga lebih banyak UV-B tiba di bumi. Pemanasan global terutama disebabkan CO₂ dan CH₄ di troposfer yang menahan radiasi inframerah. Keduanya masalah berbeda.'
+      '**Konsep:** Pemanasan global dan penipisan ozon adalah dua masalah lingkungan berbeda. Pemanasan global terutama disebabkan peningkatan gas rumah kaca seperti $\\text{CO}_2$ dan $\\text{CH}_4$ di troposfer yang menahan radiasi inframerah. Penipisan ozon disebabkan gas perusak ozon seperti CFC yang menguraikan ozon di stratosfer.\n\n**Analisis:** Lapisan ozon di stratosfer menyerap sebagian besar radiasi ultraviolet, terutama UV-B. Ketika ozon menipis akibat CFC, lebih banyak UV-B mencapai permukaan bumi dan dapat menyebabkan kerusakan kulit, katarak, dan gangguan makhluk hidup. Sebaliknya, gas rumah kaca di troposfer menahan radiasi inframerah sehingga meningkatkan suhu bumi. Jadi keduanya tidak disebabkan oleh hal yang sama: CO₂ bukan penyebab utama penipisan ozon, dan penipisan ozon bukan penyebab utama efek rumah kaca.\n\n**Kesimpulan:** CFC menipiskan ozon sehingga UV-B meningkat, sedangkan pemanasan global terutama akibat peningkatan CO₂ dan CH₄ yang menahan radiasi inframerah.'
     )
   ]
 });

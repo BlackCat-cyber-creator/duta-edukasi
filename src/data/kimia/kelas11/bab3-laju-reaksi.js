@@ -57,7 +57,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Selama reaksi berlangsung, konsentrasi reaktan menurun sementara konsentrasi produk meningkat terhadap waktu.',
-      solution: 'Laju reaksi ($v$) mengukur perubahan konsentrasi molar pereaksi yang berkurang atau produk yang terbentuk per satuan waktu: $v = -\\frac{\\Delta [R]}{\\Delta t} = +\\frac{\\Delta [P]}{\\Delta t}$ dengan satuan $\\text{M/s}$. Jawaban: **A**.'
+      solution: '**Konsep:** Laju reaksi menyatakan perubahan konsentrasi molar zat per satuan waktu.\n\n**Analisis:** Selama reaksi berlangsung, pereaksi berkurang dan produk bertambah. Untuk reaksi umum $R \\longrightarrow P$, laju reaksi dirumuskan sebagai\n$$v = -\\frac{\\Delta [R]}{\\Delta t} = +\\frac{\\Delta [P]}{\\Delta t}$$\ndengan satuan $\\text{M/s}$ atau $\\text{mol L}^{-1}\\text{s}^{-1}$. Tanda negatif pada pereaksi dipakai agar nilai laju tetap positif karena $[R]$ berkurang (perubahannya negatif). Massa total, perbandingan konsentrasi saat berhenti, dan kalor per tumbukan bukan definisi laju reaksi.\n\n**Kesimpulan:** Laju reaksi adalah berkurangnya konsentrasi molar pereaksi atau bertambahnya konsentrasi molar produk tiap satuan waktu.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -70,7 +70,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Tidak semua tumbukan menghasilkan reaksi; tumbukan harus cukup kuat untuk memutus ikatan awal dan berada pada arah tumbukan yang benar.',
-      solution: 'Tumbukan efektif hanya terjadi jika partikel bertumbukan dengan **orientasi geometri yang tepat** dan membawa **energi kinetik minimal sama dengan energi aktivasi ($E_k \\ge E_a$)** sehingga mampu membentuk kompleks teraktivasi. Jawaban: **D**.'
+      solution: '**Konsep:** Menurut teori tumbukan, reaksi terjadi apabila partikel pereaksi bertumbukan secara efektif.\n\n**Analisis:** Tidak semua tumbukan menghasilkan produk. Tumbukan disebut efektif apabila memenuhi dua syarat: (1) partikel memiliki energi kinetik total minimal sebesar energi aktivasi ($E_k \\ge E_a$) agar mampu memutus dan membentuk ikatan melalui kompleks teraktivasi, dan (2) orientasi atau arah tumbukan antar-partikel tepat mengenai bagian yang bereaksi. Faktor tekanan, wujud gas, kesamaan massa molekul, atau kesamaan jumlah mol bukan syarat tumbukan efektif.\n\n**Kesimpulan:** Tumbukan efektif memerlukan energi kinetik minimal sebesar energi aktivasi dan orientasi tumbukan yang tepat.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -83,7 +83,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Memecah padatan menjadi serbuk halus memperbanyak bagian permukaan luar yang dapat bertumbukan langsung dengan larutan asam.',
-      solution: 'Dengan massa dan konsentrasi asam yang sama, penghalusan bongkahan menjadi serbuk memperbesar **luas permukaan bidang sentuh** padatan terhadap larutan $\\text{HCl}$. Akibatnya frekuensi tumbukan antara ion $\\text{H}^+$ dan partikel $\\text{CaCO}_3$ per detik meningkat tajam. Jawaban: **B**.'
+      solution: '**Konsep:** Laju reaksi dipengaruhi oleh luas permukaan bidang sentuh zat padat.\n\n**Analisis:** Pada suhu dan konsentrasi $\\text{HCl}$ yang sama, massa pualam ($\\text{CaCO}_3$) yang sama tetapi berbentuk serbuk memiliki luas permukaan total yang jauh lebih besar daripada bongkahan besar. Semakin besar luas permukaan, semakin banyak partikel $\\text{CaCO}_3$ yang bersentuhan langsung dengan ion $\\text{H}^+$ dalam larutan, sehingga frekuensi tumbukan efektif per satuan waktu meningkat dan reaksi berlangsung lebih cepat. Ukuran partikel tidak mengubah energi aktivasi, konsentrasi ion $\\text{H}^+$, maupun sifat kimia $\\text{CaCO}_3$.\n\n**Kesimpulan:** Faktor utama percepatan reaksi pada serbuk pualam adalah luas permukaan bidang sentuh yang lebih besar sehingga frekuensi tumbukan meningkat.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -96,7 +96,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Katalis mengubah mekanisme reaksi untuk menurunkan penghalang energi puncak reaksi.',
-      solution: 'Katalis mempercepat reaksi dengan membuka jalur mekanisme baru yang memiliki **energi aktivasi ($E_a$) lebih rendah**, sehingga fraksi partikel yang sanggup melampaui $E_a$ meningkat tanpa mengubah $\\Delta H$ reaksi. Jawaban: **C**.'
+      solution: '**Konsep:** Katalis mempercepat reaksi dengan menyediakan jalur reaksi alternatif yang memiliki energi aktivasi lebih rendah.\n\n**Analisis:** Katalis mengubah mekanisme reaksi melalui pembentukan kompleks teraktivasi baru dengan energi puncak yang lebih rendah, sehingga fraksi partikel yang memiliki energi cukup untuk melampaui penghalang energi (energi aktivasi) meningkat. Katalis tidak menaikkan energi kinetik rata-rata, tidak menambah konsentrasi pereaksi, dan tidak mengubah entalpi reaksi ($\\Delta H$) karena entalpi hanya bergantung pada keadaan awal dan akhir.\n\n**Kesimpulan:** Katalis mempercepat reaksi karena menyediakan jalur alternatif dengan energi aktivasi ($E_a$) lebih rendah.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -109,7 +109,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Substitusikan $[A]\' = 2[A]$ dan $[B]\' = [B]$ ke dalam persamaan laju $v = k[A]^2[B]$.',
-      solution: 'Karena orde reaksi terhadap $A$ adalah $2$, penggandaan konsentrasi $A$ memberikan $v\' = k(2[A])^2[B] = 4\\,k[A]^2[B] = 4v$. Jadi laju reaksi menjadi **$4$ kali laju semula**. Jawaban: **A**.'
+      solution: '**Diketahui:** Persamaan laju $v = k[A]^2[B]$. Konsentrasi $A$ diubah menjadi $2$ kali semula, sedangkan $[B]$ dan suhu tetap.\n\n**Ditanya:** Perubahan laju reaksi dibandingkan semula.\n\n**Langkah Penyelesaian:**\n1. Misalkan $[A]\' = 2[A]$ dan $[B]\' = [B]$.\n2. Substitusikan ke persamaan laju: $v\' = k[A]\'^2[B]\' = k(2[A])^2[B]$.\n3. Hitung: $(2[A])^2 = 4[A]^2$, sehingga $v\' = 4\\,k[A]^2[B] = 4v$.\n4. Karena orde terhadap $A$ adalah $2$, penggandaan $[A]$ menyebabkan laju naik sebesar $2^2 = 4$ kali.\n\n**Kesimpulan:** Laju reaksi menjadi $4$ kali laju semula.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -122,7 +122,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Perbandingan laju tiap zat dalam satu reaksi sebanding dengan perbandingan koefisien reaksinya.',
-      solution: 'Berdasarkan stoikiometri laju, $\\frac{v_{\\text{H}_2\\text{O}}}{v_{\\text{NH}_3}} = \\frac{\\text{koefisien }\\text{H}_2\\text{O}}{\\text{koefisien }\\text{NH}_3} = \\frac{6}{4}$. Sehingga $v_{\\text{H}_2\\text{O}} = \\frac{6}{4} \\times 0{,}24 = 0{,}36\\text{ mol}/(\\text{L}\\cdot\\text{s})$. Jawaban: **D**.'
+      solution: '**Diketahui:** Reaksi $4\\text{NH}_3(g) + 5\\text{O}_2(g) \\longrightarrow 4\\text{NO}(g) + 6\\text{H}_2\\text{O}(g)$. Laju berkurangnya $\\text{NH}_3$ adalah $0{,}24\\text{ mol}/(\\text{L}\\cdot\\text{s})$.\n\n**Ditanya:** Laju pembentukan uap air $\\text{H}_2\\text{O}$.\n\n**Langkah Penyelesaian:**\n1. Untuk reaksi dengan koefisien reaksi, perbandingan laju perubahan konsentrasi tiap zat sebanding dengan perbandingan koefisiennya:\n$$\\frac{v_{\\text{H}_2\\text{O}}}{v_{\\text{NH}_3}} = \\frac{\\text{koefisien }\\text{H}_2\\text{O}}{\\text{koefisien }\\text{NH}_3} = \\frac{6}{4}$$\n2. Substitusi $v_{\\text{NH}_3} = 0{,}24\\text{ mol}/(\\text{L}\\cdot\\text{s})$:\n$$v_{\\text{H}_2\\text{O}} = \\frac{6}{4} \\times 0{,}24 = 0{,}36\\text{ mol}/(\\text{L}\\cdot\\text{s})$$\n\n**Kesimpulan:** Laju pembentukan uap air adalah $0{,}36\\text{ mol}/(\\text{L}\\cdot\\text{s})$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -135,7 +135,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Tentukan jumlah mol $\\text{N}_2\\text{O}_5$ yang bereaksi, bagi dengan volume wadah ($2\\text{ L}$) untuk mendapatkan perubahan molaritas, lalu bagi dengan $20\\text{ detik}$.',
-      solution: 'Mol $\\text{N}_2\\text{O}_5$ yang terurai $= 0{,}5 - 0{,}1 = 0{,}4\\text{ mol}$. Perubahan konsentrasinya $\\Delta [\\text{N}_2\\text{O}_5] = \\frac{0{,}4\\text{ mol}}{2\\text{ L}} = 0{,}2\\text{ M}$. Laju penguraian rata-rata $v = \\frac{0{,}2\\text{ M}}{20\\text{ s}} = 0{,}01\\text{ M/s} = 1{,}0 \\times 10^{-2}\\text{ M/s}$. Jawaban: **C**.'
+      solution: '**Diketahui:** Wadah bervolume $2\\text{ liter}$ berisi $0{,}5\\text{ mol}$ $\\text{N}_2\\text{O}_5$. Setelah $20\\text{ detik}$, tersisa $0{,}1\\text{ mol}$ $\\text{N}_2\\text{O}_5$.\n\n**Ditanya:** Laju penguraian rata-rata $\\text{N}_2\\text{O}_5$.\n\n**Langkah Penyelesaian:**\n1. Mol $\\text{N}_2\\text{O}_5$ yang terurai: $\\Delta n = 0{,}5 - 0{,}1 = 0{,}4\\text{ mol}$.\n2. Perubahan konsentrasi (molaritas): $\\Delta[\\text{N}_2\\text{O}_5] = \\frac{\\Delta n}{V} = \\frac{0{,}4\\text{ mol}}{2\\text{ L}} = 0{,}2\\text{ M}$.\n3. Laju penguraian rata-rata: $v = \\frac{\\Delta[\\text{N}_2\\text{O}_5]}{\\Delta t} = \\frac{0{,}2\\text{ M}}{20\\text{ s}} = 0{,}01\\text{ M/s} = 1{,}0 \\times 10^{-2}\\text{ M/s}$.\n\n**Kesimpulan:** Laju penguraian rata-rata $\\text{N}_2\\text{O}_5$ adalah $1{,}0 \\times 10^{-2}\\text{ M/s}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -148,7 +148,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Hitung banyaknya kenaikan $10^\\circ\\text{C}$ dari $25^\\circ\\text{C}$ ke $55^\\circ\\text{C}$, lalu bagi waktu awal dengan faktor pengganda lajunya.',
-      solution: 'Kenaikan suhu $\\Delta T = 55 - 25 = 30^\\circ\\text{C}$, sehingga terjadi $\\frac{30}{10} = 3$ kali kelipatan $10^\\circ\\text{C}$. Laju reaksi menjadi $2^3 = 8$ kali lebih cepat, sehingga waktu reaksi menjadi $t_2 = \\frac{48\\text{ menit}}{8} = 6\\text{ menit}$. Jawaban: **A**.'
+      solution: '**Diketahui:** Setiap kenaikan suhu $10^\\circ\\text{C}$ membuat laju reaksi $2$ kali lebih cepat. Pada $25^\\circ\\text{C}$ reaksi selesai dalam $48\\text{ menit}$.\n\n**Ditanya:** Waktu reaksi pada suhu $55^\\circ\\text{C}$.\n\n**Langkah Penyelesaian:**\n1. Kenaikan suhu: $\\Delta T = 55^\\circ\\text{C} - 25^\\circ\\text{C} = 30^\\circ\\text{C}$.\n2. Banyak kelipatan $10^\\circ\\text{C}$: $n = \\frac{30}{10} = 3$.\n3. Faktor percepatan laju: $2^n = 2^3 = 8$ kali lebih cepat.\n4. Karena laju berbanding terbalik dengan waktu ($v \\propto 1/t$), waktu reaksi menjadi:\n$$t_{55} = \\frac{t_{25}}{8} = \\frac{48\\text{ menit}}{8} = 6\\text{ menit}$$\n\n**Kesimpulan:** Reaksi selesai dalam waktu $6\\text{ menit}$ pada suhu $55^\\circ\\text{C}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -161,7 +161,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Bandingkan Percobaan 1 dengan 2 untuk mencari orde $\\text{NO}$, lalu bandingkan Percobaan 2 dengan 3 untuk mencari orde $\\text{H}_2$.',
-      solution: 'Pada Percobaan 1 dan 2 ($[\\text{H}_2]$ tetap): $[\\text{NO}]$ menjadi $2\\times$ dan laju menjadi $\\frac{0{,}08}{0{,}02} = 4\\times$, maka $2^m = 4 \\implies m = 2$. Pada Percobaan 2 dan 3 ($[\\text{NO}]$ tetap): $[\\text{H}_2]$ menjadi $2\\times$ dan laju menjadi $\\frac{0{,}16}{0{,}08} = 2\\times$, maka $2^n = 2 \\implies n = 1$. Hukum lajunya adalah **$v = k[\\text{NO}]^2[\\text{H}_2]$**. Jawaban: **B**.'
+      solution: '**Diketahui:** Data laju awal reaksi $2\\text{NO}(g) + \\text{H}_2(g) \\longrightarrow \\text{N}_2\\text{O}(g) + \\text{H}_2\\text{O}(g)$:\n- Percobaan 1: $[\\text{NO}] = 0{,}1\\text{ M}$, $[\\text{H}_2] = 0{,}1\\text{ M}$, $v = 0{,}02\\text{ M/s}$\n- Percobaan 2: $[\\text{NO}] = 0{,}2\\text{ M}$, $[\\text{H}_2] = 0{,}1\\text{ M}$, $v = 0{,}08\\text{ M/s}$\n- Percobaan 3: $[\\text{NO}] = 0{,}2\\text{ M}$, $[\\text{H}_2] = 0{,}2\\text{ M}$, $v = 0{,}16\\text{ M/s}$\n\n**Ditanya:** Persamaan hukum laju reaksi.\n\n**Langkah Penyelesaian:**\n1. Misalkan $v = k[\\text{NO}]^m[\\text{H}_2]^n$.\n2. Bandingkan Percobaan 1 dan 2 ($[\\text{H}_2]$ tetap): $[\\text{NO}]$ naik $2$ kali dan laju naik $\\frac{0{,}08}{0{,}02} = 4$ kali. Maka $2^m = 4 \\implies m = 2$.\n3. Bandingkan Percobaan 2 dan 3 ($[\\text{NO}]$ tetap): $[\\text{H}_2]$ naik $2$ kali dan laju naik $\\frac{0{,}16}{0{,}08} = 2$ kali. Maka $2^n = 2 \\implies n = 1$.\n4. Persamaan laju: $v = k[\\text{NO}]^2[\\text{H}_2]^1 = k[\\text{NO}]^2[\\text{H}_2]$. Orde total $= 2 + 1 = 3$.\n\n**Kesimpulan:** Hukum laju reaksi tersebut adalah $v = k[\\text{NO}]^2[\\text{H}_2]$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -174,7 +174,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Substitusikan satuan $v$ dan konsentrasi ke dalam $k = v / ([A]^2[B])$.',
-      solution: 'Orde total reaksi adalah $2 + 1 = 3$. Dari $k = \\frac{v}{[A]^2[B]}$, satuannya adalah $\\frac{\\text{M}\\cdot\\text{s}^{-1}}{\\text{M}^2 \\cdot \\text{M}} = \\frac{\\text{M}\\cdot\\text{s}^{-1}}{\\text{M}^3} = \\text{M}^{-2}\\cdot\\text{s}^{-1}$. Jawaban: **D**.'
+      solution: '**Diketahui:** Hukum laju $v = k[A]^2[B]$, dengan $v$ bersatuan $\\text{M}\\cdot\\text{s}^{-1}$ dan konsentrasi bersatuan $\\text{M}$.\n\n**Ditanya:** Satuan tetapan laju $k$.\n\n**Langkah Penyelesaian:**\n1. Susun ulang persamaan laju untuk $k$: $k = \\frac{v}{[A]^2[B]}$.\n2. Substitusikan satuan: satuan $k = \\frac{\\text{M}\\cdot\\text{s}^{-1}}{\\text{M}^2 \\cdot \\text{M}} = \\frac{\\text{M}\\cdot\\text{s}^{-1}}{\\text{M}^3}$.\n3. Sederhanakan pangkat M: $\\text{M}^{1-3}\\cdot\\text{s}^{-1} = \\text{M}^{-2}\\cdot\\text{s}^{-1}$.\n4. Hasil ini sesuai dengan orde total $2 + 1 = 3$, karena satuan $k$ untuk orde total $n$ adalah $\\text{M}^{1-n}\\cdot\\text{s}^{-1}$.\n\n**Kesimpulan:** Satuan tetapan laju $k$ yang tepat adalah $\\text{M}^{-2}\\cdot\\text{s}^{-1}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -187,7 +187,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Ingat bahwa laju berbanding terbalik dengan waktu ($v \\propto 1/t$). Tentukan orde $A$ dan $B$ terlebih dahulu dari perbandingan waktu.',
-      solution: 'Dari Percobaan 1 ke 2 ($[B]$ tetap): $[A]$ menjadi $2\\times$ dan waktu turun menjadi $\\frac{1}{4}\\times$ sehingga laju naik $4\\times \\implies$ orde $A = 2$. Dari Percobaan 1 ke 3 ($[A]$ tetap): $[B]$ menjadi $2\\times$ dan waktu turun menjadi $\\frac{1}{2}\\times$ sehingga laju naik $2\\times \\implies$ orde $B = 1$. Dibandingkan Percobaan 3 ($[A] = 0{,}1\\text{ M}, [B] = 0{,}2\\text{ M}, t = 40\\text{ s}$), saat $[A]$ dinaikkan $4\\times$ menjadi $0{,}4\\text{ M}$ pada $[B]$ tetap, laju menjadi $4^2 = 16\\times$ lebih cepat, sehingga waktu reaksi menjadi $\\frac{40\\text{ s}}{16} = 2{,}5\\text{ s}$. Jawaban: **C**.'
+      solution: '**Diketahui:** Reaksi $A + B \\longrightarrow C$ dengan waktu reaksi:\n- Percobaan 1: $[A] = 0{,}1\\text{ M}$, $[B] = 0{,}1\\text{ M}$, $t = 80\\text{ s}$\n- Percobaan 2: $[A] = 0{,}2\\text{ M}$, $[B] = 0{,}1\\text{ M}$, $t = 20\\text{ s}$\n- Percobaan 3: $[A] = 0{,}1\\text{ M}$, $[B] = 0{,}2\\text{ M}$, $t = 40\\text{ s}$\n\n**Ditanya:** Waktu reaksi jika $[A] = 0{,}4\\text{ M}$ dan $[B] = 0{,}2\\text{ M}$.\n\n**Langkah Penyelesaian:**\n1. Karena laju berbanding terbalik dengan waktu ($v \\propto 1/t$), bandingkan Percobaan 1 dan 2 ($[B]$ tetap): $[A]$ naik $2$ kali, waktu turun dari $80\\text{ s}$ menjadi $20\\text{ s}$ ($\\frac{1}{4}$ kali), sehingga laju naik $4$ kali. Jadi $2^m = 4 \\implies$ orde $A = 2$.\n2. Bandingkan Percobaan 1 dan 3 ($[A]$ tetap): $[B]$ naik $2$ kali, waktu turun dari $80\\text{ s}$ menjadi $40\\text{ s}$ ($\\frac{1}{2}$ kali), sehingga laju naik $2$ kali. Jadi $2^n = 2 \\implies$ orde $B = 1$.\n3. Bandingkan kondisi target dengan Percobaan 3 ($[A] = 0{,}1\\text{ M}$, $[B] = 0{,}2\\text{ M}$, $t = 40\\text{ s}$): $[B]$ tetap dan $[A]$ naik dari $0{,}1\\text{ M}$ menjadi $0{,}4\\text{ M}$ ($4$ kali).\n4. Laju menjadi $4^2 = 16$ kali lebih cepat, sehingga waktu reaksi menjadi $t = \\frac{40\\text{ s}}{16} = 2{,}5\\text{ s}$.\n\n**Kesimpulan:** Waktu reaksi yang dibutuhkan pada $[A] = 0{,}4\\text{ M}$ dan $[B] = 0{,}2\\text{ M}$ adalah $2{,}5\\text{ s}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -200,7 +200,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Memperbesar volume wadah dari $1\\text{ L}$ menjadi $2\\text{ L}$ membuat konsentrasi masing-masing gas menjadi setengahnya.',
-      solution: 'Pada wadah $2\\text{ L}$, konsentrasi awal kedua gas menjadi $[P]\' = \\frac{0{,}2}{2} = 0{,}1\\text{ M} = \\frac{1}{2}[P]$ dan $[Q]\' = \\frac{0{,}2}{2} = 0{,}1\\text{ M} = \\frac{1}{2}[Q]$. Karena orde reaksi total adalah $1 + 2 = 3$, maka $v\' = k\\left(\\frac{1}{2}[P]\\right)\\left(\\frac{1}{2}[Q]\\right)^2 = \\frac{1}{8}\\,k[P][Q]^2 = \\frac{1}{8} \\times 0{,}04 = 0{,}005\\text{ M/s}$. Jawaban: **B**.'
+      solution: '**Diketahui:** Reaksi $2P(g) + Q(g) \\longrightarrow R(g)$ dengan $v = k[P][Q]^2$. Campuran $0{,}2\\text{ mol}$ $P$ dan $0{,}2\\text{ mol}$ $Q$ dalam wadah $1\\text{ liter}$ memiliki laju awal $0{,}04\\text{ M/s}$.\n\n**Ditanya:** Laju awal reaksi jika campuran yang sama dimasukkan ke wadah $2\\text{ liter}$ pada suhu tetap.\n\n**Langkah Penyelesaian:**\n1. Pada wadah $1\\text{ L}$: $[P] = [Q] = \\frac{0{,}2}{1} = 0{,}2\\text{ M}$.\n2. Pada wadah $2\\text{ L}$: $[P]\' = [Q]\' = \\frac{0{,}2}{2} = 0{,}1\\text{ M} = \\frac{1}{2}[P] = \\frac{1}{2}[Q]$.\n3. Substitusikan ke hukum laju:\n$$v\' = k\\left(\\frac{1}{2}[P]\\right)\\left(\\frac{1}{2}[Q]\\right)^2 = k \\cdot \\frac{1}{2} \\cdot \\frac{1}{4}[P][Q]^2 = \\frac{1}{8}\\,v$$\n4. Hitung: $v\' = \\frac{1}{8} \\times 0{,}04\\text{ M/s} = 0{,}005\\text{ M/s}$.\n\n**Kesimpulan:** Laju awal reaksi dalam wadah $2\\text{ liter}$ menjadi $0{,}005\\text{ M/s}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -213,7 +213,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Katalis menurunkan energi puncak kompleks teraktivasi secara sama untuk arah maju maupun arah balik tanpa mengubah nilai $\\Delta H$.',
-      solution: 'Dengan katalis, energi aktivasi maju turun menjadi $E\'_{a,\\text{maju}} = 110 - 30 = 80\\text{ kJ/mol}$. Karena katalis tidak mengubah $\\Delta H$ reaksi ($-40\\text{ kJ/mol}$), hubungan $\\Delta H = E\'_{a,\\text{maju}} - E\'_{a,\\text{balik}}$ memberikan $-40 = 80 - E\'_{a,\\text{balik}} \\implies E\'_{a,\\text{balik}} = 80 + 40 = 120\\text{ kJ/mol}$. Jawaban: **D**.'
+      solution: '**Diketahui:** Reaksi eksoterm $X \\longrightarrow Y$ dengan $\\Delta H = -40\\text{ kJ/mol}$ dan energi aktivasi maju tanpa katalis $E_{a,\\text{maju}} = 110\\text{ kJ/mol}$. Katalis menurunkan energi kompleks teraktivasi sebesar $30\\text{ kJ/mol}$.\n\n**Ditanya:** Energi aktivasi reaksi balik $Y \\longrightarrow X$ dengan katalis.\n\n**Langkah Penyelesaian:**\n1. Katalis menurunkan energi puncak kompleks teraktivasi untuk reaksi maju dan balik dengan besar yang sama, tanpa mengubah $\\Delta H$.\n2. Energi aktivasi maju setelah katalis: $E\'_{a,\\text{maju}} = 110 - 30 = 80\\text{ kJ/mol}$.\n3. Hubungan entalpi dan energi aktivasi: $\\Delta H = E\'_{a,\\text{maju}} - E\'_{a,\\text{balik}}$.\n4. Substitusi: $-40 = 80 - E\'_{a,\\text{balik}} \\implies E\'_{a,\\text{balik}} = 80 + 40 = 120\\text{ kJ/mol}$.\n5. Pemeriksaan: tanpa katalis $E_{a,\\text{balik}} = 110 + 40 = 150\\text{ kJ/mol}$, dan $150 - 30 = 120\\text{ kJ/mol}$.\n\n**Kesimpulan:** Energi aktivasi reaksi balik dengan katalis adalah $120\\text{ kJ/mol}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -226,7 +226,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Tentukan orde $X$ dari Percobaan 1 dan 2, lalu gunakan hasilnya pada perbandingan Percobaan 1 dan 3 untuk memperoleh orde $Y$, kemudian hitung $k$.',
-      solution: 'Dari Percobaan 1 dan 2 ($[Y]$ tetap): $[X]$ naik $2\\times$ menyebabkan laju naik $2\\times$, sehingga orde $X$ adalah $m = 1$. Bandingkan Percobaan 3 ($v_3 = 24 \\times 10^{-3}$) terhadap Percobaan 1 ($v_1 = 2{,}0 \\times 10^{-3}$): $\\frac{v_3}{v_1} = 12 = \\left(\\frac{0{,}30}{0{,}10}\\right)^1 \\left(\\frac{0{,}20}{0{,}10}\\right)^n = 3 \\cdot 2^n \\implies 2^n = 4 \\implies n = 2$. Jadi orde total $= 1 + 2 = 3$. Dari Percobaan 1: $2{,}0 \\times 10^{-3} = k(0{,}10)^1(0{,}10)^2 = k(10^{-3}) \\implies k = 2{,}0\\text{ M}^{-2}\\cdot\\text{s}^{-1}$. Jawaban: **B**.'
+      solution: '**Diketahui:** Data laju awal reaksi $2X + Y \\longrightarrow Z$:\n- Percobaan 1: $[X] = 0{,}10\\text{ M}$, $[Y] = 0{,}10\\text{ M}$, $v = 2{,}0 \\times 10^{-3}\\text{ M/s}$\n- Percobaan 2: $[X] = 0{,}20\\text{ M}$, $[Y] = 0{,}10\\text{ M}$, $v = 4{,}0 \\times 10^{-3}\\text{ M/s}$\n- Percobaan 3: $[X] = 0{,}30\\text{ M}$, $[Y] = 0{,}20\\text{ M}$, $v = 2{,}4 \\times 10^{-2}\\text{ M/s}$\n\n**Ditanya:** Tetapan laju $k$ dan orde reaksi total.\n\n**Langkah Penyelesaian:**\n1. Misalkan $v = k[X]^m[Y]^n$. Dari Percobaan 1 dan 2 ($[Y]$ tetap): $[X]$ naik $2$ kali dan laju naik $2$ kali, sehingga $2^m = 2 \\implies m = 1$.\n2. Bandingkan Percobaan 3 dan 1: $\\frac{v_3}{v_1} = \\frac{2{,}4 \\times 10^{-2}}{2{,}0 \\times 10^{-3}} = 12$. Sementara itu $\\left(\\frac{0{,}30}{0{,}10}\\right)^1\\left(\\frac{0{,}20}{0{,}10}\\right)^n = 3 \\cdot 2^n$.\n3. Maka $3 \\cdot 2^n = 12 \\implies 2^n = 4 \\implies n = 2$. Orde total $= m + n = 1 + 2 = 3$.\n4. Hitung $k$ dari Percobaan 1: $2{,}0 \\times 10^{-3} = k(0{,}10)^1(0{,}10)^2 = k(1{,}0 \\times 10^{-3})$, sehingga $k = 2{,}0\\text{ M}^{-2}\\cdot\\text{s}^{-1}$.\n\n**Kesimpulan:** Tetapan laju $k = 2{,}0\\text{ M}^{-2}\\cdot\\text{s}^{-1}$ dan orde reaksi total $3$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -239,7 +239,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Perhatikan kurva distribusi energi kinetik Maxwell–Boltzmann pada dua suhu berbeda terhadap garis batas tetap $E_a$.',
-      solution: 'Energi aktivasi ($E_a$) bergantung pada mekanisme reaksi dan hanya berubah jika ada katalis, bukan karena perubahan suhu. Kenaikan suhu menggeser kurva distribusi Maxwell–Boltzmann ke energi kinetik lebih tinggi sehingga **luas daerah di bawah kurva di sebelah kanan $E_a$ (fraksi molekul dengan $E_k \\ge E_a$) meningkat tajam**, memperbanyak tumbukan efektif. Jawaban: **C**.'
+      solution: '**Konsep:** Berdasarkan teori tumbukan dan distribusi Maxwell–Boltzmann, laju reaksi bergantung pada frekuensi tumbukan efektif, yaitu tumbukan dengan energi kinetik minimal $E_a$.\n\n**Analisis:** Kurva distribusi Maxwell–Boltzmann menunjukkan sebaran energi kinetik molekul pada suhu tertentu. Energi aktivasi ($E_a$) ditentukan oleh mekanisme reaksi dan tidak berubah karena kenaikan suhu; hanya katalis yang dapat menurunkannya. Ketika suhu dinaikkan dari $300\\text{ K}$ menjadi $320\\text{ K}$, puncak distribusi bergeser ke energi kinetik lebih tinggi dan kurvanya melebar. Akibatnya, fraksi molekul yang berada di sebelah kanan batas $E_a$ (molekul dengan $E_k \\ge E_a$) bertambah secara signifikan, sehingga frekuensi tumbukan efektif meningkat dan laju reaksi melonjak. Kenaikan suhu tidak membuat semua tumbukan efektif dan tidak mengubah jenis reaksi endoterm/eksoterm.\n\n**Kesimpulan:** Kenaikan suhu memperbesar fraksi molekul dengan $E_k \\ge E_a$ secara signifikan, meskipun nilai $E_a$ tetap.\n\nJawaban: **C**.'
     })
   ]
 });

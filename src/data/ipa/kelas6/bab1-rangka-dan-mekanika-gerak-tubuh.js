@@ -56,7 +56,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Organ jantung dan paru-paru terletak di rongga dada.',
-      solution: '**Tulang rusuk dan tulang dada** membentuk rongga dada yang melindungi jantung serta paru-paru dari benturan. Jawaban: **B**.'
+      solution: '**Konsep:** Rangka manusia tidak hanya menopang tubuh dan tempat melekatnya otot, tetapi juga melindungi organ-organ penting di dalam tubuh.\n\n**Analisis:** Jantung dan paru-paru terletak di dalam rongga dada. Tulang rusuk melengkung membentuk sangkar dan bersambung di depan dengan tulang dada (sternum), sehingga keduanya membentuk pelindung kokoh bagi jantung dan paru-paru. Sebaliknya, tulang lengan dan tulang paha berperan dalam gerakan, sedangkan tulang telapak tangan, jari, pengumpil, dan hasta menyusun alat gerak bagian atas yang lentur, bukan pelindung organ dada.\n\n**Kesimpulan:** Bagian rangka yang melindungi jantung dan paru-paru adalah tulang rusuk dan tulang dada.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -69,7 +69,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Pikirkan bagian tubuh mana yang mampu memendek dan menghasilkan tarikan.',
-      solution: 'Otot mampu **berkontraksi (memendek) dan berelaksasi (memanjang)** sehingga menghasilkan tarikan yang menggerakkan tulang. Tulang sendiri tidak dapat bergerak tanpa tarikan otot. Jawaban: **A**.'
+      solution: '**Konsep:** Dalam sistem gerak, otot disebut alat gerak aktif, sedangkan tulang disebut alat gerak pasif.\n\n**Analisis:** Otot memiliki kemampuan berkontraksi (memendek dan menebal) serta berelaksasi (memanjang). Ketika berkontraksi, otot menghasilkan tarikan pada tulang tempat ia melekat sehingga tulang ikut bergerak. Tulang sendiri tidak dapat memendek, memanjang, atau bergerak tanpa tarikan otot; tulang hanya menjadi tuas yang diarahkan oleh otot. Pernyataan bahwa tulang lebih lunak daripada otot jelas keliru karena tulang justru keras dan kuat menopang tubuh, dan otot justru melekat pada tulang melalui tendon.\n\n**Kesimpulan:** Otot aktif karena dapat berkontraksi dan berelaksasi untuk menarik tulang, sedangkan tulang pasif karena hanya bergerak jika ditarik otot.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -77,7 +77,7 @@ export default bab({
       options: ['peluru', 'putar', 'pelana', 'engsel'],
       answer: 'D',
       hint: 'Sendi ini memiliki satu poros gerak seperti gerakan bukaan daun pintu.',
-      solution: '**Sendi engsel** hanya memungkinkan gerakan ke satu arah (menekuk dan meluruskan), misalnya pada siku dan lutut. Jawaban: **D**.'
+      solution: '**Konsep:** Sendi adalah hubungan antartulang yang memungkinkan gerakan. Setiap jenis sendi memiliki arah gerak yang khas.\n\n**Analisis:** Sendi engsel memiliki satu poros gerak sehingga hanya dapat menekuk dan meluruskan ke satu arah, seperti bukaan pintu. Sendi ini terdapat pada siku, lutut, dan ruas jari. Sementara itu, sendi peluru dapat bergerak ke segala arah (misalnya bahu), sendi putar memungkinkan gerakan berputar pada porosnya (misalnya leher), dan sendi pelana memungkinkan gerakan dua arah (misalnya pangkal ibu jari).\n\n**Kesimpulan:** Sendi pada siku dan lutut yang hanya memungkinkan gerakan menekuk dan meluruskan adalah sendi engsel.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -85,7 +85,7 @@ export default bab({
       options: ['sendi geser', 'sendi putar', 'sendi peluru', 'sendi engsel'],
       answer: 'C',
       hint: 'Salah satu ujung tulangnya berbentuk bulat seperti bola yang masuk ke mangkuk tulang.',
-      solution: '**Sendi peluru** memungkinkan gerakan ke segala arah, terdapat pada sambungan lengan atas dengan tulang belikat (bahu) serta pangkal paha. Jawaban: **C**.'
+      solution: '**Konsep:** Jenis sendi ditentukan oleh bentuk ujung tulang yang bersambung dan arah gerak yang dihasilkannya.\n\n**Analisis:** Pada bahu, ujung tulang lengan atas berbentuk bulat seperti bola dan masuk ke mangkuk pada tulang belikat. Bentuk ini memungkinkan lengan berputar ke segala arah, termasuk saat berenang atau melempar bola. Sendi geser hanya memungkinkan pergeseran kecil, sendi putar hanya memungkinkan gerakan berputar pada satu poros, dan sendi engsel hanya menekuk serta meluruskan ke satu arah.\n\n**Kesimpulan:** Sendi pada pangkal bahu yang memungkinkan gerakan ke segala arah adalah sendi peluru.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -98,7 +98,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Kekurangan kedua zat ini membuat tulang rapuh atau mudah bengkok.',
-      solution: 'Susu dan ikan kaya akan **kalsium** untuk kepadatan tulang, sedangkan sinar matahari pagi membantu tubuh membentuk **vitamin D** yang diperlukan untuk menyerap kalsium. Jawaban: **B**.'
+      solution: '**Konsep:** Kesehatan tulang bergantung pada kecukupan mineral pembentuk tulang, terutama kalsium, serta vitamin D yang membantu penyerapan kalsium.\n\n**Analisis:** Susu dan ikan teri merupakan sumber kalsium yang baik untuk menjaga kepadatan dan kekuatan tulang. Sinar matahari pagi membantu kulit membentuk vitamin D, yang selanjutnya memungkinkan usus menyerap kalsium secara optimal. Jika kalsium dan vitamin D kurang, tulang menjadi rapuh dan mudah bengkok. Vitamin C dan zat besi lebih berkaitan dengan daya tahan tubuh dan pembentukan sel darah, sedangkan karbohidrat, lemak, protein, dan serat berperan sebagai sumber energi serta bahan pembangun jaringan lain.\n\n**Kesimpulan:** Kebiasaan tersebut membantu memenuhi kebutuhan kalsium dan vitamin D bagi tulang.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -111,7 +111,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Otot bisep berada di depan lengan atas untuk menekuk lengan; otot pasangannya di belakang bekerja berlawanan.',
-      solution: 'Bisep dan trisep bekerja secara antagonis. Saat lengan **diluruskan**, otot **bisep berelaksasi** (mengendur) dan otot **trisep berkontraksi** (menarik lengan bawah menjadi lurus). Jawaban: **D**.'
+      solution: '**Konsep:** Otot bisep dan trisep pada lengan atas bekerja secara antagonis, artinya jika satu berkontraksi, otot pasangannya berelaksasi.\n\n**Analisis:** Otot bisep berada di bagian depan lengan atas dan bertugas menekuk lengan. Sebaliknya, otot trisep berada di bagian belakang dan bertugas meluruskan lengan. Saat lengan mengangkat benda dan menekuk, bisep berkontraksi sedangkan trisep berelaksasi. Ketika lengan diluruskan kembali, keadaan berbalik: bisep mengendur (berelaksasi) dan trisep berkontraksi untuk menarik tulang lengan bawah menjadi lurus. Kedua otot tidak mungkin berkontraksi atau berelaksasi bersamaan karena gerakan yang dihasilkan akan saling meniadakan.\n\n**Kesimpulan:** Saat meluruskan lengan, otot bisep berelaksasi dan otot trisep berkontraksi.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -119,7 +119,7 @@ export default bab({
       options: ['sendi putar', 'sendi pelana', 'sendi engsel', 'sendi geser'],
       answer: 'A',
       hint: 'Satu tulang menjadi poros agar tulang lainnya dapat berputar.',
-      solution: 'Tulang leher teratas (atlas) menjadi poros bagi tengkorak untuk berputar ke kiri dan kanan; hubungan ini adalah **sendi putar**. Jawaban: **A**.'
+      solution: '**Konsep:** Sendi putar adalah sendi yang memungkinkan satu tulang berputar terhadap tulang lain yang berfungsi sebagai poros.\n\n**Analisis:** Tulang leher teratas (atlas) bersambung dengan tulang tengkorak melalui sendi putar. Ketika atlas menjadi poros dan tengkorak berputar di atasnya, kepala dapat menoleh ke kiri dan ke kanan. Sendi pelana memungkinkan gerakan dua arah, sendi engsel hanya menekuk dan meluruskan satu arah, dan sendi geser hanya memungkinkan pergeseran terbatas, sehingga ketiganya tidak sesuai dengan gerakan menoleh.\n\n**Kesimpulan:** Sendi antara tulang tengkorak dan tulang leher teratas yang memungkinkan kepala menoleh adalah sendi putar.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -127,7 +127,7 @@ export default bab({
       options: ['kifosis', 'lordosis', 'skoliosis', 'osteoporosis'],
       answer: 'C',
       hint: 'Tulang belakang melengkung ke kiri atau ke kanan menyerupai huruf S atau C.',
-      solution: 'Kelainan tulang belakang yang melengkung ke samping akibat beban atau posisi duduk miring disebut **skoliosis**. Kifosis melengkung ke belakang (membungkuk), sedangkan lordosis terlalu melengkung ke depan. Jawaban: **C**.'
+      solution: '**Konsep:** Kelainan tulang belakang dapat dibedakan berdasarkan arah kelengkungannya.\n\n**Analisis:** Membawa beban berat hanya di satu bahu dan duduk miring membebani tulang belakang secara tidak seimbang, sehingga tulang belakang melengkung ke samping kiri atau kanan. Kelainan ini disebut skoliosis. Sebagai pembanding, kifosis adalah kelengkungan berlebihan ke arah belakang (membungkuk), lordosis adalah kelengkungan berlebihan ke arah depan, dan osteoporosis adalah menurunnya kepadatan massa tulang sehingga tulang mudah rapuh, bukan kelengkungan postur akibat kebiasaan membawa beban.\n\n**Kesimpulan:** Kelainan tulang belakang yang melengkung ke samping akibat kebiasaan tersebut adalah skoliosis.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -140,7 +140,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Sendi menjadi poros gerakan dan tarikan otot menjadi gaya penggerak.',
-      solution: 'Pada gerak lengan, sendi **siku berperan sebagai titik tumpu**, tarikan **otot bisep berperan sebagai kuasa**, dan **buku di telapak tangan sebagai beban**. Jawaban: **B**.'
+      solution: '**Konsep:** Tuas atau pengungkit bekerja dengan tiga komponen utama, yaitu titik tumpu, kuasa (gaya penggerak), dan beban.\n\n**Analisis:** Saat tangan memegang buku dengan siku menekuk, sendi siku berfungsi sebagai poros gerakan atau titik tumpu. Otot bisep yang melekat dekat siku menghasilkan tarikan sebagai gaya kuasa. Buku yang dipegang di telapak tangan merupakan beban yang harus diangkat. Karena letak kuasa berada di antara titik tumpu dan beban, lengan termasuk tuas jenis ketiga. Susunan yang benar adalah siku sebagai titik tumpu, otot bisep sebagai kuasa, dan buku sebagai beban.\n\n**Kesimpulan:** Pasangan peran yang benar adalah siku sebagai titik tumpu, otot bisep sebagai kuasa, dan buku sebagai beban.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -153,7 +153,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Tentukan letak ujung jari kaki (tumpu), berat badan (beban), dan tarikan otot betis di tumit (kuasa).',
-      solution: 'Saat berjinjit, ujung jari kaki menyentuh lantai sebagai titik tumpu, otot betis menarik tumit di bagian belakang sebagai kuasa, dan **beban berat tubuh menekan di tengah antara keduanya**. Beban di tengah merupakan ciri **tuas jenis kedua**. Jawaban: **D**.'
+      solution: '**Konsep:** Tuas jenis kedua memiliki ciri beban berada di antara titik tumpu dan gaya kuasa.\n\n**Analisis:** Saat berjinjit mengambil barang di rak tinggi, ujung jari kaki yang menempel di lantai berfungsi sebagai titik tumpu. Berat tubuh sebagai beban bekerja di bagian tengah telapak kaki, sedangkan otot betis yang menarik tumit di bagian belakang berfungsi sebagai kuasa. Karena beban terletak di antara titik tumpu (ujung jari) dan kuasa (tumit), gerakan ini merupakan penerapan tuas jenis kedua. Pernyataan lain menempatkan komponen secara terbalik atau tidak sesuai dengan posisi sebenarnya.\n\n**Kesimpulan:** Berjinjit termasuk tuas jenis kedua karena beban berat tubuh berada di antara titik tumpu di ujung jari kaki dan kuasa otot betis.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -161,7 +161,7 @@ export default bab({
       options: ['20 N', '30 N', '60 N', '180 N'],
       answer: 'A',
       hint: 'Bandingkan panjang lengan kuasa (30 cm) dengan lengan beban (10 cm), lalu bagi beban dengan perbandingannya.',
-      solution: 'Lengan kuasa 30 cm panjangnya **3 kali** lengan beban 10 cm, sehingga gaya kuasa yang diperlukan hanya sepertiga dari beban: $60 : 3 = \\mathbf{20\\ \\text{N}}$ (sesuai $60 \\times 10 = 20 \\times 30$). Jawaban: **A**.',
+      solution: '**Diketahui:**\n- Beban $F_b = 60\\ \\text{N}$\n- Lengan beban $l_b = 10\\ \\text{cm}$\n- Lengan kuasa $l_k = 30\\ \\text{cm}$\n\n**Ditanya:** Gaya kuasa minimal $F_k$ agar tuas seimbang.\n\n**Langkah Penyelesaian:**\n1. Tuliskan syarat keseimbangan tuas, yaitu hasil kali gaya dengan lengannya sama besar:\n$$F_k \\times l_k = F_b \\times l_b$$\n2. Substitusikan nilai yang diketahui, lalu hitung gaya kuasa:\n$$F_k = \\frac{F_b \\times l_b}{l_k} = \\frac{60\\ \\text{N} \\times 10\\ \\text{cm}}{30\\ \\text{cm}}$$\n$$F_k = \\frac{600}{30}\\ \\text{N} = 20\\ \\text{N}$$\n3. Periksa kembali: $20\\ \\text{N} \\times 30\\ \\text{cm} = 600\\ \\text{N}\\cdot\\text{cm}$, sama dengan $60\\ \\text{N} \\times 10\\ \\text{cm} = 600\\ \\text{N}\\cdot\\text{cm}$, sehingga tuas seimbang. Lengan kuasa tiga kali lebih panjang, jadi gaya kuasa cukup sepertiga beban.\n\n**Kesimpulan:** Gaya kuasa minimal yang diperlukan agar tuas seimbang adalah $20\\ \\text{N}$.\n\nJawaban: **A**.',
       visual: {
         type: 'lever',
         props: {
@@ -185,7 +185,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Makin jauh titik dorong dari titik tumpu, makin panjang lengan kuasanya.',
-      solution: 'Menekan lebih jauh dari titik tumpu memperpanjang **lengan kuasa**, sehingga keuntungan mekanis bertambah dan **gaya yang dibutuhkan menjadi lebih kecil**. Jawaban: **C**.'
+      solution: '**Konsep:** Pada tuas berlaku $F_k \\times l_k = F_b \\times l_b$. Dengan beban dan lengan beban yang tetap, semakin panjang lengan kuasa, semakin kecil gaya kuasa yang dibutuhkan.\n\n**Analisis:** Anak kedua menekan ujung papan yang jauh dari titik tumpu, sehingga lengan kuasanya lebih panjang daripada lengan kuasa anak pertama. Keragaman ini meningkatkan keuntungan mekanis tuas, yaitu perbandingan lengan kuasa terhadap lengan beban. Akibatnya, untuk mengungkit batu yang sama, anak kedua hanya memerlukan gaya dorong yang lebih kecil. Berat batu tidak berubah, tetapi gaya yang dibutuhkan bergantung pada panjang lengan kuasa; jadi gaya tidak sama besar dan tidak mungkin nol selama batu masih perlu diangkat.\n\n**Kesimpulan:** Anak kedua memerlukan gaya yang lebih kecil karena lengan kuasanya lebih panjang.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -198,7 +198,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Cocokkan masing-masing arah gerak dengan nama sendinya.',
-      solution: 'Bahu bergerak ke segala arah (**sendi peluru**), siku bergerak satu arah (**sendi engsel**), dan pangkal ibu jari bergerak dua arah (**sendi pelana**). Jawaban: **A**.'
+      solution: '**Konsep:** Setiap jenis sendi memiliki jumlah dan arah gerak tertentu sesuai bentuk ujung tulang yang bersambung.\n\n**Analisis:** Gerakan mengayunkan lengan dari bahu ke segala arah menunjukkan sendi peluru, karena ujung tulang lengan atas yang bulat dapat berputar dalam mangkuk tulang belikat. Gerakan menekuk siku hanya ke satu arah menunjukkan sendi engsel. Gerakan pangkal ibu jari ke dua arah (membuka dan menutup telapak) menunjukkan sendi pelana. Dengan demikian, urutan sendi pada bahu, siku, dan pangkal ibu jari adalah peluru, engsel, dan pelana. Pilihan lain menukar atau salah mencocokkan jenis sendi dengan arah geraknya.\n\n**Kesimpulan:** Sendi yang bekerja secara berurutan pada bahu, siku, dan pangkal ibu jari adalah sendi peluru, engsel, dan pelana.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -211,7 +211,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bandingkan panjang lengan kuasa (siku ke titik lekat bisep) dengan lengan beban (siku ke telapak tangan).',
-      solution: 'Lengan bawah bekerja sebagai tuas jenis ketiga: jarak titik lekat otot bisep ke siku (**lengan kuasa**) jauh lebih pendek daripada jarak telapak tangan ke siku (**lengan beban**). Akibatnya, otot bisep harus menghasilkan **gaya lebih besar daripada berat beban**, tetapi gerakan ujung tangan menjadi cepat dan leluasa. Jawaban: **C**.'
+      solution: '**Konsep:** Pada tuas berlaku $F_k \\times l_k = F_b \\times l_b$. Bila lengan kuasa lebih pendek daripada lengan beban, gaya kuasa harus lebih besar daripada beban.\n\n**Analisis:** Lengan bawah yang menahan beban di telapak tangan bekerja sebagai tuas jenis ketiga: siku adalah titik tumpu, otot bisep adalah kuasa yang melekat sangat dekat dengan siku, dan beban di telapak tangan berada jauh dari siku. Karena lengan kuasa (jarak siku ke titik lekat bisep) jauh lebih pendek daripada lengan beban (jarak siku ke telapak tangan), dari persamaan $F_k = F_b \\times \\frac{l_b}{l_k}$ dengan $l_b > l_k$ diperoleh $F_k > F_b$. Artinya, otot bisep harus menarik dengan gaya lebih besar daripada berat beban. Keuntungan susunan ini adalah ujung lengan dapat bergerak cepat dan leluasa. Sendi peluru dan trisep tidak mengubah prinsip perbandingan lengan tersebut.\n\n**Kesimpulan:** Gaya tarikan otot bisep harus lebih besar daripada berat beban karena lengan kuasanya lebih pendek daripada lengan beban.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -224,7 +224,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Kebiasaan membungkuk ke depan membuat tulang belakang bagian atas melengkung ke belakang.',
-      solution: 'Kebiasaan membungkuk karena meja terlalu rendah berisiko menimbulkan **kifosis** (punggung melengkung ke belakang). Perbaikannya adalah **mengatur tinggi meja dan kursi agar duduk tegak**, berolahraga, **berjemur pagi (vitamin D)**, serta **mencukupi kalsium**. Jawaban: **B**.'
+      solution: '**Konsep:** Postur tubuh yang benar dan gizi yang cukup menjaga kelainan tulang belakang serta kepadatan tulang.\n\n**Analisis:** Kebiasaan duduk membungkuk karena meja terlalu rendah membuat tulang belakang bagian atas melengkung berlebihan ke arah belakang, yaitu kifosis. Kurangnya asupan susu (kalsium) dan jarang berjemur pagi (vitamin D) melemahkan kepadatan tulang sehingga risiko kelainan postur makin besar. Perbaikan yang tepat adalah menyesuaikan tinggi meja dan kursi agar dapat duduk tegak, rutin berjemur pada pagi hari, mencukupi asupan kalsium, dan berolahraga teratur. Skoliosis melengkung ke samping, lordosis berlebihan ke depan, sedangkan rakitis adalah kelainan tulang akibat kekurangan vitamin D yang tidak diperbaiki dengan tas selempang berat di satu sisi.\n\n**Kesimpulan:** Kelainan yang berisiko dialami siswa tersebut adalah kifosis, dan perbaikan yang tepat adalah menyesuaikan tinggi meja, berjemur pagi, serta mencukupi kalsium.\n\nJawaban: **B**.'
     })
   ]
 });

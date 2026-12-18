@@ -68,7 +68,7 @@ export default bab({
       options: ['individu', 'populasi', 'komunitas', 'ekosistem'],
       answer: 'B',
       hint: 'Kelompok makhluk hidup sejenis di satu tempat.',
-      solution: 'Sekelompok individu **sejenis** yang hidup di tempat dan waktu yang sama disebut **populasi**. Jawaban: **B**.'
+      solution: '**Konsep:** Individu adalah satu makhluk hidup tunggal. Populasi adalah sekelompok individu sejenis yang hidup di tempat dan waktu yang sama. Komunitas adalah kumpulan berbagai populasi yang hidup bersama di suatu tempat. Ekosistem adalah komunitas beserta komponen abiotiknya.\n\n**Analisis:** Sekelompok rusa sejenis yang hidup di padang rumput Taman Nasional Baluran merupakan kumpulan individu dari satu spesies yang sama pada tempat dan waktu yang sama. Kumpulan ini belum mencakup spesies lain sehingga belum membentuk komunitas, dan belum melibatkan komponen tak hidup sehingga belum membentuk ekosistem.\n\n**Kesimpulan:** Sekelompok rusa sejenis tersebut disebut populasi.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -76,7 +76,7 @@ export default bab({
       options: ['ikan dan air', 'ganggang dan lumpur', 'katak dan bakteri', 'cahaya matahari dan suhu'],
       answer: 'D',
       hint: 'Abiotik = komponen tak hidup.',
-      solution: '**Cahaya matahari dan suhu** adalah komponen tak hidup (abiotik). Ikan, ganggang, katak, dan bakteri adalah komponen biotik. Jawaban: **D**.'
+      solution: '**Konsep:** Komponen ekosistem dibedakan menjadi komponen biotik (makhluk hidup) dan komponen abiotik (benda tak hidup seperti cahaya, suhu, air, tanah, dan udara).\n\n**Analisis:** Cahaya matahari dan suhu merupakan komponen tak hidup sehingga termasuk abiotik. Pilihan A mencampur ikan (biotik) dengan air (abiotik). Pilihan B mencampur ganggang (biotik) dengan lumpur (campuran bahan tak hidup dan sisa organisme). Pilihan C berisi katak dan bakteri yang keduanya biotik. Jadi hanya pilihan D yang seluruhnya abiotik.\n\n**Kesimpulan:** Yang termasuk komponen abiotik adalah cahaya matahari dan suhu.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -84,7 +84,7 @@ export default bab({
       options: ['mutualisme', 'parasitisme', 'komensalisme', 'predasi'],
       answer: 'C',
       hint: 'Satu pihak untung, pihak lain tidak untung dan tidak rugi.',
-      solution: 'Anggrek diuntungkan, pohon tidak dirugikan. Ini adalah **simbiosis komensalisme**. Anggrek membuat makanan sendiri, jadi tidak mengambil makanan dari pohon. Jawaban: **C**.'
+      solution: '**Konsep:** Simbiosis komensalisme adalah hubungan antara dua makhluk hidup yang satu pihak diuntungkan dan pihak lain tidak diuntungkan tetapi juga tidak dirugikan. Mutualisme sama-sama untung, parasitisme satu untung dan satu rugi, sedangkan predasi adalah hubungan pemangsa dan mangsanya.\n\n**Analisis:** Anggrek yang menempel pada pohon memperoleh tempat tumbuh yang lebih tinggi sehingga mendapat cahaya matahari lebih banyak. Pohon tidak dirugikan karena anggrek hanya menempel dan tidak mengisap zat makanan dari pohon; anggrek membuat makanan sendiri melalui fotosintesis. Sesuai dengan ciri komensalisme.\n\n**Kesimpulan:** Hubungan anggrek dan pohon tersebut adalah simbiosis komensalisme.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -92,7 +92,7 @@ export default bab({
       options: ['dekomposer', 'produsen', 'konsumen I', 'konsumen puncak'],
       answer: 'A',
       hint: 'Mereka "mendaur ulang" zat hara ke tanah.',
-      solution: 'Organisme yang menguraikan sisa makhluk hidup menjadi zat hara disebut **dekomposer (pengurai)**. Jawaban: **A**.'
+      solution: '**Konsep:** Dalam ekosistem, produsen membuat makanan sendiri melalui fotosintesis, konsumen memakan organisme lain, dan dekomposer menguraikan sisa-sisa makhluk hidup yang mati.\n\n**Analisis:** Bakteri dan jamur menguraikan senyawa organik dari sisa makhluk hidup yang mati menjadi zat hara anorganik yang dapat diserap kembali oleh tumbuhan. Peran ini disebut dekomposer atau pengurai. Produsen seperti tumbuhan hijau justru menghasilkan bahan organik, konsumen I adalah herbivor, dan konsumen puncak adalah predator teratas dalam rantai makanan.\n\n**Kesimpulan:** Bakteri dan jamur yang menguraikan sisa makhluk hidup berperan sebagai dekomposer.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -100,7 +100,7 @@ export default bab({
       options: ['ex situ', 'in situ', 'budidaya', 'reboisasi'],
       answer: 'B',
       hint: 'Pelestarian jenis ini dilakukan langsung di habitat atau ekosistem asli tempat makhluk hidup tersebut berada.',
-      solution: 'Pelestarian yang dilakukan **di habitat aslinya** disebut pelestarian **in situ**. Kebun binatang adalah contoh ex situ. Jawaban: **B**.'
+      solution: '**Konsep:** Pelestarian keanekaragaman hayati dibedakan menjadi pelestarian in situ dan ex situ. In situ adalah pelestarian yang dilakukan di habitat asli makhluk hidup, sedangkan ex situ dilakukan di luar habitat asli, misalnya kebun binatang, kebun raya, atau taman safari.\n\n**Analisis:** Komodo dilindungi di Taman Nasional Komodo yang merupakan habitat aslinya. Perlindungan yang dilakukan langsung di ekosistem asli tersebut termasuk pelestarian in situ. Pelestarian ex situ contohnya memelihara komodo di kebun binatang. Budidaya dan reboisasi bukan istilah yang tepat untuk pelestarian jenis di habitat aslinya.\n\n**Kesimpulan:** Pelestarian komodo di Taman Nasional Komodo termasuk pelestarian in situ.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -108,7 +108,7 @@ export default bab({
       options: ['padi dan belalang', 'katak dan tikus', 'belalang dan tikus', 'ular dan elang'],
       answer: 'C',
       hint: 'Konsumen I memakan produsen (padi) secara langsung.',
-      solution: 'Panah dari padi menuju **belalang** dan **tikus**, artinya keduanya memakan produsen sehingga menjadi konsumen I (herbivor). Jawaban: **C**.',
+      solution: '**Konsep:** Dalam jaring-jaring makanan, produsen adalah organisme autotrof seperti padi. Konsumen I adalah organisme yang memakan produsen secara langsung (herbivor). Konsumen II memakan konsumen I, dan seterusnya. Arah panah menunjukkan alur energi dari yang dimakan menuju yang memakan.\n\n**Analisis:** Pada jaring-jaring makanan sawah, panah dari padi menuju belalang dan tikus menunjukkan bahwa belalang dan tikus memakan padi secara langsung. Keduanya menduduki tingkat trofik konsumen I. Padi adalah produsen, sedangkan katak, ular, dan elang menempati tingkat konsumen yang lebih tinggi karena memakan hewan lain.\n\n**Kesimpulan:** Organisme yang berperan sebagai konsumen I adalah belalang dan tikus.\n\nJawaban: **C**.',
       visual: SAWAH
     }),
     soal({
@@ -122,7 +122,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Ular memakan tikus dan katak.',
-      solution: 'Ular adalah pemangsa **tikus dan katak**. Jika ular berkurang, kedua populasi itu meningkat. Elang kekurangan makanan, dan padi justru makin banyak dimakan tikus. Jawaban: **A**.',
+      solution: '**Konsep:** Dalam jaring-jaring makanan, setiap populasi dikendalikan oleh pemangsanya. Jika populasi pemangsa menurun, populasi mangsa cenderung meningkat karena berkurangnya tekanan predasi.\n\n**Analisis:** Ular memangsa tikus dan katak. Jika populasi ular menurun drastis karena diburu, populasi tikus dan katak tidak lagi banyak dimakan sehingga cenderung meningkat. Tikus yang meningkat akan memakan lebih banyak padi sehingga populasi padi justru menurun. Elang sebagai pemakan ular dan hewan lain juga kekurangan makanan sehingga populasinya menurun, bukan meningkat. Belalang tidak bergantung langsung pada ular, sehingga tidak serta-merta menurun.\n\n**Kesimpulan:** Akibat yang paling mungkin adalah populasi tikus dan katak meningkat.\n\nJawaban: **A**.',
       visual: SAWAH
     }),
     soal({
@@ -131,7 +131,7 @@ export default bab({
       options: ['ekosistem', 'jenis', 'kingdom', 'gen'],
       answer: 'D',
       hint: 'Semuanya masih satu spesies, yaitu Mangifera indica.',
-      solution: 'Ketiganya satu spesies (*Mangifera indica*) tetapi sifatnya berbeda karena perbedaan susunan gen. Ini adalah keanekaragaman **tingkat gen**. Jawaban: **D**.'
+      solution: '**Konsep:** Keanekaragaman hayati tingkat gen adalah variasi sifat dalam satu spesies yang sama akibat perbedaan susunan gen. Keanekaragaman tingkat jenis adalah variasi antarspecies dalam satu genus atau famili, sedangkan keanekaragaman tingkat ekosistem adalah variasi ekosistem pada suatu wilayah.\n\n**Analisis:** Mangga harum manis, mangga golek, dan mangga manalagi merupakan varietas dari satu spesies yang sama, yaitu *Mangifera indica*. Perbedaan rasa, bentuk buah, dan ukuran buah pada ketiganya timbul dari perbedaan susunan gen dalam spesies yang sama. Karena masih satu spesies, keanekaragaman ini bukan tingkat jenis, apalagi tingkat ekosistem atau kingdom.\n\n**Kesimpulan:** Varietas mangga tersebut menunjukkan keanekaragaman hayati tingkat gen.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -139,7 +139,7 @@ export default bab({
       options: ['Asiatis', 'Australis', 'peralihan', 'Oriental'],
       answer: 'B',
       hint: 'Fauna di timur garis Weber mirip fauna benua Australia.',
-      solution: 'Fauna di sebelah timur garis Weber (Papua dan sekitarnya) mirip fauna Australia, sehingga disebut tipe **Australis**. Jawaban: **B**.'
+      solution: '**Konsep:** Fauna Indonesia dibagi menjadi tiga tipe berdasarkan garis Wallace dan garis Weber: tipe Asiatis di bagian barat, tipe peralihan di wilayah tengah (Sulawesi, Nusa Tenggara, dan Maluku), serta tipe Australis di bagian timur.\n\n**Analisis:** Garis Weber berada di sebelah timur Indonesia tengah. Fauna di sebelah timur garis Weber, terutama Papua dan sekitarnya, memiliki ciri mirip fauna benua Australia. Kanguru pohon dan burung cenderawasih merupakan contoh khas fauna tipe Australis. Fauna Asiatis contohnya gajah dan harimau, sedangkan fauna peralihan contohnya anoa dan komodo.\n\n**Kesimpulan:** Kanguru pohon dan burung cenderawasih termasuk fauna tipe Australis.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -152,7 +152,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Lebah dan bunga sama-sama untung (mutualisme).',
-      solution: 'Burung jalak memakan kutu di tubuh kerbau (jalak dapat makanan, kerbau bersih dari kutu): **mutualisme**, sama seperti lebah dan bunga. Benalu–mangga parasitisme, remora–hiu komensalisme, kucing–tikus predasi. Jawaban: **C**.'
+      solution: '**Konsep:** Simbiosis mutualisme adalah hubungan dua makhluk hidup yang saling menguntungkan. Parasitisme satu pihak untung dan satu rugi, komensalisme satu untung dan satu tidak dirugikan, sedangkan predasi adalah hubungan pemangsa dan mangsa.\n\n**Analisis:** Lebah mengisap nektar bunga sehingga mendapat makanan, sementara bunga terbantu proses penyerbukannya. Keduanya saling untung, jadi pola interaksi ini adalah mutualisme. Burung jalak memakan kutu di tubuh kerbau sehingga jalak mendapat makanan dan kerbau terbebas dari kutu, sehingga juga mutualisme. Benalu dan pohon mangga adalah parasitisme, ikan remora dan hiu adalah komensalisme, sedangkan kucing dan tikus adalah predasi.\n\n**Kesimpulan:** Pola interaksi yang sama ditunjukkan oleh burung jalak dan kerbau.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -165,7 +165,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Hitung tingkat trofik pada rantai padi → tikus → ular dan padi → belalang → katak → ular.',
-      solution: 'Rantai padi → tikus → ular: ular adalah **konsumen II**. Rantai padi → belalang → katak → ular: ular adalah **konsumen III**. Konsumen puncaknya elang. Jawaban: **B**.',
+      solution: '**Konsep:** Tingkat trofik dalam rantai makanan menunjukkan posisi organisme: produsen (trofik I), konsumen I (trofik II), konsumen II (trofik III), konsumen III (trofik IV), dan seterusnya. Organisme dapat menempati tingkat trofik berbeda jika memakan organisme dari berbagai tingkat trofik.\n\n**Analisis:** Pada rantai padi → tikus → ular, ular memakan konsumen I (tikus) sehingga ular berperan sebagai konsumen II. Pada rantai padi → belalang → katak → ular, ular memakan konsumen II (katak) sehingga ular berperan sebagai konsumen III. Elang menempati tingkat yang lebih tinggi dan berperan sebagai konsumen puncak, bukan ular.\n\n**Kesimpulan:** Ular berperan sebagai konsumen II pada rantai melalui tikus dan konsumen III pada rantai melalui katak.\n\nJawaban: **B**.',
       visual: SAWAH
     }),
     soal({
@@ -174,7 +174,7 @@ export default bab({
       options: ['5.000 kJ', '500 kJ', '50 kJ', '5 kJ'],
       answer: 'C',
       hint: 'Produsen → konsumen I → konsumen II → konsumen III: tiga kali dikali 10%.',
-      solution: 'Konsumen I = 5.000 kJ, konsumen II = 500 kJ, konsumen III = **50 kJ**. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Energi produsen = $50.000\\text{ kJ}$\n- Efisiensi antar tingkat trofik = $10\\% = 0{,}1$ per tingkat\n\n**Ditanya:** Energi yang diterima konsumen III.\n\n**Langkah Penyelesaian:**\n1. Tuliskan pola perpindahan energi: produsen → konsumen I → konsumen II → konsumen III. Setiap tingkat hanya meneruskan $10\\%$ energi ke tingkat berikutnya, sehingga energi konsumen III adalah energi produsen dikali $(0{,}1)^3$.\n2. Hitung energi tiap tingkat secara berurutan:\n\n$$E_{\\text{konsumen I}} = 50.000 \\times 0{,}1 = 5.000\\text{ kJ}$$\n\n$$E_{\\text{konsumen II}} = 5.000 \\times 0{,}1 = 500\\text{ kJ}$$\n\n$$E_{\\text{konsumen III}} = 500 \\times 0{,}1 = 50\\text{ kJ}$$\n\n3. Atau secara langsung: $50.000 \\times (0{,}1)^3 = 50.000 \\times 0{,}001 = 50\\text{ kJ}$.\n\n**Kesimpulan:** Energi yang diterima konsumen III adalah $50\\text{ kJ}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -187,7 +187,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Pikirkan siapa yang mengendalikan populasi serangga secara alami.',
-      solution: 'Katak dan burung adalah **pengendali alami** serangga. Jika keduanya mati, serangga hama (yang sering kebal pestisida) berkembang tanpa pemangsa sehingga makin tidak terkendali. Keseimbangan ekosistem terganggu. Jawaban: **A**.'
+      solution: '**Konsep:** Dalam ekosistem, katak dan burung pemakan serangga berperan sebagai predator alami yang mengendalikan populasi serangga. Pestisida berlebihan dapat membunuh predator tersebut dan meninggalkan serangga hama yang kebal.\n\n**Analisis:** Jika katak dan burung pemakan serangga mati terkena pestisida, serangga hama tidak lagi banyak dimangsa. Serangga hama yang resisten terhadap pestisida akan berkembang biak dengan cepat sehingga populasinya makin tidak terkendali. Akibatnya tanaman padi makin banyak dimakan hama, bukan makin subur, dan keseimbangan ekosistem sawah terganggu. Serangga hama tidak hilang karena justru kehilangan pemangsanya.\n\n**Kesimpulan:** Akibat jangka panjang yang paling mungkin adalah populasi serangga hama makin tidak terkendali karena pemangsanya berkurang.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -200,7 +200,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Tumbuhan menyerap CO₂ saat fotosintesis.',
-      solution: 'Mangrove menyerap dan menyimpan banyak karbon dioksida. Penebangannya **mengurangi penyerap CO₂** dan melepaskan karbon yang tersimpan, sehingga **memperparah pemanasan global**. Jawaban: **B**.'
+      solution: '**Konsep:** Tumbuhan seperti mangrove menyerap karbon dioksida ($\\text{CO}_2$) dari udara pada proses fotosintesis dan menyimpannya dalam bentuk karbon organik di jaringan tumbuhan serta sedimen. Karbon dioksida adalah gas rumah kaca utama.\n\n**Analisis:** Hutan mangrove merupakan penyerap dan penyimpan karbon dalam jumlah besar. Ketika mangrove ditebang untuk dijadikan tambak, kemampuan menyerap $\\text{CO}_2$ berkurang, sementara karbon yang tersimpan dalam tumbuhan dan tanah dapat terlepas kembali ke atmosfer. Akibatnya konsentrasi gas rumah kaca meningkat sehingga pemanasan global makin parah. Mangrove di air tetap berperan dalam siklus karbon, sehingga pernyataan tidak berpengaruh tidak tepat.\n\n**Kesimpulan:** Penebangan mangrove mengurangi tumbuhan penyerap karbon dioksida sehingga memperparah pemanasan global.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -213,7 +213,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Bedakan di habitat asli dan di luar habitat asli.',
-      solution: 'Kebun Raya Bogor berada di luar habitat asli bunga bangkai, jadi termasuk **ex situ**. Perlindungan hutan Sumatra adalah pelestarian di habitat asli, yaitu **in situ**. Kedua upaya saling melengkapi. Jawaban: **D**.'
+      solution: '**Konsep:** Pelestarian in situ adalah pelestarian yang dilakukan di habitat asli spesies tersebut. Pelestarian ex situ adalah pelestarian yang dilakukan di luar habitat asli, misalnya di kebun raya, kebun binatang, atau penangkaran.\n\n**Analisis:** Bunga bangkai yang dikembangbiakkan di Kebun Raya Bogor berada di luar habitat aslinya, sehingga upaya tersebut termasuk pelestarian ex situ. Sementara itu, perlindungan hutan Sumatra sebagai habitat asli bunga bangkai merupakan pelestarian in situ. Kedua upaya tersebut saling melengkapi untuk menjaga kelestarian spesies yang terancam punah.\n\n**Kesimpulan:** Pengembangbiakan di kebun raya termasuk ex situ, sedangkan perlindungan hutan Sumatra termasuk in situ.\n\nJawaban: **D**.'
     })
   ]
 });

@@ -53,105 +53,105 @@ export default bab({
       ['auksin', 'etilen', 'sitokinin', 'asam absisat'],
       'A',
       'Hormon ini bergerak ke sisi yang tidak terkena cahaya.',
-      'Auksin menyebabkan pemanjangan sel pada sisi yang tidak terkena cahaya sehingga batang melengkung ke arah cahaya (fototropisme). Etilen mematangkan buah, sitokinin memicu pembelahan sel.'
+      '**Konsep:** Auksin adalah hormon tumbuhan yang diproduksi di ujung shoot (meristem apikal) dan berperan utama dalam pemanjangan sel serta fototropisme.\n\n**Analisis:** Saat batang terkena cahaya satu sisi, auksin berpindah ke sisi yang gelap (tidak terkena cahaya). Auksin di sisi gelap memicu pemanjangan sel sehingga sisi gelap lebih panjang daripada sisi terang dan batang melengkung ke arah cahaya. Etilen berperan mematangkan buah, sitokinin memicu pembelahan sel, dan asam absisat memicu dormansi serta penutupan stomata, sehingga bukan pemicu pemanjangan sel dan fototropisme.\n\n**Kesimpulan:** Hormon yang memicu pemanjangan sel dan mengarahkan fototropisme adalah auksin.'
     ),
     dasar(
       'Hormon tumbuhan berwujud gas yang mempercepat pematangan buah adalah...',
       ['giberelin', 'etilen', 'auksin', 'sitokinin'],
       'B',
       'Buah matang dapat mematangkan buah mentah di dekatnya.',
-      'Etilen adalah hormon gas yang mempercepat pematangan buah dan gugurnya daun. Giberelin memicu pemanjangan dan perkecambahan.'
+      '**Konsep:** Etilen adalah hormon tumbuhan berbentuk gas yang berperan dalam pematangan buah, pengguguran daun, dan penuaan organ.\n\n**Analisis:** Etilen yang dilepaskan oleh buah matang dapat mematangkan buah mentah di dekatnya. Giberelin memicu pemanjangan batang dan perkecambahan biji, auksin mengatur dominansi apikal dan fototropisme, sedangkan sitokinin merangsang pembelahan sel dan menunda penuaan. Karena berwujud gas dan mempercepat pematangan buah, hormon yang dimaksud adalah etilen.\n\n**Kesimpulan:** Hormon gas yang mempercepat pematangan buah adalah etilen.'
     ),
     dasar(
       'Cara kerja enzim dalam mempercepat reaksi kimia adalah dengan...',
       ['meningkatkan energi aktivasi reaksi', 'mengubah arah reaksi menjadi tidak dapat balik', 'menurunkan energi aktivasi reaksi', 'bereaksi lalu habis terpakai'],
       'C',
       'Enzim tidak mengubah hasil akhir reaksi, hanya laju tercapainya.',
-      'Enzim menurunkan energi aktivasi sehingga reaksi berlangsung lebih cepat. Enzim tidak habis terpakai dan tidak mengubah kesetimbangan reaksi.'
+      '**Konsep:** Enzim adalah biokatalis protein yang mempercepat reaksi dengan menurunkan energi aktivasi, yaitu energi minimum yang diperlukan agar reaksi dapat berlangsung.\n\n**Analisis:** Dengan menurunkan energi aktivasi, lebih banyak molekul substrat yang memiliki energi cukup untuk bereaksi sehingga laju reaksi meningkat. Enzim tidak mengubah arah reaksi maupun hasil akhir, tidak meningkatkan energi aktivasi, dan tidak habis terpakai karena dapat digunakan berulang kali. Enzim juga tidak mengubah kesetimbangan reaksi, hanya mempercepat tercapainya kesetimbangan.\n\n**Kesimpulan:** Enzim mempercepat reaksi kimia dengan cara menurunkan energi aktivasi reaksi.'
     ),
     dasar(
       'Glikolisis pada sel eukariotik berlangsung di...',
       ['matriks mitokondria', 'membran dalam mitokondria', 'stroma kloroplas', 'sitosol'],
       'D',
       'Tahap ini tidak memerlukan organel dan tidak memerlukan oksigen.',
-      'Glikolisis berlangsung di sitosol dan tidak membutuhkan oksigen. Siklus Krebs berlangsung di matriks mitokondria, transpor elektron di membran dalam mitokondria.'
+      '**Konsep:** Glikolisis adalah tahap pertama respirasi yang memecah satu molekul glukosa menjadi dua molekul piruvat, dengan hasil bersih 2 ATP dan 2 NADH.\n\n**Analisis:** Glikolisis berlangsung di sitosol (sitosol/cytoplasm) dan tidak memerlukan oksigen maupun organel khusus, sehingga berlangsung pada sel prokariot dan eukariot. Setelah itu, piruvat masuk ke matriks mitokondria untuk diubah menjadi asetil koenzim A dan memasuki siklus Krebs. Siklus Krebs berlangsung di matriks mitokondria, sedangkan transpor elektron di membran dalam mitokondria. Stroma kloroplas adalah tempat siklus Calvin, bukan glikolisis.\n\n**Kesimpulan:** Glikolisis pada sel eukariotik berlangsung di sitosol.'
     ),
     dasar(
       'Akseptor elektron terakhir pada rantai transpor elektron respirasi aerob adalah...',
       ['NAD⁺', 'oksigen', 'karbon dioksida', 'piruvat'],
       'B',
       'Zat ini bergabung dengan proton membentuk air.',
-      'Oksigen menerima elektron dan proton pada akhir rantai transpor elektron membentuk H₂O. Tanpa oksigen rantai tersebut terhenti.'
+      '**Konsep:** Pada rantai transpor elektron respirasi aerob, NADH dan $\\text{FADH}_2$ melepaskan elektron yang melewati kompleks protein di membran dalam mitokondria. Oksigen berperan sebagai akseptor elektron terakhir.\n\n**Analisis:** Elektron yang melewati rantai transpor akhirnya diterima oleh $\\text{O}_2$ yang juga mengikat proton ($\\text{H}^+$) membentuk $\\text{H}_2\\text{O}$. Tanpa oksigen, rantai transpor elektron terhenti karena tidak ada penerima elektron akhir, sehingga siklus Krebs juga terhambat. NAD⁺ berperan sebagai pembawa elektron (akseptor elektron pada glikolisis dan siklus Krebs), bukan akseptor terakhir; $\\text{CO}_2$ adalah limbah, dan piruvat adalah hasil glikolisis.\n\n**Kesimpulan:** Akseptor elektron terakhir pada rantai transpor elektron respirasi aerob adalah oksigen.'
     ),
     sedang(
       'Hasil fotolisis air pada reaksi terang fotosintesis adalah...',
       ['glukosa dan karbon dioksida', 'ribulosa bisfosfat (RuBP)', 'ATP saja', 'elektron, proton (H⁺), dan oksigen'],
       'D',
       'Fotolisis berarti pemecahan air oleh cahaya.',
-      'Cahaya memecah H₂O menjadi elektron (mengisi pusat reaksi), proton (membentuk gradien H⁺ untuk ATP), dan O₂ yang dilepaskan.'
+      '**Konsep:** Fotolisis air adalah pemecahan molekul air oleh energi cahaya pada reaksi terang fotosintesis, yang terjadi di membran tilakoid.\n\n**Analisis:** Reaksi $\\text{H}_2\\text{O} \\rightarrow 2\\text{H}^+ + 2e^- + \\frac{1}{2}\\text{O}_2$ menghasilkan tiga komponen. Elektron menggantikan elektron yang hilang dari klorofil di pusat reaksi fotosistem II, proton ($\\text{H}^+$) menumpuk di dalam tilakoid membentuk gradien proton yang menggerakkan sintesis ATP, dan oksigen ($\\text{O}_2$) dilepaskan ke lingkungan sebagai hasil samping. Glukosa dihasilkan pada siklus Calvin, sedangkan RuBP adalah akseptor $\\text{CO}_2$ pada siklus Calvin.\n\n**Kesimpulan:** Hasil fotolisis air adalah elektron, proton ($\\text{H}^+$), dan oksigen.'
     ),
     sedang(
       'Fermentasi alkohol oleh ragi menghasilkan...',
       ['asam laktat dan 2 ATP', 'etanol dan oksigen', 'etanol, CO₂, dan 2 ATP', 'air, CO₂, dan sekitar 30 ATP'],
       'C',
       'Ragi memecah piruvat tanpa oksigen.',
-      'Pada fermentasi alkohol piruvat diubah menjadi etanol dan CO₂, dengan ATP bersih 2 dari glikolisis. Asam laktat dihasilkan pada fermentasi asam laktat.'
+      '**Konsep:** Fermentasi alkohol adalah respirasi anaerob yang dilakukan oleh ragi (Saccharomyces cerevisiae) dan beberapa bakteri.\n\n**Analisis:** Pada fermentasi alkohol, piruvat hasil glikolisis diubah menjadi asetaldehida yang melepaskan $\\text{CO}_2$, lalu asetaldehida direduksi oleh NADH menjadi etanol. Karena hanya glikolisis yang menghasilkan ATP, hasil bersihnya 2 ATP per glukosa. Hasil ini berbeda dari fermentasi asam laktat yang menghasilkan asam laktat tanpa $\\text{CO}_2$. Oksigen tidak dihasilkan pada fermentasi, dan pembentukan air dengan sekitar 30 ATP adalah ciri respirasi aerob.\n\n**Kesimpulan:** Fermentasi alkohol oleh ragi menghasilkan etanol, $\\text{CO}_2$, dan 2 ATP.'
     ),
     sedang(
       'Aktivitas enzim menurun drastis pada suhu jauh di atas suhu optimum karena...',
       ['struktur protein enzim terdenaturasi sehingga sisi aktif berubah bentuk', 'substrat habis lebih cepat', 'enzim larut sempurna dalam air', 'kofaktor terbentuk berlebihan'],
       'A',
       'Enzim adalah protein yang rentan panas.',
-      'Suhu terlalu tinggi memutuskan ikatan lemah penentu struktur tiga dimensi enzim sehingga sisi aktif berubah dan enzim tidak mengikat substrat.'
+      '**Konsep:** Enzim bekerja pada suhu optimum tertentu. Sebagian besar enzim adalah protein yang struktur tiga dimensinya dijaga oleh ikatan lemah seperti ikatan hidrogen dan interaksi hidrofobik.\n\n**Analisis:** Pada suhu jauh di atas suhu optimum, energi panas memutus ikatan lemah penentu struktur tiga dimensi enzim sehingga enzim mengalami denaturasi. Sisi aktif berubah bentuk dan tidak dapat mengikat substrat lagi, akibatnya aktivitas enzim menurun drastis dan umumnya tidak dapat pulih. Alasan lain seperti substrat habis, enzim larut dalam air, atau kofaktor berlebihan tidak menjelaskan penurunan aktivitas yang mendadak oleh suhu tinggi.\n\n**Kesimpulan:** Penurunan drastis aktivitas enzim pada suhu tinggi disebabkan denaturasi struktur protein enzim sehingga sisi aktifnya berubah bentuk.'
     ),
     sedang(
       'Siklus Calvin berlangsung di...',
       ['membran tilakoid', 'stroma kloroplas', 'membran luar kloroplas', 'sitosol sel mesofil'],
       'B',
       'Bagian cairan kloroplas yang mengelilingi tilakoid.',
-      'Siklus Calvin berlangsung di stroma, memakai ATP dan NADPH dari reaksi terang untuk memfiksasi CO₂. Reaksi terang berlangsung di membran tilakoid.'
+      '**Konsep:** Fotosintesis terdiri atas reaksi terang di membran tilakoid dan siklus Calvin (reaksi gelap) di stroma kloroplas.\n\n**Analisis:** Reaksi terang menyerap energi cahaya, melakukan fotolisis air, dan menghasilkan ATP serta NADPH. ATP dan NADPH kemudian digunakan pada siklus Calvin yang berlangsung di stroma, yaitu cairan kloroplas yang mengelilingi tilakoid, untuk memfiksasi $\\text{CO}_2$ menjadi glukosa melalui enzim RuBisCO. Membran tilakoid adalah tempat reaksi terang, bukan siklus Calvin, sedangkan sitosol dan membran luar kloroplas bukan tempat siklus Calvin.\n\n**Kesimpulan:** Siklus Calvin berlangsung di stroma kloroplas.'
     ),
     sedang(
       'Hormon tumbuhan yang memicu pembelahan sel dan menunda penuaan daun adalah...',
       ['auksin', 'etilen', 'sitokinin', 'asam absisat'],
       'C',
       'Hormon ini sering dipakai pada kultur jaringan bersama auksin.',
-      'Sitokinin merangsang sitokinesis (pembelahan sel) dan menunda penuaan daun. Asam absisat justru memicu dormansi dan penutupan stomata.'
+      '**Konsep:** Sitokinin adalah hormon tumbuhan yang berperan merangsang pembelahan sel (sitokinesis), pertumbuhan tunas samping, dan menunda penuaan daun.\n\n**Analisis:** Sitokinin bekerja bersama auksin dalam kultur jaringan untuk memicu pembelahan sel dan pembentukan tunas. Sitokinin juga menghambat penuaan dengan menjaga kandungan klorofil dan protein dalam daun. Auksin lebih berperan pada pemanjangan sel dan dominansi apikal, etilen mematangkan buah dan menggugurkan daun, sedangkan asam absisat memicu dormansi serta penutupan stomata saat kekeringan.\n\n**Kesimpulan:** Hormon yang memicu pembelahan sel dan menunda penuaan daun adalah sitokinin.'
     ),
     tantangan(
       'Enzim memiliki Vmax = 100 µmol/menit dan Km = 2 mM. Laju reaksi pada [S] = 18 mM adalah...',
       ['50 µmol/menit', '75 µmol/menit', '82 µmol/menit', '90 µmol/menit'],
       'D',
       'Gunakan v = Vmax[S] / (Km + [S]).',
-      'v = 100 × 18 / (2 + 18) = 1.800 / 20 = 90 µmol/menit, mendekati Vmax karena substrat melimpah.'
+      '**Diketahui:**\n- $V_{\\max} = 100\\ \\mu\\text{mol/menit}$\n- $K_m = 2\\ \\text{mM}$\n- $[S] = 18\\ \\text{mM}$\n\n**Ditanya:** Laju reaksi $v$ pada konsentrasi substrat tersebut.\n\n**Langkah Penyelesaian:**\n1. Gunakan persamaan Michaelis-Menten untuk laju reaksi enzim:\n$$v = \\frac{V_{\\max}[S]}{K_m + [S]}$$\n2. Substitusikan nilai $V_{\\max}$, $K_m$, dan $[S]$ ke dalam persamaan:\n$$v = \\frac{100 \\times 18}{2 + 18} = \\frac{1800}{20} = 90\\ \\mu\\text{mol/menit}$$\n3. Karena $[S] = 18\\ \\text{mM}$ jauh lebih besar daripada $K_m = 2\\ \\text{mM}$ (9 kali lipat), enzim hampir semua berikatan dengan substrat sehingga laju mendekati $V_{\\max}$, yaitu 90 dari 100 µmol/menit.\n\n**Kesimpulan:** Laju reaksi enzim adalah $90\\ \\mu\\text{mol/menit}$.'
     ),
     tantangan(
       'Pernyataan yang benar mengenai inhibitor kompetitif adalah...',
       ['bersaing dengan substrat pada sisi aktif, dan efeknya dapat dikurangi dengan menaikkan konsentrasi substrat', 'mengikat sisi selain sisi aktif dan tidak dipengaruhi konsentrasi substrat', 'selalu menurunkan Vmax tanpa dapat dipulihkan', 'menaikkan energi aktivasi dengan mengubah suhu reaksi'],
       'A',
       'Kata kompetitif berarti bersaing dengan substrat.',
-      'Inhibitor kompetitif memiliki bentuk mirip substrat dan menempati sisi aktif. Dengan menambah substrat, peluang substrat berikatan naik sehingga hambatan berkurang dan Vmax dapat tercapai kembali.'
+      '**Konsep:** Inhibitor kompetitif adalah molekul yang bentuknya mirip substrat sehingga dapat menempati sisi aktif enzim dan bersaing dengan substrat untuk berikatan.\n\n**Analisis:** Karena berikatan pada sisi aktif yang sama, inhibitor kompetitif dan substrat saling menekan peluang masing-masing untuk berikatan dengan enzim. Jika konsentrasi substrat dinaikkan, peluang substrat menempati sisi aktif menjadi lebih besar sehingga efek inhibitor dapat diatasi dan $V_{\\max}$ tetap dapat tercapai. Hal ini berbeda dengan inhibitor nonkompetitif yang mengikat sisi selain sisi aktif, menurunkan $V_{\\max}$, dan tidak dipulihkan dengan penambahan substrat.\n\n**Kesimpulan:** Pernyataan yang benar adalah inhibitor kompetitif bersaing dengan substrat pada sisi aktif dan efeknya dapat dikurangi dengan menaikkan konsentrasi substrat.'
     ),
     tantangan(
       'Biji yang berkecambah melepaskan 7 mL CO₂ dan menyerap 10 mL O₂. Nilai RQ dan substrat respirasi yang paling mungkin adalah...',
       ['1,43 dan substrat karbohidrat', '0,70 dan substrat karbohidrat', '0,70 dan substrat lemak', '1,43 dan substrat lemak'],
       'C',
       'RQ = CO₂ dilepas dibagi O₂ dipakai; karbohidrat memiliki RQ sekitar 1.',
-      'RQ = 7 / 10 = 0,7. Lemak mengandung relatif sedikit oksigen sehingga memerlukan banyak O₂ per CO₂ dan menghasilkan RQ sekitar 0,7, sedangkan karbohidrat menghasilkan RQ = 1.'
+      '**Diketahui:**\n- Volume $\\text{CO}_2$ yang dilepaskan = 7 mL\n- Volume $\\text{O}_2$ yang diserap = 10 mL\n\n**Ditanya:** Nilai RQ (quotient respirasi) dan substrat respirasi yang paling mungkin.\n\n**Langkah Penyelesaian:**\n1. Gunakan rumus quotient respirasi:\n$$\\text{RQ} = \\frac{\\text{volume CO}_2\\ \\text{dilepaskan}}{\\text{volume O}_2\\ \\text{diserap}}$$\n2. Substitusikan volume gas yang diukur:\n$$\\text{RQ} = \\frac{7}{10} = 0{,}70$$\n3. Nilai RQ sekitar 0,7 menunjukkan substrat lemak, karena lemak mengandung lebih sedikit oksigen sehingga memerlukan lebih banyak $\\text{O}_2$ per $\\text{CO}_2$ yang dihasilkan. Karbohidrat memiliki RQ sekitar 1, sedangkan nilai 1,43 tidak sesuai dengan substrat karbohidrat maupun lemak.\n\n**Kesimpulan:** Nilai RQ = 0,70 dengan substrat respirasi berupa lemak.'
     ),
     tantangan(
       'Anggap respirasi aerob menghasilkan 30 ATP per glukosa dan fermentasi 2 ATP per glukosa. Selisih ATP dari 5 mol glukosa yang diproses secara aerob dan fermentasi adalah...',
       ['150 ATP', '10 ATP', '160 ATP', '140 ATP'],
       'D',
       'Hitung selisih per glukosa terlebih dahulu.',
-      'Selisih per glukosa = 30 - 2 = 28 ATP. Untuk 5 mol glukosa: 5 × 28 = 140 ATP.'
+      '**Diketahui:**\n- Respirasi aerob menghasilkan 30 ATP per glukosa\n- Fermentasi menghasilkan 2 ATP per glukosa\n- Jumlah glukosa yang diproses = 5 mol\n\n**Ditanya:** Selisih jumlah ATP yang dihasilkan dari 5 mol glukosa secara aerob dan fermentasi.\n\n**Langkah Penyelesaian:**\n1. Hitung selisih ATP per satu molekul glukosa:\n$$\\Delta \\text{ATP per glukosa} = 30 - 2 = 28\\ \\text{ATP}$$\n2. Kalikan selisih per glukosa dengan jumlah mol glukosa:\n$$\\Delta \\text{ATP total} = 5 \\times 28 = 140\\ \\text{ATP}$$\n3. Jadi respirasi aerob menghasilkan $5 \\times 30 = 150$ ATP, sedangkan fermentasi menghasilkan $5 \\times 2 = 10$ ATP, dengan selisih $150 - 10 = 140$ ATP.\n\n**Kesimpulan:** Selisih ATP dari 5 mol glukosa antara respirasi aerob dan fermentasi adalah 140 ATP.'
     ),
     tantangan(
       'Untuk menyintesis 2 molekul glukosa pada siklus Calvin (satu glukosa memerlukan 18 ATP dan 12 NADPH), jumlah ATP dan NADPH yang diperlukan adalah...',
       ['18 ATP dan 12 NADPH', '36 ATP dan 24 NADPH', '12 ATP dan 18 NADPH', '36 ATP dan 12 NADPH'],
       'B',
       'Kalikan kebutuhan satu glukosa dengan jumlah glukosa.',
-      'Untuk 2 glukosa: ATP = 2 × 18 = 36 dan NADPH = 2 × 12 = 24.'
+      '**Diketahui:**\n- Kebutuhan sintesis 1 glukosa pada siklus Calvin = 18 ATP dan 12 NADPH\n- Jumlah glukosa yang disintesis = 2 molekul\n\n**Ditanya:** Total ATP dan NADPH yang diperlukan untuk 2 molekul glukosa.\n\n**Langkah Penyelesaian:**\n1. Total ATP dihitung dengan mengalikan kebutuhan per glukosa dengan jumlah glukosa:\n$$\\text{ATP} = 2 \\times 18 = 36\\ \\text{ATP}$$\n2. Total NADPH dihitung dengan cara yang sama:\n$$\\text{NADPH} = 2 \\times 12 = 24\\ \\text{NADPH}$$\n3. ATP dan NADPH tersebut diperoleh dari reaksi terang fotosintesis di membran tilakoid.\n\n**Kesimpulan:** Untuk menyintesis 2 molekul glukosa diperlukan 36 ATP dan 24 NADPH.'
     )
   ]
 });

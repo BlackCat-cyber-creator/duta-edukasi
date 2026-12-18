@@ -52,7 +52,7 @@ export default bab({
       options: ['alis mata', 'lensa mata', 'retina', 'pupil'],
       answer: 'A',
       hint: 'Letaknya tepat di atas kelopak mata pada bagian dahi.',
-      solution: '**Alis mata** berada di atas mata dan berfungsi menahan keringat atau air dari dahi agar tidak mengalir masuk ke mata. Jawaban: **A**.'
+      solution: '**Konsep:** Setiap bagian mata memiliki fungsi khusus untuk melindungi dan membantu proses penglihatan.\n\n**Analisis:** Alis mata terletak di atas kelopak mata pada bagian dahi. Bentuknya melengkung dan berfungsi menahan keringat atau air dari dahi agar tidak mengalir masuk ke dalam mata. Lensa mata berperan memfokuskan cahaya, retina merupakan tempat terbentuknya bayangan, dan pupil adalah lubang tempat masuknya cahaya.\n\n**Kesimpulan:** Bagian luar mata yang menahan tetesan keringat dari dahi adalah alis mata.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -60,7 +60,7 @@ export default bab({
       options: ['saluran setengah lingkaran', 'rumah siput', 'daun telinga', 'tulang pendengaran'],
       answer: 'C',
       hint: 'Bagian ini tampak dari luar di sisi kanan dan kiri kepala.',
-      solution: '**Daun telinga** menangkap gelombang bunyi dari lingkungan lalu mengarahkannya ke saluran telinga menuju gendang telinga. Jawaban: **C**.'
+      solution: '**Konsep:** Telinga luar terdiri atas daun telinga dan saluran telinga yang berfungsi menangkap serta menghantarkan gelombang bunyi.\n\n**Analisis:** Daun telinga berbentuk seperti corong dan terletak di bagian luar kepala. Fungsinya menangkap gelombang bunyi dari udara lalu mengumpulkannya menuju saluran telinga. Saluran setengah lingkaran dan rumah siput berada di telinga bagian dalam, sedangkan tulang pendengaran berada di telinga tengah.\n\n**Kesimpulan:** Bagian telinga luar yang berbentuk corong untuk menangkap gelombang bunyi adalah daun telinga.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -73,7 +73,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Pikirkan apa saja yang bisa dirasakan ketika kulit menyentuh es batu, meja kasar, atau jarum.',
-      solution: 'Ujung saraf pada kulit peka terhadap **sentuhan, tekanan, panas, dingin, dan nyeri**, serta merasakan halus atau kasarnya permukaan benda. Jawaban: **B**.'
+      solution: '**Konsep:** Kulit merupakan indra peraba karena memiliki ujung-ujung saraf yang peka terhadap rangsangan tertentu.\n\n**Analisis:** Ujung saraf pada kulit tersebar di berbagai bagian dan peka terhadap sentuhan, tekanan, panas, dingin, serta nyeri. Dengan kemampuan ini, kulit dapat merasakan halus atau kasarnya permukaan benda dan suhu benda yang disentuh. Cahaya dan warna dirasakan mata, aroma dirasakan hidung, dan gelombang bunyi ditangkap telinga.\n\n**Kesimpulan:** Ujung saraf kulit peka terhadap sentuhan, tekanan, panas, dingin, dan nyeri.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -81,7 +81,7 @@ export default bab({
       options: ['termometer', 'timbangan dapur', 'gelas ukur', 'penggaris berskala sentimeter'],
       answer: 'D',
       hint: 'Alat ukur baku untuk mengukur panjang atau tinggi benda kecil.',
-      solution: 'Panjang atau tinggi batang tanaman diukur secara baku dan teliti menggunakan **penggaris berskala sentimeter** (atau milimeter). Jawaban: **D**.'
+      solution: '**Konsep:** Panjang atau tinggi benda diukur dengan alat ukur panjang baku, seperti penggaris berskala sentimeter atau milimeter.\n\n**Analisis:** Untuk mengukur panjang batang kecambah secara teliti selama pengamatan, diperlukan alat ukur yang memiliki skala tetap dan satuan baku. Penggaris berskala sentimeter paling tepat karena batang kecambah relatif pendek dan perlu diukur perubahannya dengan cermat. Termometer mengukur suhu, timbangan mengukur massa, dan gelas ukur mengukur volume zat cair.\n\n**Kesimpulan:** Alat ukur yang paling tepat adalah penggaris berskala sentimeter.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -94,7 +94,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Mata bekerja nyaman jika pencahayaan cukup dan jarak baca terjaga.',
-      solution: '**Membaca di tempat cukup terang sambil duduk tegak** dengan jarak sekitar 30 cm menjaga agar mata tidak cepat lelah atau rusak. Jawaban: **A**.'
+      solution: '**Konsep:** Kesehatan mata perlu dijaga dengan kebiasaan membaca yang benar, yaitu pencahayaan cukup dan posisi tubuh yang baik.\n\n**Analisis:** Membaca di tempat yang cukup terang dengan posisi duduk tegak menjaga jarak baca tetap nyaman dan mata tidak cepat lelah. Membaca sambil tiduran di ruangan redup, menatap langsung cahaya matahari, dan menggosok mata dengan tangan kotor dapat merusak atau menginfeksi mata.\n\n**Kesimpulan:** Kebiasaan yang paling tepat untuk merawat kesehatan mata adalah membaca di tempat cukup terang dengan posisi duduk tegak.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -107,7 +107,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Di tempat gelap, mata membutuhkan lebih banyak cahaya agar benda tetap terlihat.',
-      solution: '**Pupil** berfungsi mengatur banyaknya cahaya yang masuk ke mata. Saat cahaya redup, pupil membesar agar cahaya yang masuk cukup untuk melihat benda. Jawaban: **D**.'
+      solution: '**Konsep:** Pupil adalah lubang pada mata yang lebarnya diatur oleh iris untuk mengatur banyaknya cahaya yang masuk.\n\n**Analisis:** Di halaman yang terang, pupil mengecil agar cahaya yang masuk tidak berlebihan. Ketika berpindah ke ruangan yang gelap, pupil membesar sehingga lebih banyak cahaya dapat masuk ke mata dan benda di dalam ruangan tetap dapat terlihat. Perubahan pupil tidak berkaitan dengan bunyi, air mata, atau warna iris.\n\n**Kesimpulan:** Pupil membesar untuk mengatur agar lebih banyak cahaya dapat masuk ke dalam mata.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -120,7 +120,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Fungsi tambahan telinga saat kita berdiri, berjalan, atau berputar.',
-      solution: 'Di dalam telinga terdapat saluran setengah lingkaran yang berfungsi membantu **menjaga keseimbangan tubuh**. Jawaban: **B**.'
+      solution: '**Konsep:** Selain sebagai indra pendengaran, telinga bagian dalam juga memiliki bagian yang berperan menjaga keseimbangan tubuh.\n\n**Analisis:** Saluran setengah lingkaran terletak di telinga bagian dalam dan berisi cairan serta ujung saraf. Bagian ini membantu tubuh mengetahui posisi kepala sehingga kita dapat menjaga keseimbangan saat berdiri, berjalan, atau berputar. Menjaga keseimbangan bukan fungsi pengecap, penyaring debu pernapasan, atau pengatur suhu kulit.\n\n**Kesimpulan:** Saluran setengah lingkaran berperan penting untuk menjaga keseimbangan tubuh.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -128,7 +128,7 @@ export default bab({
       options: ['12 lembar', '14 lembar', '19 lembar', '34 lembar'],
       answer: 'C',
       hint: 'Hitung $(3 \\times 5) + 4$.',
-      solution: 'Setiap kelompok turus penuh bernilai 5. Jumlah daun = $(3 \\times 5) + 4 = 15 + 4 = 19\\ \\text{lembar}$. Jawaban: **C**.'
+      solution: '**Diketahui:** Tiga kelompok turus penuh, masing-masing bernilai $5$, dan sisa $4$ garis tegak.\n\n**Ditanya:** Jumlah daun menyirip yang diamati.\n\n**Langkah Penyelesaian:**\n1. Hitung jumlah daun dari kelompok turus penuh:\n$$3 \\times 5 = 15$$\n2. Tambahkan garis tegak sisanya:\n$$15 + 4 = 19$$\n3. Jadi total daun yang dicatat adalah $19$ lembar.\n\n**Kesimpulan:** Jumlah daun menyirip yang diamati adalah $19$ lembar.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -141,7 +141,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Aroma makanan yang tercium hidung melengkapi rasa yang dicecap lidah.',
-      solution: 'Saat makan, **indra pembau (hidung)** dan indra pengecap (lidah) bekerja bersama. Jika hidung tersumbat, aroma makanan tidak tercium sehingga makanan terasa hambar. Jawaban: **A**.'
+      solution: '**Konsep:** Indra pembau pada hidung dan indra pengecap pada lidah bekerja bersama untuk mengenali cita rasa makanan.\n\n**Analisis:** Saat mengunyah, aroma makanan naik ke rongga hidung dan tercium oleh indra pembau. Informasi aroma tersebut dipadukan dengan rasa yang dicecap lidah sehingga makanan terasa lezat. Ketika hidung tersumbat karena pilek, aroma tidak dapat tercium sehingga makanan terasa hambar meskipun lidah tetap sehat. Bintil pengecap tidak menghilang selama pilek.\n\n**Kesimpulan:** Makanan terasa hambar saat pilek karena indra pembau pada hidung ikut membantu mengenali cita rasa makanan.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -154,7 +154,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Gendang telinga tipis dan mudah rusak oleh suara keras atau tusukan benda keras.',
-      solution: 'Gendang telinga harus dilindungi dengan cara **menghindari suara terlalu bising** serta tidak memasukkan benda keras ke lubang telinga, cukup membersihkan bagian luar dengan kain lembut. Jawaban: **D**.'
+      solution: '**Konsep:** Gendang telinga bersifat tipis dan mudah rusak oleh suara keras atau benda yang dimasukkan ke lubang telinga.\n\n**Analisis:** Cara aman merawat telinga adalah menghindari paparan suara yang terlalu bising, tidak memasukkan benda runcing atau keras ke dalam lubang telinga, dan membersihkan bagian luar daun telinga dengan kain lembut. Mengorek lubang telinga dengan benda runcing, mendengarkan musik terlalu keras, atau membiarkan air tertinggal di telinga dapat melukai atau menginfeksi gendang telinga.\n\n**Kesimpulan:** Merawat telinga dengan aman dilakukan dengan menghindari suara terlalu bising dan membersihkan daun telinga menggunakan kain lembut.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -162,7 +162,7 @@ export default bab({
       options: ['3 kuntum bunga', '6 kuntum bunga', '10 kuntum bunga', '14 kuntum bunga'],
       answer: 'B',
       hint: 'Hitung jumlah bunga di Pot C dan Pot A dengan mengalikan banyak simbol dengan 2, lalu cari selisihnya.',
-      solution: 'Pada diagram gambar, 1 simbol mewakili 2 kuntum bunga.\nPot C memiliki 5 simbol, sehingga banyak bunganya $5 \\times 2 = 10$ kuntum.\nPot A memiliki 2 simbol, sehingga banyak bunganya $2 \\times 2 = 4$ kuntum.\nSelisihnya = $10 - 4 = 6$ kuntum bunga. Jawaban: **B**.',
+      solution: '**Diketahui:** Diagram gambar dengan aturan $1$ simbol mewakili $2$ kuntum bunga. Pot C memiliki $5$ simbol dan Pot A memiliki $2$ simbol.\n\n**Ditanya:** Selisih banyak bunga di Pot C dan Pot A.\n\n**Langkah Penyelesaian:**\n1. Hitung banyak bunga di Pot C:\n$$5 \\times 2 = 10\\ \\text{kuntum}$$\n2. Hitung banyak bunga di Pot A:\n$$2 \\times 2 = 4\\ \\text{kuntum}$$\n3. Hitung selisihnya:\n$$10 - 4 = 6\\ \\text{kuntum}$$\n\n**Kesimpulan:** Selisih banyak bunga di Pot C dan Pot A adalah $6$ kuntum bunga.\n\nJawaban: **B**.',
       visual: {
         type: 'pictogram',
         props: {
@@ -191,7 +191,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Kepekaan bagian tubuh dipengaruhi oleh kerapatan ujung saraf perabanya.',
-      solution: 'Ujung jari tangan sangat peka karena memiliki **ujung saraf peraba yang lebih rapat** dibandingkan bagian kulit punggung. Jawaban: **C**.'
+      solution: '**Konsep:** Kepekaan kulit terhadap sentuhan bergantung pada kerapatan ujung saraf peraba di bagian tubuh tersebut.\n\n**Analisis:** Dua ujung pensil tumpul disentuhkan pada jarak yang sama di ujung jari dan punggung. Di ujung jari, kedua titik sentuhan lebih mudah dibedakan karena ujung saraf peraba tersebar lebih rapat, sehingga setiap titik sentuhan dapat dikenali secara terpisah. Di punggung, ujung saraf peraba lebih jarang sehingga dua sentuhan terasa seperti satu. Kulit punggung tetap memiliki lapisan pelindung dan ujung jari tetap dapat merasakan panas maupun dingin.\n\n**Kesimpulan:** Kesimpulan yang paling tepat adalah ujung saraf peraba tersebar lebih rapat di ujung jari dibandingkan di punggung.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -204,7 +204,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Pengamatan langsung berisi fakta yang benar-benar terlihat atau terukur, tanpa kata perkiraan seperti "pasti" atau "mungkin".',
-      solution: 'Warna bulu dan panjang ekor yang diukur (**22 cm**) adalah fakta hasil pengamatan langsung oleh mata dan penggaris. Tiga pilihan lain berisi dugaan atau tafsiran. Jawaban: **D**.'
+      solution: '**Konsep:** Hasil pengamatan langsung berupa fakta yang dapat dilihat, didengar, atau diukur menggunakan pancaindra dan alat ukur, bukan dugaan atau tafsiran.\n\n**Analisis:** Pernyataan bahwa kucing berbulu putih kecokelatan diperoleh dengan melihat langsung, sedangkan panjang ekor $22\\ \\text{cm}$ diperoleh dengan mengukur menggunakan penggaris. Keduanya merupakan fakta hasil pengamatan. Pernyataan tentang kucing mencari pemiliknya, belum makan sejak kemarin, atau merasa takut merupakan dugaan yang belum tentu benar dan tidak dapat diukur secara langsung.\n\n**Kesimpulan:** Pernyataan pengamatan langsung adalah kucing berbulu putih kecokelatan dan panjang ekornya $22\\ \\text{cm}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -217,7 +217,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Alat ukur tidak baku menghasilkan ukuran berbeda bagi tiap orang.',
-      solution: 'Jengkal adalah satuan tidak baku karena **ukuran tangan tiap orang berbeda**. Agar hasil pengukuran seragam dan akurat, pengamatan ilmiah menggunakan **alat ukur baku** seperti penggaris atau meteran. Jawaban: **A**.'
+      solution: '**Konsep:** Jengkal merupakan satuan tidak baku karena ukurannya berbeda pada setiap orang, sehingga hasil pengukuran tidak seragam.\n\n**Analisis:** Edo memperoleh $6$ jengkal dan adiknya memperoleh $8$ jengkal untuk meja yang sama. Perbedaan ini terjadi karena ukuran jengkal tangan orang dewasa lebih panjang daripada jengkal tangan anak kecil, bukan karena meja memuai atau adiknya salah berhitung. Agar pengamatan ilmiah lebih tepat dan hasilnya dapat dibandingkan, sebaiknya digunakan alat ukur baku seperti penggaris atau meteran.\n\n**Kesimpulan:** Ukuran jengkal setiap orang berbeda, sehingga sebaiknya menggunakan alat ukur baku seperti penggaris atau meteran.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -230,7 +230,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bandingkan bahan pada dua piring yang paling banyak dikerumuni semut.',
-      solution: 'Data menunjukkan semut paling banyak berada di piring gula pasir (18 semut) dan kue manis (15 semut), sedangkan garam 0 semut. Jadi kesimpulan yang tepat adalah **semut lebih banyak mendatangi bahan yang rasanya manis**. Jawaban: **C**.'
+      solution: '**Konsep:** Kesimpulan pengamatan harus didukung oleh data yang diperoleh dan tidak boleh bertentangan dengan data tersebut.\n\n**Analisis:** Data selama $10$ menit menunjukkan piring gula pasir dikerumuni $18$ semut dan piring kue manis dikerumuni $15$ semut, sedangkan piring kerupuk tawar hanya didatangi $2$ semut dan piring garam tidak didatangi semut. Semut paling banyak mendatangi bahan yang rasanya manis dan hampir tidak mendatangi garam yang asin. Data ini tidak menunjukkan jumlah semut sama banyak di semua piring.\n\n**Kesimpulan:** Semut lebih banyak mendatangi bahan makanan yang rasanya manis.\n\nJawaban: **C**.'
     })
   ]
 });

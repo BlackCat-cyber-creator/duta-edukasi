@@ -53,105 +53,105 @@ export default bab({
       ['mata gurita dan mata manusia', 'duri kaktus dan duri mawar', 'sirip dada paus dan lengan manusia', 'sayap burung dan sayap kupu-kupu'],
       'C',
       'Organ homolog berasal dari asal yang sama tetapi fungsinya dapat berbeda.',
-      'Sirip dada paus dan lengan manusia memiliki pola tulang yang sama (homolog), menunjukkan nenek moyang bersama. Pilihan lain adalah organ analog yang fungsinya sama tetapi asalnya berbeda.'
+      '**Konsep:** Organ homolog adalah organ-organ dari spesies berbeda yang memiliki asal embriologis dan struktur dasar (susunan tulang) yang sama karena berasal dari nenek moyang bersama, meskipun fungsinya dapat berbeda. Organ analog adalah organ yang fungsinya sama tetapi asal dan strukturnya berbeda.\n\n**Analisis:** Sirip dada paus dan lengan manusia memiliki susunan tulang yang sama, yaitu tulang humerus, radius-ulna, dan tulang-tulang karpal serta jari, sehingga keduanya homolog meskipun paus menggunakan sirip untuk berenang dan manusia menggunakan lengan untuk memegang. Sebaliknya, mata gurita dan mata manusia, duri kaktus dan duri mawar, serta sayap burung dan sayap kupu-kupu memiliki fungsi serupa tetapi berasal dari struktur yang berbeda, sehingga termasuk organ analog.\n\n**Kesimpulan:** Pasangan organ yang termasuk homolog adalah sirip dada paus dan lengan manusia.'
     ),
     dasar(
       'Teori evolusi Lamarck menyatakan bahwa...',
       ['organ yang sering digunakan akan berkembang dan sifat yang diperoleh dapat diwariskan', 'individu dengan variasi yang sesuai lingkungan bertahan lebih baik', 'mutasi acak menjadi satu-satunya sumber variasi', 'semua spesies muncul bersamaan'],
       'A',
       'Ingat contoh leher jerapah yang memanjang karena sering digunakan.',
-      'Lamarck mengemukakan penggunaan dan tak penggunaan organ serta pewarisan sifat perolehan. Gagasan seleksi alam adalah milik Darwin.'
+      '**Konsep:** Teori evolusi Lamarck menjelaskan perubahan spesies melalui prinsip penggunaan dan tak penggunaan organ (use and disuse) serta pewarisan sifat yang diperoleh selama hidup (inheritance of acquired characters).\n\n**Analisis:** Menurut Lamarck, organ yang sering digunakan akan berkembang menjadi lebih besar dan kuat, sedangkan organ yang tidak digunakan akan menyusut. Sifat-sifat yang diperoleh selama hidup tersebut dianggap dapat diwariskan kepada keturunannya, misalnya leher jerapah yang memanjang karena terus digunakan untuk menjangkau daun tinggi. Gagasan individu dengan variasi yang sesuai lingkungan bertahan lebih baik dan bereproduksi adalah inti seleksi alam Darwin, bukan Lamarck.\n\n**Kesimpulan:** Teori evolusi Lamarck menyatakan bahwa organ yang sering digunakan akan berkembang dan sifat yang diperoleh dapat diwariskan.'
     ),
     dasar(
       'Inti dari teori seleksi alam Darwin adalah...',
       ['sifat yang diperoleh selama hidup diwariskan ke keturunan', 'individu dengan variasi yang sesuai lingkungan lebih berhasil bertahan dan bereproduksi', 'organisme berubah karena kebutuhan', 'semua individu dalam populasi memiliki sifat yang sama'],
       'B',
       'Seleksi alam bekerja pada variasi yang sudah ada.',
-      'Dalam populasi terdapat variasi yang dapat diwariskan. Individu dengan sifat sesuai lingkungan memiliki peluang bertahan dan beranak lebih besar sehingga sifat itu makin umum pada generasi berikutnya.'
+      '**Konsep:** Teori seleksi alam Darwin menyatakan bahwa dalam suatu populasi terdapat variasi sifat yang dapat diwariskan, dan lingkungan secara alami "memilih" individu dengan sifat yang paling sesuai untuk bertahan hidup dan bereproduksi.\n\n**Analisis:** Individu yang memiliki variasi menguntungkan, misalnya tubuh lebih cepat atau warna lebih tersamar, memiliki peluang lebih besar untuk bertahan hidup dan menghasilkan keturunan. Keturunannya mewarisi sifat tersebut sehingga sifat menguntungkan makin banyak ditemukan pada generasi berikutnya. Ini berbeda dari pandangan Lamarck yang menyatakan sifat perolehan dapat diwariskan atau organisme berubah karena kebutuhan. Variasi dalam populasi memang tidak seragam, dan justru variasi itulah bahan baku seleksi alam.\n\n**Kesimpulan:** Inti teori seleksi alam Darwin adalah individu dengan variasi yang sesuai lingkungan lebih berhasil bertahan dan bereproduksi.'
     ),
     dasar(
       'Pada populasi yang setimbang Hardy-Weinberg, jika frekuensi alel dominan p = 0,7, maka frekuensi alel resesif q adalah...',
       ['0,7', '0,49', '0,21', '0,3'],
       'D',
       'Gunakan p + q = 1.',
-      'p + q = 1 sehingga q = 1 - 0,7 = 0,3.'
+      '**Diketahui:**\n- Frekuensi alel dominan $p = 0{,}7$\n- Populasi berada dalam kesetimbangan Hardy-Weinberg\n\n**Ditanya:** Frekuensi alel resesif $q$.\n\n**Langkah Penyelesaian:**\n1. Pada populasi yang setimbang, jumlah frekuensi alel dominan dan resesif harus sama dengan 1:\n$$p + q = 1$$\n2. Substitusikan nilai $p$ untuk menghitung $q$:\n$$q = 1 - p = 1 - 0{,}7 = 0{,}3$$\n3. Perlu dicatat bahwa $0{,}49$ adalah frekuensi genotipe homozigot dominan ($p^2$) dan $0{,}21$ adalah frekuensi heterozigot ($2pq$), bukan frekuensi alel.\n\n**Kesimpulan:** Frekuensi alel resesif $q$ adalah 0,3.'
     ),
     dasar(
       'Enzim yang memotong DNA pada urutan basa tertentu dalam rekayasa genetika adalah...',
       ['enzim restriksi', 'DNA polimerase', 'ligase', 'helikase'],
       'A',
       'Enzim ini disebut juga gunting molekuler.',
-      'Enzim restriksi mengenali dan memotong urutan basa spesifik sehingga gen target dapat dipisahkan. DNA ligase menyambung fragmen DNA, DNA polimerase mensintesis DNA, helikase membuka heliks.'
+      '**Konsep:** Enzim restriksi (endonuklease restriksi) adalah enzim yang mengenali urutan basa nitrogen tertentu pada DNA dan memotong DNA di urutan tersebut, sehingga sering disebut gunting molekuler.\n\n**Analisis:** Dalam rekayasa genetika, enzim restriksi digunakan untuk memotong gen target dari DNA sumber dan memotong plasmid vektor pada situs pengenalan yang sama sehingga ujung-ujungnya komplementer (sticky ends). Setelah itu DNA ligase menyambungkan gen target ke plasmid. DNA polimerase berperan menyintesis DNA, sedangkan helikase membuka heliks DNA pada replikasi. Jadi enzim pemotong DNA pada urutan basa tertentu adalah enzim restriksi.\n\n**Kesimpulan:** Enzim yang memotong DNA pada urutan basa tertentu dalam rekayasa genetika adalah enzim restriksi.'
     ),
     sedang(
       'Insulin manusia diproduksi oleh bakteri Escherichia coli melalui rekayasa genetika dengan cara...',
       ['menumbuhkan bakteri pada media yang diberi hormon insulin', 'menyuntikkan insulin ke dalam bakteri agar membelah', 'mengawinkan bakteri dengan sel pankreas manusia', 'menyisipkan gen insulin manusia ke plasmid bakteri lalu memasukkannya ke sel bakteri'],
       'D',
       'Bakteri harus membawa gen insulin agar dapat membuat protein tersebut.',
-      'Gen insulin dipotong dengan enzim restriksi, disisipkan ke plasmid dengan ligase, lalu plasmid rekombinan dimasukkan ke E. coli (transformasi) sehingga bakteri memproduksi insulin manusia.'
+      '**Konsep:** Rekayasa genetika adalah teknik memindahkan gen dari satu organisme ke organisme lain menggunakan vektor (biasanya plasmid) sehingga organisme penerima dapat menghasilkan protein yang diinginkan.\n\n**Analisis:** Untuk memproduksi insulin manusia dengan bakteri Escherichia coli, gen insulin manusia diisolasi dan dipotong dengan enzim restriksi, lalu disisipkan ke plasmid bakteri menggunakan DNA ligase sehingga terbentuk plasmid rekombinan. Plasmid rekombinan kemudian dimasukkan ke sel E. coli melalui transformasi. Bakteri yang membawa gen insulin tersebut akan mentranskripsi dan mentranslasi gen tersebut menjadi insulin manusia. Bakteri tidak dapat "diberi" hormon insulin untuk membuatnya, tidak dikawinkan dengan sel pankreas, dan tidak menghasilkan insulin tanpa membawa gen insulin.\n\n**Kesimpulan:** Insulin manusia diproduksi dengan menyisipkan gen insulin manusia ke plasmid bakteri lalu memasukkannya ke sel bakteri E. coli.'
     ),
     sedang(
       'Dasar terjadinya kultur jaringan pada tumbuhan adalah sifat...',
       ['meiosis pada sel somatik', 'mutasi terarah', 'totipotensi sel tumbuhan', 'fertilisasi ganda'],
       'C',
       'Satu sel dapat tumbuh menjadi individu utuh.',
-      'Totipotensi adalah kemampuan sel tumbuhan untuk tumbuh menjadi individu utuh pada media yang sesuai dengan hormon auksin dan sitokinin.'
+      '**Konsep:** Kultur jaringan adalah teknik memperbanyak tanaman dengan menumbuhkan sebagian kecil jaringan atau sel tumbuhan dalam media steril bergizi dan hormon. Dasar biologisnya adalah sifat totipotensi sel tumbuhan.\n\n**Analisis:** Totipotensi adalah kemampuan setiap sel tumbuhan yang memiliki inti lengkap untuk tumbuh dan berkembang menjadi individu utuh bila ditempatkan pada media dengan kombinasi hormon yang sesuai, misalnya auksin dan sitokinin. Dengan sifat ini, satu sel atau eksplan dapat diregenerasikan menjadi tanaman baru yang identik dengan induknya. Kultur jaringan tidak melibatkan meiosis pada sel somatik, mutasi terarah, ataupun fertilisasi ganda; pembentukan individu baru terjadi melalui pembelahan mitosis terkendali.\n\n**Kesimpulan:** Dasar terjadinya kultur jaringan pada tumbuhan adalah sifat totipotensi sel tumbuhan.'
     ),
     sedang(
       'Urutan tahap dalam satu siklus PCR yang benar adalah...',
       ['ekstensi - annealing - denaturasi', 'denaturasi - annealing - ekstensi', 'annealing - denaturasi - ekstensi', 'denaturasi - ekstensi - annealing'],
       'B',
       'Untai DNA harus dipisah dahulu sebelum primer menempel.',
-      'DNA didenaturasi (sekitar 95 derajat Celsius), primer menempel (annealing), lalu Taq polimerase memperpanjang untai baru (ekstensi sekitar 72 derajat Celsius).'
+      '**Konsep:** Polymerase Chain Reaction (PCR) adalah teknik penggandaan DNA secara in vitro melalui siklus berulang yang terdiri atas denaturasi, annealing, dan ekstensi.\n\n**Analisis:** Pertama, denaturasi pada suhu sekitar 95 derajat Celsius memisahkan untai ganda DNA menjadi untai tunggal. Kedua, annealing pada suhu sekitar 50–60 derajat Celsius memungkinkan primer menempel pada untai templat yang komplementer. Ketiga, ekstensi pada suhu sekitar 72 derajat Celsius membuat enzim Taq DNA polimerase memperpanjang primer dengan menambahkan nukleotida sehingga terbentuk untai DNA baru. Urutan ini harus benar karena primer tidak dapat menempel sebelum untai DNA dipisahkan, dan polimerase bekerja setelah primer terikat.\n\n**Kesimpulan:** Urutan tahap PCR yang benar adalah denaturasi, annealing, lalu ekstensi.'
     ),
     sedang(
       'Dua spesies katak hidup di kolam yang sama tetapi musim kawinnya berbeda sehingga tidak terjadi perkawinan. Hal ini merupakan isolasi...',
       ['geografis', 'mekanik', 'hibrida mandul', 'temporal (prazigotik)'],
       'D',
       'Perbedaan waktu perkawinan mencegah pembuahan.',
-      'Isolasi temporal terjadi karena perbedaan waktu reproduksi sehingga pembuahan tidak terjadi (prazigotik). Isolasi geografis disebabkan pemisahan tempat.'
+      '**Konsep:** Isolasi reproduktif adalah mekanisme yang mencegah pertukaran gen antar populasi. Isolasi prazigotik mencegah pembuahan, sedangkan isolasi postzigotik terjadi setelah pembuahan, misalnya hibrida mandul.\n\n**Analisis:** Dua spesies katak yang hidup di kolam yang sama tetapi memiliki musim kawin berbeda tidak dapat kawin karena saat gamet siap, pasangan dari spesies lain tidak berada dalam fase reproduksi yang sama. Perbedaan waktu perkawinan ini disebut isolasi temporal, yang termasuk isolasi prazigotik karena mencegah terjadinya pembuahan. Isolasi geografis disebabkan pemisahan tempat hidup, isolasi mekanik disebabkan ketidakcocokan alat kelamin, dan hibrida mandul adalah isolasi postzigotik.\n\n**Kesimpulan:** Peristiwa tersebut merupakan isolasi temporal (prazigotik).'
     ),
     sedang(
       'Populasi kupu-kupu menurun drastis akibat kebakaran hutan dan frekuensi alel pada populasi yang tersisa berubah secara acak. Peristiwa ini disebut...',
       ['efek pendiri', 'efek leher botol', 'aliran gen', 'seleksi direksional'],
       'B',
       'Populasi menyusut tajam oleh bencana sehingga keragaman alel hilang secara acak.',
-      'Penurunan jumlah populasi secara drastis akibat bencana dan perubahan frekuensi alel secara acak disebut efek leher botol (bottleneck effect), salah satu bentuk hanyutan genetik.'
+      '**Konsep:** Hanyutan genetik (genetic drift) adalah perubahan frekuensi alel secara acak dari generasi ke generasi pada populasi kecil. Dua bentuk ekstremnya adalah efek leher botol dan efek pendiri.\n\n**Analisis:** Efek leher botol (bottleneck effect) terjadi ketika ukuran populasi menyusut drastis akibat bencana atau perubahan lingkungan, sehingga hanya sebagian kecil individu yang bertahan. Pada populasi yang sedikit tersebut, frekuensi alel generasi berikutnya berubah secara acak dan variasi genetik dapat hilang meskipun alel yang hilang belum tentu merugikan. Efek pendiri terjadi ketika sekelompok kecil individu mendirikan populasi baru di tempat baru, aliran gen adalah perpindahan alel antarpopulasi, dan seleksi direksional adalah perubahan frekuensi alel karena seleksi yang mengarah pada fenotipe tertentu.\n\n**Kesimpulan:** Peristiwa tersebut disebut efek leher botol.'
     ),
     tantangan(
       'Albinisme (aa) terjadi pada 1 dari 10.000 kelahiran dalam populasi yang setimbang Hardy-Weinberg. Frekuensi pembawa (heterozigot) adalah sekitar...',
       ['0,0198', '0,01', '0,0001', '0,98'],
       'A',
       'Cari q dari akar q², lalu hitung 2pq.',
-      'q² = 0,0001 sehingga q = 0,01 dan p = 0,99. Frekuensi pembawa 2pq = 2 × 0,99 × 0,01 = 0,0198.'
+      '**Diketahui:**\n- Frekuensi individu albinisme ($aa$) = 1 dari 10.000 kelahiran\n- Populasi berada dalam kesetimbangan Hardy-Weinberg\n- Albinisme bersifat resesif (aa)\n\n**Ditanya:** Frekuensi pembawa (heterozigot, Aa).\n\n**Langkah Penyelesaian:**\n1. Frekuensi genotipe aa adalah $q^2$, sehingga:\n$$q^2 = \\frac{1}{10.000} = 0{,}0001$$\n2. Hitung akar kuadrat untuk memperoleh frekuensi alel resesif $q$:\n$$q = \\sqrt{0{,}0001} = 0{,}01$$\n3. Hitung frekuensi alel dominan $p$:\n$$p = 1 - q = 1 - 0{,}01 = 0{,}99$$\n4. Frekuensi pembawa heterozigot dihitung dengan $2pq$:\n$$2pq = 2 \\times 0{,}99 \\times 0{,}01 = 0{,}0198$$\n\n**Kesimpulan:** Frekuensi pembawa (heterozigot) adalah sekitar 0,0198.'
     ),
     tantangan(
       'Populasi 500 orang terdiri atas 245 AA, 210 Aa, dan 45 aa. Frekuensi alel A dan status kesetimbangan populasi tersebut adalah...',
       ['0,7 dan tidak setimbang', '0,5 dan setimbang', '0,7 dan setimbang', '0,3 dan setimbang'],
       'C',
       'Hitung p, lalu bandingkan genotipe yang diharapkan dengan data.',
-      'p = (2 × 245 + 210) / 1.000 = 0,7 dan q = 0,3. Harapan: AA = 245, Aa = 210, aa = 45, sama dengan data sehingga populasi setimbang.'
+      '**Diketahui:**\n- Jumlah populasi = 500 orang\n- Genotipe: AA = 245 orang, Aa = 210 orang, aa = 45 orang\n- Total alel pada 500 individu diploid = $2 \\times 500 = 1000$ alel\n\n**Ditanya:** Frekuensi alel A dan status kesetimbangan populasi.\n\n**Langkah Penyelesaian:**\n1. Hitung frekuensi alel A ($p$) berdasarkan jumlah alel A dalam populasi:\n$$p = \\frac{2 \\times (\\text{jumlah AA}) + (\\text{jumlah Aa})}{1000} = \\frac{2(245) + 210}{1000} = \\frac{700}{1000} = 0{,}7$$\n2. Hitung frekuensi alel a ($q$):\n$$q = 1 - 0{,}7 = 0{,}3$$\n3. Bandingkan genotipe harapan pada kesetimbangan Hardy-Weinberg dengan data:\n- AA harapan = $p^2 \\times 500 = 0{,}49 \\times 500 = 245$ orang\n- Aa harapan = $2pq \\times 500 = 2(0{,}7)(0{,}3) \\times 500 = 210$ orang\n- aa harapan = $q^2 \\times 500 = 0{,}09 \\times 500 = 45$ orang\n4. Jumlah genotipe harapan sama persis dengan data pengamatan, sehingga populasi berada dalam kesetimbangan.\n\n**Kesimpulan:** Frekuensi alel A adalah 0,7 dan populasi tersebut dalam keadaan setimbang.'
     ),
     tantangan(
       'Satu molekul DNA diamplifikasi dengan PCR dan efisiensi 100 persen. Jumlah salinan DNA setelah 10 siklus adalah...',
       ['100', '1.024', '2.048', '512'],
       'B',
       'Jumlah salinan menggandakan diri tiap siklus.',
-      'Jumlah salinan = 2¹⁰ = 1.024.'
+      '**Diketahui:**\n- Jumlah molekul DNA awal = 1\n- Jumlah siklus PCR = 10\n- Efisiensi penggandaan = 100% (setiap siklus DNA menggandakan diri menjadi 2 kali)\n\n**Ditanya:** Jumlah salinan DNA setelah 10 siklus.\n\n**Langkah Penyelesaian:**\n1. Gunakan rumus penggandaan eksponensial PCR:\n$$N = N_0 \\times 2^n$$\ndengan $N_0$ = jumlah DNA awal, $n$ = jumlah siklus, dan $N$ = jumlah salinan akhir.\n2. Substitusikan $N_0 = 1$ dan $n = 10$:\n$$N = 1 \\times 2^{10} = 1.024\\ \\text{salinan}$$\n3. Jadi setiap siklus menggandakan jumlah salinan (1, 2, 4, 8, dan seterusnya), dan setelah 10 siklus diperoleh 1.024 salinan DNA.\n\n**Kesimpulan:** Jumlah salinan DNA setelah 10 siklus PCR adalah 1.024.'
     ),
     tantangan(
       'Populasi tupai terpisah oleh sungai baru. Setelah ribuan generasi kedua populasi tidak dapat kawin silang. Proses ini disebut...',
       ['spesiasi simpatrik', 'spesiasi parapatrik', 'spesiasi alopatrik', 'mutasi tunggal pada satu individu'],
       'C',
       'Pemisahan geografis menjadi pemicu utama.',
-      'Spesiasi alopatrik terjadi ketika hambatan geografis memisahkan populasi sehingga aliran gen terhenti dan populasi berkembang secara terpisah hingga terjadi isolasi reproduktif.'
+      '**Konsep:** Spesiasi adalah proses terbentuknya spesies baru. Berdasarkan faktor pemisahan geografisnya, spesiasi dapat berupa alopatrik (pemisahan geografis), parapatrik (lingkungan berdampingan dengan aliran gen terbatas), dan simpatrik (tanpa pemisahan geografis).\n\n**Analisis:** Sungai baru yang memisahkan populasi tupai menjadi dua merupakan hambatan geografis yang menghentikan aliran gen (migrasi dan perkawinan) antara kedua populasi. Selama ribuan generasi, kedua populasi mengalami mutasi, seleksi alam, dan hanyutan genetik yang berbeda di lingkungan masing-masing. Perbedaan genetik yang menumpuk akhirnya menimbulkan isolasi reproduktif sehingga kedua populasi tidak dapat lagi kawin silang. Proses dengan pemisahan geografis inilah yang disebut spesiasi alopatrik. Spesiasi simpatrik terjadi tanpa pemisahan geografis, dan mutasi tunggal pada satu individu bukan penjelasan yang tepat untuk terbentuknya spesies baru.\n\n**Kesimpulan:** Proses tersebut disebut spesiasi alopatrik.'
     ),
     tantangan(
       'Setelah polusi jelaga di Inggris, ngengat Biston betularia yang berwarna gelap menjadi lebih banyak daripada yang berwarna terang. Penjelasan yang paling tepat adalah...',
       ['ngengat gelap lebih tersamar dari predator sehingga lebih banyak bertahan dan bereproduksi, dan frekuensi alel gelap meningkat', 'ngengat berubah menjadi gelap karena jelaga lalu mewariskan warna itu', 'jelaga secara terarah memicu mutasi warna gelap', 'perubahan terjadi murni karena hanyutan genetik'],
       'A',
       'Bandingkan penjelasan Darwin dan Lamarck.',
-      'Variasi warna sudah ada dalam populasi. Pada batang pohon berjelaga, ngengat gelap lebih sulit terlihat predator sehingga lebih banyak bertahan dan berkembang biak, meningkatkan frekuensi alel warna gelap (seleksi alam).'
+      '**Konsep:** Seleksi alam bekerja pada variasi sifat yang sudah ada dalam populasi. Individu dengan sifat yang lebih menguntungkan di lingkungannya memiliki peluang bertahan hidup dan bereproduksi lebih tinggi sehingga frekuensi alel yang menyandi sifat tersebut meningkat.\n\n**Analisis:** Sebelum polusi, populasi ngengat Biston betularia memiliki variasi warna terang dan gelap. Setelah polusi jelaga menghitamkan batang pohon, ngengat gelap menjadi lebih tersamar dari predator burung sehingga lebih banyak yang bertahan hidup dan bereproduksi dibandingkan ngengat terang yang mudah terlihat. Keturunan ngengat gelap makin banyak, sehingga frekuensi alel warna gelap meningkat dari generasi ke generasi. Ini adalah seleksi alam, bukan perubahan warna yang diwariskan seperti pandangan Lamarck, bukan mutasi terarah oleh jelaga, dan bukan sekadar hanyutan genetik.\n\n**Kesimpulan:** Ngengat gelap lebih tersamar dari predator sehingga lebih banyak bertahan dan bereproduksi, dan frekuensi alel gelap meningkat.'
     )
   ]
 });

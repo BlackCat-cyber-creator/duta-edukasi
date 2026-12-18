@@ -53,7 +53,7 @@ export default bab({
       options: ['$110\\sqrt{2}\\ \\text{V}$', '$220\\sqrt{2}\\ \\text{V}$', '$440\\ \\text{V}$', '$110\\ \\text{V}$'],
       answer: 'B',
       hint: 'Hubungan tegangan efektif dan maksimum adalah $V_{\\text{ef}} = V_{\\text{maks}} / \\sqrt{2}$.',
-      solution: '$V_{\\text{maks}} = V_{\\text{ef}}\\sqrt{2} = 220\\sqrt{2}\\ \\text{V}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Tegangan efektif sumber AC: $V_{\\text{ef}} = 220\\ \\text{V}$.\n\n**Ditanya:** Tegangan maksimum (puncak) $V_{\\text{maks}}$.\n\n**Langkah Penyelesaian:**\n1. Hubungan tegangan efektif dan tegangan maksimum pada arus bolak-balik sinusoidal adalah:\n$$V_{\\text{ef}} = \\frac{V_{\\text{maks}}}{\\sqrt{2}} \\quad \\Longrightarrow \\quad V_{\\text{maks}} = V_{\\text{ef}}\\sqrt{2}$$\n2. Substitusi nilai tegangan efektif:\n$$V_{\\text{maks}} = 220\\ \\text{V} \\times \\sqrt{2} = 220\\sqrt{2}\\ \\text{V}$$\n\n**Kesimpulan:** Tegangan maksimum sumber listrik AC rumah tangga tersebut adalah $220\\sqrt{2}\\ \\text{V}$. Nilai $110\\sqrt{2}\\ \\text{V}$ terlalu kecil, sedangkan $440\\ \\text{V}$ dan $110\\ \\text{V}$ tidak sesuai karena faktor $\\sqrt{2}$ tidak diterapkan dengan benar.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -66,7 +66,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Ingat sifat induktor yang menahan perubahan arus sehingga arus tertinggal terhadap tegangan.',
-      solution: 'Pada induktor murni, **tegangan $V_L$ mendahului arus $I$ sebesar $90^\\circ$** (atau arus tertinggal $90^\\circ$ dari tegangan). Jawaban: **C**.'
+      solution: '**Konsep:** Pada induktor murni, tegangan mendahului arus sebesar $90^\\circ$ (atau arus tertinggal $90^\\circ$ dari tegangan).\n\n**Analisis:** Induktor menentang perubahan arus yang melaluinya. Ketika arus berubah, induktor membangkitkan GGL induksi yang melawan perubahan tersebut sehingga arus tidak dapat langsung mengalir bersamaan dengan tegangan. Pada rangkaian AC, arus mencapai nilai maksimumnya setelah tegangan mencapai nilai maksimumnya, yaitu tertinggal sebesar seperempat periode atau $90^\\circ$. Dengan demikian tegangan $V_L$ mendahului arus $I$ sebesar $90^\\circ$. Sifat ini berbeda dengan resistor yang sefase dan kapasitor yang arusnya mendahului tegangan sebesar $90^\\circ$.\n\n**Kesimpulan:** Pada induktor murni, tegangan $V_L$ mendahului arus $I$ sebesar $90^\\circ$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -74,7 +74,7 @@ export default bab({
       options: ['$30\\ \\Omega$', '$750\\ \\Omega$', '$3\\ \\Omega$', '$15\\ \\Omega$'],
       answer: 'A',
       hint: 'Gunakan $X_L = \\omega L$.',
-      solution: '$X_L = \\omega L = 150 \\times 0{,}2 = 30\\ \\Omega$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Induktansi induktor: $L = 0{,}2\\ \\text{H}$\n- Frekuensi sudut sumber AC: $\\omega = 150\\ \\text{rad/s}$\n\n**Ditanya:** Reaktansi induktif $X_L$.\n\n**Langkah Penyelesaian:**\n1. Reaktansi induktif dihitung dengan rumus:\n$$X_L = \\omega L$$\n2. Substitusi nilai besaran beserta satuannya:\n$$X_L = 150\\ \\text{rad/s} \\times 0{,}2\\ \\text{H} = 30\\ \\Omega$$\n\n**Kesimpulan:** Reaktansi induktif induktor tersebut adalah $30\\ \\Omega$. Pilihan lain keliru karena diperoleh dari operasi yang tidak sesuai, misalnya membagi atau mengalikan dengan angka yang salah.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -82,7 +82,7 @@ export default bab({
       options: ['$10\\ \\Omega$', '$50\\ \\Omega$', '$250\\ \\Omega$', '$100\\ \\Omega$'],
       answer: 'D',
       hint: 'Gunakan $X_C = \\dfrac{1}{\\omega C}$ dengan $50\\ \\mu\\text{F} = 50 \\times 10^{-6}\\ \\text{F}$.',
-      solution: '$X_C = \\dfrac{1}{200 \\times 50 \\times 10^{-6}} = \\dfrac{1}{10^{-2}} = 100\\ \\Omega$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Kapasitansi: $C = 50\\ \\mu\\text{F} = 50 \\times 10^{-6}\\ \\text{F} = 5 \\times 10^{-5}\\ \\text{F}$\n- Frekuensi sudut: $\\omega = 200\\ \\text{rad/s}$\n\n**Ditanya:** Reaktansi kapasitif $X_C$.\n\n**Langkah Penyelesaian:**\n1. Reaktansi kapasitif dirumuskan sebagai:\n$$X_C = \\frac{1}{\\omega C}$$\n2. Substitusi nilai dengan satuan SI:\n$$X_C = \\frac{1}{200\\ \\text{rad/s} \\times 50 \\times 10^{-6}\\ \\text{F}} = \\frac{1}{10^{-2}} = 100\\ \\Omega$$\n\n**Kesimpulan:** Reaktansi kapasitif kapasitor tersebut adalah $100\\ \\Omega$. Nilai $250\\ \\Omega$ keliru karena tidak mengubah mikrofara ke farad, sedangkan $10\\ \\Omega$ dan $50\\ \\Omega$ tidak sesuai hasil perhitungan.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -95,7 +95,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Saat resonansi, efek induktor dan kapasitor saling meniadakan ($X_L - X_C = 0$).',
-      solution: 'Resonansi terjadi saat $X_L = X_C$, sehingga impedansi $Z = \\sqrt{R^2 + (X_L - X_C)^2}$ mencapai nilai minimum sebesar $R$, arus menjadi maksimum, dan $\\cos\\varphi = 1$. Jawaban: **B**.'
+      solution: '**Konsep:** Resonansi pada rangkaian seri RLC terjadi ketika reaktansi induktif sama dengan reaktansi kapasitif, yaitu $X_L = X_C$.\n\n**Analisis:** Impedansi rangkaian seri RLC memenuhi:\n$$Z = \\sqrt{R^2 + (X_L - X_C)^2}$$\nSaat resonansi, $X_L = X_C$ sehingga suku reaktansi saling meniadakan dan $Z = \\sqrt{R^2} = R$. Impedansi berada pada nilai minimumnya, arus efektif $I = V/Z$ mencapai nilai maksimum, dan tegangan sefase dengan arus sehingga faktor daya $\\cos\\varphi = R/Z = 1$. Jadi impedansi tidak maksimum, arus tidak nol, dan faktor daya tidak nol.\n\n**Kesimpulan:** Saat resonansi, $X_L = X_C$ sehingga impedansi mencapai nilai minimum sebesar $R$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -108,7 +108,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bandingkan dengan bentuk umum $V(t) = V_{\\text{maks}}\\sin(2\\pi f t)$.',
-      solution: '$V_{\\text{maks}} = 120\\sqrt{2}\\ \\text{V} \\implies V_{\\text{ef}} = \\dfrac{120\\sqrt{2}}{\\sqrt{2}} = 120\\ \\text{V}$.\n$2\\pi f = 100\\pi \\implies f = 50\\ \\text{Hz}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Persamaan tegangan: $V(t) = 120\\sqrt{2}\\sin(100\\pi t)\\ \\text{V}$\n- Bentuk umum: $V(t) = V_{\\text{maks}}\\sin(2\\pi f t)$\n\n**Ditanya:** Tegangan efektif $V_{\\text{ef}}$ dan frekuensi $f$.\n\n**Langkah Penyelesaian:**\n1. Dengan membandingkan persamaan, diperoleh $V_{\\text{maks}} = 120\\sqrt{2}\\ \\text{V}$. Tegangan efektif:\n$$V_{\\text{ef}} = \\frac{V_{\\text{maks}}}{\\sqrt{2}} = \\frac{120\\sqrt{2}\\ \\text{V}}{\\sqrt{2}} = 120\\ \\text{V}$$\n2. Dari koefisien waktu: $2\\pi f = 100\\pi$, sehingga:\n$$f = \\frac{100\\pi}{2\\pi} = 50\\ \\text{Hz}$$\n\n**Kesimpulan:** Tegangan efektif dan frekuensi sumber tersebut berturut-turut adalah $120\\ \\text{V}$ dan $50\\ \\text{Hz}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -116,7 +116,7 @@ export default bab({
       options: ['$2\\ \\text{A}$', '$1\\ \\text{A}$', '$3{,}33\\ \\text{A}$', '$4\\ \\text{A}$'],
       answer: 'A',
       hint: 'Hitung impedansi $Z = \\sqrt{R^2 + (X_L - X_C)^2}$ terlebih dahulu, lalu $I_{\\text{ef}} = V_{\\text{ef}} / Z$.',
-      solution: '$Z = \\sqrt{60^2 + (120 - 40)^2} = \\sqrt{60^2 + 80^2} = 100\\ \\Omega$.\n$I_{\\text{ef}} = \\dfrac{200}{100} = 2\\ \\text{A}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Hambatan: $R = 60\\ \\Omega$\n- Reaktansi induktif: $X_L = 120\\ \\Omega$\n- Reaktansi kapasitif: $X_C = 40\\ \\Omega$\n- Tegangan efektif sumber: $V_{\\text{ef}} = 200\\ \\text{V}$\n\n**Ditanya:** Kuat arus efektif $I_{\\text{ef}}$.\n\n**Langkah Penyelesaian:**\n1. Hitung impedansi rangkaian seri RLC:\n$$Z = \\sqrt{R^2 + (X_L - X_C)^2} = \\sqrt{60^2 + (120 - 40)^2} = \\sqrt{60^2 + 80^2}$$\n$$Z = \\sqrt{3600 + 6400} = \\sqrt{10.000} = 100\\ \\Omega$$\n2. Hitung arus efektif dengan hukum Ohm untuk AC:\n$$I_{\\text{ef}} = \\frac{V_{\\text{ef}}}{Z} = \\frac{200\\ \\text{V}}{100\\ \\Omega} = 2\\ \\text{A}$$\n\n**Kesimpulan:** Kuat arus efektif yang mengalir dalam rangkaian adalah $2\\ \\text{A}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -124,7 +124,7 @@ export default bab({
       options: ['$190\\ \\text{V}$', '$70\\ \\text{V}$', '$110\\ \\text{V}$', '$50\\ \\text{V}$'],
       answer: 'D',
       hint: 'Gunakan penjumlahan fasor tegangan: $V = \\sqrt{V_R^2 + (V_L - V_C)^2}$.',
-      solution: '$V = \\sqrt{40^2 + (90 - 60)^2} = \\sqrt{40^2 + 30^2} = \\sqrt{1.600 + 900} = 50\\ \\text{V}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Tegangan efektif resistor: $V_R = 40\\ \\text{V}$\n- Tegangan efektif induktor: $V_L = 90\\ \\text{V}$\n- Tegangan efektif kapasitor: $V_C = 60\\ \\text{V}$\n\n**Ditanya:** Tegangan efektif total sumber $V$.\n\n**Langkah Penyelesaian:**\n1. Tegangan pada RLC seri dijumlahkan secara fasor, bukan secara aljabar biasa:\n$$V = \\sqrt{V_R^2 + (V_L - V_C)^2}$$\n2. Substitusi nilai tegangan:\n$$V = \\sqrt{40^2 + (90 - 60)^2} = \\sqrt{40^2 + 30^2} = \\sqrt{1600 + 900}$$\n$$V = \\sqrt{2500} = 50\\ \\text{V}$$\n\n**Kesimpulan:** Tegangan efektif total sumber AC tersebut adalah $50\\ \\text{V}$. Penjumlahan aljabar $40 + 90 + 60 = 190\\ \\text{V}$ tidak berlaku karena adanya beda fase.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -132,7 +132,7 @@ export default bab({
       options: ['$\\dfrac{500}{\\pi}\\ \\text{Hz}$', '$\\dfrac{1.000}{\\pi}\\ \\text{Hz}$', '$\\dfrac{2.000}{\\pi}\\ \\text{Hz}$', '$\\dfrac{100}{\\pi}\\ \\text{Hz}$'],
       answer: 'B',
       hint: 'Gunakan $f_r = \\dfrac{1}{2\\pi\\sqrt{LC}}$ dengan $L = 25 \\times 10^{-3}\\ \\text{H}$ dan $C = 10 \\times 10^{-6}\\ \\text{F}$.',
-      solution: '$LC = 25 \\times 10^{-3} \\times 10 \\times 10^{-6} = 25 \\times 10^{-8}\\ \\text{s}^2$, sehingga $\\sqrt{LC} = 5 \\times 10^{-4}\\ \\text{s}$.\n$f_r = \\dfrac{1}{2\\pi \\times 5 \\times 10^{-4}} = \\dfrac{10^4}{10\\pi} = \\dfrac{1.000}{\\pi}\\ \\text{Hz}$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Induktansi: $L = 25\\ \\text{mH} = 25 \\times 10^{-3}\\ \\text{H}$\n- Kapasitansi: $C = 10\\ \\mu\\text{F} = 10 \\times 10^{-6}\\ \\text{F}$\n\n**Ditanya:** Frekuensi resonansi $f_r$.\n\n**Langkah Penyelesaian:**\n1. Hitung hasil kali $LC$:\n$$LC = (25 \\times 10^{-3}\\ \\text{H})(10 \\times 10^{-6}\\ \\text{F}) = 250 \\times 10^{-9} = 25 \\times 10^{-8}\\ \\text{s}^2$$\n sehingga $\\sqrt{LC} = \\sqrt{25 \\times 10^{-8}} = 5 \\times 10^{-4}\\ \\text{s}$.\n2. Gunakan rumus frekuensi resonansi:\n$$f_r = \\frac{1}{2\\pi\\sqrt{LC}} = \\frac{1}{2\\pi \\times 5 \\times 10^{-4}\\ \\text{s}} = \\frac{10^4}{10\\pi} = \\frac{1.000}{\\pi}\\ \\text{Hz}$$\n\n**Kesimpulan:** Frekuensi resonansi rangkaian tersebut adalah $\\dfrac{1.000}{\\pi}\\ \\text{Hz}$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -145,7 +145,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Hitung $Z$ lalu $\\cos\\varphi = R/Z$. Karena $X_C > X_L$, tentukan sifat rangkaiannya.',
-      solution: '$Z = \\sqrt{30^2 + (50 - 90)^2} = \\sqrt{30^2 + (-40)^2} = 50\\ \\Omega$.\nFaktor daya $\\cos\\varphi = \\dfrac{R}{Z} = \\dfrac{30}{50} = 0{,}6$. Karena $X_C > X_L$, arus mendahului tegangan sehingga rangkaian bersifat **kapasitif**. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Hambatan: $R = 30\\ \\Omega$\n- Reaktansi induktif: $X_L = 50\\ \\Omega$\n- Reaktansi kapasitif: $X_C = 90\\ \\Omega$\n\n**Ditanya:** Faktor daya $\\cos\\varphi$ dan sifat rangkaian.\n\n**Langkah Penyelesaian:**\n1. Hitung impedansi:\n$$Z = \\sqrt{R^2 + (X_L - X_C)^2} = \\sqrt{30^2 + (50 - 90)^2} = \\sqrt{30^2 + (-40)^2} = \\sqrt{2500} = 50\\ \\Omega$$\n2. Hitung faktor daya:\n$$\\cos\\varphi = \\frac{R}{Z} = \\frac{30}{50} = 0{,}6$$\n3. Karena $X_C = 90\\ \\Omega > X_L = 50\\ \\Omega$, reaktansi kapasitif lebih dominan sehingga arus mendahului tegangan dan rangkaian bersifat kapasitif.\n\n**Kesimpulan:** Faktor daya $0{,}6$ dan rangkaian bersifat kapasitif.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -153,7 +153,7 @@ export default bab({
       options: ['$160\\ \\text{W}$', '$200\\ \\text{W}$', '$250\\ \\text{W}$', '$120\\ \\text{W}$'],
       answer: 'A',
       hint: 'Cari impedansi $Z$ dan arus efektif $I_{\\text{ef}}$, lalu hitung $P = I_{\\text{ef}}^2 R$ (atau $V_{\\text{ef}} I_{\\text{ef}} \\cos\\varphi$).',
-      solution: '$Z = \\sqrt{40^2 + (70 - 40)^2} = \\sqrt{40^2 + 30^2} = 50\\ \\Omega$.\n$I_{\\text{ef}} = \\dfrac{100}{50} = 2\\ \\text{A}$.\nDaya aktif rata-rata: $P = I_{\\text{ef}}^2 R = 2^2 \\times 40 = 160\\ \\text{W}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Hambatan: $R = 40\\ \\Omega$\n- Reaktansi induktif: $X_L = 70\\ \\Omega$\n- Reaktansi kapasitif: $X_C = 40\\ \\Omega$\n- Tegangan efektif: $V_{\\text{ef}} = 100\\ \\text{V}$\n\n**Ditanya:** Daya aktif rata-rata $P$.\n\n**Langkah Penyelesaian:**\n1. Hitung impedansi rangkaian seri RLC:\n$$Z = \\sqrt{40^2 + (70 - 40)^2} = \\sqrt{40^2 + 30^2} = \\sqrt{2500} = 50\\ \\Omega$$\n2. Hitung arus efektif:\n$$I_{\\text{ef}} = \\frac{V_{\\text{ef}}}{Z} = \\frac{100\\ \\text{V}}{50\\ \\Omega} = 2\\ \\text{A}$$\n3. Daya aktif rata-rata hanya diserap oleh resistor:\n$$P = I_{\\text{ef}}^2 R = (2\\ \\text{A})^2 \\times 40\\ \\Omega = 4 \\times 40 = 160\\ \\text{W}$$\n\n**Kesimpulan:** Daya aktif rata-rata yang diserap rangkaian adalah $160\\ \\text{W}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -161,7 +161,7 @@ export default bab({
       options: ['$125\\ \\text{mH}$', '$75\\ \\text{mH}$', '$200\\ \\text{mH}$', '$100\\ \\text{mH}$'],
       answer: 'D',
       hint: 'Pada tegangan DC ($f = 0$), $X_L = 0$ sehingga langsung diperoleh $R$. Kemudian gunakan data AC untuk mencari $Z$ dan $X_L$.',
-      solution: 'Pada DC: $R = \\dfrac{V_{DC}}{I_{DC}} = \\dfrac{24}{2} = 12\\ \\Omega$.\nPada AC: $Z = \\dfrac{V_{AC}}{I_{AC}} = \\dfrac{100}{5} = 20\\ \\Omega$.\n$X_L = \\sqrt{Z^2 - R^2} = \\sqrt{20^2 - 12^2} = 16\\ \\Omega$.\n$L = \\dfrac{X_L}{\\omega} = \\dfrac{16}{160} = 0{,}1\\ \\text{H} = 100\\ \\text{mH}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Pada sumber DC $24\\ \\text{V}$, arus $I_{DC} = 2\\ \\text{A}$ (kumparan hanya hambatan $R$).\n- Pada sumber AC $100\\ \\text{V}$ efektif, arus $I_{AC} = 5\\ \\text{A}$, frekuensi sudut $\\omega = 160\\ \\text{rad/s}$.\n\n**Ditanya:** Induktansi $L$ kumparan.\n\n**Langkah Penyelesaian:**\n1. Dari data DC, reaktansi induktif nol sehingga:\n$$R = \\frac{V_{DC}}{I_{DC}} = \\frac{24\\ \\text{V}}{2\\ \\text{A}} = 12\\ \\Omega$$\n2. Dari data AC, impedansi total:\n$$Z = \\frac{V_{AC}}{I_{AC}} = \\frac{100\\ \\text{V}}{5\\ \\text{A}} = 20\\ \\Omega$$\n3. Pada rangkaian RL seri, $Z^2 = R^2 + X_L^2$, sehingga:\n$$X_L = \\sqrt{Z^2 - R^2} = \\sqrt{20^2 - 12^2} = \\sqrt{256} = 16\\ \\Omega$$\n4. Dari $X_L = \\omega L$ diperoleh:\n$$L = \\frac{X_L}{\\omega} = \\frac{16\\ \\Omega}{160\\ \\text{rad/s}} = 0{,}1\\ \\text{H} = 100\\ \\text{mH}$$\n\n**Kesimpulan:** Induktansi kumparan tersebut adalah $100\\ \\text{mH}$.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -169,7 +169,7 @@ export default bab({
       options: ['$60\\ \\Omega$', '$80\\ \\Omega$', '$100\\ \\Omega$', '$140\\ \\Omega$'],
       answer: 'B',
       hint: 'Ingat bahwa $X_L \\propto \\omega$ sedangkan $X_C \\propto 1/\\omega$.',
-      solution: 'Ketika frekuensi sudut digandakan menjadi $2\\omega$, maka $X_L\' = 2 \\times 20 = 40\\ \\Omega$ dan $X_C\' = \\dfrac{80}{2} = 40\\ \\Omega$.\nKarena $X_L\' = X_C\'$, rangkaian mencapai resonansi sehingga $Z\' = R = 80\\ \\Omega$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Hambatan: $R = 80\\ \\Omega$\n- Pada frekuensi sudut $\\omega$: $X_L = 20\\ \\Omega$ dan $X_C = 80\\ \\Omega$\n- Frekuensi sudut dinaikkan menjadi $2\\omega$.\n\n**Ditanya:** Impedansi baru $Z\'$.\n\n**Langkah Penyelesaian:**\n1. Periksa impedansi awal:\n$$Z = \\sqrt{80^2 + (20 - 80)^2} = \\sqrt{6400 + 3600} = 100\\ \\Omega$$\n2. Karena $X_L \\propto \\omega$ dan $X_C \\propto 1/\\omega$, saat frekuensi menjadi $2\\omega$:\n$$X_L\' = 2 \\times 20\\ \\Omega = 40\\ \\Omega, \\qquad X_C\' = \\frac{80\\ \\Omega}{2} = 40\\ \\Omega$$\n3. Reaktansi induktif dan kapasitif kini sama besar sehingga terjadi resonansi:\n$$Z\' = \\sqrt{R^2 + (X_L\' - X_C\')^2} = \\sqrt{80^2 + (40 - 40)^2} = 80\\ \\Omega$$\n\n**Kesimpulan:** Impedansi rangkaian berubah menjadi $80\\ \\Omega$ karena rangkaian berada dalam kondisi resonansi.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -177,7 +177,7 @@ export default bab({
       options: ['$40\\ \\mu\\text{F}$', '$250\\ \\mu\\text{F}$', '$100\\ \\mu\\text{F}$', '$10\\ \\mu\\text{F}$'],
       answer: 'C',
       hint: 'Agar $\\cos\\varphi = 1$, rangkaian harus beresonansi sehingga $X_C = X_L$.',
-      solution: 'Syarat faktor daya $1$ adalah resonansi: $X_C = X_L = 40\\ \\Omega$.\n$C = \\dfrac{1}{\\omega X_C} = \\dfrac{1}{250 \\times 40} = \\dfrac{1}{10.000} = 10^{-4}\\ \\text{F} = 100\\ \\mu\\text{F}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Rangkaian seri RL: $R = 30\\ \\Omega$, $X_L = 40\\ \\Omega$\n- Frekuensi sudut sumber: $\\omega = 250\\ \\text{rad/s}$\n\n**Ditanya:** Kapasitansi $C$ yang ditambahkan agar faktor daya $\\cos\\varphi = 1$.\n\n**Langkah Penyelesaian:**\n1. Faktor daya sama dengan $1$ terjadi saat rangkaian beresonansi, yaitu reaktansi kapasitif sama dengan reaktansi induktif:\n$$X_C = X_L = 40\\ \\Omega$$\n2. Hubungan reaktansi kapasitif dengan kapasitansi adalah $X_C = \\dfrac{1}{\\omega C}$, sehingga:\n$$C = \\frac{1}{\\omega X_C} = \\frac{1}{250\\ \\text{rad/s} \\times 40\\ \\Omega} = \\frac{1}{10.000}\\ \\text{F} = 10^{-4}\\ \\text{F}$$\n3. Konversi ke mikrofara:\n$$C = 10^{-4}\\ \\text{F} = 100 \\times 10^{-6}\\ \\text{F} = 100\\ \\mu\\text{F}$$\n\n**Kesimpulan:** Kapasitansi yang harus dipasang seri agar faktor daya menjadi $1$ adalah $100\\ \\mu\\text{F}$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -190,7 +190,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Cari $Z = V_{\\text{ef}} / I_{\\text{ef}}$, lalu gunakan $\\cos\\varphi = R/Z$ dan $P = V_{\\text{ef}} I_{\\text{ef}} \\cos\\varphi$.',
-      solution: 'Dari persamaan: $V_{\\text{ef}} = 100\\ \\text{V}$, $I_{\\text{ef}} = 5\\ \\text{A}$, dan beda fase $\\varphi = 53^\\circ$.\nImpedansi: $Z = \\dfrac{100}{5} = 20\\ \\Omega$.\nHambatan murni: $R = Z\\cos 53^\\circ = 20 \\times 0{,}6 = 12\\ \\Omega$.\nDaya aktif: $P = V_{\\text{ef}} I_{\\text{ef}} \\cos 53^\\circ = 100 \\times 5 \\times 0{,}6 = 300\\ \\text{W}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Tegangan: $V(t) = 100\\sqrt{2}\\sin(100\\pi t)\\ \\text{V}$\n- Arus: $I(t) = 5\\sqrt{2}\\sin(100\\pi t - 53^\\circ)\\ \\text{A}$\n- $\\cos 53^\\circ = 0{,}6$ dan $\\sin 53^\\circ = 0{,}8$\n\n**Ditanya:** Hambatan murni $R$ dan daya aktif $P$.\n\n**Langkah Penyelesaian:**\n1. Dari persamaan diperoleh $V_{\\text{ef}} = 100\\ \\text{V}$, $I_{\\text{ef}} = 5\\ \\text{A}$, dan beda fase $\\varphi = 53^\\circ$.\n2. Impedansi rangkaian:\n$$Z = \\frac{V_{\\text{ef}}}{I_{\\text{ef}}} = \\frac{100\\ \\text{V}}{5\\ \\text{A}} = 20\\ \\Omega$$\n3. Hambatan murni:\n$$R = Z\\cos\\varphi = 20\\ \\Omega \\times 0{,}6 = 12\\ \\Omega$$\n4. Daya aktif rata-rata:\n$$P = V_{\\text{ef}} I_{\\text{ef}} \\cos\\varphi = 100\\ \\text{V} \\times 5\\ \\text{A} \\times 0{,}6 = 300\\ \\text{W}$$\n\n**Kesimpulan:** Hambatan murni dan daya aktif rangkaian berturut-turut adalah $12\\ \\Omega$ dan $300\\ \\text{W}$.\n\nJawaban: **A**.'
     })
   ]
 });

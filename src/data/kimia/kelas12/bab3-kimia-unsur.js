@@ -58,7 +58,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Tinjau susunan elektron terluar $\\text{He}$ ($1s^2$) serta $\\text{Ne}$ hingga $\\text{Rn}$ ($ns^2 np^6$).',
-      solution: 'Gas mulia memiliki konfigurasi elektron kulit terluar yang penuh ($1s^2$ pada $\\text{He}$ dan $ns^2 np^6$ pada anggota lainnya) serta energi ionisasi sangat tinggi, sehingga sangat stabil dan sukar melepas maupun menerima elektron. Jawaban: **A**.'
+      solution: '**Konsep:** Gas mulia (golongan VIIIA) memiliki konfigurasi elektron kulit terluar yang sudah penuh: $\\text{He}$ dengan $1s^2$ (duplet) dan unsur lain ($\\text{Ne}$ sampai $\\text{Rn}$) dengan $ns^2 np^6$ (oktet). Konfigurasi penuh ini sangat stabil dan disertai energi ionisasi yang sangat tinggi.\n\n**Analisis:** Karena kulit terluarnya sudah penuh, gas mulia sukar melepas elektron (energi ionisasi tinggi) maupun menerima elektron, sehingga umumnya tidak bereaksi pada suhu ruang. Sifat jari-jari, keelektronegatifan, dan wujud padat tidak menjelaskan kestabilan kimia gas mulia; gas mulia justru berwujud gas monoatomik.\n\n**Kesimpulan:** Gas mulia sukar bereaksi karena konfigurasi elektron valensinya penuh (duplet/oktet) dan energi ionisasinya sangat tinggi.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -71,7 +71,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Ingat warna nyala lampu penerangan jalan berbasis uap natrium.',
-      solution: 'Natrium memberikan warna nyala **kuning keemasan** yang sangat khas. Kalium berwarna ungu (lilac), kalsium jingga-merah bata, dan barium hijau kekuningan. Jawaban: **D**.'
+      solution: '**Konsep:** Uji nyala api memanfaatkan transisi elektron unsur logam alkali dan alkali tanah yang menghasilkan warna khas. Warna nyala yang benar antara lain: natrium kuning keemasan, kalium ungu (lilac), kalsium jingga-merah bata, barium hijau kekuningan, dan litium merah.\n\n**Analisis:** Pasangan pada pilihan yang benar adalah natrium dengan warna kuning keemasan. Pasangan lainnya keliru: kalium tidak berwarna hijau, barium tidak berwarna ungu, dan kalsium tidak berwarna biru tua.\n\n**Kesimpulan:** Pasangan unsur dan warna nyala khas yang benar adalah natrium — kuning keemasan.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -84,7 +84,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Dari atas ke bawah ($\\text{F}_2$ ke $\\text{I}_2$), titik didih halogen meningkat sehingga wujudnya berubah dari gas $\\to$ cair $\\to$ padat.',
-      solution: 'Pada suhu ruang, $\\text{F}_2$ dan $\\text{Cl}_2$ berwujud gas, **bromin ($\\text{Br}_2$)** berwujud cair cokelat kemerahan, dan $\\text{I}_2$ berwujud padat ungu kehitaman. Jawaban: **B**.'
+      solution: '**Konsep:** Dalam golongan halogen dari atas ke bawah ($\\text{F}_2$, $\\text{Cl}_2$, $\\text{Br}_2$, $\\text{I}_2$), ukuran dan massa molekul bertambah sehingga gaya dispersi London makin kuat dan titik didih makin tinggi. Pada suhu kamar, wujudnya berubah dari gas menjadi cair lalu padat.\n\n**Analisis:**\n- Fluorin ($\\text{F}_2$) dan klorin ($\\text{Cl}_2$) berwujud gas pada $25^\\circ\\text{C}$.\n- Bromin ($\\text{Br}_2$) berwujud cair dan berwarna cokelat kemerahan.\n- Iodin ($\\text{I}_2$) berwujud padat berwarna ungu kehitaman.\n\n**Kesimpulan:** Unsur halogen yang berwujud cair berwarna cokelat kemerahan pada suhu kamar adalah bromin ($\\text{Br}_2$).\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -97,7 +97,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Unsur logam periode ketiga yang berada di perbatasan sifat logam dan metaloid membentuk hidroksida amfoter.',
-      solution: '$\\text{NaOH}$ dan $\\text{Mg(OH)}_2$ bersifat basa, $\\text{H}_2\\text{SO}_4$ bersifat asam kuat, sedangkan **$\\text{Al(OH)}_3$** bersifat amfoter karena mampu larut dalam asam membentuk $\\text{Al}^{3+}$ maupun dalam basa kuat membentuk $[\\text{Al(OH)}_4]^-$. Jawaban: **C**.'
+      solution: '**Konsep:** Senyawa amfoter adalah senyawa yang dapat bereaksi dengan asam kuat maupun basa kuat. Dalam periode ketiga, sifat oksida/hidroksida bergeser dari basa melalui amfoter menuju asam seiring bertambahnya sifat nonlogam.\n\n**Analisis:**\n- $\\text{NaOH}$ adalah basa kuat (hidroksida logam alkali).\n- $\\text{Mg(OH)}_2$ adalah basa, meskipun kelarutannya kecil.\n- $\\text{H}_2\\text{SO}_4$ adalah asam kuat.\n- $\\text{Al(OH)}_3$ bersifat amfoter: larut dalam asam membentuk $\\text{Al}^{3+}$ dan larut dalam basa kuat membentuk ion kompleks $[\\text{Al(OH)}_4]^-$.\n\n**Kesimpulan:** Hidroksida yang bersifat amfoter adalah $\\text{Al(OH)}_3$.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -110,7 +110,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Perhatikan peran orbital $3d$ yang terisi sebagian pada unsur transisi periode keempat.',
-      solution: 'Karena selisih energi subkulit $3d$ dan $4s$ kecil serta orbital $3d$ terisi sebagian, logam transisi periode keempat memiliki bilangan oksidasi bervariasi, membentuk ion berwarna, dapat membentuk ion kompleks, dan banyak dipakai sebagai katalis. Jawaban: **A**.'
+      solution: '**Konsep:** Unsur logam transisi periode keempat (kecuali $\\text{Zn}$) memiliki subkulit $3d$ yang terisi sebagian dan selisih energi antara $3d$ dan $4s$ kecil. Akibatnya elektron $3d$ dan $4s$ dapat terlibat dalam ikatan serta reaksi.\n\n**Analisis:** Sifat khas logam transisi periode keempat antara lain:\n- bilangan oksidasi lebih dari satu macam,\n- senyawanya umumnya berwarna karena transisi elektron $d$-$d$,\n- dapat membentuk ion kompleks,\n- banyak berperan sebagai katalis.\n\nPilihan lain salah karena logam transisi bukan nonlogam bertitik didih rendah, elektron valensinya melibatkan $3d$, dan banyak di antaranya justru katalis industri. Seng ($\\text{Zn}$) dikecualikan karena subkulit $3d$-nya terisi penuh ($3d^{10}$).\n\n**Kesimpulan:** Ciri khas logam transisi periode keempat adalah memiliki bilangan oksidasi lebih dari satu macam dan senyawanya umumnya berwarna.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -123,7 +123,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Halogen bebas yang terletak lebih atas dalam golongan VIIA dapat mengoksidasi (mendesak) ion halida di bawahnya.',
-      solution: 'Klorin ($\\text{Cl}_2$) merupakan oksidator lebih kuat daripada bromin ($\\text{Br}_2$), sehingga $\\text{Cl}_2$ mampu mengoksidasi ion $\\text{Br}^-$ menjadi $\\text{Br}_2$. Tiga reaksi lainnya berlawanan arah dengan kekuatan oksidator halogen. Jawaban: **B**.'
+      solution: '**Konsep:** Daya oksidator halogen menurun dari atas ke bawah: $\\text{F}_2 > \\text{Cl}_2 > \\text{Br}_2 > \\text{I}_2$. Halogen yang lebih kuat dapat mengoksidasi (mendesak) ion halida di bawahnya menjadi halogen bebas, sedangkan yang lebih lemah tidak dapat mendesak ion halida di atasnya.\n\n**Analisis:**\n- $\\text{I}_2 + 2\\text{KBr} \\rightarrow$ tidak spontan, karena $\\text{I}_2$ lebih lemah daripada $\\text{Br}_2$.\n- $\\text{Cl}_2(g) + 2\\text{KBr}(aq) \\rightarrow 2\\text{KCl}(aq) + \\text{Br}_2(l)$: $\\text{Cl}_2$ lebih kuat daripada $\\text{Br}_2$, sehingga mampu mengoksidasi $\\text{Br}^-$ menjadi $\\text{Br}_2$. Reaksi ini spontan.\n- $\\text{Br}_2 + 2\\text{NaCl} \\rightarrow$ tidak spontan, karena $\\text{Br}_2$ lebih lemah daripada $\\text{Cl}_2$.\n- $\\text{Cl}_2 + 2\\text{NaF} \\rightarrow$ tidak spontan, karena $\\text{F}_2$ adalah oksidator paling kuat.\n\n**Kesimpulan:** Reaksi pendesakan yang berlangsung spontan adalah $\\text{Cl}_2(g) + 2\\text{KBr}(aq) \\rightarrow 2\\text{KCl}(aq) + \\text{Br}_2(l)$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -136,7 +136,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Kesadahan sementara mengandung anion hidrogen karbonat ($\\text{HCO}_3^-$) yang terurai saat dipanaskan menjadi endapan karbonat.',
-      solution: 'Kesadahan sementara disebabkan oleh $\\text{Ca(HCO}_3)_2$ dan $\\text{Mg(HCO}_3)_2$, yang saat dipanaskan terurai menjadi endapan $\\text{CaCO}_3$ atau $\\text{MgCO}_3$, air, dan gas $\\text{CO}_2$. Garam klorida dan sulfat menyebabkan kesadahan tetap. Jawaban: **D**.'
+      solution: '**Konsep:** Kesadahan air terbagi menjadi kesadahan sementara dan kesadahan tetap. Kesadahan sementara disebabkan oleh garam hidrogen karbonat (bikarbonat) $\\text{Ca(HCO}_3)_2$ dan $\\text{Mg(HCO}_3)_2$ yang dapat dihilangkan dengan pemanasan. Kesadahan tetap disebabkan oleh garam klorida/sulfat seperti $\\text{CaSO}_4$, $\\text{CaCl}_2$, $\\text{MgSO}_4$, dan $\\text{MgCl}_2$ yang tidak terurai hanya dengan pemanasan.\n\n**Analisis:** Saat dipanaskan, bikarbonat terurai membentuk endapan karbonat, air, dan gas karbon dioksida:\n$$\\text{Ca(HCO}_3)_2(aq) \\rightarrow \\text{CaCO}_3(s) + \\text{H}_2\\text{O}(l) + \\text{CO}_2(g)$$\nEndapan $\\text{CaCO}_3$ (dan $\\text{MgCO}_3$) inilah yang membentuk kerak pada ketel. Garam sulfat dan klorida bukan penyebab kesadahan sementara, sedangkan $\\text{NaCl}$ dan $\\text{K}_2\\text{SO}_4$ tidak menimbulkan kesadahan.\n\n**Kesimpulan:** Kesadahan sementara disebabkan oleh $\\text{Ca(HCO}_3)_2$ dan $\\text{Mg(HCO}_3)_2$ serta dihilangkan dengan pemanasan.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -149,7 +149,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bandingkan konfigurasi elektron valensi $\\text{Mg}$ vs $\\text{Al}$ dan $\\text{P}$ vs $\\text{S}$.',
-      solution: 'Konfigurasi valensi $\\text{Mg}$ ($3s^2$, penuh) lebih stabil daripada $\\text{Al}$ ($3s^2 3p^1$), sehingga elektron $3p^1$ pada $\\text{Al}$ lebih mudah dilepas. Demikian pula $\\text{P}$ ($3p^3$, setengah penuh simetris) lebih stabil daripada $\\text{S}$ ($3p^4$) yang mengalami gaya tolak antar-elektron berpasangan di satu orbital $3p$. Jawaban: **C**.'
+      solution: '**Konsep:** Energi ionisasi pertama umumnya meningkat sepanjang periode karena muatan inti efektif bertambah dan jari-jari atom mengecil. Namun terjadi anomali akibat konfigurasi elektron valensi yang lebih stabil (subkulit penuh atau setengah penuh).\n\n**Analisis:**\n- $\\text{Mg}$ ($Z = 12$) memiliki konfigurasi valensi $3s^2$ yang terisi penuh dan lebih stabil, sehingga energi ionisasinya lebih besar daripada $\\text{Al}$ ($3s^2 3p^1$) yang elektron $3p$-nya lebih mudah dilepas.\n- $\\text{P}$ ($Z = 15$) memiliki konfigurasi valensi $3s^2 3p^3$ yang setengah penuh dan simetris sehingga relatif stabil. Pada $\\text{S}$ ($3s^2 3p^4$), satu orbital $3p$ terisi berpasangan sehingga terdapat tolak-menolak antar-elektron yang memudahkan pelepasan satu elektron. Akibatnya energi ionisasi pertama $\\text{P}$ lebih besar daripada $\\text{S}$.\n\n**Kesimpulan:** Anomali tersebut disebabkan $\\text{Mg}$ memiliki subkulit $3s^2$ yang terisi penuh dan $\\text{P}$ memiliki subkulit $3p^3$ setengah penuh yang lebih stabil.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -162,7 +162,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Tuliskan konfigurasi elektron ion dengan melepas elektron $4s$ terlebih dahulu sebelum $3d$, lalu hitung elektron tunggal di lima orbital $3d$.',
-      solution: 'Konfigurasi ion: $\\text{Fe}^{3+} = [\\text{Ar}]\\,3d^5$ ($5$ elektron tak berpasangan); $\\text{Cu}^{2+} = [\\text{Ar}]\\,3d^9$ ($1$ elektron tak berpasangan); $\\text{Zn}^{2+} = [\\text{Ar}]\\,3d^{10}$ ($0$); $\\text{Sc}^{3+} = [\\text{Ar}]\\,3d^0$ ($0$). Jadi $\\text{Fe}^{3+}$ paling kuat sifat paramagnetiknya. Jawaban: **A**.'
+      solution: '**Konsep:** Sifat paramagnetik ditentukan oleh banyaknya elektron tidak berpasangan. Pada pembentukan ion logam transisi, elektron di subkulit $4s$ dilepas terlebih dahulu sebelum elektron $3d$.\n\n**Analisis:** Tuliskan konfigurasi elektron ion:\n- $\\text{Fe}$ ($Z = 26$): $[\\text{Ar}]\\,4s^2 3d^6$. $\\text{Fe}^{3+}$ melepas $2$ elektron $4s$ dan $1$ elektron $3d$ menjadi $[\\text{Ar}]\\,3d^5$, dengan $5$ elektron tidak berpasangan.\n- $\\text{Cu}$ ($Z = 29$): $[\\text{Ar}]\\,4s^1 3d^{10}$. $\\text{Cu}^{2+}$ menjadi $[\\text{Ar}]\\,3d^9$, dengan $1$ elektron tidak berpasangan.\n- $\\text{Zn}^{2+}$: $[\\text{Ar}]\\,3d^{10}$, semua elektron berpasangan ($0$).\n- $\\text{Sc}^{3+}$: $[\\text{Ar}]\\,3d^0$, tidak ada elektron $d$ ($0$).\n\n**Kesimpulan:** Ion dengan jumlah elektron tidak berpasangan terbanyak adalah $\\text{Fe}^{3+}$ ($3d^5$, lima elektron tidak berpasangan), sehingga sifat paramagnetiknya paling kuat.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -175,7 +175,7 @@ export default bab({
       ],
       answer: 'D',
       hint: 'Cocokkan masing-masing proses industri: Hall-Héroult, Tanur Tiup, Haber-Bosch, dan Kontak.',
-      solution: 'Logam aluminium diproduksi melalui elektrolisis lelehan $\\text{Al}_2\\text{O}_3$ (bauksit murni) dalam kriolit pada **Proses Hall-Héroult**. Proses Haber-Bosch membuat amonia, Proses Kontak membuat $\\text{H}_2\\text{SO}_4$, dan Tanur Tiup mengolah bijih besi hematit. Jawaban: **D**.'
+      solution: '**Konsep:** Beberapa proses industri kimia penting memiliki bahan baku dan nama proses khas:\n- Proses Hall-Héroult: elektrolisis lelehan $\\text{Al}_2\\text{O}_3$ (dari bauksit) dalam kriolit untuk menghasilkan logam aluminium.\n- Proses Haber-Bosch: sintesis amonia dari $\\text{N}_2$ dan $\\text{H}_2$.\n- Proses Kontak: pembuatan asam sulfat ($\\text{H}_2\\text{SO}_4$) dari $\\text{SO}_2$.\n- Tanur Tiup (blast furnace): pengolahan bijih besi hematit menjadi besi kasar.\n\n**Analisis:** Pasangan yang seluruhnya benar adalah logam aluminium dari bauksit ($\\text{Al}_2\\text{O}_3$) melalui Proses Hall-Héroult. Pilihan lain memasangkan produk, bahan baku, dan proses secara keliru (misalnya asam sulfat dengan Haber-Bosch, atau amonia dengan Frasch).\n\n**Kesimpulan:** Pasangan yang benar adalah logam aluminium — bauksit ($\\text{Al}_2\\text{O}_3$) — Proses Hall-Héroult.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -188,7 +188,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Hitung jumlah ligan di dalam kurung siku untuk bilangan koordinasi, muatan ion kompleks dari $1$ ion lawan $\\text{Cl}^-$, dan urutkan nama ligan secara alfabetis.',
-      solution: 'Terdapat $4$ ligan $\\text{NH}_3$ dan $2$ ligan $\\text{Cl}^-$ di dalam bola koordinasi, sehingga bilangan koordinasinya $4 + 2 = 6$. Karena ion lawannya $1\\,\\text{Cl}^-$, muatan ion kompleks adalah $+1$: $x + 4(0) + 2(-1) = +1 \\implies x = +3$. Urutan abjad ligan menempatkan amina sebelum kloro pada kation kompleks, sehingga namanya **tetraaminadiklorokromium(III) klorida**. Jawaban: **C**.'
+      solution: '**Diketahui:** Senyawa koordinasi $[\\text{Cr(NH}_3)_4\\text{Cl}_2]\\text{Cl}$.\n\n**Ditanya:** Bilangan oksidasi $\\text{Cr}$, bilangan koordinasi, dan nama IUPAC.\n\n**Langkah Penyelesaian:**\n1. Bilangan koordinasi adalah jumlah ligan yang terikat langsung pada atom pusat di dalam kurung siku: $4$ ligan $\\text{NH}_3$ dan $2$ ligan $\\text{Cl}^-$, sehingga bilangan koordinasi $= 4 + 2 = 6$.\n2. Ion kompleks memiliki muatan $+1$ karena ada satu ion lawan $\\text{Cl}^-$. Misalkan biloks $\\text{Cr} = x$:\n$$x + 4(0) + 2(-1) = +1 \\Rightarrow x - 2 = +1 \\Rightarrow x = +3$$\n3. Nama kation kompleks disusun dengan ligan berurutan alfabetis: amina ($\\text{NH}_3$) sebelum kloro ($\\text{Cl}^-$), diikuti nama logam dengan bilangan oksidasi Romawi, lalu ion lawan klorida:\n$$\\text{tetraaminadiklorokromium(III) klorida}$$\n\n**Kesimpulan:** Biloks $\\text{Cr} = +3$, bilangan koordinasi $= 6$, dan namanya tetraaminadiklorokromium(III) klorida.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -201,7 +201,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Bandingkan urutan daya reduktor ion halida ($\\text{F}^- < \\text{Cl}^- < \\text{Br}^- < \\text{I}^-$).',
-      solution: 'Dari atas ke bawah, ukuran ion halida membesar dan elektron terluar makin mudah dilepaskan sehingga daya reduktor $\\text{I}^-$ paling kuat. Akibatnya, $\\text{HI}$ yang terbentuk langsung mengoksidasi diri menjadi $\\text{I}_2$ sambil mereduksi $\\text{H}_2\\text{SO}_4$ pekat menjadi $\\text{SO}_2$ atau $\\text{H}_2\\text{S}$. Jawaban: **B**.'
+      solution: '**Konsep:** Daya reduktor ion halida meningkat dari atas ke bawah: $\\text{F}^- < \\text{Cl}^- < \\text{Br}^- < \\text{I}^-$. Semakin ke bawah, ukuran ion makin besar sehingga elektron terluar makin mudah dilepaskan. Asam sulfat pekat adalah oksidator kuat, terutama terhadap reduktor kuat seperti $\\text{I}^-$.\n\n**Analisis:** Pada $\\text{NaCl}$ dengan $\\text{H}_2\\text{SO}_4$ pekat, $\\text{Cl}^-$ adalah reduktor yang relatif lemah sehingga hanya terjadi reaksi pertukaran/asam-basa menghasilkan gas $\\text{HCl}$:\n$$\\text{NaCl}(s) + \\text{H}_2\\text{SO}_4(l) \\rightarrow \\text{NaHSO}_4(s) + \\text{HCl}(g)$$\nSebaliknya, $\\text{I}^-$ adalah reduktor kuat sehingga $\\text{HI}$ yang terbentuk langsung teroksidasi menjadi $\\text{I}_2$ (padatan ungu), sementara $\\text{H}_2\\text{SO}_4$ tereduksi menjadi $\\text{SO}_2$ atau $\\text{H}_2\\text{S}$:\n$$2\\text{I}^- \\rightarrow \\text{I}_2 + 2e^-$$\n$$\\text{SO}_4^{2-} + 10\\text{H}^+ + 8e^- \\rightarrow \\text{H}_2\\text{S} + 4\\text{H}_2\\text{O}$$\n\n**Kesimpulan:** Perbedaan hasil terjadi karena $\\text{I}^-$ adalah reduktor kuat yang mereduksi $\\text{H}_2\\text{SO}_4$ pekat sekaligus teroksidasi menjadi $\\text{I}_2$.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -214,7 +214,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Jumlahkan kebutuhan $\\text{OH}^-$ pada tahap pengendapan ($3\\text{ mol}$) dan tahap pelarutan kembali ($1\\text{ mol}$) untuk setiap $1\\text{ mol } \\text{Al}^{3+}$.',
-      solution: 'Tahap 1: $\\text{Al}^{3+} + 3\\text{OH}^- \\longrightarrow \\text{Al(OH)}_3(s)$ memerlukan $0{,}2 \\times 3 = 0{,}6\\text{ mol } \\text{NaOH}$. Tahap 2: $\\text{Al(OH)}_3(s) + \\text{OH}^- \\longrightarrow [\\text{Al(OH)}_4]^-$ memerlukan $0{,}2 \\times 1 = 0{,}2\\text{ mol } \\text{NaOH}$. Jadi total $\\text{NaOH}$ yang diperlukan adalah $0{,}6 + 0{,}2 = \\mathbf{0{,}8\\text{ mol}}$. Jawaban: **A**.'
+      solution: '**Diketahui:** $0{,}2\\text{ mol}$ $\\text{AlCl}_3$ dalam larutan ditetesi $\\text{NaOH}$ hingga endapan $\\text{Al(OH)}_3$ terbentuk lalu larut kembali sebagai $[\\text{Al(OH)}_4]^-$.\n\n**Ditanya:** Jumlah mol total $\\text{NaOH}$ minimum dari awal hingga endapan tepat larut.\n\n**Langkah Penyelesaian:**\n1. Tahap pembentukan endapan:\n$$\\text{Al}^{3+} + 3\\text{OH}^- \\rightarrow \\text{Al(OH)}_3(s)$$\nMol $\\text{Al}^{3+} = 0{,}2\\text{ mol}$, sehingga $\\text{OH}^-$ yang dibutuhkan $= 3 \\times 0{,}2 = 0{,}6\\text{ mol}$.\n2. Tahap pelarutan endapan dalam basa berlebih:\n$$\\text{Al(OH)}_3(s) + \\text{OH}^- \\rightarrow [\\text{Al(OH)}_4]^-(aq)$$\nMol $\\text{OH}^-$ yang dibutuhkan $= 1 \\times 0{,}2 = 0{,}2\\text{ mol}$.\n3. Total $\\text{NaOH}$ minimum:\n$$n_{\\text{NaOH}} = 0{,}6 + 0{,}2 = 0{,}8\\text{ mol}$$\n\n**Kesimpulan:** Jumlah mol total $\\text{NaOH}$ minimum yang dibutuhkan adalah $0{,}8\\text{ mol}$.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -227,7 +227,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Ingat kelarutan garam sulfat ($\\text{MSO}_4$) dan kromat ($\\text{MCrO}_4$) golongan IIA makin kecil ke bawah, sedangkan basa $\\text{M(OH)}_2$ makin besar ke bawah.',
-      solution: 'Kelarutan garam sulfat dan kromat alkali tanah menurun dari $\\text{Mg}$ ke $\\text{Ba}$, sehingga $\\text{MgSO}_4$ mudah larut sedangkan $\\text{BaSO}_4$ sangat sukar larut ($K_{sp} \\approx 10^{-10}$). Dengan demikian, penambahan $\\text{Na}_2\\text{SO}_4$ akan mengendapkan **$\\text{BaSO}_4$** dan membiarkan $\\text{Mg}^{2+}$ tetap dalam larutan. Jawaban: **C**.'
+      solution: '**Konsep:** Kelarutan garam sulfat dan kromat alkali tanah ($\\text{MSO}_4$ dan $\\text{MCrO}_4$) menurun dari atas ke bawah golongan IIA, sehingga garam magnesium relatif mudah larut sedangkan garam barium sangat sukar larut. Contohnya $\\text{MgSO}_4$ larut, tetapi $\\text{BaSO}_4$ sangat sukar larut ($K_{sp} \\approx 10^{-10}$). Sebaliknya, kelarutan hidroksida $\\text{M(OH)}_2$ meningkat ke bawah, sehingga $\\text{Mg(OH)}_2$ sukar larut sedangkan $\\text{Ba(OH)}_2$ lebih larut.\n\n**Analisis:** Penambahan $\\text{Na}_2\\text{SO}_4$ encer ke campuran $\\text{Mg}^{2+}$ dan $\\text{Ba}^{2+}$ akan mengendapkan $\\text{BaSO}_4$:\n$$\\text{Ba}^{2+}(aq) + \\text{SO}_4^{2-}(aq) \\rightarrow \\text{BaSO}_4(s)$$\nsementara $\\text{Mg}^{2+}$ tetap terlarut sebagai $\\text{MgSO}_4$. Penambahan $\\text{NaOH}$ justru mengendapkan $\\text{Mg(OH)}_2$, bukan $\\text{Ba(OH)}_2$.\n\n**Kesimpulan:** Pereaksi yang tepat adalah $\\text{Na}_2\\text{SO}_4$ encer yang mengendapkan $\\text{BaSO}_4$ dan membiarkan $\\text{Mg}^{2+}$ tetap larut.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -240,7 +240,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Bedakan antara padatan jaringan kovalen pada $\\text{Si}$ dengan molekul poliatomik diskret nonlogam setelahnya.',
-      solution: 'Silikon membentuk struktur jaringan kovalen raksasa 3D sehingga membutuhkan energi sangat besar untuk meleleh. Sebaliknya, $\\text{P}_4$, $\\text{S}_8$, dan $\\text{Cl}_2$ merupakan molekul nonpolar diskret yang diikat oleh gaya dispersi London; karena massa molekul dan jumlah elektron $\\text{S}_8 > \\text{P}_4 > \\text{Cl}_2$, titik lelehnya mengikuti urutan $\\text{S}_8 > \\text{P}_4 > \\text{Cl}_2$. Jawaban: **B**.'
+      solution: '**Konsep:** Titik leleh unsur periode ketiga dipengaruhi jenis ikatan dan struktur partikelnya. $\\text{Na}$, $\\text{Mg}$, dan $\\text{Al}$ adalah logam dengan ikatan logam yang menguat ke kanan; $\\text{Si}$ membentuk kristal jaringan kovalen raksasa tiga dimensi; sedangkan $\\text{P}$, $\\text{S}$, dan $\\text{Cl}$ membentuk molekul diskret nonpolar.\n\n**Analisis:** Silikon memiliki struktur jaringan kovalen raksasa sehingga ikatan kovalen harus diputus untuk melelehkannya, akibatnya titik lelehnya sangat tinggi ($1414^\\circ\\text{C}$). $\\text{P}_4$, $\\text{S}_8$, dan $\\text{Cl}_2$ adalah molekul diskret yang diikat gaya dispersi London (gaya antarmolekul lemah). Kekuatan gaya London meningkat seiring ukuran/massa molekul dan jumlah elektron, sehingga titik leleh mengikuti urutan $\\text{S}_8 > \\text{P}_4 > \\text{Cl}_2$. Belerang tidak membentuk ikatan hidrogen antarmolekul karena molekul $\\text{S}_8$ nonpolar.\n\n**Kesimpulan:** $\\text{Si}$ membentuk jaringan kristal kovalen raksasa, sedangkan $\\text{P}_4$, $\\text{S}_8$, dan $\\text{Cl}_2$ berupa molekul diskret dengan gaya London sebanding ukuran molekul.\n\nJawaban: **B**.'
     })
   ]
 });

@@ -51,7 +51,7 @@ export default bab({
       options: ['bernapas', 'peka terhadap rangsang', 'tumbuh', 'berkembang biak'],
       answer: 'B',
       hint: 'Sentuhan adalah rangsang dari luar.',
-      solution: 'Putri malu menanggapi sentuhan (rangsang) dengan menutup daunnya. Ini menunjukkan ciri **peka terhadap rangsang (iritabilitas)**. Jawaban: **B**.'
+      solution: '**Konsep:** Salah satu ciri makhluk hidup adalah peka terhadap rangsang (iritabilitas), yaitu kemampuan menanggapi perubahan dari luar tubuh.\n\n**Analisis:** Sentuhan pada daun putri malu merupakan rangsang dari luar. Daun putri malu menutup sebagai respons terhadap rangsang tersebut. Menutupnya daun bukan kegiatan bernapas, bukan pertumbuhan, dan bukan pula berkembang biak. Ciri ini khas iritabilitas.\n\n**Kesimpulan:** Daun putri malu yang menutup saat disentuh menunjukkan ciri peka terhadap rangsang.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -64,7 +64,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Kingdom paling tinggi, spesies paling rendah.',
-      solution: 'Urutan yang benar: **Kingdom – Filum – Kelas – Ordo – Famili – Genus – Spesies**. Pilihan B urutannya terbalik (dari rendah ke tinggi). Jawaban: **C**.'
+      solution: '**Konsep:** Takson adalah tingkatan pengelompokan makhluk hidup. Urutan dari tingkat tertinggi ke terendah adalah Kingdom, Filum (Divisi untuk tumbuhan), Kelas, Ordo, Famili, Genus, dan Spesies.\n\n**Analisis:** Urutan yang benar: Kingdom – Filum – Kelas – Ordo – Famili – Genus – Spesies. Pilihan B justru terbalik, yaitu dari spesies menuju kingdom. Pilihan A menukar posisi Filum dan Kelas, sedangkan pilihan D menukar posisi Kelas dan Ordo sehingga tidak sesuai urutan takson.\n\n**Kesimpulan:** Urutan takson dari tertinggi ke terendah adalah Kingdom – Filum – Kelas – Ordo – Famili – Genus – Spesies.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -72,7 +72,7 @@ export default bab({
       options: ['*Oryza sativa*', '*oryza sativa*', '*Oryza Sativa*', 'ORYZA SATIVA'],
       answer: 'A',
       hint: 'Huruf awal genus kapital, kata kedua huruf kecil, dicetak miring.',
-      solution: 'Aturan binomial nomenklatur: genus diawali huruf kapital dan penunjuk spesies huruf kecil, dicetak miring: ***Oryza sativa***. Jawaban: **A**.'
+      solution: '**Konsep:** Binomial nomenklatur adalah sistem pemberian nama ilmiah dengan dua kata. Kata pertama adalah nama genus dan ditulis dengan huruf kapital, kata kedua adalah penunjuk spesies dan ditulis dengan huruf kecil. Seluruh nama dicetak miring atau digarisbawahi.\n\n**Analisis:** Padi memiliki nama ilmiah *Oryza sativa*. Huruf awal genus *Oryza* harus kapital, penunjuk spesies *sativa* harus huruf kecil, dan keduanya ditulis miring. Pilihan B salah karena genus huruf kecil, pilihan C salah karena spesies kapital, dan pilihan D salah karena semua huruf kapital serta tidak miring.\n\n**Kesimpulan:** Penulisan nama ilmiah padi yang benar adalah *Oryza sativa*.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -80,7 +80,7 @@ export default bab({
       options: ['Protista', 'Fungi', 'Plantae', 'Monera'],
       answer: 'D',
       hint: 'Kingdom ini satu-satunya yang anggotanya prokariotik.',
-      solution: 'Bakteri bersifat **prokariotik** (tidak memiliki membran inti) dan dikelompokkan dalam kingdom **Monera**. Jawaban: **D**.'
+      solution: '**Konsep:** Sistem klasifikasi lima kingdom membagi makhluk hidup menjadi Monera, Protista, Fungi, Plantae, dan Animalia. Kingdom Monera beranggotakan makhluk hidup bersel satu yang bersifat prokariotik, yaitu belum memiliki membran inti sel.\n\n**Analisis:** Bakteri adalah organisme bersel satu tanpa membran inti, sehingga termasuk prokariotik. Protista, Fungi, dan Plantae seluruhnya eukariotik karena sudah memiliki membran inti sel. Bakteri juga tidak berklorofil dan tidak melakukan fotosintesis, sehingga tidak cocok dengan kingdom tumbuhan atau protista fotosintetik.\n\n**Kesimpulan:** Bakteri yang prokariotik termasuk kingdom Monera.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -88,7 +88,7 @@ export default bab({
       options: ['Charles Darwin', 'Carolus Linnaeus', 'Gregor Mendel', 'Robert Hooke'],
       answer: 'B',
       hint: 'Ia dijuluki Bapak Taksonomi.',
-      solution: '**Carolus Linnaeus**, ahli botani Swedia, memperkenalkan tata nama dua kata dan dikenal sebagai Bapak Taksonomi. Jawaban: **B**.'
+      solution: '**Konsep:** Carolus Linnaeus, seorang ahli botani Swedia, dikenal sebagai Bapak Taksonomi. Ia mengembangkan sistem klasifikasi makhluk hidup dan memperkenalkan binomial nomenklatur.\n\n**Analisis:** Sistem tata nama ganda memberi setiap spesies nama ilmiah dua kata, yaitu genus dan penunjuk spesies. Charles Darwin dikenal dengan teori evolusi melalui seleksi alam, Gregor Mendel dikenal sebagai bapak genetika, sedangkan Robert Hooke adalah penemu sel pertama kali.\n\n**Kesimpulan:** Tokoh yang memperkenalkan binomial nomenklatur adalah Carolus Linnaeus.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -101,7 +101,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Bandingkan ciri utama tumbuhan dengan jamur.',
-      solution: 'Tumbuhan berklorofil sehingga dapat berfotosintesis, sedangkan **jamur tidak berklorofil** dan **dinding selnya dari kitin** (bukan selulosa). Karena itu jamur masuk kingdom Fungi. Paku juga berspora, jadi pilihan C bukan alasan pembeda. Jawaban: **A**.'
+      solution: '**Konsep:** Kingdom Plantae beranggotakan tumbuhan autotrof yang memiliki klorofil untuk berfotosintesis dan dinding selnya tersusun atas selulosa. Jamur dimasukkan ke kingdom Fungi karena cirinya berbeda.\n\n**Analisis:** Jamur tidak memiliki klorofil sehingga tidak dapat berfotosintesis dan bersifat heterotrof. Dinding sel jamur tersusun dari kitin, bukan selulosa. Kedua ciri ini menjadi alasan utama jamur tidak dimasukkan ke kingdom Plantae. Hidup di tempat lembap dan berkembang biak dengan spora bukan ciri pembeda karena tumbuhan paku juga hidup lembap dan berspora. Jamur memiliki inti sel sama seperti tumbuhan, jadi ciri ini tidak membedakan keduanya.\n\n**Kesimpulan:** Jamur masuk kingdom Fungi karena tidak berklorofil dan dinding selnya tersusun atas kitin.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -109,7 +109,7 @@ export default bab({
       options: ['kucing dan harimau', 'kucing dan macan tutul', 'harimau dan macan tutul', 'ketiganya sama dekat'],
       answer: 'C',
       hint: 'Lihat kata pertama nama ilmiahnya.',
-      solution: 'Harimau dan macan tutul sama-sama genus ***Panthera***, sedangkan kucing genus *Felis*. Semakin rendah takson yang sama, semakin dekat kekerabatannya. Jawaban: **C**.'
+      solution: '**Konsep:** Semakin rendah tingkat takson yang sama pada dua organisme, semakin dekat kekerabatannya. Nama ilmiah terdiri atas nama genus (kata pertama) dan penunjuk spesies (kata kedua).\n\n**Analisis:** Harimau (*Panthera tigris*) dan macan tutul (*Panthera pardus*) memiliki genus yang sama, yaitu *Panthera*. Kucing (*Felis catus*) berada pada genus berbeda, yaitu *Felis*. Karena harimau dan macan tutul sama-sama satu genus, kekerabatan keduanya lebih dekat dibandingkan dengan kucing.\n\n**Kesimpulan:** Pasangan yang paling dekat kekerabatannya adalah harimau dan macan tutul.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -122,7 +122,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Spesies adalah takson terendah; anggotanya sangat mirip.',
-      solution: 'Pada takson rendah (misal spesies), anggotanya sedikit tetapi sangat mirip. Jadi **jumlah anggota makin sedikit dan persamaan ciri makin banyak**. Jawaban: **B**.'
+      solution: '**Konsep:** Dalam taksonomi, semakin tinggi tingkat takson maka jumlah anggotanya semakin banyak tetapi persamaan cirinya semakin sedikit. Sebaliknya, semakin rendah tingkat takson maka jumlah anggotanya semakin sedikit tetapi persamaan cirinya semakin banyak.\n\n**Analisis:** Contohnya pada tingkat spesies: anggotanya hanya satu jenis makhluk hidup, tetapi memiliki ciri yang sangat mirip bahkan dapat saling mengawini dan menghasilkan keturunan fertile. Pada tingkat kingdom, anggotanya sangat banyak namun ciri yang sama hanya sedikit. Jadi takson rendah tidak membuat jumlah anggota maupun persamaan ciri sama-sama banyak atau sama-sama sedikit.\n\n**Kesimpulan:** Semakin rendah tingkat takson, jumlah anggotanya makin sedikit dan persamaan cirinya makin banyak.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -130,7 +130,7 @@ export default bab({
       options: ['kelelawar aktif di malam hari', 'kelelawar memakan buah', 'kelelawar berukuran kecil', 'kelelawar menyusui anaknya dan tubuhnya berambut'],
       answer: 'D',
       hint: 'Klasifikasi tidak didasarkan pada kemampuan terbang saja.',
-      solution: 'Kelelawar **menyusui anaknya dan tubuhnya ditutupi rambut**, ciri khas kelas Mamalia. Burung tubuhnya berbulu dan bertelur. Jawaban: **D**.'
+      solution: '**Konsep:** Klasifikasi makhluk hidup didasarkan pada ciri-ciri struktural dan fisiologis yang khas, bukan berdasarkan kemampuan bergerak atau tempat hidup. Kelas Mamalia mencakup hewan bertulang belakang yang menyusui anaknya, bertubuh berambut, berdarah panas, dan umumnya melahirkan.\n\n**Analisis:** Kelelawar dapat terbang karena memiliki selaput sayap, tetapi tubuhnya berambut dan betinanya menyusui anaknya. Ciri tersebut merupakan ciri khas Mamalia. Burung (Aves) memiliki bulu dan paruh, serta berkembang biak dengan bertelur. Kegiatan malam, jenis makanan, dan ukuran tubuh tidak menentukan kelas dalam klasifikasi.\n\n**Kesimpulan:** Kelelawar tidak termasuk Aves karena menyusui anaknya dan tubuhnya berambut, ciri khas Mamalia.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -138,7 +138,7 @@ export default bab({
       options: ['tumbuhan lumut', 'tumbuhan paku', 'tumbuhan biji terbuka', 'tumbuhan biji tertutup'],
       answer: 'A',
       hint: 'Tumbuhan paku sudah memiliki akar, batang, dan daun sejati.',
-      solution: '**Tumbuhan lumut** belum memiliki akar, batang, dan daun sejati (masih berupa rizoid dan bagian mirip batang/daun) serta berkembang biak dengan spora. Tumbuhan paku sudah memiliki akar, batang, dan daun sejati. Jawaban: **A**.'
+      solution: '**Konsep:** Kingdom Plantae dikelompokkan menjadi tumbuhan lumut (Bryophyta), tumbuhan paku (Pteridophyta), dan tumbuhan berbiji (Spermatophyta) yang terbagi menjadi biji terbuka dan biji tertutup.\n\n**Analisis:** Tumbuhan lumut belum memiliki akar, batang, dan daun sejati. Tubuhnya masih berupa talus, akarnya berupa rizoid, dan berkembang biak dengan spora. Tumbuhan paku sudah memiliki akar, batang, dan daun sejati walaupun juga berkembang biak dengan spora. Tumbuhan biji terbuka dan biji tertutup memiliki akar, batang, dan daun sejati serta berkembang biak dengan biji.\n\n**Kesimpulan:** Tumbuhan yang tidak memiliki akar, batang, dan daun sejati serta berspora adalah tumbuhan lumut.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -146,7 +146,7 @@ export default bab({
       options: ['1b → Avertebrata', '1a → 2a → Ikan', '1a → 2b → 3a → Burung', '1a → 2b → 3b → Reptil'],
       answer: 'D',
       hint: 'Ikuti ciri kadal satu per satu dari nomor 1.',
-      solution: 'Bertulang belakang → **1a** (ke nomor 2). Bernapas dengan paru-paru → **2b** (ke nomor 3). Bersisik kering → **3b**, yaitu **Reptil**. Jawaban: **D**.'
+      solution: '**Konsep:** Kunci dikotom adalah kunci determinasi yang memuat pasangan pernyataan berlawanan. Setiap makhluk hidup ditelusuri dengan memilih pernyataan yang sesuai dengan cirinya, lalu mengikuti nomor atau nama kelompok yang ditunjuk.\n\n**Analisis:** Kadal bertulang belakang, sehingga masuk pernyataan 1a yang mengarah ke nomor 2. Kadal bernapas dengan paru-paru, sehingga masuk pernyataan 2b yang mengarah ke nomor 3. Kadal bersisik kering, sehingga masuk pernyataan 3b yang menghasilkan Reptil. Jalur 1b untuk avertebrata, 2a untuk ikan (bernapas dengan insang), dan 3a untuk burung (tubuh berbulu) tidak sesuai dengan ciri kadal.\n\n**Kesimpulan:** Urutan kunci yang dilalui kadal adalah 1a → 2b → 3b → Reptil.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -154,7 +154,7 @@ export default bab({
       options: ['Monera', 'Plantae', 'Fungi', 'Animalia'],
       answer: 'C',
       hint: 'Dinding sel kitin adalah ciri khas satu kingdom.',
-      solution: 'Eukariotik, tidak berklorofil, dan berdinding sel **kitin** adalah ciri kingdom **Fungi** (jamur). Animalia tidak memiliki dinding sel, Plantae berklorofil, Monera prokariotik. Jawaban: **C**.'
+      solution: '**Konsep:** Setiap kingdom memiliki ciri pembeda. Fungi (jamur) adalah organisme eukariotik, bersel banyak (sebagian ada yang bersel satu), tidak berklorofil, dinding selnya tersusun atas kitin, dan berkembang biak dengan spora.\n\n**Analisis:** Ciri eukariotik menunjukkan inti sel bermembran, sehingga bukan Monera yang prokariotik. Tidak berklorofil menunjukkan bukan Plantae atau alga fotosintetik. Adanya dinding sel dari kitin menunjukkan bukan Animalia, karena sel hewan tidak memiliki dinding sel. Kombinasi ciri tersebut tepat dimiliki jamur.\n\n**Kesimpulan:** Organisme dengan ciri tersebut termasuk kingdom Fungi.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -167,7 +167,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Pengelompokan didasarkan pada struktur tubuh dan cara hidup yang khas, bukan tempat hidup.',
-      solution: 'Paus **bernapas dengan paru-paru** (naik ke permukaan untuk menghirup udara) dan **melahirkan serta menyusui anaknya**. Ciri ini khas mamalia; sirip dan tempat hidup hanyalah bentuk adaptasi. Jawaban: **A**.'
+      solution: '**Konsep:** Pengelompokan hewan ke dalam kelas didasarkan pada ciri-ciri khas struktur tubuh dan cara hidupnya. Mamalia adalah hewan bertulang belakang yang bernapas dengan paru-paru, melahirkan anak, menyusui, dan berdarah panas.\n\n**Analisis:** Paus hidup di laut dan memiliki bentuk tubuh seperti ikan, tetapi paus bernapas dengan paru-paru dengan naik ke permukaan air, melahirkan anak, dan menyusui anaknya. Ciri ini khas Mamalia. Sirip, ekor, tempat hidup di air asin, dan ukuran tubuh yang besar hanyalah adaptasi terhadap lingkungan, bukan dasar pengelompokan kelas.\n\n**Kesimpulan:** Paus dikelompokkan sebagai mamalia karena bernapas dengan paru-paru dan menyusui anaknya.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Tantangan',
@@ -180,7 +180,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Bandingkan kata pertama nama ilmiahnya, lalu ingat bahwa berbiji tertutup adalah ciri satu divisi.',
-      solution: 'Genusnya berbeda (*Mangifera* dan *Cocos*), tetapi keduanya **berbiji tertutup sehingga berada dalam divisi yang sama** (Angiospermae/Spermatophyta) dan kingdom Plantae. Jawaban: **C**.'
+      solution: '**Konsep:** Nama ilmiah terdiri atas genus dan penunjuk spesies. Tumbuhan berbiji tertutup (Angiospermae) merupakan satu kelompok dalam divisi tumbuhan berbiji (Spermatophyta) pada kingdom Plantae.\n\n**Analisis:** Mangga memiliki nama ilmiah *Mangifera indica*, sedangkan kelapa *Cocos nucifera*. Kata pertama keduanya berbeda, yaitu *Mangifera* dan *Cocos*, sehingga keduanya berbeda genus dan berbeda spesies. Namun keduanya sama-sama menghasilkan biji yang terbungkus buah, sehingga termasuk tumbuhan berbiji tertutup dalam divisi yang sama dan kingdom Plantae yang sama.\n\n**Kesimpulan:** Mangga dan kelapa berbeda genus, tetapi berada dalam divisi yang sama.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -193,7 +193,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Pilih ciri makhluk hidup yang dapat diamati dengan percobaan.',
-      solution: 'Biji yang hidup dapat **tumbuh dan berkembang** menjadi kecambah ketika syarat tumbuhnya (air, udara, suhu) terpenuhi. Pertumbuhan adalah ciri makhluk hidup yang dapat diamati langsung. Jawaban: **B**.'
+      solution: '**Konsep:** Ciri makhluk hidup antara lain tumbuh dan berkembang, bernapas, memerlukan nutrisi, peka terhadap rangsang, dan berkembang biak. Biji merupakan struktur yang mengandung embrio sehingga berpotensi tumbuh menjadi tumbuhan baru.\n\n**Analisis:** Biji kacang hijau yang hidup akan berkecambah dan tumbuh menjadi kecambah jika diberi air, udara, dan suhu yang sesuai. Kemampuan tumbuh dan berkembang ini dapat diamati secara langsung melalui percobaan. Menimbang biji tanpa air tidak menunjukkan pertumbuhan, memotong biji justru merusak embrio, dan mengamati warna biji bukan indikator ciri makhluk hidup.\n\n**Kesimpulan:** Cara paling tepat membuktikan biji kacang hijau adalah makhluk hidup ialah mengamati apakah biji dapat tumbuh menjadi kecambah ketika diberi air dan udara.\n\nJawaban: **B**.'
     })
   ]
 });

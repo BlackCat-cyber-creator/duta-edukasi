@@ -54,7 +54,7 @@ export default bab({
       options: ['newton', 'watt', 'joule', 'pascal'],
       answer: 'C',
       hint: 'Satuan usaha sama dengan satuan energi.',
-      solution: 'Usaha $W = F \\times s$ bersatuan N·m = **joule (J)**. Watt adalah satuan daya, newton satuan gaya, pascal satuan tekanan. Jawaban: **C**.'
+      solution: '**Konsep:** Usaha dalam fisika adalah hasil kali gaya dengan perpindahan yang searah dengan gaya tersebut.\n\n**Analisis:** Secara matematis usaha dirumuskan $W = F \\times s$, dengan gaya $F$ bersatuan newton (N) dan perpindahan $s$ bersatuan meter (m). Satuan usaha adalah newton meter (N·m) yang disebut joule (J). Watt adalah satuan daya, pascal satuan tekanan, sedangkan newton adalah satuan gaya.\n\n**Kesimpulan:** Satuan usaha dalam Sistem Internasional adalah joule.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Dasar',
@@ -62,7 +62,7 @@ export default bab({
       options: ['menarik gerobak hingga berpindah', 'mendorong tembok yang tidak bergeser', 'mengangkat buku dari lantai ke meja', 'menendang bola hingga melambung'],
       answer: 'B',
       hint: 'Usaha memerlukan perpindahan benda.',
-      solution: 'Tembok **tidak berpindah** sehingga $s = 0$ dan usahanya nol, walaupun orang yang mendorong merasa lelah. Jawaban: **B**.'
+      solution: '**Konsep:** Usaha terjadi jika gaya bekerja pada benda dan benda tersebut mengalami perpindahan.\n\n**Analisis:** Usaha dihitung dengan $W = F \\times s$. Mendorong tembok yang tidak bergeser berarti perpindahan $s = 0$, sehingga $W = F \\times 0 = 0$ J. Meskipun orang merasa lelah, menurut fisika tidak ada usaha yang dilakukan pada tembok. Menarik gerobak hingga berpindah, mengangkat buku dari lantai ke meja, dan menendang bola hingga melambung semuanya menimbulkan perpindahan sehingga menghasilkan usaha.\n\n**Kesimpulan:** Kegiatan yang menurut IPA tidak menghasilkan usaha adalah mendorong tembok yang tidak bergeser.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Dasar',
@@ -70,7 +70,7 @@ export default bab({
       options: ['beban berada di antara titik tumpu dan kuasa', 'kuasa berada di antara titik tumpu dan beban', 'tidak memiliki titik tumpu', 'titik tumpu berada di antara beban dan kuasa'],
       answer: 'D',
       hint: 'Lihat apa yang berada di tengah.',
-      solution: 'Pada tuas jenis pertama, **titik tumpu berada di antara beban dan kuasa**. Jawaban: **D**.'
+      solution: '**Konsep:** Tuas (pengungkit) dibedakan menjadi tiga jenis berdasarkan letak titik tumpu, beban, dan kuasa.\n\n**Analisis:** Tuas jenis pertama memiliki titik tumpu di antara beban dan kuasa. Gunting, jungkat-jungkit, dan linggis memiliki susunan demikian: titik tumpu berada di tengah, beban pada satu sisi, dan kuasa pada sisi lainnya. Tuas jenis kedua memiliki beban di antara titik tumpu dan kuasa, sedangkan tuas jenis ketiga memiliki kuasa di antara titik tumpu dan beban.\n\n**Kesimpulan:** Gunting, jungkat-jungkit, dan linggis termasuk tuas jenis pertama karena titik tumpu berada di antara beban dan kuasa.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Dasar',
@@ -78,7 +78,7 @@ export default bab({
       options: ['energi potensial menjadi energi kinetik', 'energi kinetik menjadi energi potensial', 'energi kimia menjadi energi listrik', 'energi listrik menjadi energi gerak'],
       answer: 'A',
       hint: 'Ketinggian berkurang, kecepatan bertambah.',
-      solution: 'Ketinggian mangga berkurang (energi potensial turun) dan kecepatannya bertambah (energi kinetik naik), jadi **energi potensial berubah menjadi energi kinetik**. Jawaban: **A**.'
+      solution: '**Konsep:** Energi potensial adalah energi yang dimiliki benda karena ketinggiannya, sedangkan energi kinetik adalah energi yang dimiliki benda karena geraknya.\n\n**Analisis:** Saat mangga masih di pohon, mangga memiliki energi potensial gravitasi yang besar karena kedudukannya tinggi. Ketika jatuh, ketinggiannya berkurang sehingga energi potensialnya menurun, sedangkan kecepatannya bertambah sehingga energi kinetiknya meningkat. Dengan demikian, selama jatuh terjadi perubahan energi potensial menjadi energi kinetik.\n\n**Kesimpulan:** Perubahan energi yang terjadi saat mangga jatuh dari pohon adalah energi potensial menjadi energi kinetik.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Dasar',
@@ -86,7 +86,7 @@ export default bab({
       options: ['memperkecil gaya menjadi setengahnya', 'mengubah arah gaya sehingga lebih mudah menarik', 'memperbesar berat bendera', 'menghilangkan gesekan'],
       answer: 'B',
       hint: 'Keuntungan mekanis katrol tetap adalah 1.',
-      solution: 'Katrol tetap memiliki KM = 1, sehingga gaya tidak berkurang. Fungsinya **mengubah arah gaya**: kita menarik tali ke bawah untuk menaikkan bendera. Jawaban: **B**.'
+      solution: '**Konsep:** Katrol tetap adalah katrol yang posisinya tidak berpindah saat digunakan. Keuntungan mekanis katrol tetap sama dengan 1.\n\n**Analisis:** Karena keuntungan mekanisnya $KM = 1$, besar gaya yang diperlukan untuk menarik bendera sama dengan berat bendera, sehingga tidak ada pengurangan gaya. Fungsi katrol tetap di tiang bendera adalah mengubah arah gaya: tali ditarik ke bawah sehingga bendera bergerak ke atas. Katrol yang memperkecil gaya menjadi setengahnya adalah katrol bergerak, sedangkan katrol tidak dapat menghilangkan gesekan.\n\n**Kesimpulan:** Katrol tunggal tetap pada tiang bendera berfungsi mengubah arah gaya sehingga bendera lebih mudah dinaikkan.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -94,7 +94,7 @@ export default bab({
       options: ['40 J', '123 J', '360 J', '117 J'],
       answer: 'C',
       hint: '$W = F \\times s$.',
-      solution: '$W = 120 \\times 3 = 360\\ \\text{J}$. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Gaya dorong $F = 120\\ \\text{N}$\n- Perpindahan $s = 3\\ \\text{m}$\n\n**Ditanya:** Usaha $W$ yang dilakukan.\n\n**Langkah Penyelesaian:**\n1. Usaha adalah hasil kali gaya dengan perpindahan yang searah dengan gaya:\n$$W = F \\times s$$\n2. Substitusi besaran yang diketahui ke dalam rumus:\n$$W = 120\\ \\text{N} \\times 3\\ \\text{m} = 360\\ \\text{J}$$\n\n**Kesimpulan:** Usaha yang dilakukan untuk mendorong lemari adalah 360 J.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Sedang',
@@ -102,7 +102,7 @@ export default bab({
       options: ['10 J', '20 J', '100 J', '50 J'],
       answer: 'D',
       hint: '$E_k = \\tfrac{1}{2} m v^2$.',
-      solution: '$E_k = \\tfrac{1}{2} \\times 4 \\times 5^2 = 2 \\times 25 = 50\\ \\text{J}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Massa benda $m = 4\\ \\text{kg}$\n- Kecepatan benda $v = 5\\ \\text{m/s}$\n\n**Ditanya:** Energi kinetik benda $E_k$.\n\n**Langkah Penyelesaian:**\n1. Energi kinetik dirumuskan sebagai setengah kali massa dikali kuadrat kecepatan:\n$$E_k = \\frac{1}{2} m v^2$$\n2. Substitusi nilai massa dan kecepatan:\n$$E_k = \\frac{1}{2} \\times 4 \\times 5^2 = 2 \\times 25 = 50\\ \\text{J}$$\n\n**Kesimpulan:** Energi kinetik benda tersebut adalah 50 J.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Sedang',
@@ -110,7 +110,7 @@ export default bab({
       options: ['50 W', '45.000 W', '1.530 W', '20 W'],
       answer: 'A',
       hint: 'Daya merupakan laju usaha yang dilakukan setiap satu sekon ($P = W : t$).',
-      solution: '$P = 1.500 : 30 = 50\\ \\text{W}$. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Usaha $W = 1.500\\ \\text{J}$\n- Waktu $t = 30\\ \\text{s}$\n\n**Ditanya:** Daya anak $P$.\n\n**Langkah Penyelesaian:**\n1. Daya adalah usaha yang dilakukan setiap satuan waktu:\n$$P = \\frac{W}{t}$$\n2. Substitusi nilai usaha dan waktu:\n$$P = \\frac{1.500\\ \\text{J}}{30\\ \\text{s}} = 50\\ \\text{W}$$\n\n**Kesimpulan:** Daya anak tersebut adalah 50 W.\n\nJawaban: **A**.'
     }),
     soal({
       level: 'Sedang',
@@ -123,7 +123,7 @@ export default bab({
       ],
       answer: 'B',
       hint: 'Otot bisep menempel di dekat siku.',
-      solution: 'Siku adalah titik tumpu, beban di telapak tangan, dan **otot bisep (kuasa) menarik di antara keduanya**. Kuasa di tengah = tuas jenis ketiga. Jawaban: **B**.'
+      solution: '**Konsep:** Tuas jenis ketiga memiliki titik kuasa di antara titik tumpu dan beban.\n\n**Analisis:** Pada lengan bawah saat mengangkat beban di telapak tangan, siku berperan sebagai titik tumpu, beban berada di telapak tangan, dan otot bisep yang menempel di dekat siku berperan sebagai kuasa. Karena kuasa (otot bisep) berada di antara titik tumpu (siku) dan beban, lengan bawah bekerja sebagai tuas jenis ketiga. Tuas jenis ini memperbesar perpindahan beban, tetapi memerlukan gaya kuasa yang lebih besar.\n\n**Kesimpulan:** Lengan bawah bekerja seperti tuas jenis ketiga karena kuasa (otot bisep) berada di antara titik tumpu (siku) dan beban.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Sedang',
@@ -136,7 +136,7 @@ export default bab({
       ],
       answer: 'C',
       hint: 'Lintasan yang lebih panjang untuk ketinggian yang sama.',
-      solution: 'Jalan berkelok memperpanjang lintasan untuk ketinggian yang sama, sehingga kemiringannya landai. Ini prinsip **bidang miring**: KM = s/h makin besar, gaya yang diperlukan makin kecil. Jawaban: **C**.'
+      solution: '**Konsep:** Bidang miring adalah pesawat sederhana yang mempermudah memindahkan benda ke tempat yang lebih tinggi dengan memperpanjang lintasan.\n\n**Analisis:** Jalan menuju puncak gunung dibuat berkelok-kelok agar lintasannya lebih panjang untuk ketinggian yang sama. Pada bidang miring, keuntungan mekanis $KM = s/h$; semakin panjang lintasan $s$ dibandingkan ketinggian $h$, semakin besar keuntungan mekanisnya dan semakin kecil gaya yang diperlukan kendaraan untuk naik. Dengan demikian, kendaraan tidak perlu mengeluarkan gaya yang terlalu besar meskipun menempuh jarak yang lebih jauh.\n\n**Kesimpulan:** Jalan berkelok menerapkan prinsip bidang miring agar gaya yang diperlukan kendaraan lebih kecil.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -144,7 +144,7 @@ export default bab({
       options: ['200 N', '300 N', '1.800 N', '900 N'],
       answer: 'A',
       hint: '$w \\times L_b = F \\times L_k$.',
-      solution: '$F = \\dfrac{600 \\times 0{,}5}{1{,}5} = \\dfrac{300}{1{,}5} = 200\\ \\text{N}$. Jawaban: **A**.',
+      solution: '**Diketahui:**\n- Beban $w = 600\\ \\text{N}$\n- Lengan beban $L_b = 0{,}5\\ \\text{m}$\n- Lengan kuasa $L_k = 1{,}5\\ \\text{m}$\n\n**Ditanya:** Gaya kuasa minimal $F$.\n\n**Langkah Penyelesaian:**\n1. Pada tuas yang seimbang berlaku hubungan:\n$$w \\times L_b = F \\times L_k$$\n2. Ubah rumus untuk mencari gaya kuasa:\n$$F = \\frac{w \\times L_b}{L_k}$$\n3. Substitusi nilai yang diketahui:\n$$F = \\frac{600 \\times 0{,}5}{1{,}5} = \\frac{300}{1{,}5} = 200\\ \\text{N}$$\n\n**Kesimpulan:** Gaya kuasa minimal yang diperlukan untuk mengangkat beban adalah 200 N.\n\nJawaban: **A**.',
       visual: {
         type: 'lever',
         props: {
@@ -163,7 +163,7 @@ export default bab({
       options: ['4.800 N', '300 N', '1.200 N', '400 N'],
       answer: 'B',
       hint: '$w \\times h = F \\times s$.',
-      solution: '$F = \\dfrac{w \\times h}{s} = \\dfrac{1.200 \\times 1}{4} = 300\\ \\text{N}$. Keuntungan mekanisnya $s : h = 4$. Jawaban: **B**.'
+      solution: '**Diketahui:**\n- Berat drum $w = 1.200\\ \\text{N}$\n- Ketinggian $h = 1\\ \\text{m}$\n- Panjang papan miring $s = 4\\ \\text{m}$\n- Gesekan diabaikan\n\n**Ditanya:** Gaya dorong minimal $F$.\n\n**Langkah Penyelesaian:**\n1. Dengan prinsip bidang miring, usaha gaya dorong sepanjang papan sama dengan usaha mengangkat beban:\n$$w \\times h = F \\times s$$\n2. Ubah rumus untuk mencari gaya dorong:\n$$F = \\frac{w \\times h}{s}$$\n3. Substitusi nilai yang diketahui:\n$$F = \\frac{1.200 \\times 1}{4} = 300\\ \\text{N}$$\nKeuntungan mekanis bidang miring tersebut adalah $KM = s/h = 4/1 = 4$.\n\n**Kesimpulan:** Gaya dorong minimal yang diperlukan untuk menaikkan drum adalah 300 N.\n\nJawaban: **B**.'
     }),
     soal({
       level: 'Tantangan',
@@ -171,7 +171,7 @@ export default bab({
       options: ['25 J', '100 J', '75 J', '50 J'],
       answer: 'C',
       hint: 'Energi mekanik tetap: $E_k$ di bawah = $E_p$ yang hilang.',
-      solution: 'Energi potensial yang berubah menjadi energi kinetik = $m g (h_1 - h_2) = 0{,}5 \\times 10 \\times (20 - 5) = 75\\ \\text{J}$. Karena energi kinetik awal nol, $E_k = 75$ J. Jawaban: **C**.'
+      solution: '**Diketahui:**\n- Massa bola $m = 0{,}5\\ \\text{kg}$\n- Ketinggian awal $h_1 = 20\\ \\text{m}$\n- Ketinggian akhir $h_2 = 5\\ \\text{m}$\n- Percepatan gravitasi $g = 10\\ \\text{m/s}^2$\n- Kecepatan awal nol dan gesekan udara diabaikan\n\n**Ditanya:** Energi kinetik bola saat berada pada ketinggian 5 m.\n\n**Langkah Penyelesaian:**\n1. Menurut hukum kekekalan energi mekanik, berkurangnya energi potensial berubah menjadi energi kinetik:\n$$E_k = \\Delta E_p = m g (h_1 - h_2)$$\n2. Substitusi nilai yang diketahui:\n$$E_k = 0{,}5 \\times 10 \\times (20 - 5) = 5 \\times 15 = 75\\ \\text{J}$$\n\n**Kesimpulan:** Energi kinetik bola saat berada pada ketinggian 5 m adalah 75 J.\n\nJawaban: **C**.'
     }),
     soal({
       level: 'Tantangan',
@@ -179,7 +179,7 @@ export default bab({
       options: ['3.200 N', '400 N', '800 N', '200 N'],
       answer: 'D',
       hint: 'KM katrol majemuk = jumlah tali penahan beban.',
-      solution: 'KM = 4, sehingga $F = w : KM = 800 : 4 = 200\\ \\text{N}$. Jawaban: **D**.'
+      solution: '**Diketahui:**\n- Beban $w = 800\\ \\text{N}$\n- Jumlah tali penahan beban $n = 4$\n\n**Ditanya:** Gaya tarik minimal $F$.\n\n**Langkah Penyelesaian:**\n1. Pada katrol majemuk, keuntungan mekanis sama dengan jumlah tali yang menahan beban:\n$$KM = n = 4$$\n2. Gaya tarik minimal dihitung dengan membagi beban dengan keuntungan mekanis:\n$$F = \\frac{w}{KM}$$\n3. Substitusi nilai yang diketahui:\n$$F = \\frac{800}{4} = 200\\ \\text{N}$$\n\n**Kesimpulan:** Gaya tarik minimal yang diperlukan untuk mengangkat beban adalah 200 N.\n\nJawaban: **D**.'
     }),
     soal({
       level: 'Tantangan',
@@ -192,7 +192,7 @@ export default bab({
       ],
       answer: 'A',
       hint: 'Daya = usaha dibagi waktu.',
-      solution: '$P_P = 6.000 : 20 = 300\\ \\text{W}$; $P_Q = 6.000 : 30 = 200\\ \\text{W}$. Untuk usaha yang sama, mesin yang lebih cepat memiliki **daya lebih besar**. Jawaban: **A**.'
+      solution: '**Diketahui:**\n- Usaha kedua mesin sama, $W = 6.000\\ \\text{J}$\n- Waktu mesin P $t_P = 20\\ \\text{s}$\n- Waktu mesin Q $t_Q = 30\\ \\text{s}$\n\n**Ditanya:** Daya masing-masing mesin dan perbandingannya.\n\n**Langkah Penyelesaian:**\n1. Daya adalah usaha dibagi waktu:\n$$P = \\frac{W}{t}$$\n2. Hitung daya mesin P:\n$$P_P = \\frac{6.000}{20} = 300\\ \\text{W}$$\n3. Hitung daya mesin Q:\n$$P_Q = \\frac{6.000}{30} = 200\\ \\text{W}$$\n4. Bandingkan keduanya: $300\\ \\text{W} > 200\\ \\text{W}$, sehingga daya P lebih besar daripada daya Q karena untuk usaha yang sama mesin P bekerja lebih cepat.\n\n**Kesimpulan:** Daya mesin P 300 W, lebih besar daripada daya mesin Q yang 200 W.\n\nJawaban: **A**.'
     })
   ]
 });
