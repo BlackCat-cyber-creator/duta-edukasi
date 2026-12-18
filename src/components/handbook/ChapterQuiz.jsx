@@ -27,10 +27,21 @@ export function ChapterQuiz({
   // Alamat soal untuk laporan; bawaan: halaman bab. Paket TKA memakai alamat paketnya.
   reportPath = (q) => `${chapterPath(grade, chapterId)}#${questionAnchor(q.id)}`
 }) {
+  const [quizScope, setQuizScope] = useState(chapterId);
   const [selectedAnswers, setSelectedAnswers] = useState({}); // { [qId]: optionKey }
   const [isQuizSubmitted, setIsQuizSubmitted] = useState(false);
   const [revealedSolutions, setRevealedSolutions] = useState({});
   const [revealedHints, setRevealedHints] = useState({});
+
+  // Pindah bab/paket harus mulai dari keadaan kosong: jangan bawa jawaban,
+  // skor, atau status "sudah diperiksa" dari bab/paket sebelumnya.
+  if (quizScope !== chapterId) {
+    setQuizScope(chapterId);
+    setSelectedAnswers({});
+    setIsQuizSubmitted(false);
+    setRevealedSolutions({});
+    setRevealedHints({});
+  }
 
   // Mulai ulang latihan
   const handleResetQuiz = () => {

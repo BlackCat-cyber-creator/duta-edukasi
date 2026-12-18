@@ -681,6 +681,7 @@ export function PublicHandbook({ onLaunchPractice, onPrintQuest }) {
             ) : activeAmcChapter ? (
               <>
                 <AmcChapterView
+                  key={activeAmcChapter.id}
                   chapter={activeAmcChapter}
                   levelMeta={currentAmcLevelMeta}
                   onPrintQuest={onPrintQuest}
@@ -783,6 +784,7 @@ export function PublicHandbook({ onLaunchPractice, onPrintQuest }) {
 
                 {/* Interactive Diagnostic Quiz */}
                 <ChapterQuiz
+                  key={currentChapter.id}
                   questions={fullQuestionsForChapter}
                   chapterTitle={currentChapter.title}
                   chapterId={currentChapter.id}

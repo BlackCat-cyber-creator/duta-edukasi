@@ -27,6 +27,8 @@ export function AmcChapterView({
   levelMeta,
   onPrintQuest
 }) {
+  const chapterId = chapter?.id;
+  const [quizScope, setQuizScope] = useState(chapterId);
   const [copiedLink, setCopiedLink] = useState(false);
   const [studentInputs, setStudentInputs] = useState({}); // { [qId]: string }
   const [evaluationResults, setEvaluationResults] = useState({}); // { [qId]: boolean }
@@ -34,6 +36,17 @@ export function AmcChapterView({
   const [revealedSolutions, setRevealedSolutions] = useState({});
   const [studentNotes, setStudentNotes] = useState({});
   useQuestionHash(chapter?.questions?.length || 0);
+
+  // Pindah bab AMC: kosongkan jawaban, hasil evaluasi, dan catatan bab sebelumnya.
+  if (quizScope !== chapterId) {
+    setQuizScope(chapterId);
+    setCopiedLink(false);
+    setStudentInputs({});
+    setEvaluationResults({});
+    setRevealedHints({});
+    setRevealedSolutions({});
+    setStudentNotes({});
+  }
 
   if (!chapter) return null;
 
