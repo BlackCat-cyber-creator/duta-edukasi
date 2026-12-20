@@ -112,12 +112,22 @@ Contoh koneksi dari klien MCP yang mendukung remote Streamable HTTP:
 - `tests/mcpServer.test.js`, `tests/aiDiscovery.test.js` — test MCP, REST, discovery, dan halaman
 - `vercel.json` — rewrite `/mcp`, `/api/ai/*`, `/untuk-ai`, fungsi `maxDuration: 30`, header noindex/CORS
 
+## Alur saat menambah atau memperbarui materi & soal
+
+1. **Update materi, rumus, paket soal, atau pembahasan biasa (otomatis):**
+   - Jalankan `npm run build` → `npm run lint` → `npm run audit` → `npm test`, lalu `git push` ke `origin main` (diikuti verifikasi live dan `npm run indexnow` inkremental serta cek sitemap GSC/Bing).
+   - `npm run build` otomatis membangun ulang `api/_catalog.json`, `api/_content-index.json`, `public/openapi.json`, `public/.well-known/mcp/server-card.json`, `.md` twins, `llms*.txt`, dan `sitemap.xml`, sehingga `/mcp` dan `/api/ai/*` di Vercel langsung menyajikan materi terbaru.
+   - **Tidak perlu** publish ulang `server.json` ke Official MCP Registry atau submit ulang ke Glama untuk update konten biasa.
+2. **Perubahan kontrak/skema tool MCP atau endpoint REST:**
+   - Perbarui `api/_dutaMcp.js` / `api/_aiRest.js` serta `src/data/aiGuide.js` (`AI_GUIDE_TOOLS` / `AI_GUIDE_REST`), jalankan `npm run build` (otomatis menjalankan `scripts/generate-mcp-discovery.mjs`), dan validasi `public/openapi.json`.
+   - Naikkan `version` di `server.json` lalu jalankan `mcp-publisher publish` **hanya** jika metadata server publik, URL endpoint/transport, atau versi rilis berubah.
+
 ## Status & tahap lanjutan
 
 - Tahap 3 (selesai): konektor MCP kustom di ChatGPT sudah teruji live terhadap produksi (`/mcp`).
-- Tahap 4 (aktif & menunggu review Glama):
+- Tahap 4 (live & distribusi direktori):
   - **Official MCP Registry (live):** `io.github.BlackCat-cyber-creator/duta-edukasi` v1.0.0 (`https://registry.modelcontextprotocol.io/v0/servers?search=duta-edukasi`), memakai `server.json` di root repo.
   - **Glama Connector (live):** [`app.vercel.dutaedukasi/duta-e-dukasi`](https://glama.ai/mcp/connectors/app.vercel.dutaedukasi/duta-e-dukasi) (tautan balik sudah dipasang di `/untuk-ai` dan `README.md`; klaim kepemilikan opsional dapat dilakukan di `/admin`). Listing `/mcp/servers/...` meminta `Dockerfile` untuk paket lokal.
   - **Smithery:** penerbitan mandiri (`/new`) dihentikan oleh Smithery per 31 Oktober 2026 (`404`).
-  - **PR `punkpeye/awesome-remote-mcp-servers`:** siap dibuka setelah deploy `/untuk-ai` live memuat tautan balik Glama connector (memenuhi syarat `CONTRIBUTING.md`). Catatan: `awesome-mcp-servers` dikhususkan untuk paket instalasi lokal (meminta `Dockerfile`), sedangkan `awesome-remote-mcp-servers` sesuai untuk endpoint remote `/mcp`.
+  - **PR `punkpeye/awesome-remote-mcp-servers`:** [PR #9281](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/9281) sudah dibuka (branch `BlackCat-cyber-creator:add-duta-edukasi`, menunggu review maintainer) dengan tautan balik ke `/untuk-ai` dan badge Glama connector sesuai `CONTRIBUTING.md`. Catatan: `awesome-mcp-servers` dikhususkan untuk paket instalasi lokal (meminta `Dockerfile`), sedangkan `awesome-remote-mcp-servers` sesuai untuk endpoint remote `/mcp`.
 - Tahap 5 (opsional, belum diminta): tools guru berautentikasi dan paket B2B terpisah dari endpoint publik student-safe, ditambah rate limiting & analitik rujukan `/api/ai/*`.

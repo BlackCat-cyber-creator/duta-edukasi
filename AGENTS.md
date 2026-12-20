@@ -10,7 +10,7 @@ Full step-by-step commands, URLs, and hygiene checklists live in [`docs/SEO_INDE
 
 Before committing or pushing any change:
 1. **Run full verification:**
-   - `npm run build` (regenerates manifest, AI catalog with `items` & `formulas`, Vite bundle, 432+ prerendered HTML pages, `.md` twins, datasets, `llms*.txt`, `rss.xml`, and `sitemap.xml`)
+   - `npm run build` (regenerates manifest, AI catalog with `items` & `formulas`, `api/_content-index.json`, `public/openapi.json`, `public/.well-known/mcp/server-card.json`, Vite bundle, 444+ prerendered HTML pages, `.md` twins, datasets, `llms*.txt`, `rss.xml`, and `sitemap.xml`)
    - `npm run lint` (must exit `0` with `0` warnings and `0` errors)
    - `npm run audit` (must exit `0` with `0` errors across `paper-instructions`, `paper-marks`, `paper-figure`, and all content schema checks)
    - `npm test` (must pass 100%, including `tests/seoAudit.test.js`, `tests/deployConfig.test.js`, `tests/papers.test.js`, and `tests/aiAssistant.test.js`)
@@ -85,3 +85,11 @@ After every content, route, or SEO release is confirmed live on `https://dutaedu
 4. **Widget UX & Socratic RAG hygiene:**
    - Keep `AiAssistantPanel` mounted when the widget closes (`.ai-widget-drawer.is-hidden`) so collapsing or navigating never aborts in-flight requests or clears chat state; keep visible `fallbackReason` warnings and a `Coba lagi` button when falling back to catalog mode.
    - Keep all `keyFormulas` indexed in `api/_catalog.json` & `public/ai-catalog.json` ([`scripts/generate-ai-catalog.mjs`](scripts/generate-ai-catalog.mjs)), pass active page/question context lazily via [`src/utils/aiPageContext.js`](src/utils/aiPageContext.js) (**NEVER** include `.answer`, `.solution`, or `.rubric` so Socratic tutoring stays intact), keep fuzzy matching disabled on `keywords`/`meta` (`token.length >= 6` elsewhere) to prevent cross-subject false positives, and suppress recommendation chips on pure concept/formula queries (`shouldShowRecommendations`).
+
+---
+
+## 6. MCP & AI Discovery Sync Rules (Continuous Content Updates)
+
+1. **Routine content updates (auto-synced — no registry re-publish needed):** When adding or updating curriculum chapters, formulas, practice papers, or solutions, `npm run build` automatically regenerates `api/_catalog.json`, `api/_content-index.json`, `public/openapi.json`, `public/.well-known/mcp/server-card.json`, `.md` twins, `llms*.txt`, and `sitemap.xml`. Pushing to `main` automatically updates live `/mcp` and `/api/ai/*` on Vercel — **do NOT re-publish `server.json` to the Official MCP Registry or re-submit Glama** for content-only updates. Run normal live verification + incremental streaming `npm run indexnow` + GSC/Bing sitemap check.
+2. **MCP contract, tool, or endpoint changes:** When editing tool names, schemas, or descriptions in `api/_dutaMcp.js` or REST endpoints in `api/_aiRest.js`, run `npm run build` (which runs `scripts/generate-mcp-discovery.mjs`), keep `src/data/aiGuide.js` (`AI_GUIDE_TOOLS` / `AI_GUIDE_REST`) in sync, validate `public/openapi.json`, and bump `version` in `server.json` + run `mcp-publisher publish` **only** when public server metadata, transport/endpoint URL, or released version changes.
+3. **Student-safe & privacy invariants:** Never expose `answer`, `answerNumeric`, `solution`, `bestSolution`, `conceptualSolution`, `rubric`, `principle`, or `correctAnswer`, and never return private paths (`/akun`, `/kelas`, `/teacher`, `/quest`, `/worksheet`, `/solution`, `/api`, `/app.html`) in MCP or `/api/ai/*` responses.
