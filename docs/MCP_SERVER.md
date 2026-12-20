@@ -117,7 +117,7 @@ Contoh koneksi dari klien MCP yang mendukung remote Streamable HTTP:
 - Tahap 3 (selesai): konektor MCP kustom di ChatGPT sudah teruji live terhadap produksi (`/mcp`).
 - Tahap 4 (aktif & menunggu review Glama):
   - **Official MCP Registry (live):** `io.github.BlackCat-cyber-creator/duta-edukasi` v1.0.0 (`https://registry.modelcontextprotocol.io/v0/servers?search=duta-edukasi`), memakai `server.json` di root repo.
-  - **Glama (pending review):** `glama.json` sudah di root repo; pengajuan hosted endpoint (`https://dutaedukasi.vercel.app/mcp`) dan repo GitHub sudah dikirim untuk review (Glama juga menyinkronkan Registry setiap jam).
+  - **Glama Connector (live):** [`app.vercel.dutaedukasi/duta-e-dukasi`](https://glama.ai/mcp/connectors/app.vercel.dutaedukasi/duta-e-dukasi) (tautan balik sudah dipasang di `/untuk-ai` dan `README.md`; klaim kepemilikan opsional dapat dilakukan di `/admin`). Listing `/mcp/servers/...` meminta `Dockerfile` untuk paket lokal.
   - **Smithery:** penerbitan mandiri (`/new`) dihentikan oleh Smithery per 31 Oktober 2026 (`404`).
-  - **PR `punkpeye/awesome-remote-mcp-servers`:** ditunda sementara hingga halaman konektor Glama aktif (`200`), karena CI mewajibkan badge Glama + tautan balik website (`/untuk-ai`). Catatan: `awesome-mcp-servers` dikhususkan untuk paket instalasi lokal (meminta `Dockerfile`), sedangkan `awesome-remote-mcp-servers` sesuai untuk endpoint remote `/mcp`.
+  - **PR `punkpeye/awesome-remote-mcp-servers`:** siap dibuka setelah deploy `/untuk-ai` live memuat tautan balik Glama connector (memenuhi syarat `CONTRIBUTING.md`). Catatan: `awesome-mcp-servers` dikhususkan untuk paket instalasi lokal (meminta `Dockerfile`), sedangkan `awesome-remote-mcp-servers` sesuai untuk endpoint remote `/mcp`.
 - Tahap 5 (opsional, belum diminta): tools guru berautentikasi dan paket B2B terpisah dari endpoint publik student-safe, ditambah rate limiting & analitik rujukan `/api/ai/*`.

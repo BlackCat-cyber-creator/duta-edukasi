@@ -45,6 +45,8 @@ Menu atas hanya berisi tujuan belajar: **Materi · Olimpiade · Paket Soal · TK
 
 Entri resmi **Official MCP Registry**: `io.github.BlackCat-cyber-creator/duta-edukasi` ([lihat di registry](https://registry.modelcontextprotocol.io/v0/servers?search=duta-edukasi)) · endpoint Streamable HTTP: `https://dutaedukasi.vercel.app/mcp`.
 
+[![Duta e-dukasi MCP connector](https://glama.ai/mcp/connectors/app.vercel.dutaedukasi/duta-e-dukasi/badges/score.svg)](https://glama.ai/mcp/connectors/app.vercel.dutaedukasi/duta-e-dukasi) — Lihat konektor di [Glama MCP Connectors](https://glama.ai/mcp/connectors/app.vercel.dutaedukasi/duta-e-dukasi).
+
 Alamat lama tetap berfungsi: `/prestasi` → `/tentang#prestasi` (pengalihan permanen di `vercel.json`), dan tautan `/?questId=…` / `/?pembahasan=1&grade=…` dari QR lama diarahkan oleh `QueryRedirectHandler` di `src/App.jsx`.
 
 ---

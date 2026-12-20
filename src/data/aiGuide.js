@@ -65,6 +65,14 @@ export const AI_GUIDE_ENDPOINTS = [
     display: 'io.github.BlackCat-cyber-creator/duta-edukasi',
     href: 'https://registry.modelcontextprotocol.io/v0/servers?search=duta-edukasi',
     description: 'Entri resmi server MCP publik Duta e-dukasi di Model Context Protocol Registry (aktif, v1.0.0).'
+  },
+  {
+    id: 'glama-connector',
+    label: 'Glama MCP Connector',
+    method: 'GET',
+    display: 'app.vercel.dutaedukasi/duta-e-dukasi',
+    href: 'https://glama.ai/mcp/connectors/app.vercel.dutaedukasi/duta-e-dukasi',
+    description: 'Halaman konektor resmi Duta e-dukasi di direktori Glama MCP (Streamable HTTP publik, tanpa login).'
   }
 ];
 
