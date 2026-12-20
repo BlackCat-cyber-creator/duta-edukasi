@@ -57,6 +57,14 @@ export const AI_GUIDE_ENDPOINTS = [
     display: '/datasets/paket-soal-index.json',
     href: `${SITE_URL}/datasets/paket-soal-index.json`,
     description: 'Indeks paket soal, korpus JSONL, dan indeks kurikulum berlisensi CC BY 4.0.'
+  },
+  {
+    id: 'mcp-registry',
+    label: 'Official MCP Registry',
+    method: 'GET',
+    display: 'io.github.BlackCat-cyber-creator/duta-edukasi',
+    href: 'https://registry.modelcontextprotocol.io/v0/servers?search=duta-edukasi',
+    description: 'Entri resmi server MCP publik Duta e-dukasi di Model Context Protocol Registry (aktif, v1.0.0).'
   }
 ];
 

@@ -43,6 +43,8 @@ Menu atas hanya berisi tujuan belajar: **Materi · Olimpiade · Paket Soal · TK
 | `/akun` | Akun belajar (Masuk/Daftar Google & Email), sinkronisasi progres, bookmark & Asisten Belajar AI |
 | `/untuk-ai` | Panduan publik AI & developer: MCP `/mcp`, OpenAPI `/openapi.json`, `llms.txt`, dataset & aturan kutipan |
 
+Entri resmi **Official MCP Registry**: `io.github.BlackCat-cyber-creator/duta-edukasi` ([lihat di registry](https://registry.modelcontextprotocol.io/v0/servers?search=duta-edukasi)) · endpoint Streamable HTTP: `https://dutaedukasi.vercel.app/mcp`.
+
 Alamat lama tetap berfungsi: `/prestasi` → `/tentang#prestasi` (pengalihan permanen di `vercel.json`), dan tautan `/?questId=…` / `/?pembahasan=1&grade=…` dari QR lama diarahkan oleh `QueryRedirectHandler` di `src/App.jsx`.
 
 ---
