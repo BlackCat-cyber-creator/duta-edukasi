@@ -112,8 +112,8 @@ Contoh koneksi dari klien MCP yang mendukung remote Streamable HTTP:
 - `tests/mcpServer.test.js`, `tests/aiDiscovery.test.js` — test MCP, REST, discovery, dan halaman
 - `vercel.json` — rewrite `/mcp`, `/api/ai/*`, `/untuk-ai`, fungsi `maxDuration: 30`, header noindex/CORS
 
-## Tahap berikutnya
+## Status & tahap lanjutan
 
-- Tahap 3: koneksi dan uji di ChatGPT, Gemini, dan computer-use agent (butuh login pengguna untuk uji konektor ChatGPT)
-- Tahap 4: listing registry (MCP Registry/Glama) dan repositori thin-client publik
-- Tahap 5: tools guru berautentikasi dan paket B2B (jika sudah tervalidasi)
+- Tahap 3 (selesai): konektor MCP kustom di ChatGPT sudah teruji live terhadap produksi (`/mcp`).
+- Tahap 4 (selesai): listing registry / repositori thin-client dikerjakan di proyek terpisah (jangan duplikasi di repo ini).
+- Tahap 5 (opsional, belum diminta): tools guru berautentikasi dan paket B2B terpisah dari endpoint publik student-safe, ditambah rate limiting & analitik rujukan `/api/ai/*`.

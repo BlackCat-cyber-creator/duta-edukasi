@@ -180,7 +180,7 @@ export function AiGuidePage() {
       <section aria-labelledby="agen-heading">
         <h2 id="agen-heading">Untuk computer-use agent</h2>
         <p>
-          Agen yang menjelajahi web secara visual—seperti mode computer-use atau Skydive—tidak memerlukan konektor
+          Agen yang menjelajahi web secara visual—seperti agen browser atau mode computer-use—tidak memerlukan konektor
           khusus. Semua halaman materi publik dapat dibuka tanpa login, memiliki URL stabil, dan dapat ditelusuri dari{' '}
           <Link to="/">beranda</Link>, <Link to="/daftar-isi">daftar isi</Link>, atau{' '}
           <Link to="/paket-soal">paket soal</Link>. Jangan membuka atau meminta akses ke rute privat seperti{' '}

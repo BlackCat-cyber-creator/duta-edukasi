@@ -51,8 +51,17 @@ const EXPECTED_TOOLS = [
   'list_papers',
   'get_practice_items'
 ];
-const FORBIDDEN_KEYS = new Set(['answer', 'answerNumeric', 'solution', 'rubric', 'principle', 'correctAnswer']);
-const PRIVATE_PREFIXES = ['/akun', '/kelas', '/teacher', '/quest', '/worksheet', '/solution', '/api/'];
+const FORBIDDEN_KEYS = new Set([
+  'answer',
+  'answerNumeric',
+  'solution',
+  'bestSolution',
+  'conceptualSolution',
+  'rubric',
+  'principle',
+  'correctAnswer'
+]);
+const PRIVATE_PREFIXES = ['/akun', '/kelas', '/teacher', '/quest', '/worksheet', '/solution', '/api', '/app.html'];
 
 function collectForbiddenKeys(value, found = []) {
   if (Array.isArray(value)) {
@@ -298,6 +307,19 @@ describe('REST /api/ai/* (student-safe, sama dengan MCP)', () => {
     const privateChapter = runAiRest('chapter', new URLSearchParams('chapter=/kelas/rahasia'));
     expect(privateChapter.status).toBe(400);
 
+    const privateApiChapter = runAiRest('chapter', new URLSearchParams('chapter=/api/ai-chat'));
+    expect(privateApiChapter.status).toBe(400);
+    expect(privateApiChapter.body.code).toBe('INVALID_PATH');
+
+    const statSearch = runAiRest('search', new URLSearchParams('query=statistika&subject=Matematika&grade=11'));
+    expect(statSearch.status).toBe(200);
+    expect(statSearch.body.count).toBeGreaterThanOrEqual(1);
+    expect(statSearch.body.results.some((r) => r.path === '/matematika/kelas-11/bab3-statistika-bivariat')).toBe(true);
+
+    const bioFormula = runAiRest('formula', new URLSearchParams('query=energi&subject=Biologi'));
+    expect(bioFormula.status).toBe(200);
+    expect(bioFormula.body.count).toBeGreaterThanOrEqual(1);
+
     const missingPaper = runAiRest('practice-items', new URLSearchParams('paperId=paket-tidak-ada'));
     expect(missingPaper.status).toBe(404);
 
@@ -407,6 +429,7 @@ describe('/untuk-ai page data & SSR', () => {
     for (const apiPath of EXPECTED_PATHS) expect(html).toContain(apiPath);
     expect(html).toContain('href="/"');
     expect(html).toContain('href="/daftar-isi"');
+    expect(html).not.toMatch(/skydive/i);
   });
 });
 
@@ -422,6 +445,7 @@ describe.skipIf(!hasDist)('Post-build /untuk-ai & discovery artifacts', { timeou
     expect(aiGuideHtml).toContain('search_curriculum');
     expect(aiGuideHtml).toContain('https://dutaedukasi.vercel.app/mcp');
     expect(aiGuideHtml).toContain('https://dutaedukasi.vercel.app/openapi.json');
+    expect(aiGuideHtml).not.toMatch(/skydive/i);
 
     const distOpenapi = JSON.parse(fs.readFileSync(path.join(DIST, 'openapi.json'), 'utf8'));
     expect(distOpenapi.openapi).toBe('3.1.0');

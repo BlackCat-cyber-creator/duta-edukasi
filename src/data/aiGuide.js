@@ -89,7 +89,7 @@ export const AI_GUIDE_LAYERS = [
     role: 'Panduan publik manusia + agen',
     audience: 'Developer, guru, AI browsing/computer-use',
     format: 'Halaman HTML biasa',
-    detail: 'Halaman yang bisa dibaca manusia, diindeks, dibagikan, dan dijelajahi agen visual seperti Skydive: menjelaskan kegunaan situs, endpoint, aturan kutipan, dan batas student-safe. Tidak mengatur crawl dan tidak menggantikan API.'
+    detail: 'Halaman yang bisa dibaca manusia, diindeks, dibagikan, dan dijelajahi agen visual (browser/computer-use): menjelaskan kegunaan situs, endpoint, aturan kutipan, dan batas student-safe. Tidak mengatur crawl dan tidak menggantikan API.'
   }
 ];
 

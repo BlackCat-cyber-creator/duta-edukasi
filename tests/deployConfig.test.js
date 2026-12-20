@@ -91,10 +91,12 @@ describe('Konfigurasi deploy Vercel', () => {
     const map = Object.fromEntries(vercel.rewrites.map((r) => [r.source, r.destination]));
     expect(map['/untuk-ai']).toBe('/untuk-ai.html');
     expect(map['/api/ai/(.*)']).toBe('/api/ai/$1');
-    const aiIndex = vercel.rewrites.findIndex((r) => r.source === '/api/ai/(.*)');
+    const aiApiIndex = vercel.rewrites.findIndex((r) => r.source === '/api/ai/(.*)');
+    const apiIndex = vercel.rewrites.findIndex((r) => r.source === '/api/(.*)');
     const fallbackIndex = vercel.rewrites.findIndex((r) => r.source === '/(.*)');
-    expect(aiIndex).toBeGreaterThanOrEqual(0);
-    expect(aiIndex).toBeLessThan(fallbackIndex);
+    expect(aiApiIndex).toBeGreaterThanOrEqual(0);
+    expect(apiIndex).toBeGreaterThan(aiApiIndex);
+    expect(aiApiIndex).toBeLessThan(fallbackIndex);
     const headerMap = Object.fromEntries((vercel.headers || []).map((h) => [h.source, h.headers]));
     const discovery = headerMap['/(openapi\\.json|\\.well-known/mcp/server-card\\.json)'];
     expect(discovery?.some((h) => h.key === 'Access-Control-Allow-Origin' && h.value === '*')).toBe(true);

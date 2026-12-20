@@ -21,12 +21,14 @@ const FORBIDDEN_KEYS = new Set([
   'answer',
   'answerNumeric',
   'solution',
+  'bestSolution',
+  'conceptualSolution',
   'rubric',
   'principle',
   'correctAnswer'
 ]);
 
-const PRIVATE_PREFIXES = ['/akun', '/kelas', '/teacher', '/quest', '/worksheet', '/solution', '/api/'];
+const PRIVATE_PREFIXES = ['/akun', '/kelas', '/teacher', '/quest', '/worksheet', '/solution', '/api', '/app.html'];
 const EXPECTED_TOOLS = [
   'search_curriculum',
   'get_chapter',
@@ -178,6 +180,18 @@ describe('MCP tools: konten publik student-safe', () => {
     assertCanonicalCitations(result);
   });
 
+  it('search_curriculum tetap menemukan hasil ketika filter subject/grade/level spesifik (pre-filter)', () => {
+    const stat11 = searchCurriculum({ query: 'statistika', subject: 'Matematika', grade: 11 });
+    expect(stat11.count).toBeGreaterThanOrEqual(1);
+    expect(stat11.results.some((r) => r.path === '/matematika/kelas-11/bab3-statistika-bivariat')).toBe(true);
+    assertStudentSafe(stat11);
+
+    const bio12 = searchCurriculum({ query: 'energi', subject: 'Biologi', grade: 12 });
+    expect(bio12.count).toBeGreaterThanOrEqual(1);
+    expect(bio12.results.every((r) => r.subject === 'Biologi' && Number(r.grade) === 12)).toBe(true);
+    assertStudentSafe(bio12);
+  });
+
   it('get_chapter menerima ID maupun path publik dan menolak path privat', () => {
     const byId = getChapter({ chapter: 'ipa7-bab4-gerak-dan-gaya' });
     const byPath = getChapter({ chapter: '/ipa/kelas-7/bab4-gerak-dan-gaya' });
@@ -193,6 +207,15 @@ describe('MCP tools: konten publik student-safe', () => {
     expect(() => getChapter({ chapter: 'bab-yang-tidak-ada' })).toThrow(McpToolError);
     expect(() => getChapter({ chapter: '/kelas/rahasia' })).toThrow(McpToolError);
     expect(() => getChapter({ chapter: '/solution/abc' })).toThrow(McpToolError);
+    for (const privatePath of ['/api/ai-chat', '/api/mcp', '/api/', '/app.html']) {
+      try {
+        getChapter({ chapter: privatePath });
+        throw new Error(`Expected INVALID_PATH for ${privatePath}`);
+      } catch (err) {
+        expect(err).toBeInstanceOf(McpToolError);
+        expect(err.code).toBe('INVALID_PATH');
+      }
+    }
   });
 
   it('get_chapter AMC memakai modul AMC yang benar', () => {
@@ -223,6 +246,10 @@ describe('MCP tools: konten publik student-safe', () => {
       expect(formula.subject).toBe('Fisika');
       expect(formula.level).toBe('SMA');
     }
+
+    const bioEnergy = getFormula({ query: 'energi', subject: 'Biologi' });
+    expect(bioEnergy.count).toBeGreaterThanOrEqual(1);
+    expect(bioEnergy.results.every((f) => f.subject === 'Biologi')).toBe(true);
     expect(() => getFormula({})).toThrow(McpToolError);
   });
 

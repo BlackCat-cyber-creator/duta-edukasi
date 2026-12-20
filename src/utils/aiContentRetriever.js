@@ -151,7 +151,7 @@ function countBits(value) {
  * @param {number} limit Jumlah chunk maksimum (1-8).
  * @returns {Array<{id:string,path:string,kind:string,title:string,heading:string,subject:string,level:string,topic:string,text:string,anchor?:string}>}
  */
-export function retrieveContentContext(query, index, userContext = {}, limit = 5) {
+export function retrieveContentContext(query, index, userContext = {}, limit = 5, options = {}) {
   if (!index || !Array.isArray(index.chunks) || index.chunks.length === 0) return [];
   if (isGreetingOrSmallTalk(query)) return [];
 
@@ -161,7 +161,9 @@ export function retrieveContentContext(query, index, userContext = {}, limit = 5
   const bm25 = getBm25(index);
   if (!bm25) return [];
 
-  const maxResults = Math.max(1, Math.min(8, Number(limit) || 5));
+  const filterFn = typeof options?.filter === 'function' ? options.filter : null;
+  const maxCap = Math.max(8, Number(options?.maxResultsCap) || 8);
+  const maxResults = Math.max(1, Math.min(maxCap, Number(limit) || 5));
   const context = buildContext(query, userContext);
   const phrase = tokens.join(' ');
 
@@ -191,6 +193,7 @@ export function retrieveContentContext(query, index, userContext = {}, limit = 5
   if (scores.size === 0) return [];
 
   const ranked = [...scores.entries()]
+    .filter(([docId]) => !filterFn || filterFn(bm25.chunks[docId]))
     .sort((a, b) => b[1] - a[1])
     .slice(0, MAX_RERANK_CANDIDATES);
 

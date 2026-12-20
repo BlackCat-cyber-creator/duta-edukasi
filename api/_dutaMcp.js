@@ -53,11 +53,13 @@ const TOOL_ANNOTATIONS = Object.freeze({
 });
 
 // Only public content routes may ever appear in MCP responses.
-const PRIVATE_PATH_PREFIXES = ['/akun', '/kelas', '/teacher', '/quest', '/worksheet', '/solution', '/api/'];
+export const PRIVATE_PATH_PREFIXES = ['/akun', '/kelas', '/teacher', '/quest', '/worksheet', '/solution', '/api', '/app.html'];
 const FORBIDDEN_RESULT_KEYS = new Set([
   'answer',
   'answerNumeric',
   'solution',
+  'bestSolution',
+  'conceptualSolution',
   'rubric',
   'principle',
   'correctAnswer'
@@ -183,7 +185,7 @@ function makeCitation(title, url, heading = '') {
   return `Duta e-dukasi — ${label} (${url})`;
 }
 
-function stripForbiddenKeys(value) {
+export function stripForbiddenKeys(value) {
   if (Array.isArray(value)) return value.map(stripForbiddenKeys);
   if (!value || typeof value !== 'object') return value;
   const clean = {};
@@ -287,12 +289,15 @@ export function searchCurriculum({ query, subject, grade, level, limit = 5 } = {
 
   const maxResults = clampInt(limit, 1, 10, 5);
   const filters = { subject: subject || '', grade: grade ?? null, level: normalizeLevel(level) };
+  const hasFilter = Boolean(filters.subject || filters.grade !== null || filters.level);
   const context = { targetLevel: filters.level };
   const results = [];
   const seenPaths = new Set();
 
-  const contentHits = retrieveContentContext(cleanQuery, getContentIndex(), context, 8)
-    .filter((chunk) => matchesFilters(chunk, filters));
+  const contentHits = retrieveContentContext(cleanQuery, getContentIndex(), context, maxResults, {
+    filter: hasFilter ? (chunk) => matchesFilters(chunk, filters) : null,
+    maxResultsCap: 10
+  });
   for (const chunk of contentHits) {
     if (results.length >= maxResults) break;
     const item = toContentResult(chunk);
@@ -302,8 +307,10 @@ export function searchCurriculum({ query, subject, grade, level, limit = 5 } = {
     results.push(item);
   }
 
-  const catalogHits = retrieveCatalogContext(cleanQuery, getCatalog(), context, 50)
-    .filter((item) => item?.path && matchesFilters(item, filters));
+  const catalogHits = retrieveCatalogContext(cleanQuery, getCatalog(), context, 50, {
+    filter: (item) => Boolean(item?.path) && (!hasFilter || matchesFilters(item, filters)),
+    maxPerSubject: filters.subject ? Infinity : undefined
+  });
   for (const item of catalogHits) {
     if (results.length >= maxResults) break;
     if (seenPaths.has(item.path) || results.some((r) => r.path === item.path)) continue;
@@ -411,16 +418,14 @@ export function getFormula({ query = '', subject, level, limit = 6 } = {}) {
   }
 
   const allFormulas = Array.isArray(getCatalog().formulas) ? getCatalog().formulas : [];
-  let hits;
-  if (genericQuery) {
-    hits = [...allFormulas];
-  } else {
-    hits = retrieveFormulaContext(cleanQuery, getCatalog(), 20);
-  }
-
-  const filtered = hits
-    .filter((entry) => entry?.label && entry?.formula && entry?.path)
-    .filter((entry) => matchesSubject(entry.subject, subject) && matchesLevel(entry.level, level));
+  const formulaFilter = (entry) => (
+    Boolean(entry?.label && entry?.formula && entry?.path) &&
+    matchesSubject(entry.subject, subject) &&
+    matchesLevel(entry.level, level)
+  );
+  const filtered = genericQuery
+    ? allFormulas.filter(formulaFilter)
+    : retrieveFormulaContext(cleanQuery, getCatalog(), 20, { filter: formulaFilter, returnAll: true });
 
   const maxResults = clampInt(limit, 1, 20, 6);
   const results = filtered.slice(0, maxResults).map((entry) => {

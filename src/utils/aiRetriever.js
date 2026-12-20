@@ -405,7 +405,7 @@ function buildContext(query, userContext) {
   };
 }
 
-function selectDiverse(candidates, limit) {
+function selectDiverse(candidates, limit, maxPerSubject = MAX_RESULTS_PER_SUBJECT) {
   const picked = [];
   const seenPaths = new Set();
   const perSubject = new Map();
@@ -417,7 +417,7 @@ function selectDiverse(candidates, limit) {
 
     const subjectKey = String(item.subject || item.type || 'lainnya').toLowerCase();
     const count = perSubject.get(subjectKey) || 0;
-    if (count >= MAX_RESULTS_PER_SUBJECT) continue;
+    if (Number.isFinite(maxPerSubject) && count >= maxPerSubject) continue;
 
     perSubject.set(subjectKey, count + 1);
     seenPaths.add(item.path);
@@ -430,10 +430,14 @@ function selectDiverse(candidates, limit) {
 /**
  * Mengembalikan item katalog paling relevan untuk pertanyaan pengguna + konteks profilnya.
  */
-export function retrieveCatalogContext(query, catalog, userContext = {}, limit = 12) {
+export function retrieveCatalogContext(query, catalog, userContext = {}, limit = 12, options = {}) {
   const index = getIndex(catalog);
   if (!index.docs.length || isGreetingOrSmallTalk(query)) return [];
 
+  const filterFn = typeof options?.filter === 'function' ? options.filter : null;
+  const perSubjectCap = options?.maxPerSubject === Infinity
+    ? Infinity
+    : (Number.isFinite(options?.maxPerSubject) ? options.maxPerSubject : MAX_RESULTS_PER_SUBJECT);
   const maxResults = Math.max(1, Math.min(50, Number(limit) || 12));
   const tokens = tokenizeQuery(query);
   const context = buildContext(query, userContext);
@@ -443,6 +447,7 @@ export function retrieveCatalogContext(query, catalog, userContext = {}, limit =
     const scored = [];
 
     for (const doc of index.docs) {
+      if (filterFn && !filterFn(doc.item)) continue;
       let score = 0;
       // Angka saja (mis. "32,5" atau "1(b)") jangan menjadi dasar rekomendasi:
       // tanpa kata bermakna, chip bisa menunjuk AIME/IOI hanya karena angka cocok.
@@ -485,7 +490,7 @@ export function retrieveCatalogContext(query, catalog, userContext = {}, limit =
 
     if (scored.length > 0) {
       scored.sort((a, b) => b.score - a.score);
-      return selectDiverse(scored.map((entry) => entry.item), maxResults);
+      return selectDiverse(scored.map((entry) => entry.item), maxResults, perSubjectCap);
     }
   }
 
@@ -494,8 +499,8 @@ export function retrieveCatalogContext(query, catalog, userContext = {}, limit =
     const targetLevel = context.targetLevel;
     const fallback = index.docs
       .map((doc) => doc.item)
-      .filter((item) => !targetLevel || normalizeText(item.level) === targetLevel || item.type === 'competition');
-    return selectDiverse(fallback, maxResults);
+      .filter((item) => (!targetLevel || normalizeText(item.level) === targetLevel || item.type === 'competition') && (!filterFn || filterFn(item)));
+    return selectDiverse(fallback, maxResults, perSubjectCap);
   }
 
   return [];
@@ -537,10 +542,11 @@ export function shouldShowRecommendations(query, matches = []) {
  * Cari rumus kunci individual (`catalog.formulas`) yang cocok dengan pertanyaan pelajar
  * agar AI dapat menampilkan rumus persis tanpa mengarahkan ke tautan umum saja.
  */
-export function retrieveFormulaContext(query, catalog, limit = 6) {
+export function retrieveFormulaContext(query, catalog, limit = 6, options = {}) {
   const formulas = Array.isArray(catalog?.formulas) ? catalog.formulas : [];
   if (!formulas.length || isGreetingOrSmallTalk(query)) return [];
 
+  const filterFn = typeof options?.filter === 'function' ? options.filter : null;
   const allTokens = tokenizeQuery(query);
   const specificTokens = allTokens.filter((token) => token !== 'rumus');
   if (!specificTokens.length) return [];
@@ -551,6 +557,7 @@ export function retrieveFormulaContext(query, catalog, limit = 6) {
 
   for (const entry of formulas) {
     if (!entry?.label || !entry?.formula || !entry?.path) continue;
+    if (filterFn && !filterFn(entry)) continue;
     const labelNorm = normalizeText(entry.label);
     const chapterNorm = normalizeText(entry.chapterTitle || '');
     const subjectNorm = normalizeText(entry.subject || '');
@@ -597,7 +604,9 @@ export function retrieveFormulaContext(query, catalog, limit = 6) {
   }
 
   scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, maxResults).map((s) => s.entry);
+  return options?.returnAll === true
+    ? scored.map((s) => s.entry)
+    : scored.slice(0, maxResults).map((s) => s.entry);
 }
 
 export function buildAiSystemInstruction({

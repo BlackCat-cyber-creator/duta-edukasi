@@ -97,12 +97,12 @@ export function MathText({ text = "", className = "", as = null }) {
           return;
         }
 
-        // Teks biasa: tangani baris baru (\n), penebalan **teks**, dan kode sebaris `kode`
+        // Teks biasa: tangani baris baru (\n), penebalan **teks**, miring *teks*, dan kode sebaris `kode`
         const lines = part.split("\n");
         elements.push(
           <span key={`text-${keyBase}`}>
             {lines.map((line, lIdx) => {
-              const segments = line.split(/(\*\*[^*\n]+?\*\*|`[^`\n]+?`)/g);
+              const segments = line.split(/(\*\*[^*\n]+?\*\*|`[^`\n]+?`|\*[^\s*\n](?:[^*\n]*?[^\s*\n])?\*)/g);
               return (
                 <React.Fragment key={lIdx}>
                   {segments.map((seg, sIdx) => {
@@ -119,6 +119,9 @@ export function MathText({ text = "", className = "", as = null }) {
                           {seg.slice(1, -1)}
                         </code>
                       );
+                    }
+                    if (!seg.startsWith("**") && seg.startsWith("*") && seg.endsWith("*") && seg.length > 2) {
+                      return <em key={sIdx}>{seg.slice(1, -1)}</em>;
                     }
                     return <React.Fragment key={sIdx}>{seg}</React.Fragment>;
                   })}

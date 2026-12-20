@@ -260,3 +260,11 @@ Setelah sesi MCP di atas, pengguna melaporkan dua hal dan meminta perbaikannya: 
 - Verifikasi akhir: `npm run lint` lolos, `npm run audit` 0 error (108 warning lama), `npm test` 42 file / 520 tes lulus, `npm run build` lolos (444 halaman), validasi mandiri 2.225 pembahasan (struktur, kunci, KaTeX) lolos, halaman live contoh di semua mapel sudah memuat pembahasan baru.
 
 **Detail lengkap + daftar periksa audit untuk AI dengan reasoning lebih kuat:** lihat [`docs/AI_HANDOFF_QUIZ_PEMBAHASAN.md`](AI_HANDOFF_QUIZ_PEMBAHASAN.md).
+
+## 12. Audit & penyempurnaan pasca-handoff (2026-12-20)
+
+Audit menyeluruh terhadap pekerjaan OpenCode menemukan beberapa celah kecil yang telah diperbaiki:
+- **Pre-filter pencarian MCP & REST (`src/utils/aiContentRetriever.js`, `src/utils/aiRetriever.js`, `api/_dutaMcp.js`):** filter `subject`, `grade`, dan `level` pada `search_curriculum` dan `get_formula` kini diterapkan sebelum pemotongan top-N/diversitas subjek sehingga kueri berfilter (mis. `statistika` Matematika Kelas 11 atau `energi` Biologi) tidak mengembalikan 0 hasil palsu, sambil tetap mempertahankan perilaku default `/api/ai-chat`.
+- **Guard path privat & sanitasi REST (`api/_dutaMcp.js`, `api/_aiRest.js`):** `PRIVATE_PATH_PREFIXES` diperbaiki dari `'/api/'` menjadi `'/api'` (plus `'/app.html'`), `FORBIDDEN_RESULT_KEYS` menambah `bestSolution` dan `conceptualSolution`, dan `runAiRest` kini menjalankan `stripForbiddenKeys`.
+- **Rendering `*italic*`, JSON-LD `Quiz`, dan `.md` twins (`src/components/MathRenderer.jsx`, `scripts/prerender.mjs`):** mendukung `*teks*` miring aman di UI dan prerender (mis. nama ilmiah IPA), menaikkan batas `answerExplanation` ke `1200` karakter khusus untuk kurikulum/AMC/TKA (paket soal tetap `500` agar HTML tetap di bawah 1 MB), dan memisahkan `**Pembahasan:**` dengan baris kosong pada `.md` bab yang bertingkat.
+- **Konfigurasi, salinan publik, dan kebersihan (`vercel.json`, `src/data/aiGuide.js`, `src/components/AiGuidePage.jsx`, `docs/MCP_SERVER.md`):** `/api/ai/(.*)` dipindah sebelum `/api/(.*)`, penyebutan internal "Skydive" di `/untuk-ai` diganti frasa netral agen browser/computer-use, status `MCP_SERVER.md` disinkronkan, dan folder temp `%TEMP%\opencode` dibersihkan.

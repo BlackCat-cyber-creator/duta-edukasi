@@ -296,11 +296,11 @@ function richProse(src) {
       if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4) return renderMath(part.slice(2, -2), true);
       if (part.startsWith('$') && part.endsWith('$') && part.length > 2) return renderMath(part.slice(1, -1), false);
       return escapeHtml(part)
-        .replace(/(\*\*[^*\n]+?\*\*|`[^`\n]+?`)/g, (m) => (
-          m.startsWith('`')
-            ? `<code class="math-inline-code">${m.slice(1, -1)}</code>`
-            : `<strong>${m.slice(2, -2)}</strong>`
-        ))
+        .replace(/(\*\*[^*\n]+?\*\*|`[^`\n]+?`|\*[^\s*\n](?:[^*\n]*?[^\s*\n])?\*)/g, (m) => {
+          if (m.startsWith('`')) return `<code class="math-inline-code">${m.slice(1, -1)}</code>`;
+          if (m.startsWith('**')) return `<strong>${m.slice(2, -2)}</strong>`;
+          return `<em>${m.slice(1, -1)}</em>`;
+        })
         .replace(/\n/g, '<br>');
     })
     .join('');
@@ -834,7 +834,7 @@ function quizQuestionText(question, inLanguage) {
   return truncate(text, 800);
 }
 
-function quizLd({ meta, questions = [], educationalLevel, subject = 'Matematika', inLanguage = 'id', dateModified = TODAY }) {
+function quizLd({ meta, questions = [], educationalLevel, subject = 'Matematika', inLanguage = 'id', dateModified = TODAY, maxExplanation = 500 }) {
   if (!questions.length) return null;
   const ageRange = /\bSD\b|Kelas\s+[4-6]\b/i.test(educationalLevel)
     ? '9-12'
@@ -883,7 +883,7 @@ function quizLd({ meta, questions = [], educationalLevel, subject = 'Matematika'
             }))
         : [];
       const sol = q.bestSolution || q.conceptualSolution || q.explanation || '';
-      const shortSol = sol ? truncate(sol, 500) : '';
+      const shortSol = sol ? truncate(sol, maxExplanation) : '';
       return {
         '@type': 'Question',
         position: idx + 1,
@@ -1025,7 +1025,7 @@ function mdChapter(title, metaLabel, url, ch) {
       const key = q.correctAnswer || q.answer;
       const sol = q.bestSolution || q.conceptualSolution || q.explanation;
       if (key) out.push(`**Jawaban:** ${key}`);
-      if (sol) out.push(`**Pembahasan:** ${sol}`);
+      if (sol) out.push(sol.includes('\n') ? `**Pembahasan:**\n\n${sol}` : `**Pembahasan:** ${sol}`);
       out.push('');
     });
   }
@@ -1366,7 +1366,7 @@ const addToSitemap = (p, priority, lastmod = TODAY, { images = [], alternates = 
 
     <section>
       <h2>Untuk computer-use agent</h2>
-      <p>Agen yang menjelajahi web secara visual—seperti mode computer-use atau Skydive—tidak memerlukan konektor khusus. Semua halaman materi publik dapat dibuka tanpa login, memiliki URL stabil, dan dapat ditelusuri dari <a href="/">beranda</a>, <a href="/daftar-isi">daftar isi</a>, atau <a href="/paket-soal">paket soal</a>. Jangan membuka atau meminta akses ke rute privat seperti <code>/kelas</code>, <code>/akun</code>, atau <code>/solution</code>.</p>
+      <p>Agen yang menjelajahi web secara visual—seperti agen browser atau mode computer-use—tidak memerlukan konektor khusus. Semua halaman materi publik dapat dibuka tanpa login, memiliki URL stabil, dan dapat ditelusuri dari <a href="/">beranda</a>, <a href="/daftar-isi">daftar isi</a>, atau <a href="/paket-soal">paket soal</a>. Jangan membuka atau meminta akses ke rute privat seperti <code>/kelas</code>, <code>/akun</code>, atau <code>/solution</code>.</p>
     </section>
     </div>`;
   const crumbs = [['Beranda', '/'], ['Untuk AI & Developer', AI_GUIDE_META.path]];
@@ -1853,7 +1853,7 @@ function renderCurriculum(subject, grades) {
         lastmod: gLastmod
       });
 
-      const qLd = quizLd({ meta, questions: ch.questions || [], educationalLevel: `Kelas ${g.grade} ${lvl} (${phase})`, subject: name, dateModified: gLastmod });
+      const qLd = quizLd({ meta, questions: ch.questions || [], educationalLevel: `Kelas ${g.grade} ${lvl} (${phase})`, subject: name, dateModified: gLastmod, maxExplanation: 1200 });
       const ld = [
         learningResourceLd({ meta, educationalLevel: `Kelas ${g.grade} ${lvl} (${phase})`, subject: name, dateModified: gLastmod }),
         ...(qLd ? [qLd] : []),
@@ -2050,7 +2050,7 @@ for (const d of AMC) {
       lastmod: amcLastmod
     });
 
-    const qLd = quizLd({ meta, questions: ch.questions || [], educationalLevel: `Olimpiade AMC ${d.level}`, subject: 'Matematika Olimpiade', dateModified: amcLastmod });
+    const qLd = quizLd({ meta, questions: ch.questions || [], educationalLevel: `Olimpiade AMC ${d.level}`, subject: 'Matematika Olimpiade', dateModified: amcLastmod, maxExplanation: 1200 });
     const ld = [
       learningResourceLd({ meta, educationalLevel: `Olimpiade AMC ${d.level}`, subject: 'Matematika Olimpiade', dateModified: amcLastmod }),
       ...(qLd ? [qLd] : []),
@@ -2244,7 +2244,7 @@ const tkaGeneratedPackets = [];
         <section><h2>Muatan dan Elemen TKA</h2><p>${escapeHtml(test.intro)}</p>${elementTable(test)}</section>
         <section id="latihan-soal"><h2>Soal Latihan</h2>${questionList(questions)}</section>
         <p><a href="${tkaPath(test.id, packet === 'a' ? 'b' : 'a')}">Paket ${packet === 'a' ? 'B' : 'A'}</a> · <a href="/tka">Semua latihan TKA</a></p>`;
-      const qLd = quizLd({ meta, questions, educationalLevel: test.audience, subject: subjName, dateModified: tkaLastmod });
+      const qLd = quizLd({ meta, questions, educationalLevel: test.audience, subject: subjName, dateModified: tkaLastmod, maxExplanation: 1200 });
       const ld = [
         learningResourceLd({ meta, educationalLevel: test.audience, subject: subjName, dateModified: tkaLastmod }),
         ...(qLd ? [qLd] : []),

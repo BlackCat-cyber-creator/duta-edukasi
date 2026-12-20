@@ -288,12 +288,12 @@
       "destination": "/tka.html"
     },
     {
-      "source": "/api/(.*)",
-      "destination": "/api/$1"
-    },
-    {
       "source": "/api/ai/(.*)",
       "destination": "/api/ai/$1"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
     },
     {
       "source": "/mcp",

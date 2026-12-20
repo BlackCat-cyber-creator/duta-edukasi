@@ -12,7 +12,8 @@ import {
   getPracticeItems,
   listCurriculum,
   listPapers,
-  searchCurriculum
+  searchCurriculum,
+  stripForbiddenKeys
 } from './_dutaMcp.js';
 
 const NUMERIC_PARAMS = new Set(['grade', 'limit', 'offset']);
@@ -152,7 +153,7 @@ export function runAiRest(action, searchParams = new URLSearchParams()) {
   }
 
   try {
-    return { status: 200, body: config.run(parsed.data) };
+    return { status: 200, body: stripForbiddenKeys(config.run(parsed.data)) };
   } catch (err) {
     if (err instanceof McpToolError) {
       return {

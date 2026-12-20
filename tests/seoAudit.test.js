@@ -34,6 +34,7 @@ import {
 } from '../src/utils/seoMeta.js';
 import { SubjectHubPage } from '../src/components/SubjectHubPage.jsx';
 import { NotFoundPage } from '../src/components/NotFoundPage.jsx';
+import { MathText } from '../src/components/MathRenderer.jsx';
 
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -133,6 +134,17 @@ describe('SEO Data & Metadata Integrity', () => {
     expect(indexHtml).toContain('G-G2BZYXCEFM');
     const analyticsSrc = fs.readFileSync(path.join(ROOT, 'src/utils/analytics.js'), 'utf8');
     expect(analyticsSrc).toContain('export function trackPageView');
+  });
+
+  it('MathText merender *italic* dan **bold** secara aman tanpa merusak perkalian 2 * 3 * 4', () => {
+    const html = clean(renderToString(
+      React.createElement(MathText, { text: 'Padi *Oryza sativa* dan **tebal** serta 2 * 3 * 4' })
+    ));
+    expect(html).toContain('<em>Oryza sativa</em>');
+    expect(html).toContain('<strong');
+    expect(html).toContain('tebal</strong>');
+    expect(html).toContain('2 * 3 * 4');
+    expect(html).not.toContain('<em> 3 </em>');
   });
 });
 
@@ -287,5 +299,11 @@ describe.skipIf(!hasDist)('Post-build dist/ SEO Audit', { timeout: 20000 }, () =
     expect(firstQ.acceptedAnswer.position).toBeGreaterThanOrEqual(1);
     expect(firstQ.acceptedAnswer.encodingFormat).toBe('text/plain');
     expect(firstQ.acceptedAnswer.answerExplanation).toBeTruthy();
+
+    const ipa7Html = fs.readFileSync(path.join(DIST, 'ipa/kelas-7/bab5-klasifikasi-makhluk-hidup.html'), 'utf8');
+    expect(ipa7Html).toContain('<em>Oryza sativa</em>');
+
+    const statMd = fs.readFileSync(path.join(DIST, 'matematika/kelas-11/bab3-statistika-bivariat.md'), 'utf8');
+    expect(statMd).toContain('**Pembahasan:**\n\n**Diketahui:**');
   });
 });
