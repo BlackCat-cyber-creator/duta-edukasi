@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.BlackCat-cyber-creator/duta-edukasi",
+  "title": "Duta e-dukasi",
+  "description": "Read-only student-safe K-12 STEM curriculum, LaTeX formulas & olympiad stems (CC BY 4.0).",
+  "version": "1.0.0",
+  "websiteUrl": "https://dutaedukasi.vercel.app/untuk-ai",
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/BlackCat-cyber-creator/duta-edukasi"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://dutaedukasi.vercel.app/mcp"
+    }
+  ]
+}
