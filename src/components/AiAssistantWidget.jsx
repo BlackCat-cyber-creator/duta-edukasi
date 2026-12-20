@@ -4,62 +4,87 @@ import { Sparkles, X, Send, ArrowRight, Lock, Loader2, RotateCcw } from 'lucide-
 import { useAuth } from '../hooks/useAuth';
 import { getStudyState } from '../utils/progress';
 import { getActiveAiPageContext } from '../utils/aiPageContext';
+import { parseInlineTokens } from '../utils/inlineRichText';
 import { MathText } from './MathRenderer';
 
-function renderInlineMarkdown(text, onNavigate) {
-  const parts = String(text || '').split(/(\[[^\]]+\]\(\/[^)\s]+\)|\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
-  return parts.map((part, idx) => {
-    const linkMatch = part.match(/^\[([^\]]+)\]\((\/[^)\s]+)\)$/);
-    if (linkMatch) {
+function renderAiTokens(tokens, onNavigate, keyPrefix) {
+  return tokens.map((token, idx) => {
+    const key = `${keyPrefix}-${idx}`;
+    if (token.type === 'link') {
       return (
-        <Link key={idx} to={linkMatch[2]} className="ai-inline-link" onClick={onNavigate}>
-          {linkMatch[1]}
+        <Link key={key} to={token.to} className="ai-inline-link" onClick={onNavigate}>
+          {renderAiTokens(token.children, onNavigate, key)}
         </Link>
       );
     }
-    const boldMatch = part.match(/^\*\*([^*]+)\*\*$/);
-    if (boldMatch) {
-      return <strong key={idx}><MathText text={boldMatch[1]} /></strong>;
+    if (token.type === 'math-inline') {
+      return <MathText key={key} text={`$${token.content}$`} />;
     }
-    const italicMatch = part.match(/^\*([^*\n]+)\*$/);
-    if (italicMatch) {
-      return <em key={idx}><MathText text={italicMatch[1]} /></em>;
+    if (token.type === 'code') {
+      return <code key={key} className="math-inline-code">{token.content}</code>;
     }
-    return <MathText key={idx} text={part} />;
+    if (token.type === 'bold-italic') {
+      return <strong key={key}><em>{renderAiTokens(token.children, onNavigate, key)}</em></strong>;
+    }
+    if (token.type === 'bold') {
+      return <strong key={key}>{renderAiTokens(token.children, onNavigate, key)}</strong>;
+    }
+    if (token.type === 'italic') {
+      return <em key={key}>{renderAiTokens(token.children, onNavigate, key)}</em>;
+    }
+    return <React.Fragment key={key}>{token.value}</React.Fragment>;
   });
 }
 
-function FormattedAiMessage({ text, onNavigate }) {
-  const lines = String(text || '').split('\n');
+function renderInlineMarkdown(text, onNavigate, keyPrefix = 'ai') {
+  return renderAiTokens(parseInlineTokens(text, { allowLinks: true }), onNavigate, keyPrefix);
+}
+
+export function FormattedAiMessage({ text, onNavigate }) {
+  const blocks = String(text || '').split(/(```[^\n`]*\n[\s\S]*?```|\$\$[\s\S]*?\$\$)/g);
   return (
     <div className="ai-msg-formatted">
-      {lines.map((line, i) => {
-        const trimmed = line.trim();
-        if (!trimmed) return <div key={i} style={{ height: '0.35rem' }} />;
-        if (trimmed.startsWith('> ')) {
-          return (
-            <blockquote key={i} className="ai-msg-quote">
-              {renderInlineMarkdown(trimmed.slice(2), onNavigate)}
-            </blockquote>
-          );
+      {blocks.map((block, bIdx) => {
+        if (!block) return null;
+        if (
+          (block.startsWith('```') && block.endsWith('```')) ||
+          (block.startsWith('$$') && block.endsWith('$$') && block.length > 4)
+        ) {
+          return <MathText key={`b-${bIdx}`} text={block} />;
         }
-        const headingMatch = trimmed.match(/^#{1,6}\s+(.*)$/);
-        if (headingMatch) {
-          return (
-            <p key={i} className="ai-msg-line ai-msg-heading">
-              <strong>{renderInlineMarkdown(headingMatch[1], onNavigate)}</strong>
-            </p>
-          );
-        }
-        if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-          return (
-            <div key={i} className="ai-msg-bullet">
-              <span>•</span>
-              <div>{renderInlineMarkdown(trimmed.slice(2), onNavigate)}</div>
-            </div>
-          );
-        }
-        return <p key={i} className="ai-msg-line">{renderInlineMarkdown(line, onNavigate)}</p>;
+        const lines = block.split('\n');
+        return lines.map((line, i) => {
+          const key = `b-${bIdx}-l-${i}`;
+          const trimmed = line.trim();
+          if (!trimmed) {
+            if (lines.length === 1) return null;
+            return <div key={key} style={{ height: '0.35rem' }} />;
+          }
+          if (trimmed.startsWith('> ')) {
+            return (
+              <blockquote key={key} className="ai-msg-quote">
+                {renderInlineMarkdown(trimmed.slice(2), onNavigate, key)}
+              </blockquote>
+            );
+          }
+          const headingMatch = trimmed.match(/^#{1,6}\s+(.*)$/);
+          if (headingMatch) {
+            return (
+              <p key={key} className="ai-msg-line ai-msg-heading">
+                <strong>{renderInlineMarkdown(headingMatch[1], onNavigate, key)}</strong>
+              </p>
+            );
+          }
+          if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+            return (
+              <div key={key} className="ai-msg-bullet">
+                <span>•</span>
+                <div>{renderInlineMarkdown(trimmed.slice(2), onNavigate, key)}</div>
+              </div>
+            );
+          }
+          return <p key={key} className="ai-msg-line">{renderInlineMarkdown(line, onNavigate, key)}</p>;
+        });
       })}
     </div>
   );

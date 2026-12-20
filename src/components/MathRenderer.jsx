@@ -1,6 +1,56 @@
 import React, { useMemo } from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
+import { parseInlineTokens } from '../utils/inlineRichText';
+
+function renderInlineKatex(mathContent, key) {
+  try {
+    const html = katex.renderToString(mathContent.trim(), {
+      displayMode: false,
+      throwOnError: false,
+      strict: 'ignore'
+    });
+    return (
+      <span
+        key={key}
+        className="inline-block px-0.5"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    );
+  } catch {
+    return <code key={key} className="text-red-500">${mathContent}$</code>;
+  }
+}
+
+function renderRichTokens(tokens, keyPrefix) {
+  return tokens.map((token, idx) => {
+    const key = `${keyPrefix}-${idx}`;
+    if (token.type === 'math-inline') {
+      return renderInlineKatex(token.content, key);
+    }
+    if (token.type === 'code') {
+      return <code key={key} className="math-inline-code">{token.content}</code>;
+    }
+    if (token.type === 'bold-italic') {
+      return (
+        <strong key={key} style={{ fontWeight: 700, color: 'inherit' }}>
+          <em>{renderRichTokens(token.children, key)}</em>
+        </strong>
+      );
+    }
+    if (token.type === 'bold') {
+      return (
+        <strong key={key} style={{ fontWeight: 700, color: 'inherit' }}>
+          {renderRichTokens(token.children, key)}
+        </strong>
+      );
+    }
+    if (token.type === 'italic') {
+      return <em key={key}>{renderRichTokens(token.children, key)}</em>;
+    }
+    return <React.Fragment key={key}>{token.value}</React.Fragment>;
+  });
+}
 
 /**
  * Komponen MathRenderer:
@@ -47,15 +97,14 @@ export function MathText({ text = "", className = "", as = null }) {
         return;
       }
 
-      // Pisahkan teks berdasarkan pola $...$ atau $$...$$
-      const regex = /(\$\$[\s\S]*?\$\$|\$[^$\n]+?\$)/g;
-      const parts = segment.split(regex);
+      // Pisahkan blok display math `$$...$$`, lalu urai teks inline secara rekursif
+      const parts = segment.split(/(\$\$[\s\S]*?\$\$)/g);
 
       parts.forEach((part, index) => {
         if (!part) return;
         const keyBase = `${segIdx}-${index}`;
 
-        if (part.startsWith("$$") && part.endsWith("$$")) {
+        if (part.startsWith("$$") && part.endsWith("$$") && part.length > 4) {
           const mathContent = part.slice(2, -2).trim();
           try {
             const html = katex.renderToString(mathContent, {
@@ -76,59 +125,15 @@ export function MathText({ text = "", className = "", as = null }) {
           return;
         }
 
-        if (part.startsWith("$") && part.endsWith("$")) {
-          const mathContent = part.slice(1, -1).trim();
-          try {
-            const html = katex.renderToString(mathContent, {
-              displayMode: false,
-              throwOnError: false,
-              strict: 'ignore'
-            });
-            elements.push(
-              <span
-                key={`math-inline-${keyBase}`}
-                className="inline-block px-0.5"
-                dangerouslySetInnerHTML={{ __html: html }}
-              />
-            );
-          } catch {
-            elements.push(<code key={keyBase} className="text-red-500">{part}</code>);
-          }
-          return;
-        }
-
-        // Teks biasa: tangani baris baru (\n), penebalan **teks**, miring *teks*, dan kode sebaris `kode`
         const lines = part.split("\n");
         elements.push(
           <span key={`text-${keyBase}`}>
-            {lines.map((line, lIdx) => {
-              const segments = line.split(/(\*\*[^*\n]+?\*\*|`[^`\n]+?`|\*[^\s*\n](?:[^*\n]*?[^\s*\n])?\*)/g);
-              return (
-                <React.Fragment key={lIdx}>
-                  {segments.map((seg, sIdx) => {
-                    if (seg.startsWith("**") && seg.endsWith("**") && seg.length > 4) {
-                      return (
-                        <strong key={sIdx} style={{ fontWeight: 700, color: 'inherit' }}>
-                          {seg.slice(2, -2)}
-                        </strong>
-                      );
-                    }
-                    if (seg.startsWith("`") && seg.endsWith("`") && seg.length > 2) {
-                      return (
-                        <code key={sIdx} className="math-inline-code">
-                          {seg.slice(1, -1)}
-                        </code>
-                      );
-                    }
-                    if (!seg.startsWith("**") && seg.startsWith("*") && seg.endsWith("*") && seg.length > 2) {
-                      return <em key={sIdx}>{seg.slice(1, -1)}</em>;
-                    }
-                    return <React.Fragment key={sIdx}>{seg}</React.Fragment>;
-                  })}
-                  {lIdx < lines.length - 1 && <br />}
-                </React.Fragment>
-              );
-            })}
+            {lines.map((line, lIdx) => (
+              <React.Fragment key={lIdx}>
+                {renderRichTokens(parseInlineTokens(line, { allowLinks: false }), `${keyBase}-${lIdx}`)}
+                {lIdx < lines.length - 1 && <br />}
+              </React.Fragment>
+            ))}
           </span>
         );
       });

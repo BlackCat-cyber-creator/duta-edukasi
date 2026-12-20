@@ -12,6 +12,7 @@ import path from 'path';
 import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import katex from 'katex';
+import { parseInlineTokens } from '../src/utils/inlineRichText.js';
 import { GRADE_METADATA } from '../src/data/chapterIndex.js';
 import { AMC_LEVELS_METADATA, ALL_AMC_CHAPTERS_INDEX } from '../src/data/amc/amcMetadata.js';
 import { questionAnchor } from '../src/utils/reports.js';
@@ -289,19 +290,30 @@ function renderMath(tex, displayMode) {
   }
 }
 
+function renderTokensHtml(tokens) {
+  return tokens
+    .map((token) => {
+      if (token.type === 'math-inline') return renderMath(token.content, false);
+      if (token.type === 'code') return `<code class="math-inline-code">${escapeHtml(token.content)}</code>`;
+      if (token.type === 'bold-italic') return `<strong><em>${renderTokensHtml(token.children)}</em></strong>`;
+      if (token.type === 'bold') return `<strong>${renderTokensHtml(token.children)}</strong>`;
+      if (token.type === 'italic') return `<em>${renderTokensHtml(token.children)}</em>`;
+      return escapeHtml(token.value);
+    })
+    .join('');
+}
+
 function richProse(src) {
   return src
-    .split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+?\$)/g)
+    .split(/(\$\$[\s\S]*?\$\$)/g)
     .map((part) => {
-      if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4) return renderMath(part.slice(2, -2), true);
-      if (part.startsWith('$') && part.endsWith('$') && part.length > 2) return renderMath(part.slice(1, -1), false);
-      return escapeHtml(part)
-        .replace(/(\*\*[^*\n]+?\*\*|`[^`\n]+?`|\*[^\s*\n](?:[^*\n]*?[^\s*\n])?\*)/g, (m) => {
-          if (m.startsWith('`')) return `<code class="math-inline-code">${m.slice(1, -1)}</code>`;
-          if (m.startsWith('**')) return `<strong>${m.slice(2, -2)}</strong>`;
-          return `<em>${m.slice(1, -1)}</em>`;
-        })
-        .replace(/\n/g, '<br>');
+      if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4) {
+        return renderMath(part.slice(2, -2), true);
+      }
+      return part
+        .split('\n')
+        .map((line) => renderTokensHtml(parseInlineTokens(line, { allowLinks: false })))
+        .join('<br>');
     })
     .join('');
 }
