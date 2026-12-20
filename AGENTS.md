@@ -44,8 +44,8 @@ Wait for Vercel to finish deploying the new commit to `https://dutaedukasi.verce
 After every content, route, or SEO release is confirmed live on `https://dutaedukasi.vercel.app`, execute **all** of the following:
 
 ### A. IndexNow (Bing, Yandex, Naver, Seznam, Yep)
-- Run `npm run indexnow` (executes `scripts/ping-indexnow.mjs` against `dist/sitemap.xml`).
-- Verify `IndexNow status: 200 OK` (or `202 Accepted`) for all sitemap URLs.
+- Run `npm run indexnow` (executes `scripts/ping-indexnow.mjs` in incremental **streaming** mode against `.indexnow-state.json` + `dist/sitemap.xml`: single-URL `GET` for `<= 10` changed/new URLs, small `50`-URL chunks for `> 10` URLs — avoid full-sitemap `--all` batch dumps except for full-site migrations).
+- For targeted changes or fresh local state, use `--url=/path` or `--since=YYYY-MM-DD` (or `--seed-state` to snapshot without pinging), and verify `IndexNow status: 200 OK` (or `202 Accepted` / `0 URL berubah` when already synced).
 
 ### B. Google Search Console (`https://search.google.com/search-console`)
 - Select property **`https://dutaedukasi.vercel.app/`**.

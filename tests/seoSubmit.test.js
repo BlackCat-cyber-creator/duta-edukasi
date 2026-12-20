@@ -1,7 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import {
   parseEnvFile,
+  parseSitemapEntries,
+  selectIndexNowUrls,
+  submitIndexNow,
   createGoogleServiceAccountJwt,
   submitBingSitemap,
   submitGoogleSitemap
@@ -88,5 +94,88 @@ describe('Search Engine Auto-Submission Helpers', () => {
       'PUT:https://www.googleapis.com/webmasters/v3/sites/https%3A%2F%2Fdutaedukasi.vercel.app%2F/sitemaps/https%3A%2F%2Fdutaedukasi.vercel.app%2Fsitemap.xml',
       'GET:https://www.googleapis.com/webmasters/v3/sites/https%3A%2F%2Fdutaedukasi.vercel.app%2F/sitemaps/https%3A%2F%2Fdutaedukasi.vercel.app%2Fsitemap.xml'
     ]);
+  });
+
+  it('parseSitemapEntries dan selectIndexNowUrls memilih URL baru/berubah tanpa full batch dump', () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+      <urlset>
+        <url><loc>https://dutaedukasi.vercel.app/</loc><lastmod>2026-12-18</lastmod></url>
+        <url><loc>https://dutaedukasi.vercel.app/rumus</loc><lastmod>2026-12-15</lastmod></url>
+        <url><loc>https://dutaedukasi.vercel.app/untuk-ai</loc><lastmod>2026-12-20</lastmod></url>
+      </urlset>`;
+    const entries = parseSitemapEntries(xml);
+    expect(entries).toHaveLength(3);
+    expect(entries[2]).toEqual({ loc: 'https://dutaedukasi.vercel.app/untuk-ai', lastmod: '2026-12-20' });
+
+    const fresh = selectIndexNowUrls({ entries, previousState: null });
+    expect(fresh).toEqual({ urls: ['https://dutaedukasi.vercel.app/untuk-ai'], reason: 'latest_lastmod' });
+
+    const previousState = {
+      'https://dutaedukasi.vercel.app/': '2026-12-18',
+      'https://dutaedukasi.vercel.app/rumus': '2026-12-15',
+      'https://dutaedukasi.vercel.app/untuk-ai': '2026-12-18'
+    };
+    const diff = selectIndexNowUrls({ entries, previousState });
+    expect(diff).toEqual({ urls: ['https://dutaedukasi.vercel.app/untuk-ai'], reason: 'diff' });
+
+    const unchanged = selectIndexNowUrls({
+      entries,
+      previousState: { ...previousState, 'https://dutaedukasi.vercel.app/untuk-ai': '2026-12-20' }
+    });
+    expect(unchanged).toEqual({ urls: [], reason: 'diff' });
+
+    expect(selectIndexNowUrls({ entries, all: true }).urls).toHaveLength(3);
+  });
+
+  it('submitIndexNow memakai streaming GET untuk <= 10 URL, skip saat 0 berubah, dan chunked POST saat > 10 URL', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'duta-indexnow-test-'));
+    const sitemapPath = path.join(tmpDir, 'sitemap.xml');
+    const keyPath = path.join(tmpDir, 'key.txt');
+    const statePath = path.join(tmpDir, 'state.json');
+    try {
+      fs.writeFileSync(keyPath, 'testkey123\n');
+      const makeXml = (items) => `<urlset>${items.map(([u, d]) => `<url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('')}</urlset>`;
+      fs.writeFileSync(sitemapPath, makeXml([
+        ['https://dutaedukasi.vercel.app/a', '2026-12-19'],
+        ['https://dutaedukasi.vercel.app/b', '2026-12-20']
+      ]));
+
+      const calls = [];
+      const mockFetch = async (url, init) => {
+        calls.push({ url, method: init?.method || 'GET', body: init?.body ? JSON.parse(init.body) : null });
+        return { ok: true, status: 200, statusText: 'OK', text: async () => '' };
+      };
+
+      const first = await submitIndexNow({ sitemapPath, keyPath, statePath, delayMs: 0, fetchImpl: mockFetch });
+      expect(first.mode).toBe('streaming');
+      expect(first.count).toBe(1);
+      expect(calls).toHaveLength(1);
+      expect(calls[0].method).toBe('GET');
+      expect(calls[0].url).toContain('https://api.indexnow.org/indexnow?url=https%3A%2F%2Fdutaedukasi.vercel.app%2Fb');
+
+      const second = await submitIndexNow({ sitemapPath, keyPath, statePath, delayMs: 0, fetchImpl: mockFetch });
+      expect(second).toMatchObject({ ok: true, skipped: true, reason: 'no_changes', count: 0 });
+      expect(calls).toHaveLength(1);
+
+      const many = Array.from({ length: 12 }, (_, i) => [`https://dutaedukasi.vercel.app/p${i}`, '2026-12-21']);
+      fs.writeFileSync(sitemapPath, makeXml(many));
+      const third = await submitIndexNow({
+        sitemapPath,
+        keyPath,
+        statePath,
+        streamingThreshold: 10,
+        chunkSize: 5,
+        delayMs: 0,
+        fetchImpl: mockFetch
+      });
+      expect(third.mode).toBe('chunked');
+      expect(third.chunks).toBe(3);
+      expect(third.count).toBe(12);
+      const postCalls = calls.slice(1);
+      expect(postCalls).toHaveLength(3);
+      expect(postCalls.every((c) => c.method === 'POST' && c.body.urlList.length <= 5)).toBe(true);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

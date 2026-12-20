@@ -75,13 +75,20 @@ console.log({
 
 ### Tahap C — Pengiriman Indexing Wajib (Pasca-Deploy Live)
 
-1. **IndexNow + API Sitemap Otomatis (Wajib — Instan ke Bing, Yandex, Naver, Seznam, Yep, serta opsional Google GSC & Bing REST API):**
+1. **IndexNow Streaming + API Sitemap Otomatis (Wajib — Instan ke Bing, Yandex, Naver, Seznam, Yep, serta opsional Google GSC & Bing REST API):**
    ```bash
+   # Mode bawaan: inkremental streaming (hanya URL baru/berubah vs .indexnow-state.json)
+   # Memakai streaming GET (<=10 URL) atau chunk kecil 50 URL agar terhindar dari peringatan Batch Mode Bing:
    npm run indexnow
-   # Atau jalankan sekaligus IndexNow + Bing SubmitFeed + Google GSC sitemaps.submit:
+   # Kirim URL tertentu secara streaming GET:
+   node scripts/ping-indexnow.mjs --url=/paket-soal/... --url=/matematika/...
+   # Atau kirim URL dengan lastmod >= tanggal rilis, atau seed snapshot tanpa ping:
+   node scripts/ping-indexnow.mjs --since=2026-12-20
+   node scripts/ping-indexnow.mjs --seed-state
+   # Jalankan IndexNow + Bing SubmitFeed + Google GSC sitemaps.submit sekaligus:
    npm run seo:submit
    ```
-   Pastikan `IndexNow` menunjukkan `200 OK` (atau `202 Accepted`).
+   Pastikan `IndexNow` menunjukkan `200 OK` (atau `202 Accepted` / `0 URL berubah` bila sudah tersinkron). Gunakan `--all` hanya saat migrasi domain/seluruh situs.
    - Untuk mengaktifkan pengiriman sitemap otomatis lewat `npm run seo:submit`:
      - **Bing Webmaster API (`BING_WEBMASTER_API_KEY`):** buat API key di Bing Webmaster Tools → *Settings → API Access*, lalu simpan di `.env` sebagai `BING_WEBMASTER_API_KEY=...` (memanggil `SubmitFeed` untuk `sitemap.xml`).
      - **Google Search Console API (`GSC_SERVICE_ACCOUNT_PATH`):** buat Service Account di Google Cloud (`awesomemathj`), aktifkan **Google Search Console API**, tambahkan email Service Account sebagai *Full User* di GSC (`https://dutaedukasi.vercel.app/`), lalu simpan file JSON ke `.secrets/gsc-service-account.json` (otomatis ter-gitignore). *Catatan: tombol "Minta Pengindeksan" (URL Inspection) tetap khusus UI browser dengan reCAPTCHA.*

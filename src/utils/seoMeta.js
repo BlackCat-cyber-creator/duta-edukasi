@@ -316,11 +316,15 @@ export function paperDetailMeta(paper) {
   else if (['fisika', 'kimia', 'biologi', 'matematika', 'ipa'].includes(paper.subject)) ogCategory = paper.subject;
   else if (paper.lang === 'en') ogCategory = 'english';
 
+  const rawTitle = String(paper.title || '').trim();
   if (paper.lang === 'en') {
-    const withBrand = `${paper.title} — Practice Paper & Solutions | ${SITE_NAME}`;
-    const enTitle = withBrand.length <= 70
-      ? withBrand
-      : `${paper.title} — Practice Paper & Solutions`;
+    const enCandidates = [
+      `${rawTitle} — Practice Paper & Solutions | ${SITE_NAME}`,
+      `${rawTitle} — Practice Paper | ${SITE_NAME}`,
+      `${rawTitle} | ${SITE_NAME}`,
+      rawTitle
+    ];
+    const enTitle = enCandidates.find((t) => t.length <= 70) || fitTitle(rawTitle, '', 70);
     return {
       title: enTitle,
       description: truncate(
@@ -333,14 +337,14 @@ export function paperDetailMeta(paper) {
     };
   }
 
-  const hasSoalPrefix = /^(soal|latihan|simulasi|try\s*out)/i.test(String(paper.title || '').trim());
-  const titleHead = hasSoalPrefix ? paper.title : `Soal & Pembahasan ${paper.title}`;
-  const fullIdTitle = `${titleHead} | ${SITE_NAME}`;
-  const idTitle = fullIdTitle.length <= 72
-    ? fullIdTitle
-    : `${paper.title} | ${SITE_NAME}`.length <= 75
-      ? `${paper.title} | ${SITE_NAME}`
-      : paper.title;
+  const hasSoalPrefix = /^(soal|latihan|simulasi|try\s*out)/i.test(rawTitle);
+  const titleHead = hasSoalPrefix ? rawTitle : `Soal & Pembahasan ${rawTitle}`;
+  const idCandidates = [
+    `${titleHead} | ${SITE_NAME}`,
+    `${rawTitle} | ${SITE_NAME}`,
+    rawTitle
+  ];
+  const idTitle = idCandidates.find((t) => t.length <= 70) || fitTitle(rawTitle, '', 70);
   return {
     title: idTitle,
     description: truncate(

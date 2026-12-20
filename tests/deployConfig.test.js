@@ -121,6 +121,7 @@ describe('Konfigurasi deploy Vercel', () => {
     expect(headerMap['/llms(.*)\\.txt']).toBeDefined();
     expect(headerMap['/datasets/(.*)\\.json']).toBeDefined();
     expect(headerMap['/(app\\.html|akun|teacher|worksheet)']?.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex, nofollow')).toBe(true);
+    expect(headerMap['/googlebd291c9eb4b652d2.html']?.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex, nofollow')).toBe(true);
     expect(headerMap['/assets/(.*)']?.some((h) => h.key === 'Cache-Control' && h.value.includes('immutable'))).toBe(true);
     expect(headerMap['/(.*)']?.some((h) => h.key === 'X-Content-Type-Options' && h.value === 'nosniff')).toBe(true);
   });

@@ -97,14 +97,115 @@ export function loadGscServiceAccount(env = process.env, rootDir = ROOT) {
   return JSON.parse(fs.readFileSync(resolved, 'utf8'));
 }
 
-function extractUrlsFromSitemapXml(xml) {
-  return Array.from(String(xml || '').matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1].trim());
+export function parseSitemapEntries(xml) {
+  const raw = String(xml || '');
+  const entries = [];
+  for (const block of raw.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = block[1].match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim();
+    if (!loc) continue;
+    const lastmod = block[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.trim() || '';
+    entries.push({ loc, lastmod });
+  }
+  if (entries.length > 0) return entries;
+  return Array.from(raw.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => ({
+    loc: m[1].trim(),
+    lastmod: ''
+  }));
 }
+
+function normalizeExplicitIndexNowUrls(explicitUrls = [], siteUrl = SITE_URL) {
+  const origin = new URL(siteUrl).origin;
+  const seen = new Set();
+  const out = [];
+  for (const raw of explicitUrls) {
+    const trimmed = String(raw || '').trim();
+    if (!trimmed) continue;
+    const normalized = trimmed.startsWith('/') ? `${origin}${trimmed}` : trimmed;
+    if (!/^https?:\/\//i.test(normalized) || seen.has(normalized)) continue;
+    seen.add(normalized);
+    out.push(normalized);
+  }
+  return out;
+}
+
+export function selectIndexNowUrls({
+  entries = [],
+  previousState = null,
+  explicitUrls = [],
+  all = false,
+  since = '',
+  siteUrl = SITE_URL
+} = {}) {
+  const normalizedExplicit = normalizeExplicitIndexNowUrls(explicitUrls, siteUrl);
+  if (normalizedExplicit.length > 0) {
+    return { urls: normalizedExplicit, reason: 'explicit' };
+  }
+  if (all === true) {
+    return { urls: entries.map((e) => e.loc), reason: 'all' };
+  }
+  const cleanSince = String(since || '').trim();
+  if (cleanSince) {
+    return {
+      urls: entries.filter((e) => e.lastmod && e.lastmod >= cleanSince).map((e) => e.loc),
+      reason: 'since'
+    };
+  }
+  if (previousState && typeof previousState === 'object') {
+    return {
+      urls: entries
+        .filter((e) => !Object.prototype.hasOwnProperty.call(previousState, e.loc) || previousState[e.loc] !== (e.lastmod || ''))
+        .map((e) => e.loc),
+      reason: 'diff'
+    };
+  }
+  const maxLastmod = entries.reduce((acc, e) => (e.lastmod && e.lastmod > acc ? e.lastmod : acc), '');
+  if (maxLastmod) {
+    return {
+      urls: entries.filter((e) => e.lastmod === maxLastmod).map((e) => e.loc),
+      reason: 'latest_lastmod'
+    };
+  }
+  return {
+    urls: entries.slice(0, 10).map((e) => e.loc),
+    reason: 'initial_sample'
+  };
+}
+
+function loadIndexNowState(statePath) {
+  if (!statePath || !fs.existsSync(statePath)) return null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(statePath, 'utf8'));
+    if (parsed && typeof parsed.urls === 'object' && parsed.urls !== null) return parsed.urls;
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function saveIndexNowState(statePath, urlsMap) {
+  if (!statePath) return;
+  fs.mkdirSync(path.dirname(statePath), { recursive: true });
+  fs.writeFileSync(
+    statePath,
+    `${JSON.stringify({ updatedAt: new Date().toISOString(), urls: urlsMap }, null, 2)}\n`
+  );
+}
+
+const sleepMs = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function submitIndexNow({
   siteUrl = SITE_URL,
   sitemapPath = path.join(ROOT, 'dist/sitemap.xml'),
   keyPath = path.join(ROOT, 'public/dutaedukasi-indexnow-key.txt'),
+  statePath = path.join(ROOT, '.indexnow-state.json'),
+  urls = [],
+  all = false,
+  since = '',
+  seedState = false,
+  streamingThreshold = 10,
+  chunkSize = 50,
+  delayMs = 150,
   dryRun = false,
   fetchImpl = fetch
 } = {}) {
@@ -123,29 +224,87 @@ export async function submitIndexNow({
     sitemapXml = await smRes.text();
   }
 
-  const urlList = extractUrlsFromSitemapXml(sitemapXml);
-  const host = new URL(siteUrl).host;
-  const payload = {
-    host,
-    key,
-    keyLocation: `${siteUrl}/dutaedukasi-indexnow-key.txt`,
-    urlList
-  };
+  const entries = parseSitemapEntries(sitemapXml);
+  const previousState = loadIndexNowState(statePath);
+  const nextSnapshot = Object.fromEntries(entries.map((e) => [e.loc, e.lastmod || '']));
 
-  if (dryRun) {
-    return { ok: true, dryRun: true, count: urlList.length, source };
+  if (seedState === true) {
+    if (!dryRun && statePath) saveIndexNowState(statePath, nextSnapshot);
+    return { ok: true, seeded: true, count: 0, tracked: entries.length, mode: 'seed', source };
   }
 
-  const res = await fetchImpl('https://api.indexnow.org/indexnow', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify(payload)
+  const { urls: targetUrls, reason } = selectIndexNowUrls({
+    entries,
+    previousState,
+    explicitUrls: urls,
+    all,
+    since,
+    siteUrl
   });
-  if (!res.ok) {
-    const txt = await res.text().catch(() => '');
-    throw new Error(`IndexNow gagal (${res.status} ${res.statusText}): ${txt}`);
+
+  if (targetUrls.length === 0) {
+    return { ok: true, skipped: true, reason: 'no_changes', count: 0, mode: 'none', source };
   }
-  return { ok: true, status: res.status, count: urlList.length, source };
+
+  const host = new URL(siteUrl).host;
+  const keyLocation = `${siteUrl}/dutaedukasi-indexnow-key.txt`;
+
+  if (targetUrls.length <= streamingThreshold) {
+    if (dryRun) {
+      return { ok: true, dryRun: true, count: targetUrls.length, mode: 'streaming', reason, urls: targetUrls, source };
+    }
+    let lastStatus = 200;
+    for (let i = 0; i < targetUrls.length; i += 1) {
+      const target = targetUrls[i];
+      const endpoint = `https://api.indexnow.org/indexnow?url=${encodeURIComponent(target)}&key=${encodeURIComponent(key)}&keyLocation=${encodeURIComponent(keyLocation)}`;
+      const res = await fetchImpl(endpoint, { method: 'GET' });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => '');
+        throw new Error(`IndexNow streaming gagal (${res.status} ${res.statusText}) untuk ${target}: ${txt}`);
+      }
+      lastStatus = res.status;
+      if (delayMs > 0 && i < targetUrls.length - 1) await sleepMs(delayMs);
+    }
+    if (statePath) {
+      const stateToSave = reason === 'explicit'
+        ? { ...(previousState || {}), ...Object.fromEntries(targetUrls.map((u) => [u, nextSnapshot[u] ?? ''])) }
+        : nextSnapshot;
+      saveIndexNowState(statePath, stateToSave);
+    }
+    return { ok: true, status: lastStatus, count: targetUrls.length, mode: 'streaming', reason, source };
+  }
+
+  const safeChunkSize = Math.max(1, Number(chunkSize) || 50);
+  const chunks = [];
+  for (let i = 0; i < targetUrls.length; i += safeChunkSize) {
+    chunks.push(targetUrls.slice(i, i + safeChunkSize));
+  }
+  if (dryRun) {
+    return { ok: true, dryRun: true, count: targetUrls.length, mode: 'chunked', reason, chunks: chunks.length, urls: targetUrls, source };
+  }
+
+  let lastStatus = 200;
+  for (let i = 0; i < chunks.length; i += 1) {
+    const slice = chunks[i];
+    const res = await fetchImpl('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ host, key, keyLocation, urlList: slice })
+    });
+    if (!res.ok) {
+      const txt = await res.text().catch(() => '');
+      throw new Error(`IndexNow chunked gagal (${res.status} ${res.statusText}): ${txt}`);
+    }
+    lastStatus = res.status;
+    if (delayMs > 0 && i < chunks.length - 1) await sleepMs(delayMs);
+  }
+  if (statePath) {
+    const stateToSave = reason === 'explicit'
+      ? { ...(previousState || {}), ...Object.fromEntries(targetUrls.map((u) => [u, nextSnapshot[u] ?? ''])) }
+      : nextSnapshot;
+    saveIndexNowState(statePath, stateToSave);
+  }
+  return { ok: true, status: lastStatus, count: targetUrls.length, mode: 'chunked', reason, chunks: chunks.length, source };
 }
 
 export async function submitBingSitemap({
@@ -234,24 +393,55 @@ export async function submitGoogleSitemap({
   return { ok: true, status: putRes.status, sitemapUrl, details };
 }
 
-function parseCliArgs(argv) {
+export function parseIndexNowArgs(argv = []) {
   const dryRun = argv.includes('--dry-run');
+  const all = argv.includes('--all');
+  const seedState = argv.includes('--seed-state');
+  const sinceArg = argv.find((a) => a.startsWith('--since='));
+  const since = sinceArg ? sinceArg.slice(8).trim() : '';
+  const urls = [];
+  for (const arg of argv) {
+    if (arg.startsWith('--url=')) {
+      const val = arg.slice(6).trim();
+      if (val) urls.push(val);
+    } else if (arg.startsWith('--urls=')) {
+      for (const item of arg.slice(7).split(',')) {
+        const val = item.trim();
+        if (val) urls.push(val);
+      }
+    } else if (!arg.startsWith('-') && (arg.startsWith('/') || /^https?:\/\//i.test(arg))) {
+      urls.push(arg.trim());
+    }
+  }
+  return { dryRun, all, seedState, since, urls };
+}
+
+function parseCliArgs(argv) {
+  const indexNowOpts = parseIndexNowArgs(argv);
   const onlyArg = argv.find((a) => a.startsWith('--only='));
   const targets = onlyArg
     ? new Set(onlyArg.slice(7).split(',').map((s) => s.trim().toLowerCase()).filter(Boolean))
     : new Set(['indexnow', 'bing', 'gsc']);
-  return { dryRun, targets };
+  return { ...indexNowOpts, targets };
 }
 
 async function runCli() {
   loadDotEnv(ROOT);
-  const { dryRun, targets } = parseCliArgs(process.argv.slice(2));
+  const { dryRun, all, seedState, since, urls, targets } = parseCliArgs(process.argv.slice(2));
   let hasError = false;
 
   if (targets.has('indexnow')) {
     try {
-      const r = await submitIndexNow({ dryRun });
-      console.log(`[IndexNow] ${r.dryRun ? 'DRY-RUN' : `OK (${r.status})`} — ${r.count} URL (sumber: ${r.source})`);
+      const r = await submitIndexNow({ dryRun, all, seedState, since, urls });
+      if (r.seeded) {
+        console.log(`[IndexNow] SEEDED — ${r.tracked} URL dicatat ke .indexnow-state.json`);
+      } else if (r.skipped) {
+        console.log('[IndexNow] SKIPPED — 0 URL berubah');
+      } else if (r.dryRun) {
+        console.log(`[IndexNow] DRY-RUN (${r.mode}, ${r.reason}) — ${r.count} URL (sumber: ${r.source})`);
+      } else {
+        console.log(`[IndexNow] OK (${r.status}, ${r.mode}, ${r.reason}) — ${r.count} URL (sumber: ${r.source})`);
+      }
     } catch (err) {
       hasError = true;
       console.error(`[IndexNow] ERROR: ${err.message}`);

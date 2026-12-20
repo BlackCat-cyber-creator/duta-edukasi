@@ -100,6 +100,7 @@ describe('SEO Data & Metadata Integrity', () => {
 
     for (const m of entries) {
       expect(m.title.length, `${m.path} empty title`).toBeGreaterThan(10);
+      expect(m.title.length, `${m.path} title > 70: ${m.title}`).toBeLessThanOrEqual(70);
       expect(m.description.length, `${m.path} empty desc`).toBeGreaterThan(40);
       expect(m.description.length, `${m.path} desc > 160: ${m.description}`).toBeLessThanOrEqual(160);
     }
@@ -214,6 +215,12 @@ describe.skipIf(!hasDist)('Post-build dist/ SEO Audit', { timeout: 20000 }, () =
       const tm = html.match(/<title>([\s\S]*?)<\/title>/);
       expect(tm, `${f} missing title`).toBeTruthy();
       const title = tm[1].trim();
+      const decodedTitle = title
+        .replace(/&amp;/g, '&')
+        .replace(/&quot;/g, '"')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>');
+      expect(decodedTitle.length, `${f} title > 70: ${decodedTitle}`).toBeLessThanOrEqual(70);
       expect(titles.has(title), `Duplicate title: ${title}`).toBe(false);
       titles.add(title);
 

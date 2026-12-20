@@ -127,6 +127,12 @@
       ]
     },
     {
+      "source": "/googlebd291c9eb4b652d2.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
       "source": "/mcp",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }

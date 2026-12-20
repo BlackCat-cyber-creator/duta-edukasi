@@ -1,44 +1,33 @@
 /**
- * Kirim seluruh URL dari dist/sitemap.xml ke IndexNow (Bing, Yandex, Naver, Seznam)
- * setelah deploy produksi selesai: `npm run indexnow`
+ * Kirim URL yang berubah/baru ke IndexNow (Bing, Yandex, Naver, Seznam, Yep)
+ * secara inkremental (streaming GET untuk <= 10 URL, chunked POST untuk > 10 URL)
+ * agar tidak memicu peringatan "Avoid IndexNow Batch Mode" di Bing Webmaster Tools.
+ *
+ * Pemakaian:
+ *   npm run indexnow
+ *   node scripts/ping-indexnow.mjs --url=/matematika/kelas-11/bab3-statistika-bivariat
+ *   node scripts/ping-indexnow.mjs --since=2026-12-20
+ *   node scripts/ping-indexnow.mjs --seed-state
+ *   node scripts/ping-indexnow.mjs --all
  */
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { SITE_URL } from '../src/utils/seoRoutes.js';
+import { parseIndexNowArgs, submitIndexNow } from './submit-search-engines.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
-const SITEMAP_PATH = path.join(ROOT, 'dist/sitemap.xml');
-const KEY_PATH = path.join(ROOT, 'public/dutaedukasi-indexnow-key.txt');
+const opts = parseIndexNowArgs(process.argv.slice(2));
 
-if (!fs.existsSync(SITEMAP_PATH)) {
-  console.error('dist/sitemap.xml belum tersedia. Jalankan `npm run build` terlebih dahulu.');
-  process.exit(1);
-}
-
-const key = fs.readFileSync(KEY_PATH, 'utf8').trim();
-const sitemapXml = fs.readFileSync(SITEMAP_PATH, 'utf8');
-const urlList = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1].trim());
-const host = new URL(SITE_URL).host;
-
-const payload = {
-  host,
-  key,
-  keyLocation: `${SITE_URL}/dutaedukasi-indexnow-key.txt`,
-  urlList
-};
-
-console.log(`Mengirim ${urlList.length} URL ke IndexNow untuk ${host}...`);
-const res = await fetch('https://api.indexnow.org/indexnow', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json; charset=utf-8' },
-  body: JSON.stringify(payload)
-});
-
-console.log(`IndexNow status: ${res.status} ${res.statusText}`);
-if (!res.ok) {
-  const txt = await res.text().catch(() => '');
-  console.error(txt);
+try {
+  const result = await submitIndexNow(opts);
+  if (result.seeded) {
+    console.log(`IndexNow state di-seed: ${result.tracked} URL (${result.source}).`);
+  } else if (result.skipped) {
+    console.log(`IndexNow dilewati: 0 URL berubah (${result.source}).`);
+  } else if (result.dryRun) {
+    console.log(`IndexNow dry-run (${result.mode}, reason=${result.reason}): ${result.count} URL (${result.source}).`);
+  } else {
+    const modeLabel = result.mode === 'streaming' ? 'streaming GET' : `chunked POST (${result.chunks} batch)`;
+    console.log(`Mengirim ${result.count} URL ke IndexNow [${modeLabel}, reason=${result.reason}]...`);
+    console.log(`IndexNow status: ${result.status} OK`);
+  }
+} catch (err) {
+  console.error(err?.message || err);
   process.exit(1);
 }

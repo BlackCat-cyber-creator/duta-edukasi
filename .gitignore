@@ -37,6 +37,7 @@ scratch/
 .agents/
 .claude/
 .vitest/
+.indexnow-state.json
 
 # Local archive inbox (Drive & Instagram raw files + intermediate reports)
 content-inbox/
