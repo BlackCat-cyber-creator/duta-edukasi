@@ -7,7 +7,7 @@ import {
   isGreetingOrSmallTalk
 } from '../utils/aiRetriever';
 
-const MODEL_NAME = 'gemini-4-hydrogen';
+const MODEL_NAME = 'gemini-helium';
 const RATE_LIMIT_KEY = 'duta_ai_rate_v1';
 const RATE_LIMIT_MAX = 25;
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;

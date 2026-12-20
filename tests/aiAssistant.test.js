@@ -422,20 +422,19 @@ describe('Server /api/ai-chat', () => {
     expect(fallbackFormula).toContain('$E_k');
   });
 
-  it('memakai gemini-4-hydrogen sebagai model utama, mengirim thinkingConfig low, dan menyaring part thought', async () => {
+  it('memakai single-model gemini-helium (thinking low di paket soal, minimal di konsep) dan menyaring part thought', async () => {
+    __resetAiModelState();
     vi.stubEnv('FIREBASE_WEB_API_KEY', 'test-key');
     vi.stubEnv('GEMINI_API_KEY', 'gemini-key');
-    let calledUrl = '';
-    let calledBody = null;
+    const calls = [];
 
     globalThis.fetch = vi.fn(async (url, options = {}) => {
       const target = String(url);
       if (target.includes('identitytoolkit')) {
-        return jsonResponse({ users: [{ localId: 'uid-hydrogen', displayName: 'Tester' }] });
+        return jsonResponse({ users: [{ localId: 'uid-helium', displayName: 'Tester' }] });
       }
       if (target.includes('generativelanguage')) {
-        calledUrl = target;
-        calledBody = JSON.parse(options.body);
+        calls.push({ url: target, body: JSON.parse(options.body) });
         return jsonResponse({
           candidates: [
             {
@@ -452,7 +451,7 @@ describe('Server /api/ai-chat', () => {
       throw new Error(`Unexpected fetch: ${target}`);
     });
 
-    const res = createMockRes();
+    const paperRes = createMockRes();
     await aiChatHandler(
       {
         method: 'POST',
@@ -466,19 +465,35 @@ describe('Server /api/ai-chat', () => {
           }
         }
       },
-      res
+      paperRes
     );
 
-    expect(res.statusCode).toBe(200);
-    expect(calledUrl).toContain('/models/gemini-4-hydrogen:generateContent');
-    expect(calledBody.generationConfig.thinkingConfig).toEqual({ thinkingLevel: 'low' });
-    expect(res.body.mode).toBe('gemini');
-    expect(res.body.model).toBe('gemini-4-hydrogen');
-    expect(res.body.reply).toBe('Fungsi inverse demand menulis $P = a - bQ$.');
-    expect(res.body.recommendations).toEqual([]);
+    expect(paperRes.statusCode).toBe(200);
+    expect(calls[0].url).toContain('/models/gemini-helium:generateContent');
+    expect(calls[0].body.generationConfig.thinkingConfig).toEqual({ thinkingLevel: 'low' });
+    expect(calls[0].body.generationConfig.maxOutputTokens).toBe(2048);
+    expect(paperRes.body.mode).toBe('gemini');
+    expect(paperRes.body.model).toBe('gemini-helium');
+    expect(paperRes.body.reply).toBe('Fungsi inverse demand menulis $P = a - bQ$.');
+    expect(paperRes.body.recommendations).toEqual([]);
+
+    const conceptRes = createMockRes();
+    await aiChatHandler(
+      {
+        method: 'POST',
+        headers: { authorization: 'Bearer token' },
+        body: { messages: [{ role: 'user', text: 'Apa itu energi kinetik?' }] }
+      },
+      conceptRes
+    );
+    expect(calls).toHaveLength(2);
+    expect(calls[1].url).toContain('/models/gemini-helium:generateContent');
+    expect(calls[1].body.generationConfig.thinkingConfig).toEqual({ thinkingLevel: 'minimal' });
+    expect(conceptRes.body.model).toBe('gemini-helium');
   });
 
-  it('fallback otomatis ke gemini-3.5-flash-lite ketika gemini-4-hydrogen terkena 429', async () => {
+  it('tanpa model fallback: 429 pada gemini-helium langsung jatuh ke catalog-fallback dengan reason rate-limit', async () => {
+    __resetAiModelState();
     vi.stubEnv('FIREBASE_WEB_API_KEY', 'test-key');
     vi.stubEnv('GEMINI_API_KEY', 'gemini-key');
     const calledModels = [];
@@ -486,17 +501,12 @@ describe('Server /api/ai-chat', () => {
     globalThis.fetch = vi.fn(async (url) => {
       const target = String(url);
       if (target.includes('identitytoolkit')) {
-        return jsonResponse({ users: [{ localId: 'uid-fb', displayName: 'Tester' }] });
+        return jsonResponse({ users: [{ localId: 'uid-no-fb', displayName: 'Tester' }] });
       }
       if (target.includes('generativelanguage')) {
         const model = target.match(/\/models\/([^:]+):generateContent/)?.[1] || '';
         calledModels.push(model);
-        if (model === 'gemini-4-hydrogen') {
-          return jsonResponse({ error: { message: 'Resource exhausted' } }, 429);
-        }
-        return jsonResponse({
-          candidates: [{ content: { parts: [{ text: 'Jawaban dari cadangan.' }] } }]
-        });
+        return jsonResponse({ error: { message: 'Resource exhausted' } }, 429);
       }
       throw new Error(`Unexpected fetch: ${target}`);
     });
@@ -515,74 +525,30 @@ describe('Server /api/ai-chat', () => {
     );
 
     expect(res.statusCode).toBe(200);
-    expect(calledModels).toEqual(['gemini-4-hydrogen', 'gemini-3.5-flash-lite']);
-    expect(res.body.mode).toBe('gemini');
-    expect(res.body.model).toBe('gemini-3.5-flash-lite');
+    expect(calledModels).toEqual(['gemini-helium']);
+    expect(res.body.mode).toBe('catalog-fallback');
+    expect(res.body.fallbackReason).toBe('rate-limit');
     expect(res.body.recommendations.length).toBeGreaterThan(0);
   });
 
-  it('melewati model yang gagal selama cooldown lalu memakai cadangan', async () => {
+  it('mengulang 1x tanpa thinkingConfig pada model yang sama jika menerima HTTP 400', async () => {
     __resetAiModelState();
     vi.stubEnv('FIREBASE_WEB_API_KEY', 'test-key');
     vi.stubEnv('GEMINI_API_KEY', 'gemini-key');
-    const calledModels = [];
+    const bodies = [];
 
-    globalThis.fetch = vi.fn(async (url) => {
+    globalThis.fetch = vi.fn(async (url, options = {}) => {
       const target = String(url);
       if (target.includes('identitytoolkit')) {
-        return jsonResponse({ users: [{ localId: 'uid-cooldown' }] });
+        return jsonResponse({ users: [{ localId: 'uid-400', displayName: 'Tester' }] });
       }
       if (target.includes('generativelanguage')) {
-        const model = target.match(/\/models\/([^:]+):generateContent/)?.[1] || '';
-        calledModels.push(model);
-        if (model === 'gemini-4-hydrogen') {
-          return jsonResponse({ error: { message: 'Resource exhausted' } }, 429);
+        const parsed = JSON.parse(options.body);
+        bodies.push(parsed);
+        if (bodies.length === 1) {
+          return jsonResponse({ error: { message: 'Invalid thinkingConfig' } }, 400);
         }
-        return jsonResponse({ candidates: [{ content: { parts: [{ text: 'Jawaban cadangan.' }] } }] });
-      }
-      throw new Error(`Unexpected fetch: ${target}`);
-    });
-
-    const run = async () => {
-      const res = createMockRes();
-      await aiChatHandler(
-        {
-          method: 'POST',
-          headers: { authorization: 'Bearer token' },
-          body: {
-            messages: [{ role: 'user', text: 'Carikan latihan OSN Fisika SMP' }],
-            userContext: { currentPath: '/paket-soal/fisika/kinematika-1-lanjutan' }
-          }
-        },
-        res
-      );
-      return res.body.model;
-    };
-
-    expect(await run()).toBe('gemini-3.5-flash-lite');
-    expect(calledModels).toEqual(['gemini-4-hydrogen', 'gemini-3.5-flash-lite']);
-
-    calledModels.length = 0;
-    expect(await run()).toBe('gemini-3.5-flash-lite');
-    expect(calledModels).toEqual(['gemini-3.5-flash-lite']);
-  });
-
-  it('GEMINI_MODEL=gemini-4-hydrogen tidak mematikan routing sederhana', async () => {
-    __resetAiModelState();
-    vi.stubEnv('FIREBASE_WEB_API_KEY', 'test-key');
-    vi.stubEnv('GEMINI_API_KEY', 'gemini-key');
-    vi.stubEnv('GEMINI_MODEL', 'gemini-4-hydrogen');
-    const calledModels = [];
-
-    globalThis.fetch = vi.fn(async (url) => {
-      const target = String(url);
-      if (target.includes('identitytoolkit')) {
-        return jsonResponse({ users: [{ localId: 'uid-env' }] });
-      }
-      if (target.includes('generativelanguage')) {
-        const model = target.match(/\/models\/([^:]+):generateContent/)?.[1] || '';
-        calledModels.push(model);
-        return jsonResponse({ candidates: [{ content: { parts: [{ text: 'Jawaban.' }] } }] });
+        return jsonResponse({ candidates: [{ content: { parts: [{ text: 'Berhasil tanpa thinkingConfig.' }] } }] });
       }
       throw new Error(`Unexpected fetch: ${target}`);
     });
@@ -597,45 +563,54 @@ describe('Server /api/ai-chat', () => {
       res
     );
 
-    expect(res.body.model).toBe('gemini-3.5-flash-lite');
-    expect(calledModels).toEqual(['gemini-3.5-flash-lite']);
+    expect(res.statusCode).toBe(200);
+    expect(bodies).toHaveLength(2);
+    expect(bodies[0].generationConfig.thinkingConfig).toEqual({ thinkingLevel: 'minimal' });
+    expect(bodies[1].generationConfig.thinkingConfig).toBeUndefined();
+    expect(res.body.mode).toBe('gemini');
+    expect(res.body.model).toBe('gemini-helium');
+    expect(res.body.reply).toBe('Berhasil tanpa thinkingConfig.');
   });
 
-  it('merutekan pertanyaan konsep ke Lite dan soal paket ke Hydrogen', async () => {
+  it('mengabaikan GEMINI_MODEL lama (hydrogen / 2.5-flash-lite) dan menghormati override baru (-latest)', async () => {
     __resetAiModelState();
     vi.stubEnv('FIREBASE_WEB_API_KEY', 'test-key');
     vi.stubEnv('GEMINI_API_KEY', 'gemini-key');
-    const calledModels = [];
+    const calls = [];
 
-    globalThis.fetch = vi.fn(async (url) => {
+    globalThis.fetch = vi.fn(async (url, options = {}) => {
       const target = String(url);
       if (target.includes('identitytoolkit')) {
-        return jsonResponse({ users: [{ localId: 'uid-route' }] });
+        return jsonResponse({ users: [{ localId: 'uid-env' }] });
       }
       if (target.includes('generativelanguage')) {
-        const model = target.match(/\/models\/([^:]+):generateContent/)?.[1] || '';
-        calledModels.push(model);
+        calls.push({
+          model: target.match(/\/models\/([^:]+):generateContent/)?.[1] || '',
+          config: JSON.parse(options.body).generationConfig
+        });
         return jsonResponse({ candidates: [{ content: { parts: [{ text: 'Jawaban.' }] } }] });
       }
       throw new Error(`Unexpected fetch: ${target}`);
     });
 
-    const run = async (body) => {
+    const run = async (envVal) => {
+      vi.stubEnv('GEMINI_MODEL', envVal);
       const res = createMockRes();
       await aiChatHandler(
-        { method: 'POST', headers: { authorization: 'Bearer token' }, body },
+        {
+          method: 'POST',
+          headers: { authorization: 'Bearer token' },
+          body: { messages: [{ role: 'user', text: 'Apa itu energi kinetik?' }] }
+        },
         res
       );
       return res.body.model;
     };
 
-    expect(await run({ messages: [{ role: 'user', text: 'Apa itu energi kinetik?' }] }))
-      .toBe('gemini-3.5-flash-lite');
-    calledModels.length = 0;
-    expect(await run({
-      messages: [{ role: 'user', text: 'Jelaskan langkah 1(b) soal ini' }],
-      userContext: { currentPath: '/paket-soal/fisika/kinematika-1-lanjutan' }
-    })).toBe('gemini-4-hydrogen');
-    expect(calledModels).toEqual(['gemini-4-hydrogen']);
+    expect(await run('gemini-4-hydrogen')).toBe('gemini-helium');
+    expect(await run('gemini-2.5-flash-lite')).toBe('gemini-helium');
+    expect(await run('gemini-flash-lite-latest')).toBe('gemini-flash-lite-latest');
+    expect(calls[2].model).toBe('gemini-flash-lite-latest');
+    expect(calls[2].config.thinkingConfig).toEqual({ thinkingLevel: 'minimal' });
   });
 });

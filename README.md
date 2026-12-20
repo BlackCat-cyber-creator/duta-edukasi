@@ -65,7 +65,7 @@ npm run build    # manifest + katalog AI & rumus + vite build + scripts/prerende
 npm run indexnow # kirim daftar URL dist/sitemap.xml ke IndexNow (pasca-deploy)
 ```
 
-`npm run build` juga membuat HTML statis untuk setiap bab dan kompetisi, `sitemap.xml`, `rss.xml`, `llms.txt`, `llms-olimpiade.txt`, `llms-kurikulum.txt`, dan `llms-full.txt`. Untuk Asisten Belajar AI, build juga membangkitkan `api/_catalog.json` (judul & rumus) dan `api/_content-index.json` (chunk isi materi untuk RAG, tanpa kunci jawaban/rubrik). Untuk mengaktifkan Asisten Belajar AI penuh di `/api/ai-chat`, atur `GEMINI_API_KEY` di Vercel. Routing model otomatis: pertanyaan konsep memakai `gemini-3.5-flash-lite`, sedangkan soal paket/bagian soal memakai `gemini-4-hydrogen` dengan fallback Lite saat model penuh (503). `GEMINI_MODEL` hanya perlu diisi bila ingin memaksa model lain selain routing bawaan.
+`npm run build` juga membuat HTML statis untuk setiap bab dan kompetisi, `sitemap.xml`, `rss.xml`, `llms.txt`, `llms-olimpiade.txt`, `llms-kurikulum.txt`, dan `llms-full.txt`. Untuk Asisten Belajar AI, build juga membangkitkan `api/_catalog.json` (judul & rumus) dan `api/_content-index.json` (chunk isi materi untuk RAG, tanpa kunci jawaban/rubrik). Untuk mengaktifkan Asisten Belajar AI penuh di `/api/ai-chat`, atur `GEMINI_API_KEY` di Vercel. Model bawaan adalah single-model `gemini-helium` tanpa rantai fallback model (`thinkingLevel: 'minimal'` untuk pertanyaan konsep umum dan `'low'` untuk soal paket; kegagalan upstream langsung jatuh ke rumus/katalog lokal). `GEMINI_MODEL` opsional untuk override eksplisit (mis. `gemini-flash-lite-latest`).
 
 ## Struktur folder
 

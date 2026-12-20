@@ -18,7 +18,6 @@ const CATALOG_PATH = path.join(__dirname, '_catalog.json');
 const CONTENT_INDEX_PATH = path.join(__dirname, '_content-index.json');
 let cachedCatalog = null;
 let cachedContentIndex = null;
-let cachedWorkingModel = null;
 
 function getCatalog() {
   if (!cachedCatalog) {
@@ -56,31 +55,12 @@ function subjectKey(value) {
   return s;
 }
 
-const PRIMARY_MODEL = 'gemini-4-hydrogen';
-const LITE_MODEL = 'gemini-3.5-flash-lite';
-const FALLBACK_MODELS = [LITE_MODEL, 'gemini-3.1-flash-lite'];
+const DEFAULT_MODEL = 'gemini-helium';
+const LEGACY_DEFAULT_MODELS = new Set(['gemini-2.5-flash-lite', 'gemini-4-hydrogen']);
+const GEMINI_TIMEOUT_MS = 12000;
 
-/**
- * Cooldown per model: setelah model gagal, model itu dilewati sementara agar
- * request berikutnya tidak membayar timeout yang sama, TAPI model utama tetap
- * dicoba lagi setelah cooldown (tidak "terpaku" ke fallback selamanya).
- */
-const modelCooldownUntil = new Map();
-
-function cooldownMsForStatus(status) {
-  if (status === 404 || status === 401 || status === 403) return 30 * 60 * 1000;
-  if (status === 429) return 2 * 60 * 1000;
-  // 503 "high demand" biasanya pulih dalam hitungan menit; beri jeda lebih panjang
-  // agar request berikutnya tidak ikut menunggu timeout model yang sedang penuh.
-  if (status >= 500) return 2 * 60 * 1000;
-  return 5 * 60 * 1000;
-}
-
-/** Hanya untuk tes: bersihkan state model antar-skenario. */
-export function __resetAiModelState() {
-  modelCooldownUntil.clear();
-  cachedWorkingModel = null;
-}
+/** No-op: dipertahankan agar impor lama dari tes tetap aman setelah rantai fallback dihapus. */
+export function __resetAiModelState() {}
 
 const RATE_LIMIT_MAX = 25;
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
@@ -97,9 +77,14 @@ function checkRateLimit(uid) {
   return true;
 }
 
-const TOTAL_GEMINI_BUDGET_MS = 17000;
-
-function buildGenerationConfig(model, includeThinking = true) {
+function buildGenerationConfig(model, includeThinking = true, thinkingLevel = 'low') {
+  if (/^gemini-helium/i.test(model)) {
+    return {
+      temperature: 0.4,
+      maxOutputTokens: 2048,
+      ...(includeThinking ? { thinkingConfig: { thinkingLevel } } : {})
+    };
+  }
   if (/^gemini-4/i.test(model)) {
     return {
       temperature: 0.4,
@@ -107,7 +92,7 @@ function buildGenerationConfig(model, includeThinking = true) {
       ...(includeThinking ? { thinkingConfig: { thinkingLevel: 'low' } } : {})
     };
   }
-  if (/^gemini-3\./i.test(model)) {
+  if (/^gemini-3\.|-latest$/i.test(model)) {
     return {
       temperature: 0.4,
       maxOutputTokens: 1200,
@@ -241,27 +226,14 @@ export default async function handler(req, res) {
   }
 
   const envModel = String(process.env.GEMINI_MODEL || '').trim();
-  // `GEMINI_MODEL` adalah override manual. Jika isinya sama dengan model utama
-  // bawaan, anggap tidak diisi agar routing dua tingkat tetap berjalan.
-  const envOverridesDefault = envModel && envModel !== PRIMARY_MODEL && envModel !== 'gemini-2.5-flash-lite';
-  const preferred = envOverridesDefault ? [envModel] : [];
+  // Abaikan default lama agar deploy langsung beralih ke gemini-helium tanpa wajib edit env lama;
+  // override eksplisit lain (mis. alias `gemini-flash-lite-latest`) tetap dihormati.
+  const model = envModel && !LEGACY_DEFAULT_MODELS.has(envModel) ? envModel : DEFAULT_MODEL;
 
-  // Routing dua tingkat: pertanyaan bagian soal butuh penalaran model utama;
-  // pertanyaan konsep/rekomendasi cukup Lite (lebih cepat & tidak ikut antre 503).
   const isPaperPath = /^\/paket-soal\//.test(safeContext.currentPath);
   const mentionsPart = /\b\d+\s*\([a-f]\)|\b(part|bagian)\s*\(?[a-f]\)?\b/i.test(latestUserMsg);
-  const prefersPrimary = isPaperPath || mentionsPart;
-  const tierChain = prefersPrimary ? [PRIMARY_MODEL, LITE_MODEL] : [LITE_MODEL, PRIMARY_MODEL];
+  const preferredThinking = (isPaperPath || mentionsPart) ? 'low' : 'minimal';
 
-  const primaryChain = [...new Set([...preferred, ...tierChain])];
-  const secondaryChain = [...new Set([
-    ...(cachedWorkingModel ? [cachedWorkingModel] : []),
-    ...FALLBACK_MODELS
-  ])];
-  const now = Date.now();
-  const fullChain = [...new Set([...primaryChain, ...secondaryChain])];
-  let candidateModels = fullChain.filter((model) => !(modelCooldownUntil.get(model) > now));
-  if (!candidateModels.length) candidateModels = fullChain;
   const systemInstruction = buildAiSystemInstruction({
     catalog,
     matches,
@@ -272,75 +244,56 @@ export default async function handler(req, res) {
     displayName: safeContext.displayName
   });
 
-  const deadline = Date.now() + TOTAL_GEMINI_BUDGET_MS;
   let lastFailureReason = 'upstream-error';
-  let abortAll = false;
 
-  for (const model of candidateModels) {
-    if (abortAll) break;
-    const remainingMs = deadline - Date.now();
-    if (remainingMs < 1200) break;
-
-    const perModelCap = model.startsWith('gemini-4') ? 9000 : 5500;
-    const timeoutMs = Math.min(perModelCap, remainingMs);
-
-    for (const includeThinking of [true, false]) {
-      try {
-        const geminiRes = await fetchGeminiWithTimeout(
-          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-goog-api-key': geminiKey
-            },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: systemInstruction }] },
-              contents: messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
-              generationConfig: buildGenerationConfig(model, includeThinking)
-            })
+  for (const includeThinking of [true, false]) {
+    try {
+      const geminiRes = await fetchGeminiWithTimeout(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': geminiKey
           },
-          timeoutMs
-        );
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
+            generationConfig: buildGenerationConfig(model, includeThinking, preferredThinking)
+          })
+        },
+        GEMINI_TIMEOUT_MS
+      );
 
-        if (!geminiRes.ok) {
-          const errData = await geminiRes.json().catch(() => null);
-          const errMsg = errData?.error?.message || '';
-          console.warn('Gemini API error:', model, geminiRes.status, errMsg);
-          if (cachedWorkingModel === model) cachedWorkingModel = null;
-          if (geminiRes.status === 400 && includeThinking) {
-            continue;
-          }
-          const cooldownMs = cooldownMsForStatus(geminiRes.status);
-          modelCooldownUntil.set(model, Date.now() + cooldownMs);
-          console.warn('Gemini model cooldown:', model, geminiRes.status, `${Math.round(cooldownMs / 1000)}s`);
-          if (geminiRes.status === 401 || geminiRes.status === 403) {
-            lastFailureReason = 'auth-error';
-            abortAll = true;
-          } else if (geminiRes.status === 429) {
-            lastFailureReason = 'rate-limit';
-          } else {
-            lastFailureReason = 'upstream-error';
-          }
-          break;
+      if (!geminiRes.ok) {
+        const errData = await geminiRes.json().catch(() => null);
+        const errMsg = errData?.error?.message || '';
+        console.warn('Gemini API error:', model, geminiRes.status, errMsg);
+        if (geminiRes.status === 400 && includeThinking) {
+          continue;
         }
-
-        const payload = await geminiRes.json();
-        const reply = extractVisibleReply(payload);
-        if (reply) {
-          modelCooldownUntil.delete(model);
-          cachedWorkingModel = model;
-          res.status(200).json({ reply, recommendations: geminiRecommendations, mode: 'gemini', model });
-          return;
+        if (geminiRes.status === 401 || geminiRes.status === 403) {
+          lastFailureReason = 'auth-error';
+        } else if (geminiRes.status === 429) {
+          lastFailureReason = 'rate-limit';
+        } else {
+          lastFailureReason = 'upstream-error';
         }
-        break;
-      } catch (err) {
-        const isTimeout = err?.name === 'AbortError' || err?.name === 'TimeoutError';
-        lastFailureReason = isTimeout ? 'timeout' : 'upstream-error';
-        modelCooldownUntil.set(model, Date.now() + 60 * 1000);
-        console.warn('Gemini API fetch failed:', model, err?.message || err);
         break;
       }
+
+      const payload = await geminiRes.json();
+      const reply = extractVisibleReply(payload);
+      if (reply) {
+        res.status(200).json({ reply, recommendations: geminiRecommendations, mode: 'gemini', model });
+        return;
+      }
+      break;
+    } catch (err) {
+      const isTimeout = err?.name === 'AbortError' || err?.name === 'TimeoutError';
+      lastFailureReason = isTimeout ? 'timeout' : 'upstream-error';
+      console.warn('Gemini API fetch failed:', model, err?.message || err);
+      break;
     }
   }
 
